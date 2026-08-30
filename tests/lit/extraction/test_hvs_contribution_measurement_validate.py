@@ -28,6 +28,7 @@ from stella.lit.extraction.quantity_validate import (
     QUANTITY_NOT_IN_VOCABULARY,
     PAPER_PREFERRED_REQUIRED,
     PROBABILITY_REPRESENTATION_INVALID,
+    REPORTED_VALUE_INVALID,
     SOURCE_KIND_INVALID,
     SOURCE_REQUIRED,
     VALUE_DUPLICATE,
@@ -153,6 +154,19 @@ class MeasurementValidateTest(unittest.TestCase):
         }
         issues = validate_quantity_submission(payload, context())
         self.assertIn(DIRECT_EVIDENCE_MISSING, codes(issues))
+
+    def test_descriptive_uncertainty_is_rejected_before_document_assembly(self) -> None:
+        value = measurement_value(error="not formally quantified")
+        value["direct_evidence"][1]["source"]["raw_value"] = "not formally quantified"
+        payload = {
+            "quantities": [
+                {"quantity": "observed_phase_space.distance", "values": [value]}
+            ]
+        }
+
+        issues = validate_quantity_submission(payload, context())
+
+        self.assertIn(REPORTED_VALUE_INVALID, codes(issues))
 
     def test_unstructured_source_note_needs_no_extra_citation_contract(self) -> None:
         value = prior_adopted_value(

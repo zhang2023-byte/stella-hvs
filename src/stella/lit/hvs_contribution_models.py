@@ -25,6 +25,12 @@ from .schema_specs import (
 from stella.schema_registry import require_schema
 
 _PLAIN_NUMBER_RE = re.compile(r"^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$")
+# JSON Schema sees the raw model submission, whereas the canonical model below
+# normalizes surrounding whitespace and the common Unicode signs first.
+PLAIN_NUMBER_JSON_PATTERN = (
+    r"^\s*[+\-−﹣－＋]?(?:\d+\.?\d*|\.\d+)"
+    r"(?:[eE][+\-−﹣－＋]?\d+)?\s*$"
+)
 _UNICODE_SIGN_TRANSLATION = str.maketrans(
     {"−": "-", "﹣": "-", "－": "-", "＋": "+"}
 )

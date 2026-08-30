@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -81,6 +82,23 @@ class MeasurementSchemaTest(unittest.TestCase):
         self.assertEqual(condition["type"], "string")
         self.assertEqual(value["properties"]["source_note"]["type"], "string")
         self.assertNotIn("source_note", required)
+
+    def test_uncertainty_and_range_components_require_plain_numeric_strings(self) -> None:
+        schema = build_quantity_submission_schema(["main.tex"], [])
+        value = schema["properties"]["quantities"]["items"]["properties"]["values"]["items"]
+        for key in (
+            "error",
+            "lower_error",
+            "upper_error",
+            "range_lower",
+            "range_upper",
+        ):
+            string_branch = value["properties"][key]["oneOf"][0]
+            pattern = string_branch.get("pattern")
+            with self.subTest(key=key):
+                self.assertIsNotNone(pattern)
+                self.assertIsNotNone(re.fullmatch(pattern, "0.3"))
+                self.assertIsNone(re.fullmatch(pattern, "not formally quantified"))
 
     def test_coordinate_format_declared_with_field_annotation(self) -> None:
         schema = build_quantity_submission_schema(["main.tex"], [])

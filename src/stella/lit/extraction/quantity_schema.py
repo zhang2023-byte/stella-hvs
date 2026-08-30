@@ -8,6 +8,7 @@ scenarios array, and no scenario reference anywhere in this contract.
 
 from __future__ import annotations
 
+from stella.lit.hvs_contribution_models import PLAIN_NUMBER_JSON_PATTERN
 from stella.lit.schema_specs import HVS_CONTRIBUTION_QUANTITIES
 
 SUBMIT_OBJECT_QUANTITIES = "submit_object_quantities"
@@ -30,8 +31,15 @@ COORDINATE_QUANTITY_PATHS = ("observed_phase_space.ra", "observed_phase_space.de
 SOURCE_KINDS = ("this_paper", "prior_work", "unclear")
 
 
-def _string_or_null() -> dict:
-    return {"oneOf": [{"type": "string"}, {"type": "null"}]}
+def _string_or_null(*, pattern: str | None = None) -> dict:
+    string_branch = {"type": "string"}
+    if pattern is not None:
+        string_branch["pattern"] = pattern
+    return {"oneOf": [string_branch, {"type": "null"}]}
+
+
+def _plain_number_or_null() -> dict:
+    return _string_or_null(pattern=PLAIN_NUMBER_JSON_PATTERN)
 
 
 def _text_locator_schema(tex_paths: list[str], *, with_raw_value: bool) -> dict:
@@ -135,9 +143,9 @@ def _reported_value_schema(tex_paths: list[str], ecsv_paths: list[str]) -> dict:
     ]
     properties: dict = {
         "value": _string_or_null(),
-        "error": _string_or_null(),
-        "lower_error": _string_or_null(),
-        "upper_error": _string_or_null(),
+        "error": _plain_number_or_null(),
+        "lower_error": _plain_number_or_null(),
+        "upper_error": _plain_number_or_null(),
         "unit": {
             **_string_or_null(),
             "description": (
@@ -146,8 +154,8 @@ def _reported_value_schema(tex_paths: list[str], ecsv_paths: list[str]) -> dict:
             ),
         },
         "limit_kind": {"enum": ["none", "lower_limit", "upper_limit", "range"]},
-        "range_lower": _string_or_null(),
-        "range_upper": _string_or_null(),
+        "range_lower": _plain_number_or_null(),
+        "range_upper": _plain_number_or_null(),
         "coordinate_format": {
             "enum": list(COORDINATE_FORMATS),
             "_applies_to": list(COORDINATE_QUANTITY_PATHS),

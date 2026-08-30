@@ -13,6 +13,8 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from pydantic import ValidationError
+
 from stella.lit.extraction.field_validate import (
     DIRECT_EVIDENCE_MISSING,
     FieldIssue,
@@ -38,6 +40,7 @@ __all__ = [
     "COORDINATE_FORMAT_REQUIRED",
     "COORDINATE_FORMAT_FORBIDDEN",
     "PROBABILITY_REPRESENTATION_INVALID",
+    "REPORTED_VALUE_INVALID",
     "validate_quantity_submission",
     "hydrate_quantity_submission",
     "quantity_allowed_roots",
@@ -48,6 +51,7 @@ from stella.lit.extraction.quantity_schema import (
 )
 from stella.lit.schema_specs import HVS_CONTRIBUTION_QUANTITIES
 from stella.lit.hvs_contribution_models import (
+    ReportedValue,
     validate_contribution_probability_representation,
 )
 
@@ -63,6 +67,7 @@ SOURCE_KIND_INVALID = "source_kind_invalid"
 COORDINATE_FORMAT_REQUIRED = "coordinate_format_required"
 COORDINATE_FORMAT_FORBIDDEN = "coordinate_format_forbidden"
 PROBABILITY_REPRESENTATION_INVALID = "probability_representation_invalid"
+REPORTED_VALUE_INVALID = "reported_value_invalid"
 
 def _value_key(value: dict[str, Any]) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True)
@@ -115,6 +120,21 @@ def validate_quantity_submission(
                     )
                 )
             seen_value_keys.add(key)
+
+            try:
+                ReportedValue.model_validate(value)
+            except ValidationError as exc:
+                details = "; ".join(
+                    str(error.get("msg") or "invalid reported value")
+                    for error in exc.errors(include_url=False)
+                )
+                issues.append(
+                    FieldIssue(
+                        value_path,
+                        REPORTED_VALUE_INVALID,
+                        details,
+                    )
+                )
 
             if "condition" not in value:
                 issues.append(

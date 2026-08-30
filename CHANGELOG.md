@@ -6,6 +6,10 @@ results. Git preserves the complete implementation history.
 
 ## 0.11.2
 
+- Contribution quantity submissions now enforce plain numeric uncertainty and
+  range components in the tool schema and validate every reported value against
+  the final Pydantic contract before hydration, so malformed numeric text enters
+  the bounded correction path instead of failing during final document assembly.
 - Added an explicit held-out `test40` benchmark profile while retaining
   `dev10` for development and separately authorized `full50` for complete
   regression runs.
