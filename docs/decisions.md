@@ -227,19 +227,26 @@ fingerprints plus numeric snapshots for every consumed quantity. Missing or
 stale selection fails closed; order, uncertainty, preference, or boundness
 never silently selects an input.
 
-## D12. Benchmark extraction has one frozen hierarchical concurrency policy
+## D12. Benchmark extraction freezes provider-specific hierarchical concurrency
 
-All benchmark profiles use the same execution policy: at most ten papers run
-concurrently, and each paper may run at most fifty frozen quantity candidates
-concurrently after its roster is complete. Development and test profiles do
-not carry separate concurrency defaults. Worker capacity is distinct from
-provider request rate: all paper workers, quantity workers, and simultaneous
-benchmark runs in the workspace share one exact cross-process rolling window
-capped at 400 request starts per minute against the documented 500 RPM
-TokenDance account and key limits. Provider HTTP 429
-responses reduce the shared ceiling through 320, 240, and 160 RPM; each clean
-60-second window restores one step. `Retry-After` is authoritative when it is
-longer than the local retry delay.
+The benchmark execution contract separates TokenDance from first-party
+DeepSeek while remaining profile-independent within each route. TokenDance
+retains at most ten concurrent papers and fifty frozen quantity candidates per
+paper. All TokenDance paper workers, quantity workers, and simultaneous runs in
+the workspace share one exact cross-process rolling window capped at 400
+request starts per minute against the documented 500 RPM gateway limit.
+Provider HTTP 429 responses reduce that shared ceiling through 320, 240, and
+160 RPM; each clean 60-second window restores one step. `Retry-After` is
+authoritative when it is longer than the local retry delay.
+
+The distinct `deepseek_official` route may schedule all fifty papers together,
+with up to fifty quantity workers per paper. Because the first-party service
+limits concurrent in-flight requests at account scope rather than request
+starts per minute, all simultaneous Stella runs share expiring SQLite leases.
+The frozen published limits are 2,500 for `deepseek-v4-flash` and 500 for
+`deepseek-v4-pro`; Stella targets 2,400 and 450 respectively. A method using
+both official models takes the lower target. The dedicated route uses only
+`DEEPSEEK_API_KEY`; secrets are never frozen or persisted.
 
 The paper roster remains the stable quantity-work manifest. Parallel results
 are assembled in roster order, one candidate failure does not cancel siblings,

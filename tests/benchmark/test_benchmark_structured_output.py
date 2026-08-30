@@ -162,6 +162,44 @@ class StructuredOutputContractTests(unittest.TestCase):
         )
         self.assertEqual(request["extra_body"]["reasoning_effort"], "max")
 
+    def test_deepseek_official_request_omits_gateway_selector_and_seed(self) -> None:
+        route = HvsModelRoute(
+            provider="deepseek_official",
+            model="deepseek-v4-flash",
+            structured_output_mode=TOOL_SUBMISSION,
+            seed_honored=False,
+            request_overrides={
+                "thinking": {"type": "enabled"},
+                "reasoning_effort": "max",
+            },
+        )
+        request = _route_kwargs(
+            route,
+            tool_name="submit_result",
+            schema=SCHEMA,
+            api_key="configured-placeholder",
+            base_url="https://api.deepseek.com",
+            seed=17,
+            max_tokens=1024,
+        )
+        self.assertNotIn("provider", request["extra_body"])
+        self.assertNotIn("seed", request["extra_body"])
+        self.assertEqual(request["extra_body"]["reasoning_effort"], "max")
+        self.assertEqual(request["extra_body"]["thinking"], {"type": "enabled"})
+        self.assertNotIn("tool_choice", request["extra_body"])
+
+    def test_deepseek_official_stable_models_have_declared_contracts(self) -> None:
+        for model in ("deepseek-v4-flash", "deepseek-v4-pro"):
+            with self.subTest(model=model):
+                contract = resolve_structured_output_contract(
+                    model=model,
+                    provider={"only": ["deepseek_official"]},
+                    mode=TOOL_SUBMISSION,
+                )
+                self.assertEqual(contract["provider"], "deepseek_official")
+                self.assertEqual(contract["request_overrides"], {})
+                self.assertIs(contract["force_tool_choice"], False)
+
     def test_v4_pro_0813_supports_thinking_without_forced_tool_choice(self) -> None:
         contract = resolve_structured_output_contract(
             model="deepseek-v4-pro-0813",

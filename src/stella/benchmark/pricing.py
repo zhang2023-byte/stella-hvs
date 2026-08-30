@@ -1,4 +1,4 @@
-"""Immutable TokenDance price snapshots and reproducible API-cost estimates."""
+"""Immutable provider price snapshots and reproducible API-cost estimates."""
 
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ def _source_route(
         or not source_route[field].strip()
         for field in ("model_slug", "provider_slug", "price_id")
     ):
-        raise ValueError(f"{label} requires exact TokenDance identifiers")
+        raise ValueError(f"{label} requires exact source-route identifiers")
     return source_route
 
 
@@ -287,6 +287,20 @@ def load_pricing_snapshot(path: Path) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValueError("pricing snapshot must be a JSON object")
     return validate_pricing_snapshot(payload)
+
+
+def resolve_pricing_snapshot_path(root: Path, snapshot_id: str) -> Path:
+    """Resolve one immutable snapshot across provider-specific directories."""
+
+    safe_id = validate_path_segment(snapshot_id, "pricing snapshot id")
+    matches = sorted(
+        (Path(root) / "benchmark" / "pricing").glob(f"*/{safe_id}.json")
+    )
+    if not matches:
+        raise ValueError(f"pricing snapshot is missing: {safe_id}")
+    if len(matches) != 1:
+        raise ValueError(f"pricing snapshot id is ambiguous: {safe_id}")
+    return matches[0]
 
 
 def write_pricing_snapshot_once(output_dir: Path, snapshot: dict[str, Any]) -> Path:

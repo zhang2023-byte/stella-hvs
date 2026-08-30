@@ -172,6 +172,19 @@ review:
 
 ## Unreleased
 
+- Added a first-party `deepseek_official` contribution route using
+  `https://api.deepseek.com`, stable V4 model ids, a dedicated
+  `DEEPSEEK_API_KEY`, provider-native request shaping, and an immutable official
+  CNY peak/off-peak pricing snapshot. TokenDance routes and credentials remain
+  separate and unchanged. A live Flash capability probe established that
+  thinking-mode typed tools must omit named `tool_choice`; the successful
+  streamed response retained reasoning, usage telemetry, and the requested
+  tool call.
+- Split benchmark execution policy by provider. TokenDance retains ten-paper
+  scheduling and its shared adaptive 400 RPM limiter; first-party DeepSeek can
+  schedule the complete 50-paper cohort together and uses cross-process
+  account-concurrency leases targeting 2,400 Flash or 450 Pro in-flight
+  requests. Every provider or policy change requires a new frozen run.
 - Added `qwen3.8-flash` as an optional contribution-extraction route through
   TokenDance with the exact `alibaba` provider pin. Synthetic capability probes
   verified typed tool submission for both streaming roster and non-streaming

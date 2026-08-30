@@ -37,7 +37,11 @@ class CreateRunTest(unittest.TestCase):
             self.assertEqual(
                 _initial_concurrency(
                     "benchmark",
-                    {"execution_policy": {"paper_workers": 10}},
+                    {
+                        "execution_policy": {
+                            "tokendance": {"paper_workers": 10}
+                        }
+                    },
                 ),
                 10,
             )

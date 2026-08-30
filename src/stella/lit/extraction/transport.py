@@ -1,6 +1,6 @@
 """Provider transport construction for contribution extraction.
 
-The production transport is a real provider gateway client built from the
+The production transport is a real provider or gateway client built from the
 frozen method configuration; credentials come from the ambient key
 environment, never from the scientific request. Scripted replay is an
 explicit test injection (a session file or worker transcript), never the
@@ -19,6 +19,7 @@ from stella.lit.extraction.method_config import HvsContributionMethodConfig
 Transport = Callable[..., dict[str, Any]]
 
 PROVIDER_API_KEY_ENV = "STELLA_PROVIDER_API_KEY"
+DEEPSEEK_API_KEY_ENV = "DEEPSEEK_API_KEY"
 DEFAULT_BASE_URL = "https://open.bigmodel.cn/api/paas/v4"
 
 
@@ -68,7 +69,7 @@ def scripted_tool_response(tool_name: str, arguments: dict[str, Any]) -> dict[st
 
 
 class ProviderTransport:
-    """Production provider gateway client (real network calls).
+    """Production provider endpoint client (real network calls).
 
     Thin binding of the maintained raw chat transport
     (:func:`stella.lit.llm_batch.chat_completion_raw`) to one frozen route.
@@ -88,10 +89,11 @@ class ProviderTransport:
         base_url: str,
         model: str,
         timeout: int = 600,
+        credential_env: str = PROVIDER_API_KEY_ENV,
     ) -> None:
         if not api_key:
             raise ValueError(
-                f"{PROVIDER_API_KEY_ENV} must be set for the production transport"
+                f"{credential_env} must be set for the production transport"
             )
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
@@ -140,7 +142,18 @@ PROVIDER_BASE_URLS: dict[str, str] = {
     # ...) are TokenDance gateway models; the first-party DeepSeek API does
     # not serve them. This is the pinned V6-lineage route: no fallback.
     "deepseek": "https://tokendance.space/gateway/v1",
+    # First-party DeepSeek route. Keep this distinct from the historical
+    # TokenDance ``deepseek`` selector so frozen runs remain unambiguous.
+    "deepseek_official": "https://api.deepseek.com",
 }
+
+TOKENDANCE_PROVIDER_SELECTORS = frozenset({"alibaba", "bigmodel", "deepseek"})
+
+
+def provider_uses_gateway_selector(provider: str | None) -> bool:
+    """Whether the route needs TokenDance's provider.only request field."""
+
+    return str(provider or "") in TOKENDANCE_PROVIDER_SELECTORS
 
 
 def _method_route(config: HvsContributionMethodConfig | None) -> dict[str, Any]:
@@ -150,7 +163,7 @@ def _method_route(config: HvsContributionMethodConfig | None) -> dict[str, Any]:
     model = getattr(route, "model", None) if route is not None else None
     provider = getattr(route, "provider", None) if route is not None else None
     base_url = PROVIDER_BASE_URLS.get(str(provider or ""), DEFAULT_BASE_URL)
-    return {"model": model, "base_url": base_url}
+    return {"provider": provider, "model": model, "base_url": base_url}
 
 
 def build_transport(
@@ -176,14 +189,21 @@ def build_transport(
         transcript = json.loads(path.read_text(encoding="utf-8"))
         return ScriptedTransport(transcript.get("responses", []))
     source = env if env is not None else os.environ
-    api_key = (
-        source.get(PROVIDER_API_KEY_ENV)
-        or source.get("OPENAI_API_KEY", "")
-        or source.get("LLM_API_KEY", "")
-    )
     route = _method_route(config)
+    provider = str(route.get("provider") or "")
+    if provider == "deepseek_official":
+        credential_env = DEEPSEEK_API_KEY_ENV
+        api_key = source.get(DEEPSEEK_API_KEY_ENV, "")
+    else:
+        credential_env = PROVIDER_API_KEY_ENV
+        api_key = (
+            source.get(PROVIDER_API_KEY_ENV)
+            or source.get("OPENAI_API_KEY", "")
+            or source.get("LLM_API_KEY", "")
+        )
     return ProviderTransport(
         api_key=api_key,
         base_url=str(route.get("base_url") or DEFAULT_BASE_URL),
         model=str(route.get("model") or "glm-4.6"),
+        credential_env=credential_env,
     )

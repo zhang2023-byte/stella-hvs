@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sqlite3
 import time
+import uuid
 from pathlib import Path
 from typing import Callable
 
@@ -185,3 +186,92 @@ class RateLimitedTransport:
             ):
                 self.limiter.record_rate_limit()
             raise
+
+
+class ConcurrentRequestLimiter:
+    """Share account-level in-flight request leases across worker processes."""
+
+    def __init__(
+        self,
+        path: Path,
+        *,
+        max_in_flight: int,
+        lease_seconds: int,
+        clock: Callable[[], float] = time.time,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
+        if max_in_flight < 1 or lease_seconds < 1:
+            raise ValueError("concurrency limit and lease duration must be positive")
+        self.path = Path(path)
+        self.max_in_flight = int(max_in_flight)
+        self.lease_seconds = int(lease_seconds)
+        self.clock = clock
+        self.sleep = sleep
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self._connect() as connection:
+            connection.execute(
+                "CREATE TABLE IF NOT EXISTS request_leases ("
+                "lease_id TEXT PRIMARY KEY, expires_at REAL NOT NULL)"
+            )
+            connection.execute(
+                "CREATE INDEX IF NOT EXISTS request_leases_expiry "
+                "ON request_leases(expires_at)"
+            )
+
+    def _connect(self) -> sqlite3.Connection:
+        connection = sqlite3.connect(self.path, timeout=30)
+        connection.execute("PRAGMA busy_timeout = 30000")
+        return connection
+
+    def acquire(self) -> str:
+        while True:
+            now = float(self.clock())
+            lease_id = uuid.uuid4().hex
+            with self._connect() as connection:
+                connection.execute("BEGIN IMMEDIATE")
+                connection.execute(
+                    "DELETE FROM request_leases WHERE expires_at <= ?", (now,)
+                )
+                row = connection.execute(
+                    "SELECT COUNT(*) FROM request_leases"
+                ).fetchone()
+                if int(row[0] if row else 0) < self.max_in_flight:
+                    connection.execute(
+                        "INSERT INTO request_leases(lease_id, expires_at) VALUES (?, ?)",
+                        (lease_id, now + self.lease_seconds),
+                    )
+                    return lease_id
+            self.sleep(0.05)
+
+    def release(self, lease_id: str) -> None:
+        with self._connect() as connection:
+            connection.execute(
+                "DELETE FROM request_leases WHERE lease_id = ?", (lease_id,)
+            )
+
+    def active_count(self) -> int:
+        now = float(self.clock())
+        with self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            connection.execute(
+                "DELETE FROM request_leases WHERE expires_at <= ?", (now,)
+            )
+            row = connection.execute(
+                "SELECT COUNT(*) FROM request_leases"
+            ).fetchone()
+        return int(row[0] if row else 0)
+
+
+class ConcurrencyLimitedTransport:
+    """Hold one shared in-flight lease for the complete physical request."""
+
+    def __init__(self, inner, limiter: ConcurrentRequestLimiter) -> None:
+        self.inner = inner
+        self.limiter = limiter
+
+    def __call__(self, **kwargs):
+        lease_id = self.limiter.acquire()
+        try:
+            return self.inner(**kwargs)
+        finally:
+            self.limiter.release(lease_id)

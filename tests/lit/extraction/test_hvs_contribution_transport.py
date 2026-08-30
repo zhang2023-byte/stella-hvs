@@ -13,6 +13,7 @@ from unittest import mock
 
 from stella.lit.extraction.method_config import HvsContributionMethodConfig
 from stella.lit.extraction.transport import (
+    DEEPSEEK_API_KEY_ENV,
     PROVIDER_API_KEY_ENV,
     PROVIDER_BASE_URLS,
     ProviderTransport,
@@ -44,6 +45,11 @@ class ProviderBaseURLTest(unittest.TestCase):
     def test_deepseek_routes_pin_the_tokendance_gateway(self) -> None:
         self.assertEqual(
             PROVIDER_BASE_URLS["deepseek"], "https://tokendance.space/gateway/v1"
+        )
+
+    def test_deepseek_official_routes_pin_the_first_party_endpoint(self) -> None:
+        self.assertEqual(
+            PROVIDER_BASE_URLS["deepseek_official"], "https://api.deepseek.com"
         )
 
     def test_bigmodel_routes_pin_the_tokendance_gateway(self) -> None:
@@ -92,6 +98,23 @@ class BuildTransportKeyTest(unittest.TestCase):
             build_transport(
                 _config("deepseek", "deepseek-v4-flash-0731"),
                 env={},
+            )
+
+    def test_deepseek_official_uses_only_its_dedicated_credential(self) -> None:
+        transport = build_transport(
+            _config("deepseek_official", "deepseek-v4-flash"),
+            env={
+                DEEPSEEK_API_KEY_ENV: CONSTRUCTOR_KEY,
+                PROVIDER_API_KEY_ENV: GATEWAY_KEY,
+            },
+        )
+        self.assertEqual(transport.api_key, CONSTRUCTOR_KEY)
+        self.assertEqual(transport.base_url, "https://api.deepseek.com")
+
+        with self.assertRaisesRegex(ValueError, DEEPSEEK_API_KEY_ENV):
+            build_transport(
+                _config("deepseek_official", "deepseek-v4-flash"),
+                env={PROVIDER_API_KEY_ENV: GATEWAY_KEY},
             )
 
 

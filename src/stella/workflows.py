@@ -212,14 +212,37 @@ GOLD_ACTION_PHASES: dict[str, list[str]] = {
 }
 
 
-class BenchmarkExecutionPolicy(ContractModel):
-    """One profile-independent benchmark concurrency and rate contract."""
+class TokenDanceExecutionPolicy(ContractModel):
+    """Frozen TokenDance paper/candidate concurrency and rolling RPM policy."""
 
     paper_workers: Literal[10] = 10
     quantity_workers_per_paper: Literal[50] = 50
     provider_rate_limit_rpm: Literal[500] = 500
     target_request_rpm: Literal[400] = 400
     rate_limit_window_seconds: Literal[60] = 60
+
+
+class DeepSeekOfficialExecutionPolicy(ContractModel):
+    """Frozen first-party DeepSeek paper and account-concurrency policy."""
+
+    paper_workers: Literal[50] = 50
+    quantity_workers_per_paper: Literal[50] = 50
+    flash_provider_concurrency_limit: Literal[2500] = 2500
+    flash_target_concurrency: Literal[2400] = 2400
+    pro_provider_concurrency_limit: Literal[500] = 500
+    pro_target_concurrency: Literal[450] = 450
+    lease_seconds: Literal[3600] = 3600
+
+
+class BenchmarkExecutionPolicy(ContractModel):
+    """Provider-specific benchmark execution contracts, frozen into each run."""
+
+    tokendance: TokenDanceExecutionPolicy = Field(
+        default_factory=TokenDanceExecutionPolicy
+    )
+    deepseek_official: DeepSeekOfficialExecutionPolicy = Field(
+        default_factory=DeepSeekOfficialExecutionPolicy
+    )
 
 
 class BenchmarkRequest(WorkflowRequest):

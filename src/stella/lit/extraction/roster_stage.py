@@ -92,10 +92,16 @@ def _route_kwargs(
         provider={"only": [str(route.provider)]},
         mode=str(route.structured_output_mode),
     )
-    base: dict[str, Any] = {"provider": {"only": [str(route.provider)]}}
+    from stella.lit.extraction.transport import provider_uses_gateway_selector
+
+    base: dict[str, Any] = {}
+    if provider_uses_gateway_selector(route.provider):
+        base["provider"] = {"only": [str(route.provider)]}
     if route.top_p is not None:
         base["top_p"] = route.top_p
-    if seed is not None:
+    if seed is not None and (
+        provider_uses_gateway_selector(route.provider) or route.seed_honored is True
+    ):
         base["seed"] = seed
     extra_body = apply_structured_output_request(
         base, contract=contract, schema=schema, tool_name=tool_name

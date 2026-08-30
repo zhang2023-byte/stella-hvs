@@ -13,6 +13,7 @@ from stella.benchmark.pricing import (
     estimate_api_cost,
     estimate_api_cost_for_routes,
     load_pricing_snapshot,
+    resolve_pricing_snapshot_path,
     validate_pricing_snapshot,
 )
 
@@ -100,6 +101,36 @@ def time_tiered_payload() -> dict:
 
 
 class BenchmarkPricingTest(unittest.TestCase):
+    def test_deepseek_official_snapshot_uses_stable_route_names(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        snapshot_id = "deepseek-official-2026-08-31-v4-peakvalley-v1"
+        path = resolve_pricing_snapshot_path(root, snapshot_id)
+        self.assertEqual(path.parent.name, "deepseek")
+        snapshot = load_pricing_snapshot(path)
+        routes = {
+            (route["provider"], route["model"]): route
+            for route in snapshot["routes"]
+        }
+        self.assertEqual(
+            routes[("deepseek_official", "deepseek-v4-flash")][
+                "rates_cny_per_million_tokens"
+            ],
+            {"uncached_input": "3.0", "cached_input": "0.10", "output": "9.0"},
+        )
+        self.assertEqual(
+            routes[("deepseek_official", "deepseek-v4-pro")][
+                "rates_cny_per_million_tokens"
+            ],
+            {"uncached_input": "9.0", "cached_input": "0.30", "output": "27.0"},
+        )
+        validate_pricing_coverage(
+            snapshot,
+            {
+                "roster": ("deepseek_official", "deepseek-v4-flash"),
+                "quantity": ("deepseek_official", "deepseek-v4-flash"),
+            },
+        )
+
     def test_qwen_38_flash_snapshot_matches_supplied_tokendance_evidence(self) -> None:
         path = (
             Path(__file__).resolve().parents[2]

@@ -39,6 +39,30 @@ in this repository.
 - Their current Gold-v2 selections are `contribution-dev-primary-v3`,
   `contribution-test-primary-v1`, and `contribution-full-primary-v1`.
 
+## Provider routes
+
+- Historical and current TokenDance methods retain their existing provider
+  selectors (`deepseek`, `bigmodel`, or `alibaba`), shared gateway credential,
+  ten-paper scheduling, and rolling RPM limiter.
+- First-party DeepSeek is a distinct frozen provider named
+  `deepseek_official`. It uses `https://api.deepseek.com`, reads only
+  `DEEPSEEK_API_KEY`, accepts the stable `deepseek-v4-flash` and
+  `deepseek-v4-pro` model ids, and never sends TokenDance's `provider.only`
+  request field. Thinking-mode tool submission is typed but unforced: a live
+  Flash probe confirmed that the official endpoint rejects a named
+  `tool_choice`, while returning the requested tool call when it is omitted.
+  This follows the official thinking-mode Tool Calls pattern. JSON Output is
+  not an automatic fallback: it guarantees valid JSON syntax rather than the
+  contribution schema, and the provider documents possible empty content.
+  Strict tool schemas require the separate Beta endpoint and are not mixed
+  into this stable route.
+- A first-party priced run binds
+  `deepseek-official-2026-08-31-v4-peakvalley-v1`. Provider/model, pricing
+  snapshot, and provider-specific execution policy are part of the new run
+  fingerprint; existing runs are never resumed across routes.
+- `full50` still requires `full50_explicitly_authorized: true`. Extraction does
+  not read Gold; Gold access and scoring remain separate authorities.
+
 ## Route map
 
 | Question | Owner |

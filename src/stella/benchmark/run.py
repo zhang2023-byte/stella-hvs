@@ -121,12 +121,12 @@ def _frozen_pricing_path(frozen: dict[str, Any]) -> Path | None:
     snapshot_id = validate_path_segment(
         str(binding.get("snapshot_id") or ""), "pricing snapshot id"
     )
-    relative = Path("benchmark") / "pricing" / "tokendance" / f"{snapshot_id}.json"
+    from stella.benchmark.pricing import resolve_pricing_snapshot_path
+
+    path = resolve_pricing_snapshot_path(DEFAULT_ROOT, snapshot_id)
+    relative = path.relative_to(DEFAULT_ROOT)
     if binding.get("path") != str(relative):
         raise ValueError("frozen pricing snapshot path does not match its id")
-    path = DEFAULT_ROOT / relative
-    if not path.is_file():
-        raise ValueError("frozen pricing snapshot is missing")
     if binding.get("sha256") != _sha256_file(path):
         raise ValueError("frozen pricing snapshot hash mismatch")
     return path
@@ -218,6 +218,7 @@ def freeze_method(
         from stella.benchmark.paths import validate_path_segment
         from stella.benchmark.pricing import (
             load_pricing_snapshot,
+            resolve_pricing_snapshot_path,
             validate_pricing_coverage,
         )
 
@@ -225,12 +226,8 @@ def freeze_method(
             safe_snapshot_id = validate_path_segment(
                 pricing_snapshot_id, "pricing snapshot id"
             )
-            pricing_path = (
-                DEFAULT_ROOT
-                / "benchmark"
-                / "pricing"
-                / "tokendance"
-                / f"{safe_snapshot_id}.json"
+            pricing_path = resolve_pricing_snapshot_path(
+                DEFAULT_ROOT, safe_snapshot_id
             )
             snapshot = load_pricing_snapshot(pricing_path)
             routes = {
@@ -442,33 +439,77 @@ def execute(payload: dict, *, root: Path, paper_id: str | None = None) -> dict:
             import threading
 
             from stella.benchmark.rate_limit import (
+                ConcurrentRequestLimiter,
+                ConcurrencyLimitedTransport,
                 RateLimitedTransport,
                 RollingWindowRateLimiter,
             )
 
-            limiter = RollingWindowRateLimiter(
-                Path(root)
-                / "runs"
-                / "benchmark"
-                / "_provider_rate_limits"
-                / "tokendance.sqlite",
-                max_requests=int(policy["target_request_rpm"]),
-                window_seconds=int(policy["rate_limit_window_seconds"]),
-                backoff_limits=(400, 320, 240, 160),
+            provider = str(config.roster_model.provider)
+            if str(config.quantity_model.provider) != provider:
+                raise ValueError(
+                    "benchmark production transport requires one provider for both roles"
+                )
+            state_dir = (
+                Path(root) / "runs" / "benchmark" / "_provider_rate_limits"
             )
+            if provider == "deepseek_official":
+                route_policy = dict(policy["deepseek_official"])
+                target_by_model = {
+                    "deepseek-v4-flash": int(
+                        route_policy["flash_target_concurrency"]
+                    ),
+                    "deepseek-v4-pro": int(
+                        route_policy["pro_target_concurrency"]
+                    ),
+                }
+                models = {
+                    str(config.roster_model.model),
+                    str(config.quantity_model.model),
+                }
+                unknown_models = sorted(models - set(target_by_model))
+                if unknown_models:
+                    raise ValueError(
+                        "unsupported DeepSeek official concurrency route(s): "
+                        + ", ".join(unknown_models)
+                    )
+                target_concurrency = min(
+                    target_by_model[model] for model in models
+                )
+                limiter = ConcurrentRequestLimiter(
+                    state_dir / "deepseek_official.sqlite",
+                    max_in_flight=target_concurrency,
+                    lease_seconds=int(route_policy["lease_seconds"]),
+                )
+
+                def wrap_transport(inner):
+                    return ConcurrencyLimitedTransport(inner, limiter)
+
+            else:
+                route_policy = dict(policy["tokendance"])
+                limiter = RollingWindowRateLimiter(
+                    state_dir / "tokendance.sqlite",
+                    max_requests=int(route_policy["target_request_rpm"]),
+                    window_seconds=int(route_policy["rate_limit_window_seconds"]),
+                    backoff_limits=(400, 320, 240, 160),
+                )
+
+                def wrap_transport(inner):
+                    return RateLimitedTransport(inner, limiter)
+
             failure_lock = threading.Lock()
 
             def quantity_transport_factory():
                 inner = build_transport(config)
                 return ObservingTransport(
-                    RateLimitedTransport(inner, limiter),
+                    wrap_transport(inner),
                     network_failures=shared_network_failures,
                     lock=failure_lock,
                 )
 
             transport = quantity_transport_factory()
             quantity_concurrency = int(
-                policy["quantity_workers_per_paper"]
+                route_policy["quantity_workers_per_paper"]
             )
     except Exception as error:  # noqa: BLE001
         return operation_failed(

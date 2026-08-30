@@ -1,0 +1,131 @@
+{
+  "schema": {
+    "name": "benchmark.model_pricing_snapshot",
+    "version": 1
+  },
+  "snapshot_id": "deepseek-official-2026-08-31-v4-peakvalley-v1",
+  "source": {
+    "name": "DeepSeek",
+    "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+    "captured_at": "2026-08-31T07:00:10+08:00",
+    "effective_at": null
+  },
+  "currency": "CNY",
+  "routes": [
+    {
+      "provider": "deepseek_official",
+      "model": "deepseek-v4-flash",
+      "source_route": {
+        "model_slug": "deepseek-v4-flash",
+        "provider_slug": "DeepSeek",
+        "price_id": "OpenAI Chat Completions CNY",
+        "routing_basis": "first_party_official_list_price"
+      },
+      "context_limit_tokens": 1000000,
+      "rates_cny_per_million_tokens": {
+        "uncached_input": "3.0",
+        "cached_input": "0.10",
+        "output": "9.0"
+      },
+      "cached_input_basis": "listed"
+    },
+    {
+      "provider": "deepseek_official",
+      "model": "deepseek-v4-pro",
+      "source_route": {
+        "model_slug": "deepseek-v4-pro",
+        "provider_slug": "DeepSeek",
+        "price_id": "OpenAI Chat Completions CNY",
+        "routing_basis": "first_party_official_list_price"
+      },
+      "context_limit_tokens": 1000000,
+      "rates_cny_per_million_tokens": {
+        "uncached_input": "9.0",
+        "cached_input": "0.30",
+        "output": "27.0"
+      },
+      "cached_input_basis": "listed"
+    }
+  ],
+  "time_tiered_schedules": [
+    {
+      "provider": "deepseek_official",
+      "model": "deepseek-v4-flash",
+      "source_route": {
+        "model_slug": "deepseek-v4-flash",
+        "provider_slug": "DeepSeek",
+        "price_id": "OpenAI Chat Completions CNY",
+        "routing_basis": "first_party_official_list_price"
+      },
+      "timezone": "Asia/Shanghai",
+      "peak_windows": [
+        {
+          "start": "09:00",
+          "end": "12:00"
+        },
+        {
+          "start": "14:00",
+          "end": "18:00"
+        }
+      ],
+      "tiers": [
+        {
+          "band": "peak",
+          "rates_cny_per_million_tokens": {
+            "uncached_input": "3.0",
+            "cached_input": "0.10",
+            "output": "9.0"
+          }
+        },
+        {
+          "band": "off_peak",
+          "rates_cny_per_million_tokens": {
+            "uncached_input": "1.5",
+            "cached_input": "0.05",
+            "output": "4.5"
+          }
+        }
+      ]
+    },
+    {
+      "provider": "deepseek_official",
+      "model": "deepseek-v4-pro",
+      "source_route": {
+        "model_slug": "deepseek-v4-pro",
+        "provider_slug": "DeepSeek",
+        "price_id": "OpenAI Chat Completions CNY",
+        "routing_basis": "first_party_official_list_price"
+      },
+      "timezone": "Asia/Shanghai",
+      "peak_windows": [
+        {
+          "start": "09:00",
+          "end": "12:00"
+        },
+        {
+          "start": "14:00",
+          "end": "18:00"
+        }
+      ],
+      "tiers": [
+        {
+          "band": "peak",
+          "rates_cny_per_million_tokens": {
+            "uncached_input": "9.0",
+            "cached_input": "0.30",
+            "output": "27.0"
+          }
+        },
+        {
+          "band": "off_peak",
+          "rates_cny_per_million_tokens": {
+            "uncached_input": "4.5",
+            "cached_input": "0.15",
+            "output": "13.5"
+          }
+        }
+      ]
+    }
+  ],
+  "content_sha256": "ac228b047f4b908e05bdef2576a3f1fac910b7f5ef953e6ff635d9560d3c5b97"
+}

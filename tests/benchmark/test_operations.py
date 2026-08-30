@@ -147,6 +147,38 @@ class RunLifecycleAdapterTest(unittest.TestCase):
             "quantity_context_budget": quantity_budget,
         }
 
+    @staticmethod
+    def _deepseek_official_flash_method() -> dict:
+        route = {
+            "provider": "deepseek_official",
+            "model": "deepseek-v4-flash",
+            "structured_output_mode": "tool_submission",
+            "temperature": 0.0,
+            "top_p": 1.0,
+            "seed_honored": False,
+            "request_overrides": {
+                "thinking": {"type": "enabled"},
+                "reasoning_effort": "max",
+            },
+            "stream": False,
+        }
+        roster_route = {**route, "stream": True}
+        roster_budget = {
+            "model_context_limit": 1_000_000,
+            "reserve_system_and_rules": 16_000,
+            "reserve_tool_schema": 4_000,
+            "reserve_candidate_suffix": 2_000,
+            "reserve_output": 64_000,
+            "reserve_provider_framing": 2_000,
+        }
+        quantity_budget = {**roster_budget, "reserve_output": 16_000}
+        return {
+            "roster_model": roster_route,
+            "quantity_model": route,
+            "roster_context_budget": roster_budget,
+            "quantity_context_budget": quantity_budget,
+        }
+
     def _prepare_run(self, root: Path, papers: dict[str, str]) -> str:
         run_id = "brun-1"
         run_dir = root / "runs" / "benchmark" / run_id
@@ -180,11 +212,22 @@ class RunLifecycleAdapterTest(unittest.TestCase):
             self.assertEqual(
                 frozen["execution_policy"],
                 {
-                    "paper_workers": 10,
-                    "quantity_workers_per_paper": 50,
-                    "provider_rate_limit_rpm": 500,
-                    "target_request_rpm": 400,
-                    "rate_limit_window_seconds": 60,
+                    "tokendance": {
+                        "paper_workers": 10,
+                        "quantity_workers_per_paper": 50,
+                        "provider_rate_limit_rpm": 500,
+                        "target_request_rpm": 400,
+                        "rate_limit_window_seconds": 60,
+                    },
+                    "deepseek_official": {
+                        "paper_workers": 50,
+                        "quantity_workers_per_paper": 50,
+                        "flash_provider_concurrency_limit": 2500,
+                        "flash_target_concurrency": 2400,
+                        "pro_provider_concurrency_limit": 500,
+                        "pro_target_concurrency": 450,
+                        "lease_seconds": 3600,
+                    },
                 },
             )
             components = frozen["method"]["components"]
@@ -270,6 +313,43 @@ class RunLifecycleAdapterTest(unittest.TestCase):
             )
             self.assertEqual(
                 frozen["pricing_snapshot"]["snapshot_id"], snapshot_id
+            )
+
+    def test_freeze_binds_deepseek_official_route_and_provider_snapshot(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            snapshot_id = "deepseek-official-2026-08-31-v4-peakvalley-v1"
+            result = freeze_method(
+                {
+                    "profile": "full50",
+                    "run_id": "brun-deepseek-official",
+                    "pricing_snapshot_id": snapshot_id,
+                    "method": self._deepseek_official_flash_method(),
+                },
+                root=root,
+            )
+            self.assertEqual(result["status"], "complete", result)
+            frozen = json.loads(
+                (
+                    root
+                    / "runs"
+                    / "benchmark"
+                    / "brun-deepseek-official"
+                    / "method_config.json"
+                ).read_text(encoding="utf-8")
+            )
+            self.assertEqual(
+                frozen["method"]["roster_model"]["provider"],
+                "deepseek_official",
+            )
+            self.assertEqual(
+                frozen["pricing_snapshot"]["path"],
+                "benchmark/pricing/deepseek/"
+                "deepseek-official-2026-08-31-v4-peakvalley-v1.json",
+            )
+            self.assertEqual(
+                frozen["execution_policy"]["deepseek_official"]["paper_workers"],
+                50,
             )
 
     def test_explicit_freeze_rejects_an_undeclared_model_route(self) -> None:

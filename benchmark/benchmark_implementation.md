@@ -21,11 +21,15 @@ The three explicit profiles preserve that split: `dev10` is development,
 complete-cohort regression profile. Selection publication accepts an exact
 paper-to-expert map so mixed-expert cohorts never rely on filename inference.
 
-Benchmark extraction now freezes one profile-independent execution policy:
-ten paper workers, up to fifty quantity-candidate workers per paper, and an
-exact workspace-shared 400 RPM rolling provider limit with 429-driven
-downshift. Quantity failures are isolated and resume at candidate granularity;
-deterministic roster order and successful candidate bytes are preserved.
+Benchmark extraction now freezes one provider-specific execution policy.
+TokenDance retains ten paper workers, up to fifty quantity-candidate workers
+per paper, and an exact workspace-shared 400 RPM rolling limit with 429-driven
+downshift. The separate `deepseek_official` route schedules all fifty `full50`
+papers together, keeps up to fifty quantity workers per paper, and shares
+account-level in-flight leases capped below the published model limits: 2,400
+for `deepseek-v4-flash` and 450 for `deepseek-v4-pro`. Quantity failures are
+isolated and resume at candidate granularity; deterministic roster order and
+successful candidate bytes are preserved.
 
 The current contribution contract is `literature_hvs_contributions` v2 with
 grouped multivalue quantities; v1 remains readable history. The approved rule
@@ -61,6 +65,16 @@ performed the cohort audit and created one selective private commit.
   stage/canonical validation and partial-delivery defects.
 - Candidate-era V6 scores measure a different scientific target and are not a
   baseline for contribution-first L1 or L2.
+- The first-party DeepSeek route and its CNY peak/off-peak snapshot are
+  implemented and offline-tested. An explicitly authorized one-request Flash
+  probe returned HTTP 400 because thinking mode rejects a named `tool_choice`;
+  the bounded diagnostic probe then passed with stream, reasoning, usage, and
+  the typed tool call after the named choice was removed. No paper, Gold,
+  scoring, or benchmark run was involved.
+- The official Tool Calls guide supports unforced tools in thinking mode.
+  JSON Output remains non-default because it constrains JSON syntax rather than
+  the Stella schema and may return empty content; strict tools require the
+  separate Beta endpoint. Provider modes never auto-fallback within a run.
 
 ## Open risks
 

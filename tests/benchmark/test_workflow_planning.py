@@ -15,7 +15,7 @@ from stella.workflows import (
     GoldAnnotationRequest,
     LiteraturePipelineRequest,
 )
-from stella.workflow_runtime import effective_phases, plan_workflow
+from stella.workflow_runtime import _initial_concurrency, effective_phases, plan_workflow
 from stella.workflows import get_workflow
 
 
@@ -30,23 +30,60 @@ class BenchmarkPlanningTest(unittest.TestCase):
         self.assertEqual(
             request.execution_policy.model_dump(),
             {
-                "paper_workers": 10,
-                "quantity_workers_per_paper": 50,
-                "provider_rate_limit_rpm": 500,
-                "target_request_rpm": 400,
-                "rate_limit_window_seconds": 60,
+                "tokendance": {
+                    "paper_workers": 10,
+                    "quantity_workers_per_paper": 50,
+                    "provider_rate_limit_rpm": 500,
+                    "target_request_rpm": 400,
+                    "rate_limit_window_seconds": 60,
+                },
+                "deepseek_official": {
+                    "paper_workers": 50,
+                    "quantity_workers_per_paper": 50,
+                    "flash_provider_concurrency_limit": 2500,
+                    "flash_target_concurrency": 2400,
+                    "pro_provider_concurrency_limit": 500,
+                    "pro_target_concurrency": 450,
+                    "lease_seconds": 3600,
+                },
             },
         )
         with self.assertRaises(ValueError):
             BenchmarkRequest(
                 execution_policy={
-                    "paper_workers": 20,
-                    "quantity_workers_per_paper": 50,
-                    "provider_rate_limit_rpm": 500,
-                    "target_request_rpm": 400,
-                    "rate_limit_window_seconds": 60,
+                    **request.execution_policy.model_dump(),
+                    "deepseek_official": {
+                        **request.execution_policy.deepseek_official.model_dump(),
+                        "paper_workers": 49,
+                    },
                 }
             )
+
+    def test_paper_concurrency_is_selected_by_frozen_provider_route(self) -> None:
+        request = BenchmarkRequest()
+        policy = request.execution_policy.model_dump()
+        self.assertEqual(
+            _initial_concurrency(
+                "benchmark",
+                {
+                    "execution_policy": policy,
+                    "method": {
+                        "roster_model": {"provider": "deepseek_official"}
+                    },
+                },
+            ),
+            50,
+        )
+        self.assertEqual(
+            _initial_concurrency(
+                "benchmark",
+                {
+                    "execution_policy": policy,
+                    "method": {"roster_model": {"provider": "deepseek"}},
+                },
+            ),
+            10,
+        )
 
     def test_default_plan_excludes_optional_score_and_resume(self) -> None:
         request = BenchmarkRequest(authorities=Authorities(execute=True))

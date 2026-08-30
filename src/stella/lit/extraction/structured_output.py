@@ -34,6 +34,20 @@ _ROUTE_CAPABILITIES: dict[tuple[str, str], dict[str, dict[str, Any]]] = {
         TOOL_SUBMISSION: {"thinking": {"type": "disabled"}},
         JSON_OBJECT: {},
     },
+    # The first-party Tool Calls guide shows thinking-mode requests with tools
+    # but without a named tool_choice. A 2026-08-31 live Flash probe confirmed
+    # that the named choice is rejected, so both official routes use unforced
+    # typed-tool submission below. JSON Output remains declared but is not a
+    # runtime fallback: its guide guarantees syntax only and warns that content
+    # can be empty.
+    ("deepseek-v4-flash", "deepseek_official"): {
+        TOOL_SUBMISSION: {},
+        JSON_OBJECT: {},
+    },
+    ("deepseek-v4-pro", "deepseek_official"): {
+        TOOL_SUBMISSION: {},
+        JSON_OBJECT: {},
+    },
     ("glm-5.2", "bigmodel"): {
         TOOL_SUBMISSION: {},
         JSON_OBJECT: {},
@@ -47,7 +61,7 @@ _ROUTE_CAPABILITIES: dict[tuple[str, str], dict[str, dict[str, Any]]] = {
     },
 }
 
-# These gateway routes can submit a typed tool while thinking is active, but
+# These provider routes can submit a typed tool while thinking is active, but
 # must not receive a forced ``tool_choice``. The local parser still requires
 # exactly one matching call; missing calls enter the bounded format correction
 # path instead of silently changing response modes.
@@ -57,6 +71,8 @@ _UNFORCED_TOOL_SUBMISSION_ROUTES = frozenset(
         ("deepseek-v4-flash-0731", "deepseek"),
         ("deepseek-v4-pro-0813", "deepseek"),
         ("glm-5.3-flash", "bigmodel"),
+        ("deepseek-v4-flash", "deepseek_official"),
+        ("deepseek-v4-pro", "deepseek_official"),
     }
 )
 

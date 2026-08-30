@@ -1302,8 +1302,16 @@ def _initial_concurrency(
     import os
 
     if workflow_id == "benchmark":
-        policy = dict((payload or {}).get("execution_policy") or {})
-        return int(policy.get("paper_workers") or 10)
+        from stella.workflows import BenchmarkExecutionPolicy
+
+        policy = BenchmarkExecutionPolicy.model_validate(
+            (payload or {}).get("execution_policy") or {}
+        )
+        method = dict((payload or {}).get("method") or {})
+        roster = dict(method.get("roster_model") or {})
+        if roster.get("provider") == "deepseek_official":
+            return int(policy.deepseek_official.paper_workers)
+        return int(policy.tokendance.paper_workers)
     return max(1, min(8, int(os.environ.get("STELLA_RUN_CONCURRENCY", "2"))))
 
 
