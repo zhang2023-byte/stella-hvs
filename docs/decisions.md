@@ -255,3 +255,23 @@ candidate bytes remain unchanged; replaced failure records are retained as
 append-only attempt artifacts. The complete execution policy is frozen into
 the benchmark method and fingerprint, cannot be overridden by a hidden worker
 environment variable, and any later policy change requires a new run id.
+
+## D13. Scientific representations define contribution-value matching
+
+Contribution scoring constructs bipartite edges only between values with the
+same exact/lower-limit/upper-limit/range shape and the same linear,
+logarithmic, or distance-modulus scale. Decimal and sexagesimal coordinates and
+probability fraction/percent spellings retain their explicit bridges.
+Incompatible representations remain one `gold_only` plus one `ai_only`; a
+wrong value within a compatible representation remains a paired mismatch.
+Scoring v3.1 records this semantic change, while immutable earlier scorecards
+retain their original contract.
+
+Extraction keeps every distinct scientific result, not every print location.
+Exact scientific duplicates from TeX and converted ECSV may collapse
+deterministically, but rounding-level restatements require the paper-semantic
+rule and never use a numeric-closeness heuristic. Distinct source, method or
+model, condition, epoch, preference, or representation remains distinct. A
+local evidence correction may be projected onto its allowed subtree when the
+rest of the original valid payload can be restored without changing keys,
+list membership, or scientific object order.

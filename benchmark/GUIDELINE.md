@@ -180,7 +180,10 @@ substitute for that definition and application. Do not infer an anchor
 from candidate, runaway, or high-velocity labels; an ejection mechanism or
 origin claim; or numerical values alone. You must not choose a probability
 threshold, compute a complementary probability, or select a model or
-Galactic potential to create an anchor.
+Galactic potential to create an anchor. Escaping another system such as
+the LMC or a star cluster is not Milky-Way unboundness. A definition for
+one class or label does not transfer to a differently labelled object or
+group unless the paper explicitly makes that connection.
 
 ### `hvs.contrib.candidates_found` — Classify objects found by the current paper
 
@@ -191,7 +194,10 @@ workflow; and the current paper retains a qualifying Galactic-unbound
 anchor for it. The workflow need not be blind, and the object need not be
 new. A previously known object remains candidates_found when recovered
 independently through this workflow. If the paper preselected the object
-because of its prior Galactic-unbound status, use follow_up instead.
+because of its prior Galactic-unbound status, use follow_up instead. Read
+the object's final disposition: a provisional early selection does not
+qualify when later analysis in the same paper explicitly rejects its
+Galactic-unbound anchor.
 
 ### `hvs.contrib.follow_up` — Classify follow-up of prior unbound claims
 
@@ -199,7 +205,9 @@ Use follow_up when the paper includes an object because of a qualifying
 historical Galactic-unbound anchor and performs substantive object-level
 work on it. Using new or reprocessed data does not make it
 candidates_found. The type remains follow_up whether the current paper
-retains, rejects, or does not reassess Galactic unboundness.
+retains, rejects, or does not reassess Galactic unboundness. Historical
+preselection takes precedence even when the current paper also remeasures,
+reprocesses, or reselects the object through its own workflow.
 
 ### `hvs.contrib.substantive_object_work` — Define substantive object-level work
 
@@ -229,7 +237,8 @@ paper explicitly synthesizes conditional results, record that synthesis.
 When it reports incompatible conditional results without an overall
 synthesis, use no_overall_conclusion rather than possibly_unbound. Never
 derive a status from raw numbers or from a threshold, model, or Galactic
-potential that you choose.
+potential that you choose. An HVS or similar class label is not itself an
+object-level boundness conclusion.
 
 ### `hvs.contrib.group_level_anchor` — Limit group-level anchors
 
@@ -240,7 +249,9 @@ Galactic-unbound criterion. Each included object must also be individually
 identifiable in the supplied paper. Statements about only some members,
 name-only lists, and HVS-labelled headings or tables by themselves do not
 propagate an anchor. The same group-level evidence may support each
-covered object.
+covered object. A paper-local class definition may propagate only to the
+exact named or enumerated class to which the paper applies it; never carry
+that definition across a different label or object class.
 
 ### `hvs.contrib.complete_identifiable_set` — Return the complete identifiable set
 
@@ -293,7 +304,10 @@ members that are neither directly identifiable nor deterministically
 enumerable. Give each a concise reason and paper evidence. Group repeated
 cases by a paper-defined group or common reason. Do not inventory ordinary
 background objects, controls, generic mentions, unrelated table rows, or
-bibliography-only material.
+bibliography-only material. Meaningful exclusions include current-search
+selections whose later object-level analysis rejects the qualifying anchor,
+and objects described as escaping a non-Galactic system without a separate
+Milky-Way-unbound anchor.
 
 ### `hvs.contrib.all_values_after_l1` — Collect all reported or adopted values
 
@@ -306,7 +320,9 @@ limit extraction to values produced by this paper or to the preferred,
 final, easiest, or most-unbound value. Do not collect values for other
 objects mentioned only in background. Passing a sample-selection or
 quality-control criterion does not make that criterion an
-object-attributed reported value.
+object-attributed reported value. Retain separately reported posterior
+modes, medians, and intervals under each stated prior or model, and retain
+explicit historical values adopted or compared by the paper.
 
 ### `hvs.contrib.structured_quantity_scope` — Use only the structured quantity vocabulary
 
@@ -366,11 +382,16 @@ or explicitly defined group.
 
 ### `hvs.contrib.grouped_multivalue` — Group values per quantity as an unordered multiset
 
-Use one unordered values group per quantity. Deduplicate identical scientific
-values with the same uncertainty, condition, preference, and provenance. Retain
-alternatives only when each independently satisfies the quantity definition, and
-record their stated assumptions in condition; condition cannot make an otherwise
-ineligible value eligible.
+Use one unordered values group per quantity. Collapse restatements of the same
+scientific result when source, method or model, condition, epoch, preference,
+and representation are the same, including duplicate TeX/ECSV views and
+prose/table or rounded restatements. When restatements differ only by rounding
+or approximation, retain the most precise complete printing without calculating
+a replacement. Preserve separate results when source, method or model, condition,
+epoch, preference, or representation differs. Retain alternatives only when each
+independently satisfies the quantity definition, and record their stated
+assumptions in condition; condition cannot make an otherwise ineligible value
+eligible.
 
 ### `hvs.contrib.uncertainty_limits` — Preserve uncertainty and limit semantics
 
@@ -378,7 +399,10 @@ Use error for a symmetric uncertainty and lower_error with upper_error for
 an asymmetric uncertainty; never mix the two forms. Represent a one-sided
 bound with the corresponding limit_kind. Represent a closed range with
 range_lower and range_upper and no central value. Do not reinterpret
-uncertainty bounds around a measurement as a reported range.
+uncertainty bounds around a measurement as a reported range. An explicit
+object-level boundary adopted as an analysis prior or support constraint is
+eligible as the corresponding limit, but it is not a measurement, posterior,
+or preferred result unless the paper separately says so.
 
 ### `hvs.contrib.no_derivation` — Preserve reported numerical representations
 
@@ -387,7 +411,9 @@ round, convert, average, or combine values. Do not propagate values unless the
 paper reports the propagated result, convert between distance and parallax, or
 synthesize radii or velocity magnitudes. Preserve boundness probabilities in
 their reported fraction or percent form; do not infer boundness or create
-cross-quantity scenario joins.
+cross-quantity scenario joins. Preserve an explicitly printed logarithmic
+quantity as its own representation with the scale stated in condition; never
+exponentiate it into a linear value or substitute a linear value for it.
 
 ### `hvs.contrib.value_evidence` — Support every numeric component
 
@@ -396,7 +422,10 @@ in the current paper that preserves its printed representation. Use context
 evidence for meaning, unit, frame, or condition, never as a substitute for
 direct evidence. Use the smallest exact locator and raw fragment required by
 the submission schema, separate discontinuous passages, and never cite
-another object's value or non-evidentiary source structure.
+another object's value or non-evidentiary source structure. The submitted
+component itself must agree with the cited raw component. For a table, anchor
+the locator to the assigned object's exact row and never take a value from an
+adjacent object's row.
 
 ### `hvs.contrib.source_authority` — Use manuscript text for scientific meaning
 

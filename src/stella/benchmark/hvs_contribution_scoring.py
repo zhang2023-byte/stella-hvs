@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import itertools
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -117,7 +118,72 @@ def _pair_outcome(quantity: str, gold_value: dict, ai_value: dict) -> dict[str, 
         "ai_fingerprint": _value_fingerprint(ai_value),
         "gold_tiebreak": _value_tiebreak_fingerprint(gold_value),
         "ai_tiebreak": _value_tiebreak_fingerprint(ai_value),
+        "metadata_affinity": (
+            _same_nonempty_text(gold_value.get("condition"), ai_value.get("condition")),
+            _same_nonempty_text(gold_value.get("source_note"), ai_value.get("source_note")),
+            int(
+                bool(gold_value.get("source"))
+                and gold_value.get("source") == ai_value.get("source")
+            ),
+            int(
+                gold_value.get("paper_preferred") is not None
+                and gold_value.get("paper_preferred")
+                == ai_value.get("paper_preferred")
+            ),
+        ),
     }
+
+
+_LOG_REPRESENTATION_RE = re.compile(
+    r"(?:\blog(?:arithm(?:ic)?)?\b|\blog\s*(?:_|\{)?10(?:\})?)",
+    re.IGNORECASE,
+)
+_DISTANCE_MODULUS_RE = re.compile(r"\bdistance\s+modulus\b", re.IGNORECASE)
+
+
+def _same_nonempty_text(left: Any, right: Any) -> int:
+    left_text = " ".join(str(left or "").split()).casefold()
+    right_text = " ".join(str(right or "").split()).casefold()
+    return int(bool(left_text) and left_text == right_text)
+
+
+def _limit_shape(value: dict[str, Any]) -> str:
+    kind = str(value.get("limit_kind") or "").strip()
+    return "exact" if kind in {"", "none"} else kind
+
+
+def _scale_family(quantity: str, value: dict[str, Any]) -> str:
+    description = " ".join(
+        str(value.get(key) or "") for key in ("condition", "source_note", "notes")
+    )
+    unit = str(value.get("unit") or "").strip().casefold()
+    if quantity == "observed_phase_space.distance" and (
+        unit == "mag" or _DISTANCE_MODULUS_RE.search(description)
+    ):
+        return "distance_modulus"
+    if unit == "dex" or _LOG_REPRESENTATION_RE.search(description):
+        return "logarithmic"
+    return "linear"
+
+
+def _representation_compatible(
+    quantity: str,
+    gold_value: dict[str, Any],
+    ai_value: dict[str, Any],
+) -> bool:
+    """Return whether two records can describe the same printed representation.
+
+    Shape and linear/log scale are hard matching gates. Coordinate decimal and
+    sexagesimal forms deliberately stay in one family because the scorer has a
+    dedicated cross-format bridge; probability fraction/percent spellings also
+    remain compatible under the existing comparison rule.
+    """
+
+    if _limit_shape(gold_value) != _limit_shape(ai_value):
+        return False
+    if quantity in {"observed_phase_space.ra", "observed_phase_space.dec"}:
+        return True
+    return _scale_family(quantity, gold_value) == _scale_family(quantity, ai_value)
 
 
 def match_value_multisets(
@@ -127,83 +193,94 @@ def match_value_multisets(
 ) -> dict[str, Any]:
     """Deterministic order-independent bipartite multiset matching.
 
-    Optimizes lexicographically: maximum paired values, then maximum strict
-    agreement, then maximum lenient agreement; ties break on the sorted
-    sequence of (gold fingerprint, ai fingerprint) pair keys so the result is
-    independent of array order and of any IDs.
+    Builds only representation-compatible edges, then optimizes
+    lexicographically: maximum paired values, maximum strict agreement,
+    maximum lenient agreement, and metadata affinity. Final ties break on the
+    sorted sequence of full-record fingerprints, independently of array order
+    and any IDs.
     """
 
     gold_count, ai_count = len(gold_values), len(ai_values)
-    size = max(gold_count, ai_count)
     outcomes = [
-        [_pair_outcome(quantity, gold, ai) for ai in ai_values] for gold in gold_values
-    ]
-    padded = [row + [None] * (size - ai_count) for row in outcomes] + [
-        [None] * size for _ in range(size - gold_count)
-    ]
-
-    memo: dict[int, tuple[int, int, int, tuple]] = {}
-
-    def candidate_for(mask: int, ai_index: int) -> tuple[int, int, int, tuple]:
-        gold_index = bin(mask).count("1")
-        outcome = padded[gold_index][ai_index]
-        rest = solve(mask | (1 << ai_index))
-        if outcome is None:
-            return rest
-        pair_key = (outcome["gold_tiebreak"], outcome["ai_tiebreak"])
-        return (
-            rest[0] + 1,
-            rest[1] + (1 if outcome["strict"] else 0),
-            rest[2] + (1 if outcome["lenient"] else 0),
-            tuple(sorted(rest[3] + (pair_key,))),
-        )
-
-    def solve(mask: int) -> tuple[int, int, int, tuple]:
-        gold_index = bin(mask).count("1")
-        if gold_index >= size:
-            return (0, 0, 0, ())
-        if mask in memo:
-            return memo[mask]
-        candidates = [
-            candidate_for(mask, ai_index)
-            for ai_index in range(size)
-            if not mask & (1 << ai_index)
+        [
+            _pair_outcome(quantity, gold, ai)
+            if _representation_compatible(quantity, gold, ai)
+            else None
+            for ai in ai_values
         ]
-        best = max(item[:3] for item in candidates)
+        for gold in gold_values
+    ]
+    # State stores (objective, sorted pair fingerprints, index pairs). Skipping
+    # a Gold value is always available, so incompatible representations can
+    # remain gold_only/ai_only even when both multisets have the same size.
+    memo: dict[
+        tuple[int, int],
+        tuple[tuple[int, ...], tuple[tuple[str, str], ...], tuple[tuple[int, int], ...]],
+    ] = {}
+
+    def solve(
+        gold_index: int, ai_mask: int
+    ) -> tuple[
+        tuple[int, ...],
+        tuple[tuple[str, str], ...],
+        tuple[tuple[int, int], ...],
+    ]:
+        state = (gold_index, ai_mask)
+        if state in memo:
+            return memo[state]
+        if gold_index >= gold_count:
+            return (0, 0, 0, 0, 0, 0, 0), (), ()
+
+        candidates = [solve(gold_index + 1, ai_mask)]
+        for ai_index, outcome in enumerate(outcomes[gold_index]):
+            if outcome is None or ai_mask & (1 << ai_index):
+                continue
+            rest_objective, rest_keys, rest_pairs = solve(
+                gold_index + 1, ai_mask | (1 << ai_index)
+            )
+            metadata = outcome["metadata_affinity"]
+            objective = (
+                rest_objective[0] + 1,
+                rest_objective[1] + int(outcome["strict"]),
+                rest_objective[2] + int(outcome["lenient"]),
+                rest_objective[3] + metadata[0],
+                rest_objective[4] + metadata[1],
+                rest_objective[5] + metadata[2],
+                rest_objective[6] + metadata[3],
+            )
+            pair_key = (outcome["gold_tiebreak"], outcome["ai_tiebreak"])
+            candidates.append(
+                (
+                    objective,
+                    tuple(sorted(rest_keys + (pair_key,))),
+                    ((gold_index, ai_index),) + rest_pairs,
+                )
+            )
+
+        best_objective = max(item[0] for item in candidates)
         winner = min(
-            (item for item in candidates if item[:3] == best),
-            key=lambda item: item[3],
+            (item for item in candidates if item[0] == best_objective),
+            key=lambda item: (item[1], item[2]),
         )
-        memo[mask] = winner
+        memo[state] = winner
         return winner
 
-    winner = solve(0)
+    _objective, _keys, matched_indices = solve(0, 0)
     pairs: list[dict[str, Any]] = []
-    mask = 0
-    while bin(mask).count("1") < size:
-        target = solve(mask)
-        gold_index = bin(mask).count("1")
-        for ai_index in range(size):
-            if mask & (1 << ai_index):
-                continue
-            if candidate_for(mask, ai_index) == target:
-                outcome = padded[gold_index][ai_index]
-                mask |= 1 << ai_index
-                if outcome is not None:
-                    pairs.append(
-                        {
-                            "gold_index": gold_index,
-                            "ai_index": ai_index,
-                            "status": outcome["status"],
-                            "paper_preferred_gold": gold_values[gold_index].get("paper_preferred"),
-                            "paper_preferred_ai": ai_values[ai_index].get("paper_preferred"),
-                            "source_kind_gold": gold_values[gold_index].get("source"),
-                            "source_kind_ai": ai_values[ai_index].get("source"),
-                        }
-                    )
-                break
-        else:  # pragma: no cover - the DP guarantees a reconstruction path
-            break
+    for gold_index, ai_index in matched_indices:
+        outcome = outcomes[gold_index][ai_index]
+        assert outcome is not None
+        pairs.append(
+            {
+                "gold_index": gold_index,
+                "ai_index": ai_index,
+                "status": outcome["status"],
+                "paper_preferred_gold": gold_values[gold_index].get("paper_preferred"),
+                "paper_preferred_ai": ai_values[ai_index].get("paper_preferred"),
+                "source_kind_gold": gold_values[gold_index].get("source"),
+                "source_kind_ai": ai_values[ai_index].get("source"),
+            }
+        )
 
     paired_gold = {pair["gold_index"] for pair in pairs}
     paired_ai = {pair["ai_index"] for pair in pairs}

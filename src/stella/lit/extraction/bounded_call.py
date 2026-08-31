@@ -12,6 +12,7 @@ accepted and the tail is discarded with an auditable attempt-record marker.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import math
@@ -972,6 +973,55 @@ def drift_violations(
     return violations
 
 
+def project_allowed_corrections(
+    previous: dict[str, Any],
+    corrected: dict[str, Any],
+    allowed_roots: set[str],
+) -> dict[str, Any] | None:
+    """Keep corrected error subtrees and restore unrelated scalar drift.
+
+    Projection is deliberately unavailable when container keys or list
+    membership change outside an allowed root. That preserves the existing
+    guard against silently adding, deleting, or reordering scientific objects.
+    """
+
+    def project(old: Any, new: Any, path: str) -> Any:
+        if path in allowed_roots:
+            return copy.deepcopy(new)
+        if type(old) is not type(new) and not (
+            isinstance(old, (int, float))
+            and isinstance(new, (int, float))
+            and not isinstance(old, bool)
+            and not isinstance(new, bool)
+        ):
+            raise ValueError("changed type")
+        if isinstance(old, dict):
+            if set(old) != set(new):
+                raise ValueError("changed keys")
+            return {
+                key: project(old[key], new[key], f"{path}.{key}")
+                for key in old
+            }
+        if isinstance(old, list):
+            if len(old) != len(new):
+                raise ValueError("changed length")
+            return [
+                project(old_item, new_item, f"{path}[{index}]")
+                for index, (old_item, new_item) in enumerate(zip(old, new))
+            ]
+        return copy.deepcopy(old)
+
+    try:
+        if set(previous) != set(corrected):
+            return None
+        return {
+            key: project(previous[key], corrected[key], f"$.{key}")
+            for key in previous
+        }
+    except ValueError:
+        return None
+
+
 @dataclass
 class EvidenceCorrectionResult:
     status: str
@@ -1096,6 +1146,33 @@ def execute_with_evidence_correction(
         )
     violations = drift_violations(previous_payload, second.payload, allowed_roots)
     if violations:
+        projected = project_allowed_corrections(
+            previous_payload, second.payload, allowed_roots
+        )
+        projected_issues = validate_fn(projected) if projected is not None else []
+        projected_violations = (
+            drift_violations(previous_payload, projected, allowed_roots)
+            if projected is not None
+            else violations
+        )
+        if projected is not None and not projected_issues and not projected_violations:
+            repair_history[0].update(
+                {
+                    "final_status": OK,
+                    "final_result": "accepted_with_unrelated_changes_discarded",
+                    "discarded_changes": violations,
+                }
+            )
+            return EvidenceCorrectionResult(
+                status=OK,
+                payload=projected,
+                attempts=attempts,
+                initial_errors=initial_errors,
+                unexpected_changes=violations,
+                usage=second.usage,
+                usages=usages,
+                repair_history=repair_history,
+            )
         repair_history[0].update(
             {
                 "final_status": CORRECTION_DRIFT,

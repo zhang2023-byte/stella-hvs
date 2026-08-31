@@ -24,7 +24,10 @@ rules:
     from candidate, runaway, or high-velocity labels; an ejection mechanism or
     origin claim; or numerical values alone. You must not choose a probability
     threshold, compute a complementary probability, or select a model or
-    Galactic potential to create an anchor.
+    Galactic potential to create an anchor. Escaping another system such as
+    the LMC or a star cluster is not Milky-Way unboundness. A definition for
+    one class or label does not transfer to a differently labelled object or
+    group unless the paper explicitly makes that connection.
 - id: hvs.contrib.candidates_found
   title: Classify objects found by the current paper
   text: |-
@@ -35,7 +38,10 @@ rules:
     anchor for it. The workflow need not be blind, and the object need not be
     new. A previously known object remains candidates_found when recovered
     independently through this workflow. If the paper preselected the object
-    because of its prior Galactic-unbound status, use follow_up instead.
+    because of its prior Galactic-unbound status, use follow_up instead. Read
+    the object's final disposition: a provisional early selection does not
+    qualify when later analysis in the same paper explicitly rejects its
+    Galactic-unbound anchor.
 - id: hvs.contrib.follow_up
   title: Classify follow-up of prior unbound claims
   text: |-
@@ -43,7 +49,9 @@ rules:
     historical Galactic-unbound anchor and performs substantive object-level
     work on it. Using new or reprocessed data does not make it
     candidates_found. The type remains follow_up whether the current paper
-    retains, rejects, or does not reassess Galactic unboundness.
+    retains, rejects, or does not reassess Galactic unboundness. Historical
+    preselection takes precedence even when the current paper also remeasures,
+    reprocesses, or reselects the object through its own workflow.
 - id: hvs.contrib.substantive_object_work
   title: Define substantive object-level work
   text: |-
@@ -73,7 +81,8 @@ rules:
     When it reports incompatible conditional results without an overall
     synthesis, use no_overall_conclusion rather than possibly_unbound. Never
     derive a status from raw numbers or from a threshold, model, or Galactic
-    potential that you choose.
+    potential that you choose. An HVS or similar class label is not itself an
+    object-level boundness conclusion.
 - id: hvs.contrib.group_level_anchor
   title: Limit group-level anchors
   text: |-
@@ -84,7 +93,9 @@ rules:
     identifiable in the supplied paper. Statements about only some members,
     name-only lists, and HVS-labelled headings or tables by themselves do not
     propagate an anchor. The same group-level evidence may support each
-    covered object.
+    covered object. A paper-local class definition may propagate only to the
+    exact named or enumerated class to which the paper applies it; never carry
+    that definition across a different label or object class.
 - id: hvs.contrib.complete_identifiable_set
   title: Return the complete identifiable set
   text: |-
@@ -137,4 +148,7 @@ rules:
     enumerable. Give each a concise reason and paper evidence. Group repeated
     cases by a paper-defined group or common reason. Do not inventory ordinary
     background objects, controls, generic mentions, unrelated table rows, or
-    bibliography-only material.
+    bibliography-only material. Meaningful exclusions include current-search
+    selections whose later object-level analysis rejects the qualifying anchor,
+    and objects described as escaping a non-Galactic system without a separate
+    Milky-Way-unbound anchor.

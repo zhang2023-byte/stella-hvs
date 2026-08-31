@@ -279,7 +279,7 @@ class ScoringTarget(StrictModel):
 
 
 class ScoreSpecBinding(StrictModel):
-    version: Literal["3.0.0"]
+    version: Literal["3.1.0"]
     sha256: Sha256
 
 

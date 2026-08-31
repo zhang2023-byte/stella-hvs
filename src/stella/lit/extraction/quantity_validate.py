@@ -10,11 +10,18 @@ source attribution; the submitted source value remains unchanged.
 
 from __future__ import annotations
 
+import copy
 import json
+import re
+from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from pydantic import ValidationError
 
+from stella.lit.coordinates import (
+    UNICODE_SIGN_TRANSLATION,
+    _coordinate_value_degrees,
+)
 from stella.lit.extraction.field_validate import (
     DIRECT_EVIDENCE_MISSING,
     FieldIssue,
@@ -29,6 +36,8 @@ from stella.lit.extraction.field_validate import (
 
 __all__ = [
     "DIRECT_EVIDENCE_MISSING",
+    "DIRECT_EVIDENCE_COMPONENT_MISMATCH",
+    "DIRECT_EVIDENCE_WRONG_OBJECT",
     "QUANTITY_NOT_IN_VOCABULARY",
     "QUANTITY_DUPLICATE_GROUP",
     "VALUES_EMPTY",
@@ -41,6 +50,7 @@ __all__ = [
     "COORDINATE_FORMAT_FORBIDDEN",
     "PROBABILITY_REPRESENTATION_INVALID",
     "REPORTED_VALUE_INVALID",
+    "normalize_quantity_submission",
     "validate_quantity_submission",
     "hydrate_quantity_submission",
     "quantity_allowed_roots",
@@ -68,13 +78,225 @@ COORDINATE_FORMAT_REQUIRED = "coordinate_format_required"
 COORDINATE_FORMAT_FORBIDDEN = "coordinate_format_forbidden"
 PROBABILITY_REPRESENTATION_INVALID = "probability_representation_invalid"
 REPORTED_VALUE_INVALID = "reported_value_invalid"
+DIRECT_EVIDENCE_COMPONENT_MISMATCH = "direct_evidence_component_mismatch"
+DIRECT_EVIDENCE_WRONG_OBJECT = "direct_evidence_wrong_object"
+
+
+def _normalized_identifier(value: str) -> str:
+    return re.sub(r"[^0-9a-z]+", "", value.casefold())
+
+
+def _identifier_occurs(value: str, source_text: str) -> bool:
+    token = _normalized_identifier(value)
+    if len(token) < 4:
+        return False
+    parts = re.findall(r"[0-9]+|[a-z]+", value.casefold())
+    if not parts:
+        return False
+    pattern = r"(?<![0-9a-z])" + r"[^0-9a-z]*".join(
+        re.escape(part) for part in parts
+    ) + r"(?![0-9a-z])"
+    return re.search(pattern, source_text.casefold()) is not None
+
+
+def _locator_source_text(source: dict[str, Any], ctx: FieldValidationContext) -> str:
+    path = str(source.get("path") or "")
+    if source.get("kind") == "text" and path in ctx.tex_texts:
+        lines = ctx.tex_lines(path)
+        start = source.get("start_line")
+        end = source.get("end_line")
+        if (
+            isinstance(start, int)
+            and isinstance(end, int)
+            and 1 <= start <= end <= len(lines)
+        ):
+            return "\n".join(lines[start - 1 : end])
+    if source.get("kind") == "ecsv_cell" and path in ctx.ecsv_texts:
+        lines = ctx.ecsv_lines(path)
+        line = source.get("line")
+        if isinstance(line, int) and 1 <= line <= len(lines):
+            return lines[line - 1]
+    return ""
+
+
+def _decimal_component(value: Any) -> Decimal | None:
+    text = str(value or "").translate(UNICODE_SIGN_TRANSLATION).strip()
+    text = text.replace("\\(", "").replace("\\)", "").replace("$", "")
+    text = text.replace("\\pm", "").replace("±", "")
+    text = re.sub(r"^(?:[~≈∼<>≤≥]|\\lesssim|\\gtrsim)+", "", text).strip()
+    text = text.rstrip("%").replace(",", "").strip()
+    text = text.replace("{", "").replace("}", "")
+    text = re.sub(
+        r"(?:\\times|×)\s*10\s*\^\s*([+-]?\d+)$",
+        r"e\1",
+        text,
+    )
+    text = re.sub(r"(?<=\d)[dD](?=[+-]?\d+$)", "e", text)
+    text = re.sub(r"\s+", "", text)
+    try:
+        return Decimal(text)
+    except InvalidOperation:
+        return None
+
+
+_NUMBER_TOKEN_RE = re.compile(
+    r"[+-]?(?:(?:\d+(?:\.\d*)?)|(?:\.\d+))(?:[eEdD][+-]?\d+)?"
+)
+_SCIENTIFIC_TOKEN_RE = re.compile(
+    r"([+-]?(?:(?:\d+(?:\.\d*)?)|(?:\.\d+)))\s*"
+    r"(?:\\times|×)\s*10\s*\^\s*\{?([+-]?\d+)\}?"
+)
+
+
+def _numeric_tokens(value: Any) -> list[Decimal]:
+    text = str(value or "").translate(UNICODE_SIGN_TRANSLATION)
+    text = text.replace("$", "").replace("{", "").replace("}", "")
+    text = re.sub(r"([+-])\s+(?=\d|\.)", r"\1", text)
+    tokens: list[Decimal] = []
+
+    def replace_scientific(match: re.Match[str]) -> str:
+        coefficient, exponent = match.groups()
+        try:
+            tokens.append(Decimal(coefficient) * (Decimal(10) ** int(exponent)))
+        except (InvalidOperation, ValueError):
+            pass
+        return " "
+
+    text = _SCIENTIFIC_TOKEN_RE.sub(replace_scientific, text)
+    for match in _NUMBER_TOKEN_RE.finditer(text):
+        try:
+            tokens.append(
+                Decimal(match.group(0).replace("D", "e").replace("d", "e"))
+            )
+        except InvalidOperation:
+            pass
+    return tokens
+
+
+def _component_matches_raw(
+    quantity: str,
+    value: dict[str, Any],
+    part: str,
+    raw: Any,
+) -> bool:
+    submitted = value.get(part)
+    if submitted is None:
+        return False
+    submitted_text = str(submitted).translate(UNICODE_SIGN_TRANSLATION).strip()
+    raw_text = str(raw or "").translate(UNICODE_SIGN_TRANSLATION).strip()
+    if submitted_text == raw_text:
+        return True
+
+    submitted_number = _decimal_component(submitted_text)
+    raw_numbers = _numeric_tokens(raw_text)
+    if submitted_number is not None and raw_numbers:
+        if part in {"error", "lower_error", "upper_error"}:
+            return any(abs(submitted_number) == abs(item) for item in raw_numbers)
+        return any(submitted_number == item for item in raw_numbers)
+
+    if part == "value" and quantity in COORDINATE_QUANTITY_PATHS:
+        coordinate_format = str(value.get("coordinate_format") or "")
+        if coordinate_format == "decimal_degrees":
+            hint = "deg"
+        elif coordinate_format == "sexagesimal_hms":
+            hint = "hms"
+        elif coordinate_format == "sexagesimal_dms":
+            hint = "dms"
+        else:
+            hint = str(value.get("unit") or "")
+        submitted_degrees = _coordinate_value_degrees(
+            quantity, submitted_text, hint
+        )
+        raw_coordinate = (
+            raw_text.replace("$", "").replace("{", "").replace("}", "")
+        )
+        raw_coordinate = re.sub(r"([+-])\s+(?=\d|\.)", r"\1", raw_coordinate)
+        raw_degrees = _coordinate_value_degrees(quantity, raw_coordinate, hint)
+        return (
+            submitted_degrees is not None
+            and raw_degrees is not None
+            and abs(submitted_degrees - raw_degrees) <= 1e-12
+        )
+
+    submitted_compact = re.sub(r"[\s${}]+", "", submitted_text.casefold())
+    raw_compact = re.sub(r"[\s${}]+", "", raw_text.casefold())
+    return bool(submitted_compact) and submitted_compact in raw_compact
+
 
 def _value_key(value: dict[str, Any]) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True)
 
 
+def _scientific_value_key(value: dict[str, Any]) -> str:
+    """Fingerprint scientific content while ignoring duplicate locators.
+
+    TeX prose and a converted ECSV cell can legitimately cite the same printed
+    value through different evidence records. Those are not two measurements.
+    All representation and provenance fields remain in the key, so different
+    values, uncertainty, conditions, preferences, sources, or source notes are
+    never collapsed deterministically.
+    """
+
+    scientific = {
+        key: item
+        for key, item in value.items()
+        if key not in {"direct_evidence", "context_evidence"}
+    }
+    for key in ("condition", "source_note"):
+        if key in scientific and isinstance(scientific[key], str):
+            scientific[key] = " ".join(scientific[key].split())
+    return json.dumps(scientific, ensure_ascii=False, sort_keys=True)
+
+
+def normalize_quantity_submission(
+    payload: dict[str, Any],
+) -> tuple[dict[str, Any], dict[str, int]]:
+    """Merge duplicate groups and exact scientific duplicates without guessing.
+
+    Group order and first-seen value order are retained. Only byte-equivalent
+    scientific records are deduplicated after ignoring their evidence locators;
+    scientifically distinct alternatives remain separate multiset members.
+    """
+
+    normalized = copy.deepcopy(payload)
+    groups: list[dict[str, Any]] = []
+    group_by_quantity: dict[Any, dict[str, Any]] = {}
+    seen_value_keys: dict[Any, set[str]] = {}
+    merged_duplicate_groups = 0
+    deduplicated_values = 0
+
+    for source_group in normalized.get("quantities") or []:
+        quantity = source_group.get("quantity")
+        if quantity in group_by_quantity:
+            target = group_by_quantity[quantity]
+            merged_duplicate_groups += 1
+        else:
+            target = {**source_group, "values": []}
+            groups.append(target)
+            group_by_quantity[quantity] = target
+            seen_value_keys[quantity] = set()
+
+        for value in source_group.get("values") or []:
+            key = _scientific_value_key(value)
+            if key in seen_value_keys[quantity]:
+                deduplicated_values += 1
+                continue
+            seen_value_keys[quantity].add(key)
+            target["values"].append(value)
+
+    normalized["quantities"] = groups
+    return normalized, {
+        "merged_duplicate_groups": merged_duplicate_groups,
+        "deduplicated_values": deduplicated_values,
+    }
+
+
 def validate_quantity_submission(
-    payload: dict[str, Any], ctx: FieldValidationContext
+    payload: dict[str, Any],
+    ctx: FieldValidationContext,
+    *,
+    assigned_identifiers: tuple[str, ...] = (),
+    other_identifiers: tuple[str, ...] = (),
 ) -> list[FieldIssue]:
     """Run every deterministic structural, locator, and multiset check."""
 
@@ -199,6 +421,42 @@ def validate_quantity_submission(
             for di, item in enumerate(value.get("direct_evidence") or []):
                 source_ref = item.get("source") or {}
                 source_path = f"{value_path}.direct_evidence[{di}].source"
+                part = str(item.get("part") or "")
+                raw_component = (
+                    source_ref.get("raw_value")
+                    if source_ref.get("kind") == "text"
+                    else source_ref.get("component_raw_value")
+                )
+                if raw_component is not None and not _component_matches_raw(
+                    str(quantity or ""), value, part, raw_component
+                ):
+                    issues.append(
+                        FieldIssue(
+                            source_path,
+                            DIRECT_EVIDENCE_COMPONENT_MISMATCH,
+                            "direct evidence raw component "
+                            f"{raw_component!r} does not support submitted "
+                            f"{part}={value.get(part)!r}",
+                        )
+                    )
+                source_text = _locator_source_text(source_ref, ctx)
+                assigned_present = any(
+                    _identifier_occurs(identifier, source_text)
+                    for identifier in assigned_identifiers
+                )
+                other_present = [
+                    identifier
+                    for identifier in other_identifiers
+                    if _identifier_occurs(identifier, source_text)
+                ]
+                if other_present and not assigned_present:
+                    issues.append(
+                        FieldIssue(
+                            source_path,
+                            DIRECT_EVIDENCE_WRONG_OBJECT,
+                            "direct evidence names a different roster object but not the assigned object",
+                        )
+                    )
                 if source_ref.get("kind") == "text":
                     issues.extend(_validate_text_locator(source_path, source_ref, ctx, require_raw_value=True))
                 elif source_ref.get("kind") == "ecsv_cell":

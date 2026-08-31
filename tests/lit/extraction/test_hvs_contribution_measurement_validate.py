@@ -24,6 +24,8 @@ from stella.lit.extraction.quantity_validate import (
     CONDITION_REQUIRED,
     COORDINATE_FORMAT_FORBIDDEN,
     DIRECT_EVIDENCE_MISSING,
+    DIRECT_EVIDENCE_COMPONENT_MISMATCH,
+    DIRECT_EVIDENCE_WRONG_OBJECT,
     QUANTITY_DUPLICATE_GROUP,
     QUANTITY_NOT_IN_VOCABULARY,
     PAPER_PREFERRED_REQUIRED,
@@ -34,6 +36,7 @@ from stella.lit.extraction.quantity_validate import (
     VALUE_DUPLICATE,
     VALUES_EMPTY,
     hydrate_quantity_submission,
+    normalize_quantity_submission,
     validate_quantity_submission,
 )
 
@@ -107,6 +110,33 @@ class MeasurementValidateTest(unittest.TestCase):
         issues = validate_quantity_submission(payload, context())
         self.assertEqual(issues, [])
 
+    def test_duplicate_groups_are_deterministically_merged_and_deduplicated(self) -> None:
+        duplicate_with_another_locator = measurement_value()
+        duplicate_with_another_locator["context_evidence"] = [
+            {"kind": "text", "path": "main.tex", "start_line": 2, "end_line": 3}
+        ]
+        payload = {
+            "quantities": [
+                {
+                    "quantity": "observed_phase_space.distance",
+                    "values": [measurement_value()],
+                },
+                {
+                    "quantity": "observed_phase_space.distance",
+                    "values": [duplicate_with_another_locator, alternative_value()],
+                },
+            ]
+        }
+
+        normalized, stats = normalize_quantity_submission(payload)
+
+        self.assertEqual(len(payload["quantities"]), 2, "input must remain immutable")
+        self.assertEqual(stats["merged_duplicate_groups"], 1)
+        self.assertEqual(stats["deduplicated_values"], 1)
+        self.assertEqual(len(normalized["quantities"]), 1)
+        self.assertEqual(len(normalized["quantities"][0]["values"]), 2)
+        self.assertEqual(validate_quantity_submission(normalized, context()), [])
+
     def test_required_per_value_fields(self) -> None:
         no_condition = measurement_value()
         del no_condition["condition"]
@@ -168,6 +198,148 @@ class MeasurementValidateTest(unittest.TestCase):
 
         self.assertIn(REPORTED_VALUE_INVALID, codes(issues))
 
+    def test_direct_evidence_must_support_the_submitted_component(self) -> None:
+        tex = measurement_manuscript_text().replace("8.2", "44.20", 1)
+        value = measurement_value(value="45")
+        value["direct_evidence"][0]["source"]["raw_value"] = "44.20"
+        payload = {
+            "quantities": [
+                {"quantity": "observed_phase_space.distance", "values": [value]}
+            ]
+        }
+
+        issues = validate_quantity_submission(payload, context(tex))
+
+        self.assertIn(DIRECT_EVIDENCE_COMPONENT_MISMATCH, codes(issues))
+
+        value["value"] = "44.2"
+        self.assertNotIn(
+            DIRECT_EVIDENCE_COMPONENT_MISMATCH,
+            codes(validate_quantity_submission(payload, context(tex))),
+        )
+
+    def test_compound_raw_fragment_supports_value_and_error_components(self) -> None:
+        raw = "8.2 $\\pm$ 0.3"
+        value = measurement_value()
+        for item in value["direct_evidence"]:
+            item["source"]["raw_value"] = raw
+        payload = {
+            "quantities": [
+                {"quantity": "observed_phase_space.distance", "values": [value]}
+            ]
+        }
+
+        self.assertNotIn(
+            DIRECT_EVIDENCE_COMPONENT_MISMATCH,
+            codes(validate_quantity_submission(payload, context())),
+        )
+
+    def test_scientific_notation_is_one_component_not_exponent_tokens(self) -> None:
+        raw = r"1.2 \times 10^{3}"
+        tex = rf"J1234 has radial velocity ${raw}$ km/s.\n"
+        value = measurement_value(
+            value="1200",
+            error=None,
+            unit="km/s",
+            direct_evidence=[
+                {
+                    "part": "value",
+                    "source": {
+                        "kind": "text",
+                        "path": "main.tex",
+                        "start_line": 1,
+                        "end_line": 1,
+                        "raw_value": raw,
+                    },
+                }
+            ],
+            context_evidence=[],
+        )
+        payload = {
+            "quantities": [
+                {
+                    "quantity": "observed_phase_space.radial_velocity",
+                    "values": [value],
+                }
+            ]
+        }
+
+        self.assertNotIn(
+            DIRECT_EVIDENCE_COMPONENT_MISMATCH,
+            codes(validate_quantity_submission(payload, context(tex))),
+        )
+        value["value"] = "10"
+        self.assertIn(
+            DIRECT_EVIDENCE_COMPONENT_MISMATCH,
+            codes(validate_quantity_submission(payload, context(tex))),
+        )
+
+    def test_direct_evidence_rejects_a_different_roster_object_row(self) -> None:
+        tex = "J9999 has distance 8.2 kpc.\n"
+        value = measurement_value(
+            error=None,
+            direct_evidence=[
+                {
+                    "part": "value",
+                    "source": {
+                        "kind": "text",
+                        "path": "main.tex",
+                        "start_line": 1,
+                        "end_line": 1,
+                        "raw_value": "8.2",
+                    },
+                }
+            ],
+            context_evidence=[],
+        )
+        payload = {
+            "quantities": [
+                {"quantity": "observed_phase_space.distance", "values": [value]}
+            ]
+        }
+
+        issues = validate_quantity_submission(
+            payload,
+            context(tex),
+            assigned_identifiers=("J1234",),
+            other_identifiers=("J9999",),
+        )
+
+        self.assertIn(DIRECT_EVIDENCE_WRONG_OBJECT, codes(issues))
+
+    def test_object_identity_matching_does_not_use_identifier_prefixes(self) -> None:
+        tex = "HVS10 has distance 8.2 kpc.\n"
+        value = measurement_value(
+            error=None,
+            direct_evidence=[
+                {
+                    "part": "value",
+                    "source": {
+                        "kind": "text",
+                        "path": "main.tex",
+                        "start_line": 1,
+                        "end_line": 1,
+                        "raw_value": "8.2",
+                    },
+                }
+            ],
+            context_evidence=[],
+        )
+        payload = {
+            "quantities": [
+                {"quantity": "observed_phase_space.distance", "values": [value]}
+            ]
+        }
+
+        issues = validate_quantity_submission(
+            payload,
+            context(tex),
+            assigned_identifiers=("J1234",),
+            other_identifiers=("HVS1",),
+        )
+
+        self.assertNotIn(DIRECT_EVIDENCE_WRONG_OBJECT, codes(issues))
+
     def test_unstructured_source_note_needs_no_extra_citation_contract(self) -> None:
         value = prior_adopted_value(
             source_note="The paper attributes this value to Smith et al. (2020)."
@@ -190,6 +362,33 @@ class MeasurementValidateTest(unittest.TestCase):
         self.assertTrue(issues)
         joined = " ".join(issue.code for issue in issues)
         self.assertIn("coordinate_format_inconsistent", joined)
+
+    def test_space_separated_hourangle_coordinate_is_valid(self) -> None:
+        printed = "09 05 35.55"
+        tex = measurement_manuscript_text().replace("09h05m35.55s", printed)
+        value = coordinate_value(
+            value=printed,
+            unit="hourangle",
+            direct_evidence=[
+                {
+                    "part": "value",
+                    "source": {
+                        "kind": "text",
+                        "path": "main.tex",
+                        "start_line": 8,
+                        "end_line": 8,
+                        "raw_value": printed,
+                    },
+                }
+            ],
+        )
+        payload = {
+            "quantities": [
+                {"quantity": "observed_phase_space.ra", "values": [value]}
+            ]
+        }
+
+        self.assertEqual(validate_quantity_submission(payload, context(tex)), [])
 
     def test_probability_fraction_and_percent_forms(self) -> None:
         percent_text = measurement_manuscript_text().replace("0.92", "92%")

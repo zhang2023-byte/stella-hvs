@@ -93,21 +93,28 @@ def delivery_counts(delivery: dict[str, str]) -> dict[str, int]:
     }
 
 LEGACY_CANDIDATE_SCORE_SPEC_VERSION = "candidate-era scoring contract v2.0.0"
-CONTRIBUTION_SCORE_SPEC_VERSION = "3.0.0"
+CONTRIBUTION_SCORE_SPEC_VERSION = "3.1.0"
 L0_DEFINITION_VERSION = "1.0.0"
 DEFAULT_BOOTSTRAP_ITERATIONS = 2000
 DEFAULT_BOOTSTRAP_SEED = 20260706
 COORDINATE_BRIDGE_ARCSEC = 0.5
-# v2: normalize_unit strips LaTeX spelling residue (braces, $, spacing
-# macros) before the synonym lookup, so "mas yr^{-1}" and "mas yr^-1" are
-# the same printed unit. Spelling only — never dimensional conversion.
-UNIT_SYNONYMS_VERSION = "v2"
+# v3: normalize_unit also folds Unicode exponent signs and recognizes the
+# compact paper spelling "kms". Spelling only — never dimensional conversion.
+UNIT_SYNONYMS_VERSION = "v3"
 
 # Unit spellings treated as identical for L2 comparison (R4). Keys are the
 # canonical form; values list synonyms as they appear in papers/extractions.
 # Spelling normalization only — never dimensional conversion.
 UNIT_SYNONYMS: dict[str, tuple[str, ...]] = {
-    "km/s": ("km/s", "km s^-1", "km s-1", "km s⁻¹", "kms^-1", "km/sec"),
+    "km/s": (
+        "km/s",
+        "km s^-1",
+        "km s-1",
+        "km s⁻¹",
+        "kms^-1",
+        "kms",
+        "km/sec",
+    ),
     "mas/yr": ("mas/yr", "mas yr^-1", "mas yr-1", "mas yr⁻¹", "mas/year"),
     "mas": ("mas",),
     # Frozen by benchmark/SCORE_SPEC.md R4. Coordinate parsing accepts a
@@ -463,7 +470,7 @@ def normalize_unit(unit: str) -> str:
     artifact of TeX-sourced extractions) before the synonym lookup; never
     converts dimensions."""
 
-    text = unit.strip().lower()
+    text = unit.translate(UNICODE_SIGN_TRANSLATION).strip().lower()
     text = _UNIT_LATEX_MACRO_RE.sub("", text)
     text = _UNIT_LATEX_SPACE_RE.sub(" ", text)
     text = text.translate(str.maketrans("", "", "${}\\"))
@@ -578,7 +585,7 @@ def _range_ladder(field: str, gold: dict[str, Any], ai: dict[str, Any]) -> str:
     return worst
 
 
-def _ai_coordinate_degrees(field: str, quantity: dict[str, Any]) -> float | None:
+def _quantity_coordinate_degrees(field: str, quantity: dict[str, Any]) -> float | None:
     text = str(quantity.get("value") or "").strip()
     if not text:
         return None
@@ -613,18 +620,20 @@ def _compare_coordinate(field: str, gold: dict[str, Any], ai: dict[str, Any]) ->
     makes the bridge stricter.
     """
 
-    gold_degrees = _coordinate_value_degrees(
-        field, str(gold.get("value") or "").strip(), str(gold.get("unit") or "")
-    )
-    ai_degrees = _ai_coordinate_degrees(field, ai)
+    gold_degrees = _quantity_coordinate_degrees(field, gold)
+    ai_degrees = _quantity_coordinate_degrees(field, ai)
     if gold_degrees is None or ai_degrees is None:
         gold_text = str(gold.get("value") or "").translate(UNICODE_SIGN_TRANSLATION).strip()
         ai_text = str(ai.get("value") or "").translate(UNICODE_SIGN_TRANSLATION).strip()
         return "value_match" if gold_text and gold_text == ai_text else "value_mismatch"
     same_format = _coordinate_is_decimal(gold) == _coordinate_is_decimal(ai)
-    if _values_exactly_equal(gold_degrees, ai_degrees):
+    difference = abs(gold_degrees - ai_degrees)
+    if field == "observed_phase_space.ra":
+        wrapped = difference % 360.0
+        difference = min(wrapped, 360.0 - wrapped)
+    if difference <= 1e-9 * max(1.0, abs(gold_degrees)):
         return "value_match" if same_format else "value_match_cross_format"
-    if abs(gold_degrees - ai_degrees) * 3600.0 <= COORDINATE_BRIDGE_ARCSEC:
+    if difference * 3600.0 <= COORDINATE_BRIDGE_ARCSEC:
         return "value_match_cross_format"
     return "value_mismatch"
 
@@ -672,6 +681,11 @@ def compare_quantity(
 
     gold_kind = str(gold.get("limit_kind") or "").strip()
     ai_kind = str(ai.get("limit_kind") or "").strip()
+    # Native contribution records spell an exact value as ``none`` while
+    # legacy comparator inputs used an empty string. They are the same R6
+    # semantic kind and must take the coordinate-aware comparison path.
+    gold_kind = "" if gold_kind == "none" else gold_kind
+    ai_kind = "" if ai_kind == "none" else ai_kind
     if gold_kind != ai_kind:
         # R6: numerically equal but semantically different (exact vs limit
         # vs range) is an error outright.

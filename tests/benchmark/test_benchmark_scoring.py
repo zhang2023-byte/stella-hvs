@@ -435,12 +435,14 @@ class R3NumericLadderTest(unittest.TestCase):
 
 class R4UnitTest(unittest.TestCase):
     def test_unit_synonyms_match(self) -> None:
-        row = compare_quantity(
-            "observed_phase_space.radial_velocity",
-            {"field": "observed_phase_space.radial_velocity", "value": "234", "unit": "km/s"},
-            ai_quantity("234", "km s^-1"),
-        )
-        self.assertEqual(row["status"], "value_match")
+        for spelling in ("km s^-1", "kms"):
+            with self.subTest(spelling=spelling):
+                row = compare_quantity(
+                    "observed_phase_space.radial_velocity",
+                    {"field": "observed_phase_space.radial_velocity", "value": "234", "unit": "km/s"},
+                    ai_quantity("234", spelling),
+                )
+                self.assertEqual(row["status"], "value_match")
 
     def test_no_dimensional_conversion(self) -> None:
         row = compare_quantity(
@@ -487,8 +489,52 @@ class R4UnitTest(unittest.TestCase):
         )
         self.assertEqual(row["status"], "unit_mismatch")
 
+    def test_unicode_minus_in_exponent_is_only_spelling(self) -> None:
+        for field, spelling, canonical in (
+            ("observed_phase_space.radial_velocity", "km s−1", "km/s"),
+            ("observed_phase_space.proper_motion_ra", "mas yr−1", "mas/yr"),
+        ):
+            with self.subTest(field=field, spelling=spelling):
+                row = compare_quantity(
+                    field,
+                    {"field": field, "value": "234", "unit": canonical},
+                    ai_quantity("234", spelling),
+                )
+                self.assertEqual(row["status"], "value_match")
+
+    def test_latex_unit_with_unicode_minus_is_only_spelling(self) -> None:
+        row = compare_quantity(
+            "observed_phase_space.radial_velocity",
+            {
+                "field": "observed_phase_space.radial_velocity",
+                "value": "234",
+                "unit": "km/s",
+            },
+            ai_quantity("234", r"\mathrm{km\,s^{−1}}"),
+        )
+        self.assertEqual(row["status"], "value_match")
+
 
 class R5CoordinateTest(unittest.TestCase):
+    def test_explicit_none_limit_kind_still_uses_coordinate_bridge(self) -> None:
+        row = compare_quantity(
+            "observed_phase_space.ra",
+            {
+                "field": "observed_phase_space.ra",
+                "value": "136.9375",
+                "unit": "deg",
+                "limit_kind": "none",
+                "coordinate_format": "decimal_degrees",
+            },
+            ai_quantity(
+                "9h07m45.0s",
+                "",
+                limit_kind="none",
+                coordinate_format="sexagesimal_hms",
+            ),
+        )
+        self.assertEqual(row["status"], "value_match_cross_format")
+
     def test_same_format_sexagesimal_match(self) -> None:
         row = compare_quantity(
             "observed_phase_space.ra",
@@ -522,6 +568,44 @@ class R5CoordinateTest(unittest.TestCase):
             ai_quantity("-66.2050", "deg", coordinate_format="decimal_degrees"),
         )
         self.assertEqual(row["status"], "value_mismatch")
+
+    def test_gold_coordinate_format_is_parsed_symmetrically(self) -> None:
+        row = compare_quantity(
+            "observed_phase_space.ra",
+            {
+                "field": "observed_phase_space.ra",
+                "value": "09 07 45.0",
+                "unit": "",
+                "limit_kind": "none",
+                "coordinate_format": "sexagesimal_hms",
+            },
+            ai_quantity(
+                "136.9375",
+                "deg",
+                limit_kind="none",
+                coordinate_format="decimal_degrees",
+            ),
+        )
+        self.assertEqual(row["status"], "value_match_cross_format")
+
+    def test_ra_wraparound_uses_shortest_angular_distance(self) -> None:
+        row = compare_quantity(
+            "observed_phase_space.ra",
+            {
+                "field": "observed_phase_space.ra",
+                "value": "359.99995",
+                "unit": "deg",
+                "limit_kind": "none",
+                "coordinate_format": "decimal_degrees",
+            },
+            ai_quantity(
+                "0.00005",
+                "deg",
+                limit_kind="none",
+                coordinate_format="decimal_degrees",
+            ),
+        )
+        self.assertEqual(row["status"], "value_match_cross_format")
 
 
 class R6LimitTest(unittest.TestCase):

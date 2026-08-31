@@ -41,6 +41,7 @@ from stella.lit.extraction.quantity_schema import (
 )
 from stella.lit.extraction.quantity_validate import (
     hydrate_quantity_submission,
+    normalize_quantity_submission,
     quantity_allowed_roots,
     validate_quantity_submission,
 )
@@ -215,6 +216,14 @@ class _QuantityStage:
             if self.record_ids is None
             or contribution["record_id"] in self.record_ids
         ]
+        self.identifiers_by_record_id = {
+            contribution["record_id"]: tuple(
+                str(identifier.get("value") or "")
+                for identifier in contribution.get("identifiers") or []
+                if str(identifier.get("value") or "").strip()
+            )
+            for contribution in roster["object_contributions"]
+        }
         results: dict[str, str] = {}
         if self.quantity_concurrency == 1 or len(contributions) <= 1:
             for contribution in contributions:
@@ -244,6 +253,22 @@ class _QuantityStage:
 
     def run_object(self, contribution: dict[str, Any]) -> str:
         record_id = contribution["record_id"]
+        assigned_identifiers = self.identifiers_by_record_id.get(record_id, ())
+        other_identifiers = tuple(
+            identifier
+            for other_record_id, identifiers in self.identifiers_by_record_id.items()
+            if other_record_id != record_id
+            for identifier in identifiers
+        )
+
+        def validate(payload: dict[str, Any]):
+            return validate_quantity_submission(
+                payload,
+                self.validation_context,
+                assigned_identifiers=assigned_identifiers,
+                other_identifiers=other_identifiers,
+            )
+
         transport = (
             self.transport_factory()
             if self.transport_factory is not None
@@ -349,11 +374,21 @@ class _QuantityStage:
                 repair_history=list(first.repair_history),
             )
         assert first.payload is not None
-        issues = validate_quantity_submission(first.payload, self.validation_context)
-        payload = first.payload
+        payload, normalization = normalize_quantity_submission(first.payload)
+        issues = validate(payload)
         attempts = first.attempts
         usages = list(first.usages)
         repair_history = list(first.repair_history)
+        if any(normalization.values()):
+            repair_history.append(
+                {
+                    "type": "deterministic_quantity_normalization",
+                    **normalization,
+                    "physical_requests_consumed": 0,
+                    "final_status": OK,
+                    "final_result": "accepted",
+                }
+            )
         if issues:
             second = execute_with_evidence_correction(
                 transport=transport,
@@ -361,9 +396,9 @@ class _QuantityStage:
                 tool_name=SUBMIT_OBJECT_QUANTITIES,
                 schema=self.schema,
                 messages=messages,
-                previous_payload=first.payload,
+                previous_payload=payload,
                 issues=issues,
-                validate_fn=self.validate,
+                validate_fn=validate,
                 sleep=self.sleep,
                 allowed_roots_fn=quantity_allowed_roots,
                 mode=mode,
@@ -416,9 +451,6 @@ class _QuantityStage:
             usages=usages,
             repair_history=repair_history,
         )
-
-    def validate(self, payload: dict[str, Any]):
-        return validate_quantity_submission(payload, self.validation_context)
 
     def write_artifact(
         self,
@@ -490,7 +522,11 @@ def run_quantity_stage(
 
 def _quantity_failure_is_retryable(artifact: dict[str, Any]) -> bool:
     failure = artifact.get("failure") or {}
-    if failure.get("code") == "transport_failure":
+    if failure.get("code") in {
+        "transport_failure",
+        "evidence_validation_failure",
+        "correction_drift",
+    }:
         return True
     transport_error = failure.get("transport_error") or {}
     return bool(

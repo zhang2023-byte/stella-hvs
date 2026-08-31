@@ -151,6 +151,15 @@ class MeasurementPromptTest(unittest.TestCase):
             "Selection, query, quality-control, or sample-entry thresholds are not",
             normalized_system,
         )
+        self.assertIn(
+            "including duplicate TeX/ECSV views and prose/table or rounded restatements",
+            normalized_system,
+        )
+        self.assertIn(
+            "adopted as an analysis prior or support constraint",
+            normalized_system,
+        )
+        self.assertIn("assigned object's exact row", normalized_system)
         # Roster-stage rules stay out of the measurement prompt.
         self.assertNotIn("[hvs.contrib.follow_up]", system)
         self.assertNotIn("[hvs.contrib.paper_boundness]", system)

@@ -12,7 +12,9 @@ rules:
     final, easiest, or most-unbound value. Do not collect values for other
     objects mentioned only in background. Passing a sample-selection or
     quality-control criterion does not make that criterion an
-    object-attributed reported value.
+    object-attributed reported value. Retain separately reported posterior
+    modes, medians, and intervals under each stated prior or model, and retain
+    explicit historical values adopted or compared by the paper.
 - id: hvs.contrib.structured_quantity_scope
   title: Use only the structured quantity vocabulary
   text: |-
@@ -72,11 +74,16 @@ rules:
 - id: hvs.contrib.grouped_multivalue
   title: Group values per quantity as an unordered multiset
   text: |-
-    Use one unordered values group per quantity. Deduplicate identical scientific
-    values with the same uncertainty, condition, preference, and provenance. Retain
-    alternatives only when each independently satisfies the quantity definition, and
-    record their stated assumptions in condition; condition cannot make an otherwise
-    ineligible value eligible.
+    Use one unordered values group per quantity. Collapse restatements of the same
+    scientific result when source, method or model, condition, epoch, preference,
+    and representation are the same, including duplicate TeX/ECSV views and
+    prose/table or rounded restatements. When restatements differ only by rounding
+    or approximation, retain the most precise complete printing without calculating
+    a replacement. Preserve separate results when source, method or model, condition,
+    epoch, preference, or representation differs. Retain alternatives only when each
+    independently satisfies the quantity definition, and record their stated
+    assumptions in condition; condition cannot make an otherwise ineligible value
+    eligible.
 - id: hvs.contrib.uncertainty_limits
   title: Preserve uncertainty and limit semantics
   text: |-
@@ -84,7 +91,10 @@ rules:
     an asymmetric uncertainty; never mix the two forms. Represent a one-sided
     bound with the corresponding limit_kind. Represent a closed range with
     range_lower and range_upper and no central value. Do not reinterpret
-    uncertainty bounds around a measurement as a reported range.
+    uncertainty bounds around a measurement as a reported range. An explicit
+    object-level boundary adopted as an analysis prior or support constraint is
+    eligible as the corresponding limit, but it is not a measurement, posterior,
+    or preferred result unless the paper separately says so.
 - id: hvs.contrib.no_derivation
   title: Preserve reported numerical representations
   text: |-
@@ -93,7 +103,9 @@ rules:
     paper reports the propagated result, convert between distance and parallax, or
     synthesize radii or velocity magnitudes. Preserve boundness probabilities in
     their reported fraction or percent form; do not infer boundness or create
-    cross-quantity scenario joins.
+    cross-quantity scenario joins. Preserve an explicitly printed logarithmic
+    quantity as its own representation with the scale stated in condition; never
+    exponentiate it into a linear value or substitute a linear value for it.
 - id: hvs.contrib.value_evidence
   title: Support every numeric component
   text: |-
@@ -102,7 +114,10 @@ rules:
     evidence for meaning, unit, frame, or condition, never as a substitute for
     direct evidence. Use the smallest exact locator and raw fragment required by
     the submission schema, separate discontinuous passages, and never cite
-    another object's value or non-evidentiary source structure.
+    another object's value or non-evidentiary source structure. The submitted
+    component itself must agree with the cited raw component. For a table, anchor
+    the locator to the assigned object's exact row and never take a value from an
+    adjacent object's row.
 - id: hvs.contrib.source_authority
   title: Use manuscript text for scientific meaning
   text: |-

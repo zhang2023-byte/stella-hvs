@@ -9,7 +9,7 @@ operation catalogs.
 
 ## Current state
 
-Stella 0.11.2 exposes the contribution-first benchmark through the unified
+Stella 0.11.3 exposes the contribution-first benchmark through the unified
 `benchmark` and `gold_annotation` workflows. `hvs-extraction-v6` remains the
 active `evaluation_ready` campaign and supplies the fixed 50-paper order and
 10/40 split. Candidate-era artifacts and scorecards are read-only history;

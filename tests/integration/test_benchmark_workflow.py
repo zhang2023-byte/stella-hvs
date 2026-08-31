@@ -504,7 +504,7 @@ class BenchmarkWorkflowTest(unittest.TestCase):
             len(card["input_hashes"]["gold_annotations"]), 1
         )
         self.assertEqual(len(card["input_hashes"]["ai_documents"]), 1)
-        self.assertEqual(card["scoring_contract"]["score_spec"]["version"], "3.0.0")
+        self.assertEqual(card["scoring_contract"]["score_spec"]["version"], "3.1.0")
         self.assertEqual(
             card["scoring_contract"]["target"]["ai_schema"],
             schema_ref("literature_hvs_contributions"),

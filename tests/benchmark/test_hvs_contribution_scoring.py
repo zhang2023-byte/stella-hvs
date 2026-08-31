@@ -45,7 +45,7 @@ def scoring_contract() -> dict:
                 "version": 1,
             },
         },
-        "score_spec": {"version": "3.0.0", "sha256": "4" * 64},
+        "score_spec": {"version": "3.1.0", "sha256": "4" * 64},
         "scorer": {
             "implementation": "stella.benchmark.hvs_contribution_scoring",
             "sha256": "5" * 64,
@@ -281,6 +281,86 @@ class MultisetMatchingTest(unittest.TestCase):
             "bound_assessment.unbound_probability", gold, ai
         )
         self.assertEqual(result["pairs"][0]["status"], "value_match")
+
+    def test_incompatible_log_and_range_representations_remain_unpaired(self) -> None:
+        gold = [
+            gold_value("8.8"),
+            gold_value("")
+            | {
+                "value": "",
+                "limit_kind": "range",
+                "range_lower": "8",
+                "range_upper": "9",
+            },
+        ]
+        ai = [
+            ai_value("0.936")
+            | {
+                "unit": None,
+                "condition": "reported as log10(D_hel/1 kpc)",
+            },
+            ai_value("8.8"),
+        ]
+
+        result = match_value_multisets(
+            "observed_phase_space.distance", gold, ai
+        )
+
+        self.assertEqual(
+            [(pair["gold_index"], pair["ai_index"], pair["status"]) for pair in result["pairs"]],
+            [(0, 1, "value_match")],
+        )
+        self.assertEqual(result["gold_only"], [1])
+        self.assertEqual(result["ai_only"], [0])
+
+    def test_wrong_value_within_same_representation_is_still_a_mismatch(self) -> None:
+        result = match_value_multisets(
+            "observed_phase_space.distance",
+            [gold_value("8.8")],
+            [ai_value("7.1")],
+        )
+
+        self.assertEqual(len(result["pairs"]), 1)
+        self.assertEqual(result["pairs"][0]["status"], "value_mismatch")
+        self.assertEqual(result["gold_only"], [])
+        self.assertEqual(result["ai_only"], [])
+
+    def test_logarithmic_distance_values_match_within_their_scale(self) -> None:
+        gold = gold_value("0.936") | {
+            "unit": "",
+            "condition": "logarithmic distance log10(D_hel / 1 kpc)",
+        }
+        ai = ai_value("0.936") | {
+            "unit": None,
+            "condition": "reported as log10(D_hel/1 kpc)",
+        }
+
+        result = match_value_multisets(
+            "observed_phase_space.distance", [gold], [ai]
+        )
+
+        self.assertEqual(result["pairs"][0]["status"], "value_match")
+
+    def test_distance_modulus_is_not_paired_with_linear_distance(self) -> None:
+        modulus = ai_value("14.7") | {
+            "unit": "mag",
+            "condition": "distance modulus",
+        }
+        result = match_value_multisets(
+            "observed_phase_space.distance", [gold_value("8.8")], [modulus]
+        )
+        self.assertEqual(result["pairs"], [])
+        self.assertEqual(result["gold_only"], [0])
+        self.assertEqual(result["ai_only"], [0])
+
+    def test_unit_mismatch_within_linear_family_remains_paired(self) -> None:
+        result = match_value_multisets(
+            "observed_phase_space.distance",
+            [gold_value("8200") | {"unit": "pc"}],
+            [ai_value("8.2") | {"unit": "kpc"}],
+        )
+        self.assertEqual(len(result["pairs"]), 1)
+        self.assertEqual(result["pairs"][0]["status"], "unit_mismatch")
 
     def test_duplicate_numeric_values_have_order_independent_diagnostics(self) -> None:
         gold = [

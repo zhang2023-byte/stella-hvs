@@ -110,6 +110,7 @@ class ContributionRosterPromptTest(unittest.TestCase):
             ROOT, VIEW, mode="tool_submission", schema=None
         )
         system = prompts["system"]
+        normalized_system = " ".join(system.split())
         self.assertIn("[hvs.contrib.follow_up]", system)
         self.assertIn("[hvs.contrib.paper_boundness]", system)
         self.assertIn("[hvs.contrib.deterministic_range_groups]", system)
@@ -121,6 +122,15 @@ class ContributionRosterPromptTest(unittest.TestCase):
         self.assertNotIn("hvs.roster.final_treatment", system)
         self.assertNotIn("hvs.roster.prior_reassessment", system)
         self.assertNotIn("fewest additional model assumptions", system)
+        self.assertIn(
+            "later analysis in the same paper explicitly rejects",
+            normalized_system,
+        )
+        self.assertIn("Historical preselection takes precedence", normalized_system)
+        self.assertIn(
+            "never carry that definition across a different label",
+            normalized_system,
+        )
         self.assertIn(SUBMIT_CONTRIBUTION_ROSTER, system)
         self.assertIn(VIEW, prompts["user"])
         self.assertEqual(len(prompts["system_sha256"]), 64)

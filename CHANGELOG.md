@@ -4,6 +4,23 @@ The current version comes from `src/stella/schema_registry.py`. This file
 records only user-visible behavior, compatibility changes, and validation
 results. Git preserves the complete implementation history.
 
+## 0.11.3
+
+- Contribution scoring v3.1 matches values only within compatible exact/limit/
+  range and linear/logarithmic/distance-modulus representation families. It
+  keeps incompatible representations as `gold_only` plus `ai_only`, while
+  preserving mismatches inside a compatible family. Coordinate comparison is
+  now symmetric, handles RA wraparound, and normalizes additional printed unit
+  spellings.
+- Contribution extraction now checks submitted numeric components against their
+  raw evidence, rejects locators tied to another roster object, accepts valid
+  whitespace sexagesimal coordinates, merges duplicate quantity groups and
+  exact scientific duplicates, and retains valid local corrections while
+  discarding unrelated model drift.
+- Clarified final-disposition, historical-preselection, local-class-anchor,
+  scientific-result deduplication, logarithmic representation, posterior
+  multiplicity, table-row evidence, and explicit analysis-prior-boundary rules.
+
 ## 0.11.2
 
 - Contribution quantity submissions now enforce plain numeric uncertainty and

@@ -598,17 +598,22 @@ class EvidenceCorrectionTest(unittest.TestCase):
         self.assertEqual(result.status, OK)
         self.assertEqual(result.payload, corrected)
 
-    def test_drift_guard_rejects_unrelated_change(self) -> None:
+    def test_drift_guard_discards_unrelated_scalar_change(self) -> None:
         previous = {"candidates": [{"identifiers": [{"value": "X"}], "qualification": {"reason": "r"}}]}
         corrected = {"candidates": [{"identifiers": [{"value": "Y"}], "qualification": {"reason": "rewritten"}}]}
         _, transport = script_transport([fake_response(corrected)])
         result = self.run_evidence(transport, previous)
-        self.assertEqual(result.status, CORRECTION_DRIFT)
+        self.assertEqual(result.status, OK)
+        self.assertEqual(result.payload["candidates"][0]["identifiers"][0]["value"], "Y")
+        self.assertEqual(result.payload["candidates"][0]["qualification"]["reason"], "r")
         self.assertTrue(result.unexpected_changes)
         self.assertEqual(
-            result.repair_history[0]["final_status"], CORRECTION_DRIFT
+            result.repair_history[0]["final_status"], OK
         )
-        self.assertEqual(result.repair_history[0]["final_result"], "failed")
+        self.assertEqual(
+            result.repair_history[0]["final_result"],
+            "accepted_with_unrelated_changes_discarded",
+        )
 
     def test_drift_guard_rejects_membership_change(self) -> None:
         previous = {"candidates": [{"identifiers": [{"value": "X"}]}]}

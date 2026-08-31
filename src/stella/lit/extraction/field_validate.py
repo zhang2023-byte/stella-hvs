@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from stella.lit.coordinates import DEGREE_UNIT_ALIASES, HOURANGLE_UNIT_ALIASES
 from stella.lit.extraction.ecsv import EcsvStructure
 from stella.lit.extraction.ecsv_cells import EcsvRowParseError, cell_at
 
@@ -100,8 +101,13 @@ ORIGIN_EVIDENCE_DUPLICATE = "origin_evidence_duplicate"
 CONFLICT_FIELD_DUPLICATE = "conflict_field_duplicate"
 CONFLICT_RESOLUTION_INCONSISTENT = "conflict_resolution_inconsistent"
 
-DEGREE_UNITS = {"deg", "degree", "degrees", "°", "^\\circ", "\\circ"}
-HOUR_UNITS = {"h", "hr", "hour", "hours", "^h", "\\rm{h}", "\\mathrm{h}"}
+DEGREE_UNITS = set(DEGREE_UNIT_ALIASES) | {"^\\circ", "\\circ"}
+HOUR_UNITS = set(HOURANGLE_UNIT_ALIASES) | {
+    "hr",
+    "^h",
+    "\\rm{h}",
+    "\\mathrm{h}",
+}
 
 
 def _issues_for_quantity(path: str, quantity: dict[str, Any]) -> list[FieldIssue]:
@@ -175,6 +181,9 @@ _SEXAGESIMAL_LETTER_RE = re.compile(
     r"^[+-]?\d{1,3}\s*[hd]\s*\d{1,2}\s*[m'](?:\s*\d{1,2}(?:\.\d+)?\s*[s\"]?)?$",
     re.IGNORECASE,
 )
+_SEXAGESIMAL_SPACE_RE = re.compile(
+    r"^[+-]?\d{1,3}\s+\d{1,2}(?:\s+\d{1,2}(?:\.\d+)?)?$"
+)
 _PLAIN_NUMBER_RE = re.compile(r"^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$")
 
 
@@ -203,15 +212,18 @@ def _issues_for_coordinate(path: str, field: str, quantity: dict[str, Any]) -> l
     if value is not None:
         colon_form = bool(_SEXAGESIMAL_COLON_RE.match(str(value).strip()))
         letter_form = bool(_SEXAGESIMAL_LETTER_RE.match(str(value).strip()))
+        space_form = bool(_SEXAGESIMAL_SPACE_RE.match(str(value).strip()))
         if coordinate_format == "sexagesimal_colon" and not colon_form:
             issues.append(
                 FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, "sexagesimal_colon requires a colon-separated value")
             )
-        if coordinate_format in ("sexagesimal_hms", "sexagesimal_dms") and not letter_form:
+        if coordinate_format in ("sexagesimal_hms", "sexagesimal_dms") and not (
+            letter_form or space_form
+        ):
             issues.append(
-                FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, f"{coordinate_format} requires a letter-marked sexagesimal value")
+                FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, f"{coordinate_format} requires a letter-marked or whitespace-separated sexagesimal value")
             )
-        if (colon_form or letter_form) and not _sexagesimal_bounds_ok(str(value).strip()):
+        if (colon_form or letter_form or space_form) and not _sexagesimal_bounds_ok(str(value).strip()):
             issues.append(
                 FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, "sexagesimal minutes/seconds are out of bounds")
             )

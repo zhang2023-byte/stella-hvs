@@ -122,11 +122,16 @@ class ContributionRulesLocationTest(unittest.TestCase):
                 material.
             """,
             "hvs.contrib.grouped_multivalue": """
-                Use one unordered values group per quantity. Deduplicate identical scientific
-                values with the same uncertainty, condition, preference, and provenance. Retain
-                alternatives only when each independently satisfies the quantity definition, and
-                record their stated assumptions in condition; condition cannot make an otherwise
-                ineligible value eligible.
+                Use one unordered values group per quantity. Collapse restatements of the same
+                scientific result when source, method or model, condition, epoch, preference,
+                and representation are the same, including duplicate TeX/ECSV views and
+                prose/table or rounded restatements. When restatements differ only by rounding
+                or approximation, retain the most precise complete printing without calculating
+                a replacement. Preserve separate results when source, method or model, condition,
+                epoch, preference, or representation differs. Retain alternatives only when each
+                independently satisfies the quantity definition, and record their stated
+                assumptions in condition; condition cannot make an otherwise ineligible value
+                eligible.
             """,
             "hvs.contrib.no_derivation": """
                 Preserve reported numeric content, precision, and unit; do not calculate, infer,
@@ -134,7 +139,9 @@ class ContributionRulesLocationTest(unittest.TestCase):
                 paper reports the propagated result, convert between distance and parallax, or
                 synthesize radii or velocity magnitudes. Preserve boundness probabilities in
                 their reported fraction or percent form; do not infer boundness or create
-                cross-quantity scenario joins.
+                cross-quantity scenario joins. Preserve an explicitly printed logarithmic
+                quantity as its own representation with the scale stated in condition; never
+                exponentiate it into a linear value or substitute a linear value for it.
             """,
         }
         for rule_id, text in expected.items():
@@ -173,6 +180,30 @@ class ContributionRulesLocationTest(unittest.TestCase):
             "object-level result, bound, or constraint",
             group_values,
         )
+
+    def test_roster_rules_encode_final_disposition_and_anchor_boundaries(self) -> None:
+        from stella.lit.extraction_rules import load_contribution_rule_catalog
+
+        catalog = load_contribution_rule_catalog(ROOT)
+        no_proxy = " ".join(catalog.rules["hvs.contrib.no_proxy_anchor"].text.split())
+        candidates = " ".join(catalog.rules["hvs.contrib.candidates_found"].text.split())
+        follow_up = " ".join(catalog.rules["hvs.contrib.follow_up"].text.split())
+        group_anchor = " ".join(catalog.rules["hvs.contrib.group_level_anchor"].text.split())
+        self.assertIn("LMC or a star cluster is not Milky-Way unboundness", no_proxy)
+        self.assertIn("later analysis in the same paper explicitly rejects", candidates)
+        self.assertIn("Historical preselection takes precedence", follow_up)
+        self.assertIn("never carry that definition across a different label", group_anchor)
+
+    def test_quantity_rules_encode_representation_and_evidence_boundaries(self) -> None:
+        from stella.lit.extraction_rules import load_contribution_rule_catalog
+
+        catalog = load_contribution_rule_catalog(ROOT)
+        all_values = " ".join(catalog.rules["hvs.contrib.all_values_after_l1"].text.split())
+        uncertainty = " ".join(catalog.rules["hvs.contrib.uncertainty_limits"].text.split())
+        evidence = " ".join(catalog.rules["hvs.contrib.value_evidence"].text.split())
+        self.assertIn("posterior modes, medians, and intervals", all_values)
+        self.assertIn("adopted as an analysis prior or support constraint", uncertainty)
+        self.assertIn("assigned object's exact row", evidence)
 
 
 class GeneratedSchemaViewTest(unittest.TestCase):

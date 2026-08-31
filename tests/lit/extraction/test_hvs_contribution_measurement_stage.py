@@ -22,6 +22,7 @@ from tests.hvs_contribution_fixtures import (
 from stella.lit.extraction.quantity_stage import (
     QUANTITY_EXTRACTION_COMPLETE,
     QUANTITY_EXTRACTION_FAILED,
+    _quantity_failure_is_retryable,
     resume_quantity_stage,
     run_quantity_stage,
 )
@@ -35,6 +36,22 @@ def run_dir_for(workspace: Path) -> Path:
 
 
 class MeasurementStageTest(unittest.TestCase):
+    def test_resume_retries_only_explicit_retryable_failures(self) -> None:
+        for code in (
+            "transport_failure",
+            "evidence_validation_failure",
+            "correction_drift",
+        ):
+            with self.subTest(code=code):
+                self.assertTrue(
+                    _quantity_failure_is_retryable({"failure": {"code": code}})
+                )
+        self.assertFalse(
+            _quantity_failure_is_retryable(
+                {"failure": {"code": "input_too_large"}}
+            )
+        )
+
     def test_resume_retries_only_network_failed_objects_and_archives_failure(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             workspace = make_measurement_workspace(tmp)

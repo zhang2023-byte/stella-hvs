@@ -1,6 +1,6 @@
 # HVS Contribution Benchmark Score Specification
 
-Status: **APPROVED v3.0.0 (2026-08-28)**.
+Status: **APPROVED v3.1.0 (2026-08-31)**.
 
 This document owns the current contribution-first L0, L1, and L2 scoring
 semantics. It defines no composite score or automatic pass/fail threshold.
@@ -84,15 +84,27 @@ Every quantity value on an unmatched Gold object remains `gold_only`, so an L1
 miss cannot disappear from the numerical evaluation.
 
 Within each matched object and quantity, Gold and AI `values` are unordered
-multisets. Deterministic bipartite assignment optimizes, in order:
+multisets. The matcher first constructs only representation-compatible edges:
+exact values, lower limits, upper limits, and ranges must have the same shape,
+and linear, logarithmic, and distance-modulus scales must agree. The explicit
+decimal/sexagesimal coordinate bridge and probability fraction/percent bridge
+remain compatible.
+An incompatible Gold/AI pair remains `gold_only` plus `ai_only`; a wrong value
+within a compatible representation family remains a paired mismatch.
+
+Over the compatible edges, deterministic bipartite assignment optimizes, in
+order:
 
 1. maximum number of paired values;
 2. maximum strict agreements;
-3. maximum lenient agreements; and
-4. deterministic full-record fingerprints as the final tie-break.
+3. maximum lenient agreements;
+4. agreement of non-empty condition, source note, source category, and explicit
+   paper preference as soft tie-breakers; and
+5. deterministic full-record fingerprints as the final tie-break.
 
-`condition`, `source_note`, array order, and display ordinals are never matching
-keys. Unmatched Gold values are `gold_only`; unmatched AI values are `ai_only`.
+`condition`, `source_note`, `source`, and `paper_preferred` are never hard
+matching gates; array order and display ordinals are never matching keys.
+Unmatched Gold values are `gold_only`; unmatched AI values are `ai_only`.
 L2 reports:
 
 - value recall: paired values divided by Gold values;

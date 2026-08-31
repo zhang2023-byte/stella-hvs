@@ -133,7 +133,7 @@ class DocumentationContractTest(unittest.TestCase):
             "Passing a selection, query, quality-control, or sample-entry threshold",
             normalized_guideline,
         )
-        self.assertIn("APPROVED v3.0.0", score_spec)
+        self.assertIn("APPROVED v3.1.0", score_spec)
         for layer in ("L0", "L1", "L2"):
             self.assertIn(layer, score_spec)
         for retired_layer in ("L1a", "L1b", "L2a", "L2b"):
