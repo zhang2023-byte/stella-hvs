@@ -15,7 +15,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from stella.lit.coordinates import DEGREE_UNIT_ALIASES, HOURANGLE_UNIT_ALIASES
+from stella.lit.coordinates import (
+    DEGREE_UNIT_ALIASES,
+    HOURANGLE_UNIT_ALIASES,
+    _coordinate_value_degrees,
+)
 from stella.lit.extraction.ecsv import EcsvStructure
 from stella.lit.extraction.ecsv_cells import EcsvRowParseError, cell_at
 
@@ -208,6 +212,26 @@ def _issues_for_coordinate(path: str, field: str, quantity: dict[str, Any]) -> l
             issues.append(
                 FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, f"decimal_degrees requires a degree unit, got {unit!r}")
             )
+        if value is not None:
+            degrees = _coordinate_value_degrees(
+                f"observed_phase_space.{field}", str(value), unit
+            )
+            if degrees is not None and field == "ra" and not 0 <= degrees <= 360:
+                issues.append(
+                    FieldIssue(
+                        path,
+                        COORDINATE_FORMAT_INCONSISTENT,
+                        f"right ascension must lie between 0 and 360 degrees, got {degrees}",
+                    )
+                )
+            if degrees is not None and field == "dec" and not -90 <= degrees <= 90:
+                issues.append(
+                    FieldIssue(
+                        path,
+                        COORDINATE_FORMAT_INCONSISTENT,
+                        f"declination must lie between -90 and 90 degrees, got {degrees}",
+                    )
+                )
         return issues
     if value is not None:
         colon_form = bool(_SEXAGESIMAL_COLON_RE.match(str(value).strip()))
@@ -247,6 +271,33 @@ def _issues_for_coordinate(path: str, field: str, quantity: dict[str, Any]) -> l
             issues.append(
                 FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, f"this coordinate form requires a degree unit, got {unit!r}")
             )
+    if value is not None:
+        coordinate_path = f"observed_phase_space.{field}"
+        hint = (
+            "hms"
+            if coordinate_format == "sexagesimal_hms"
+            else "dms"
+            if coordinate_format == "sexagesimal_dms"
+            else unit
+        )
+        degrees = _coordinate_value_degrees(coordinate_path, str(value), hint)
+        if degrees is not None:
+            if field == "ra" and not 0 <= degrees <= 360:
+                issues.append(
+                    FieldIssue(
+                        path,
+                        COORDINATE_FORMAT_INCONSISTENT,
+                        f"right ascension must lie between 0 and 360 degrees, got {degrees}",
+                    )
+                )
+            if field == "dec" and not -90 <= degrees <= 90:
+                issues.append(
+                    FieldIssue(
+                        path,
+                        COORDINATE_FORMAT_INCONSISTENT,
+                        f"declination must lie between -90 and 90 degrees, got {degrees}",
+                    )
+                )
     return issues
 
 

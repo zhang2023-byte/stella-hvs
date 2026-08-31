@@ -4,6 +4,22 @@ The current version comes from `src/stella/schema_registry.py`. This file
 records only user-visible behavior, compatibility changes, and validation
 results. Git preserves the complete implementation history.
 
+## 0.11.4
+
+- Contribution quantity resume now retries only genuine provider-transport
+  failures. Evidence-validation, correction-drift, and submission-format
+  failures remain terminal partial delivery instead of being mislabeled as
+  network failures and spending further requests.
+- Repeated malformed JSON correction switches to a fresh schema-grounded
+  regeneration instead of replaying the malformed arguments indefinitely.
+- Quantity validation rejects physically incompatible quantity/unit pairings
+  and out-of-range equatorial coordinates before hydration, while preserving
+  explicitly described logarithmic distance representations.
+- Roster and quantity instructions now include concise completeness and path
+  checks, distinguish roster anchors from current-paper boundness synthesis,
+  preserve conditional anchors until explicitly withdrawn, and forbid turning
+  prose zeroes or event counts into unreported numerical values.
+
 ## 0.11.3
 
 - Contribution scoring v3.1 matches values only within compatible exact/limit/

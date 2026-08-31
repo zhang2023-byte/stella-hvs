@@ -49,6 +49,7 @@ __all__ = [
     "COORDINATE_FORMAT_REQUIRED",
     "COORDINATE_FORMAT_FORBIDDEN",
     "PROBABILITY_REPRESENTATION_INVALID",
+    "QUANTITY_UNIT_INCOMPATIBLE",
     "REPORTED_VALUE_INVALID",
     "normalize_quantity_submission",
     "validate_quantity_submission",
@@ -77,9 +78,82 @@ SOURCE_KIND_INVALID = "source_kind_invalid"
 COORDINATE_FORMAT_REQUIRED = "coordinate_format_required"
 COORDINATE_FORMAT_FORBIDDEN = "coordinate_format_forbidden"
 PROBABILITY_REPRESENTATION_INVALID = "probability_representation_invalid"
+QUANTITY_UNIT_INCOMPATIBLE = "quantity_unit_incompatible"
 REPORTED_VALUE_INVALID = "reported_value_invalid"
 DIRECT_EVIDENCE_COMPONENT_MISMATCH = "direct_evidence_component_mismatch"
 DIRECT_EVIDENCE_WRONG_OBJECT = "direct_evidence_wrong_object"
+
+_LENGTH_QUANTITIES = {
+    "observed_phase_space.distance",
+    "derived_kinematics.galactocentric_x",
+    "derived_kinematics.galactocentric_y",
+    "derived_kinematics.galactocentric_z",
+    "derived_kinematics.galactocentric_radius",
+}
+_VELOCITY_QUANTITIES = {
+    "observed_phase_space.radial_velocity",
+    "derived_kinematics.galactocentric_vx",
+    "derived_kinematics.galactocentric_vy",
+    "derived_kinematics.galactocentric_vz",
+    "derived_kinematics.tangential_velocity",
+    "derived_kinematics.galactic_rest_frame_velocity",
+}
+_ANGULAR_RATE_QUANTITIES = {
+    "observed_phase_space.proper_motion_ra",
+    "observed_phase_space.proper_motion_dec",
+}
+
+
+def _recognized_unit_family(unit: Any) -> str:
+    """Classify only obvious physical dimensions; leave unfamiliar units open."""
+
+    text = str(unit or "").casefold()
+    text = text.translate(str.maketrans({"−": "-", "–": "-", "—": "-"}))
+    compact = re.sub(r"[\s{}\\_()]+", "", text)
+    if not compact:
+        return "dimensionless"
+    if compact == "%":
+        return "percent"
+    angular = any(token in compact for token in ("mas", "uas", "μas", "arcsec", "deg", "rad"))
+    per_time = any(token in compact for token in ("/yr", "yr-1", "yr^-1", "/year", "year-1", "a-1"))
+    if angular and per_time:
+        return "angular_rate"
+    if any(token in compact for token in ("kpc", "mpc", "pc")):
+        return "length"
+    if angular:
+        return "angle"
+    if re.search(r"(?:km|m)(?:/s|s-1|s\^-1)", compact):
+        return "velocity"
+    return "unknown"
+
+
+def _expected_unit_family(quantity: str) -> str | None:
+    if quantity in _LENGTH_QUANTITIES:
+        return "length"
+    if quantity in _VELOCITY_QUANTITIES:
+        return "velocity"
+    if quantity == "observed_phase_space.parallax":
+        return "angle"
+    if quantity in _ANGULAR_RATE_QUANTITIES:
+        return "angular_rate"
+    return None
+
+
+def _unit_family_is_compatible(
+    quantity: str, value: dict[str, Any], expected: str, actual: str
+) -> bool:
+    if actual == expected or actual == "unknown":
+        return True
+    if (
+        quantity == "observed_phase_space.distance"
+        and actual == "dimensionless"
+    ):
+        description = " ".join(
+            str(value.get(key) or "") for key in ("condition", "source_note")
+        )
+        if re.search(r"\b(?:log|log10|logarithm|distance\s+modulus)\b", description, re.I):
+            return True
+    return False
 
 
 def _normalized_identifier(value: str) -> str:
@@ -330,6 +404,7 @@ def validate_quantity_submission(
                 FieldIssue(f"{base}.values", VALUES_EMPTY, "each quantity group needs at least one value")
             )
         seen_value_keys: set[str] = set()
+        expected_unit_family = _expected_unit_family(str(quantity or ""))
         for vi, value in enumerate(values):
             value_path = f"{base}.values[{vi}]"
             key = _value_key(value)
@@ -342,6 +417,21 @@ def validate_quantity_submission(
                     )
                 )
             seen_value_keys.add(key)
+
+            unit_family = _recognized_unit_family(value.get("unit"))
+            if expected_unit_family is not None and not _unit_family_is_compatible(
+                str(quantity or ""), value, expected_unit_family, unit_family
+            ):
+                issues.append(
+                    FieldIssue(
+                        f"{base}.quantity",
+                        QUANTITY_UNIT_INCOMPATIBLE,
+                        f"value index {vi} has unit {value.get('unit')!r} "
+                        f"({unit_family}), incompatible with quantity {quantity!r} "
+                        f"({expected_unit_family}); move or remove the value rather "
+                        "than relabeling its printed unit",
+                    )
+                )
 
             try:
                 ReportedValue.model_validate(value)

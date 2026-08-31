@@ -275,3 +275,13 @@ model, condition, epoch, preference, or representation remains distinct. A
 local evidence correction may be projected onto its allowed subtree when the
 rest of the original valid payload can be restored without changing keys,
 list membership, or scientific object order.
+
+## D14. Resume eligibility follows failure authority
+
+Only provider-transport failures are resumable quantity failures. Scientific
+evidence rejection, correction drift, malformed submission after the bounded
+format ladder, and input-contract failures are terminal partial delivery: they
+must remain visible under their real failure class and must not be relabeled as
+network failures merely to permit another request. When a model repeats
+unparseable JSON during bounded correction, the final allowed round requests a
+fresh schema-grounded submission without replaying the malformed arguments.

@@ -14,7 +14,9 @@ rules:
     quality-control criterion does not make that criterion an
     object-attributed reported value. Retain separately reported posterior
     modes, medians, and intervals under each stated prior or model, and retain
-    explicit historical values adopted or compared by the paper.
+    explicit historical values adopted or compared by the paper. Before
+    submission, scan every accessible table column for the assigned object's
+    row and every object-specific prose result in the structured vocabulary.
 - id: hvs.contrib.structured_quantity_scope
   title: Use only the structured quantity vocabulary
   text: |-
@@ -35,7 +37,9 @@ rules:
     reference-epoch state, including such values reported by an orbit workflow.
     galactocentric_radius is the three-dimensional spherical radius, not cylindrical
     R; if the meaning is unresolved, do not submit it. Exclude values at other orbit
-    times or events.
+    times or events. Group by physical meaning rather than by a compatible-looking
+    unit: heliocentric distance belongs under distance, Galactocentric r or r_g under
+    galactocentric_radius, and a velocity or probability never belongs under distance.
 - id: hvs.contrib.velocity_mapping
   title: Distinguish the structured velocity quantities
   text: |-
@@ -105,7 +109,10 @@ rules:
     their reported fraction or percent form; do not infer boundness or create
     cross-quantity scenario joins. Preserve an explicitly printed logarithmic
     quantity as its own representation with the scale stated in condition; never
-    exponentiate it into a linear value or substitute a linear value for it.
+    exponentiate it into a linear value or substitute a linear value for it. A prose
+    word such as "zero" is not a printed numeric zero, and an event count such as
+    "609 realisations out of 1000" is not a probability value unless the paper also
+    reports that probability numerically.
 - id: hvs.contrib.value_evidence
   title: Support every numeric component
   text: |-
@@ -136,11 +143,18 @@ rules:
     the value as superseded, replaced, rejected, non-adopted, or alternative;
     otherwise use null. Never choose a preference yourself. Multiple true
     values are allowed when the paper explicitly prefers multiple conditional
-    results.
+    results. Before using null, check captions and methods text for an explicit
+    group-level adoption or preference statement and propagate it only to the
+    exact values and objects that statement covers; table membership alone is
+    not preference.
 - id: hvs.contrib.source_provenance
   title: Preserve value provenance without guessing
   text: |-
     Set source to this_paper, prior_work, or unclear only as supported by the
     current paper. Provenance is independent of preference, so an adopted
-    prior-work value may be paper_preferred. Use source_note only for useful
-    paper-visible source or citation detail; do not turn it into a matching key.
+    prior-work value may be paper_preferred. A catalogue or literature value
+    reproduced unchanged by the current paper remains prior_work even when the
+    paper tabulates or adopts it; a value newly measured, fitted, or computed by
+    the current paper from prior inputs is this_paper. Use source_note only for
+    useful paper-visible source or citation detail; do not turn it into a
+    matching key.

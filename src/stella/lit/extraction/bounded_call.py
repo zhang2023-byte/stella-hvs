@@ -650,7 +650,11 @@ CORRECTION_COMPLETENESS_INSTRUCTION = (
 
 
 def build_format_correction_message(
-    outcome: CallOutcome, tool_name: str, *, mode: str = "tool_submission"
+    outcome: CallOutcome,
+    tool_name: str,
+    *,
+    mode: str = "tool_submission",
+    replay_previous: bool = True,
 ) -> str:
     """Format correction context: exact errors, replay per policy, resubmit once."""
 
@@ -663,9 +667,18 @@ def build_format_correction_message(
         *_error_lines(outcome),
         "",
     ]
-    replay = _previous_arguments_replay(outcome)
+    replay = _previous_arguments_replay(outcome) if replay_previous else ""
     if replay:
         parts.extend([replay, ""])
+    elif not replay_previous:
+        parts.extend(
+            [
+                "The previous unparseable arguments are deliberately not replayed "
+                "again. Regenerate the complete submission from the original "
+                "paper context and schema instead of copying the malformed JSON.",
+                "",
+            ]
+        )
     parts.append(
         "Submit the complete corrected submission once "
         + _submission_action_sentence(tool_name, mode)
@@ -792,7 +805,18 @@ def execute_with_format_correction(
     repair_history: list[dict[str, Any]] = []
     outcome = first
     for round_index in range(1, max_correction_rounds + 1):
-        correction_text = build_format_correction_message(outcome, tool_name, mode=mode)
+        fresh_regeneration = bool(
+            round_index > 1
+            and outcome.protocol_error is not None
+            and outcome.protocol_error.code
+            in (MALFORMED_ARGUMENTS, ARGUMENTS_NOT_OBJECT)
+        )
+        correction_text = build_format_correction_message(
+            outcome,
+            tool_name,
+            mode=mode,
+            replay_previous=not fresh_regeneration,
+        )
         thread = [*thread, {"role": "user", "content": correction_text}]
         nxt = execute_model_call(
             transport=transport,
@@ -821,6 +845,11 @@ def execute_with_format_correction(
             {
                 "type": "format_correction",
                 "round": round_index,
+                "strategy": (
+                    "fresh_regeneration"
+                    if fresh_regeneration
+                    else "error_scoped_replay"
+                ),
                 "trigger_errors": _error_lines(outcome),
                 "physical_requests_consumed": len(nxt.attempts),
                 "final_status": nxt.status,

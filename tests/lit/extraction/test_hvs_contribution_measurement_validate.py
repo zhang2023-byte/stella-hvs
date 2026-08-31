@@ -30,6 +30,7 @@ from stella.lit.extraction.quantity_validate import (
     QUANTITY_NOT_IN_VOCABULARY,
     PAPER_PREFERRED_REQUIRED,
     PROBABILITY_REPRESENTATION_INVALID,
+    QUANTITY_UNIT_INCOMPATIBLE,
     REPORTED_VALUE_INVALID,
     SOURCE_KIND_INVALID,
     SOURCE_REQUIRED,
@@ -234,6 +235,79 @@ class MeasurementValidateTest(unittest.TestCase):
             codes(validate_quantity_submission(payload, context())),
         )
 
+    def test_written_zero_is_not_numeric_component_evidence(self) -> None:
+        tex = "The fitted radial velocity is zero RV in this convention.\n"
+        value = measurement_value(
+            value="0",
+            error=None,
+            unit="km/s",
+            direct_evidence=[
+                {
+                    "part": "value",
+                    "source": {
+                        "kind": "text",
+                        "path": "main.tex",
+                        "start_line": 1,
+                        "end_line": 1,
+                        "raw_value": "zero RV",
+                    },
+                }
+            ],
+            context_evidence=[],
+        )
+        payload = {
+            "quantities": [
+                {
+                    "quantity": "observed_phase_space.radial_velocity",
+                    "values": [value],
+                }
+            ]
+        }
+
+        self.assertIn(
+            DIRECT_EVIDENCE_COMPONENT_MISMATCH,
+            codes(validate_quantity_submission(payload, context(tex))),
+        )
+
+    def test_probability_component_rejects_unreported_conversion(self) -> None:
+        cases = (
+            ("0.609", None, "609 realisations out of 1000"),
+            ("0.92", None, "92%"),
+            ("92", "%", "0.92"),
+        )
+        for submitted, unit, raw in cases:
+            with self.subTest(submitted=submitted, unit=unit, raw=raw):
+                tex = f"The reported unbound probability is {raw}.\n"
+                value = probability_value(
+                    value=submitted,
+                    unit=unit,
+                    direct_evidence=[
+                        {
+                            "part": "value",
+                            "source": {
+                                "kind": "text",
+                                "path": "main.tex",
+                                "start_line": 1,
+                                "end_line": 1,
+                                "raw_value": raw,
+                            },
+                        }
+                    ],
+                    context_evidence=[],
+                )
+                payload = {
+                    "quantities": [
+                        {
+                            "quantity": "bound_assessment.unbound_probability",
+                            "values": [value],
+                        }
+                    ]
+                }
+                self.assertIn(
+                    DIRECT_EVIDENCE_COMPONENT_MISMATCH,
+                    codes(validate_quantity_submission(payload, context(tex))),
+                )
+
     def test_scientific_notation_is_one_component_not_exponent_tokens(self) -> None:
         raw = r"1.2 \times 10^{3}"
         tex = rf"J1234 has radial velocity ${raw}$ km/s.\n"
@@ -362,6 +436,87 @@ class MeasurementValidateTest(unittest.TestCase):
         self.assertTrue(issues)
         joined = " ".join(issue.code for issue in issues)
         self.assertIn("coordinate_format_inconsistent", joined)
+
+    def test_equatorial_coordinate_ranges_reject_swapped_negative_ra(self) -> None:
+        printed = "-0.088"
+        tex = measurement_manuscript_text().replace("09h05m35.55s", printed)
+        value = coordinate_value(
+            value=printed,
+            unit="deg",
+            coordinate_format="decimal_degrees",
+            direct_evidence=[
+                {
+                    "part": "value",
+                    "source": {
+                        "kind": "text",
+                        "path": "main.tex",
+                        "start_line": 8,
+                        "end_line": 8,
+                        "raw_value": printed,
+                    },
+                }
+            ],
+        )
+        payload = {
+            "quantities": [
+                {"quantity": "observed_phase_space.ra", "values": [value]}
+            ]
+        }
+
+        issues = validate_quantity_submission(payload, context(tex))
+        self.assertIn("coordinate_format_inconsistent", codes(issues))
+
+    def test_quantity_path_rejects_incompatible_physical_units(self) -> None:
+        cases = (
+            ("observed_phase_space.distance", "km/s"),
+            ("observed_phase_space.distance", None),
+            ("observed_phase_space.radial_velocity", "kpc"),
+            ("observed_phase_space.parallax", "km/s"),
+            ("observed_phase_space.proper_motion_ra", "kpc"),
+            ("derived_kinematics.galactocentric_radius", "km/s"),
+        )
+        for quantity, unit in cases:
+            with self.subTest(quantity=quantity, unit=unit):
+                value = measurement_value(unit=unit)
+                payload = {"quantities": [{"quantity": quantity, "values": [value]}]}
+                self.assertIn(
+                    QUANTITY_UNIT_INCOMPATIBLE,
+                    codes(validate_quantity_submission(payload, context())),
+                )
+
+        logarithmic = measurement_value(
+            unit=None,
+            condition="Reported log10(D_hel/1 kpc) distance.",
+        )
+        payload = {
+            "quantities": [
+                {
+                    "quantity": "observed_phase_space.distance",
+                    "values": [logarithmic],
+                }
+            ]
+        }
+        self.assertNotIn(
+            QUANTITY_UNIT_INCOMPATIBLE,
+            codes(validate_quantity_submission(payload, context())),
+        )
+
+    def test_quantity_path_accepts_supported_unit_spellings(self) -> None:
+        cases = (
+            ("observed_phase_space.distance", "log(D/kpc)"),
+            ("observed_phase_space.radial_velocity", "km s−1"),
+            ("observed_phase_space.parallax", "mas"),
+            ("observed_phase_space.proper_motion_dec", "mas yr^-1"),
+            ("derived_kinematics.galactocentric_z", "kpc"),
+        )
+        for quantity, unit in cases:
+            with self.subTest(quantity=quantity, unit=unit):
+                value = measurement_value(unit=unit)
+                payload = {"quantities": [{"quantity": quantity, "values": [value]}]}
+                self.assertNotIn(
+                    QUANTITY_UNIT_INCOMPATIBLE,
+                    codes(validate_quantity_submission(payload, context())),
+                )
 
     def test_space_separated_hourangle_coordinate_is_valid(self) -> None:
         printed = "09 05 35.55"

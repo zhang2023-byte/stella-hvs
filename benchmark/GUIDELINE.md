@@ -61,7 +61,9 @@ Record exactly one `paper_boundness.status`:
 `candidates_found` permits only `unbound`, `possibly_unbound`, or
 `no_overall_conclusion`; `follow_up` permits all five statuses. Every assessed
 status needs PDF evidence. For `not_assessed`, the summary must say that no new
-boundness assessment or conclusion was reported.
+boundness assessment or conclusion was reported. Roster eligibility and
+current-paper status are separate decisions: an applied selection rule can
+anchor the roster without supplying the paper's overall boundness synthesis.
 
 ### Compressed identifier ranges
 
@@ -197,7 +199,10 @@ independently through this workflow. If the paper preselected the object
 because of its prior Galactic-unbound status, use follow_up instead. Read
 the object's final disposition: a provisional early selection does not
 qualify when later analysis in the same paper explicitly rejects its
-Galactic-unbound anchor.
+Galactic-unbound anchor. A warning that measurements or derived parameters
+may be unreliable is not by itself an explicit rejection; retain a
+conditional anchor unless the paper withdraws the unbound classification
+or otherwise makes it scientifically non-viable.
 
 ### `hvs.contrib.follow_up` — Classify follow-up of prior unbound claims
 
@@ -228,17 +233,25 @@ not-unbound conclusion; no_overall_conclusion when the paper assesses
 Galactic boundness but gives no overall conclusion; and not_assessed when
 it does not assess Galactic boundness. candidates_found may use only
 unbound, possibly_unbound, or no_overall_conclusion; follow_up may use all
-five statuses.
+five statuses. A numerical rule, physical test, or flag can be sufficient
+for roster eligibility without itself selecting the current paper's
+boundness status.
 
 ### `hvs.contrib.boundness_synthesis` — Do not synthesize a boundness conclusion
 
 Follow the paper's explicit overall conclusion for the object. When the
-paper explicitly synthesizes conditional results, record that synthesis.
-When it reports incompatible conditional results without an overall
-synthesis, use no_overall_conclusion rather than possibly_unbound. Never
-derive a status from raw numbers or from a threshold, model, or Galactic
-potential that you choose. An HVS or similar class label is not itself an
-object-level boundness conclusion.
+paper explicitly synthesizes conditional results for an object or exact
+group, record that synthesis even when individual model probabilities
+differ. An unhedged synthesis that the object or every member is unbound or
+exceeds the Milky Way escape velocity maps to unbound. Wording such as
+"high probability of being unbound", "suggests unbound", or "probably
+unbound" remains possibly_unbound. When the paper reports incompatible
+conditional results without an overall synthesis, or discusses a
+bound-outlier probability while explicitly withholding an object-level
+conclusion, use no_overall_conclusion rather than possibly_unbound. Never
+derive a status from raw numbers or from a selection threshold, model, or
+Galactic potential that you choose. An HVS or similar class label is not
+itself a current-paper object-level boundness conclusion.
 
 ### `hvs.contrib.group_level_anchor` — Limit group-level anchors
 
@@ -322,7 +335,9 @@ objects mentioned only in background. Passing a sample-selection or
 quality-control criterion does not make that criterion an
 object-attributed reported value. Retain separately reported posterior
 modes, medians, and intervals under each stated prior or model, and retain
-explicit historical values adopted or compared by the paper.
+explicit historical values adopted or compared by the paper. Before
+submission, scan every accessible table column for the assigned object's
+row and every object-specific prose result in the structured vocabulary.
 
 ### `hvs.contrib.structured_quantity_scope` — Use only the structured quantity vocabulary
 
@@ -343,7 +358,9 @@ Map Galactocentric quantities only to the current, integration-t=0, or stated
 reference-epoch state, including such values reported by an orbit workflow.
 galactocentric_radius is the three-dimensional spherical radius, not cylindrical
 R; if the meaning is unresolved, do not submit it. Exclude values at other orbit
-times or events.
+times or events. Group by physical meaning rather than by a compatible-looking
+unit: heliocentric distance belongs under distance, Galactocentric r or r_g under
+galactocentric_radius, and a velocity or probability never belongs under distance.
 
 ### `hvs.contrib.velocity_mapping` — Distinguish the structured velocity quantities
 
@@ -413,7 +430,10 @@ synthesize radii or velocity magnitudes. Preserve boundness probabilities in
 their reported fraction or percent form; do not infer boundness or create
 cross-quantity scenario joins. Preserve an explicitly printed logarithmic
 quantity as its own representation with the scale stated in condition; never
-exponentiate it into a linear value or substitute a linear value for it.
+exponentiate it into a linear value or substitute a linear value for it. A prose
+word such as "zero" is not a printed numeric zero, and an event count such as
+"609 realisations out of 1000" is not a probability value unless the paper also
+reports that probability numerically.
 
 ### `hvs.contrib.value_evidence` — Support every numeric component
 
@@ -444,14 +464,21 @@ used in its analysis. Set it to false only when the paper explicitly marks
 the value as superseded, replaced, rejected, non-adopted, or alternative;
 otherwise use null. Never choose a preference yourself. Multiple true
 values are allowed when the paper explicitly prefers multiple conditional
-results.
+results. Before using null, check captions and methods text for an explicit
+group-level adoption or preference statement and propagate it only to the
+exact values and objects that statement covers; table membership alone is
+not preference.
 
 ### `hvs.contrib.source_provenance` — Preserve value provenance without guessing
 
 Set source to this_paper, prior_work, or unclear only as supported by the
 current paper. Provenance is independent of preference, so an adopted
-prior-work value may be paper_preferred. Use source_note only for useful
-paper-visible source or citation detail; do not turn it into a matching key.
+prior-work value may be paper_preferred. A catalogue or literature value
+reproduced unchanged by the current paper remains prior_work even when the
+paper tabulates or adopts it; a value newly measured, fitted, or computed by
+the current paper from prior inputs is this_paper. Use source_note only for
+useful paper-visible source or citation detail; do not turn it into a
+matching key.
 
 <!-- END GENERATED RULE PROFILE: hvs_contribution_v1 -->
 

@@ -522,12 +522,11 @@ def run_quantity_stage(
 
 def _quantity_failure_is_retryable(artifact: dict[str, Any]) -> bool:
     failure = artifact.get("failure") or {}
-    if failure.get("code") in {
-        "transport_failure",
-        "evidence_validation_failure",
-        "correction_drift",
-    }:
+    code = failure.get("code")
+    if code == "transport_failure":
         return True
+    if code != "request_budget_exhausted":
+        return False
     transport_error = failure.get("transport_error") or {}
     return bool(
         transport_error.get("automatic_retryable")
@@ -585,7 +584,7 @@ def resume_quantity_stage(
     quantity_concurrency: int = 1,
     run_dir: Path,
 ) -> dict[str, Any]:
-    """Retry only network-failed quantity objects in one active benchmark attempt."""
+    """Retry only transport-failed quantity objects in one active attempt."""
 
     paper_dir = Path(run_dir) / "papers" / arxiv_id
     record_ids = retryable_quantity_record_ids(paper_dir)

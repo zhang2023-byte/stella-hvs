@@ -109,7 +109,9 @@ class ContributionRulesLocationTest(unittest.TestCase):
                 reference-epoch state, including such values reported by an orbit workflow.
                 galactocentric_radius is the three-dimensional spherical radius, not cylindrical
                 R; if the meaning is unresolved, do not submit it. Exclude values at other orbit
-                times or events.
+                times or events. Group by physical meaning rather than by a compatible-looking
+                unit: heliocentric distance belongs under distance, Galactocentric r or r_g under
+                galactocentric_radius, and a velocity or probability never belongs under distance.
             """,
             "hvs.contrib.velocity_mapping": """
                 Use tangential_velocity only for a current/reference-state heliocentric
@@ -141,7 +143,10 @@ class ContributionRulesLocationTest(unittest.TestCase):
                 their reported fraction or percent form; do not infer boundness or create
                 cross-quantity scenario joins. Preserve an explicitly printed logarithmic
                 quantity as its own representation with the scale stated in condition; never
-                exponentiate it into a linear value or substitute a linear value for it.
+                exponentiate it into a linear value or substitute a linear value for it. A prose
+                word such as "zero" is not a printed numeric zero, and an event count such as
+                "609 realisations out of 1000" is not a probability value unless the paper also
+                reports that probability numerically.
             """,
         }
         for rule_id, text in expected.items():
@@ -191,8 +196,15 @@ class ContributionRulesLocationTest(unittest.TestCase):
         group_anchor = " ".join(catalog.rules["hvs.contrib.group_level_anchor"].text.split())
         self.assertIn("LMC or a star cluster is not Milky-Way unboundness", no_proxy)
         self.assertIn("later analysis in the same paper explicitly rejects", candidates)
+        self.assertIn("may be unreliable is not by itself an explicit rejection", candidates)
         self.assertIn("Historical preselection takes precedence", follow_up)
         self.assertIn("never carry that definition across a different label", group_anchor)
+        synthesis = " ".join(
+            catalog.rules["hvs.contrib.boundness_synthesis"].text.split()
+        )
+        self.assertIn("every member is unbound", synthesis)
+        self.assertIn("high probability of being unbound", synthesis)
+        self.assertIn("selection threshold", synthesis)
 
     def test_quantity_rules_encode_representation_and_evidence_boundaries(self) -> None:
         from stella.lit.extraction_rules import load_contribution_rule_catalog
@@ -201,9 +213,15 @@ class ContributionRulesLocationTest(unittest.TestCase):
         all_values = " ".join(catalog.rules["hvs.contrib.all_values_after_l1"].text.split())
         uncertainty = " ".join(catalog.rules["hvs.contrib.uncertainty_limits"].text.split())
         evidence = " ".join(catalog.rules["hvs.contrib.value_evidence"].text.split())
+        preferred = " ".join(catalog.rules["hvs.contrib.paper_preferred"].text.split())
+        provenance = " ".join(catalog.rules["hvs.contrib.source_provenance"].text.split())
         self.assertIn("posterior modes, medians, and intervals", all_values)
+        self.assertIn("scan every accessible table column", all_values)
         self.assertIn("adopted as an analysis prior or support constraint", uncertainty)
         self.assertIn("assigned object's exact row", evidence)
+        self.assertIn("check captions and methods text", preferred)
+        self.assertIn("reproduced unchanged", provenance)
+        self.assertIn("newly measured, fitted, or computed", provenance)
 
 
 class GeneratedSchemaViewTest(unittest.TestCase):

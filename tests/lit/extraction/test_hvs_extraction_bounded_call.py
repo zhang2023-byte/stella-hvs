@@ -449,6 +449,33 @@ class FormatCorrectionLadderTest(unittest.TestCase):
         self.assertTrue(result.repair_history[1]["trigger_errors"])
         self.assertTrue(result.correction_errors)
 
+    def test_second_malformed_round_requests_fresh_regeneration(self) -> None:
+        first_raw = '{"candidates":[{"identifier":"broken one"}'
+        second_raw = '{"candidates":[{"identifier":"broken two"}'
+        state, transport = script_transport(
+            [
+                fake_response(first_raw),
+                fake_response(second_raw),
+                fake_response({"candidates": []}),
+            ]
+        )
+        result = execute_with_format_correction(
+            transport=transport,
+            transport_kwargs={"model": "fake"},
+            tool_name=TOOL,
+            schema=SCHEMA,
+            messages=MESSAGES,
+            sleep=lambda _: None,
+            request_budget=ProviderRequestBudget(limit=4),
+            max_correction_rounds=2,
+        )
+
+        self.assertEqual(result.status, OK)
+        self.assertIn(first_raw, state["messages"][1][-1]["content"])
+        final_correction = state["messages"][2][-1]["content"]
+        self.assertNotIn(second_raw, final_correction)
+        self.assertIn("regenerate", final_correction.casefold())
+
     def test_default_ladder_stays_single_round(self) -> None:
         state, transport = script_transport(
             [no_call_response(), no_call_response()]

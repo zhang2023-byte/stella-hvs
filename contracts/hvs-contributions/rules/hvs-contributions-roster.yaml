@@ -41,7 +41,10 @@ rules:
     because of its prior Galactic-unbound status, use follow_up instead. Read
     the object's final disposition: a provisional early selection does not
     qualify when later analysis in the same paper explicitly rejects its
-    Galactic-unbound anchor.
+    Galactic-unbound anchor. A warning that measurements or derived parameters
+    may be unreliable is not by itself an explicit rejection; retain a
+    conditional anchor unless the paper withdraws the unbound classification
+    or otherwise makes it scientifically non-viable.
 - id: hvs.contrib.follow_up
   title: Classify follow-up of prior unbound claims
   text: |-
@@ -72,17 +75,25 @@ rules:
     Galactic boundness but gives no overall conclusion; and not_assessed when
     it does not assess Galactic boundness. candidates_found may use only
     unbound, possibly_unbound, or no_overall_conclusion; follow_up may use all
-    five statuses.
+    five statuses. A numerical rule, physical test, or flag can be sufficient
+    for roster eligibility without itself selecting the current paper's
+    boundness status.
 - id: hvs.contrib.boundness_synthesis
   title: Do not synthesize a boundness conclusion
   text: |-
     Follow the paper's explicit overall conclusion for the object. When the
-    paper explicitly synthesizes conditional results, record that synthesis.
-    When it reports incompatible conditional results without an overall
-    synthesis, use no_overall_conclusion rather than possibly_unbound. Never
-    derive a status from raw numbers or from a threshold, model, or Galactic
-    potential that you choose. An HVS or similar class label is not itself an
-    object-level boundness conclusion.
+    paper explicitly synthesizes conditional results for an object or exact
+    group, record that synthesis even when individual model probabilities
+    differ. An unhedged synthesis that the object or every member is unbound or
+    exceeds the Milky Way escape velocity maps to unbound. Wording such as
+    "high probability of being unbound", "suggests unbound", or "probably
+    unbound" remains possibly_unbound. When the paper reports incompatible
+    conditional results without an overall synthesis, or discusses a
+    bound-outlier probability while explicitly withholding an object-level
+    conclusion, use no_overall_conclusion rather than possibly_unbound. Never
+    derive a status from raw numbers or from a selection threshold, model, or
+    Galactic potential that you choose. An HVS or similar class label is not
+    itself a current-paper object-level boundness conclusion.
 - id: hvs.contrib.group_level_anchor
   title: Limit group-level anchors
   text: |-

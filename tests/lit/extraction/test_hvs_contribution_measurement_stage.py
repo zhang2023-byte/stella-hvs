@@ -36,19 +36,40 @@ def run_dir_for(workspace: Path) -> Path:
 
 
 class MeasurementStageTest(unittest.TestCase):
-    def test_resume_retries_only_explicit_retryable_failures(self) -> None:
+    def test_resume_retries_only_transport_failures(self) -> None:
+        self.assertTrue(
+            _quantity_failure_is_retryable(
+                {"failure": {"code": "transport_failure"}}
+            )
+        )
+        self.assertTrue(
+            _quantity_failure_is_retryable(
+                {
+                    "failure": {
+                        "code": "request_budget_exhausted",
+                        "transport_error": {"manual_retry_eligible": True},
+                    }
+                }
+            )
+        )
         for code in (
-            "transport_failure",
             "evidence_validation_failure",
             "correction_drift",
+            "submission_format_failure",
+            "input_too_large",
         ):
             with self.subTest(code=code):
-                self.assertTrue(
+                self.assertFalse(
                     _quantity_failure_is_retryable({"failure": {"code": code}})
                 )
         self.assertFalse(
             _quantity_failure_is_retryable(
-                {"failure": {"code": "input_too_large"}}
+                {
+                    "failure": {
+                        "code": "evidence_validation_failure",
+                        "transport_error": {"manual_retry_eligible": True},
+                    }
+                }
             )
         )
 

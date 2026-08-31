@@ -160,6 +160,8 @@ class MeasurementPromptTest(unittest.TestCase):
             normalized_system,
         )
         self.assertIn("assigned object's exact row", normalized_system)
+        self.assertIn("verify that every value is under the correct quantity path", normalized_system)
+        self.assertIn("scan every accessible table column", normalized_system)
         # Roster-stage rules stay out of the measurement prompt.
         self.assertNotIn("[hvs.contrib.follow_up]", system)
         self.assertNotIn("[hvs.contrib.paper_boundness]", system)

@@ -131,6 +131,8 @@ class ContributionRosterPromptTest(unittest.TestCase):
             "never carry that definition across a different label",
             normalized_system,
         )
+        self.assertIn("conditional or model-dependent anchor", normalized_system)
+        self.assertIn("paper's explicit synthesis", normalized_system)
         self.assertIn(SUBMIT_CONTRIBUTION_ROSTER, system)
         self.assertIn(VIEW, prompts["user"])
         self.assertEqual(len(prompts["system_sha256"]), 64)
