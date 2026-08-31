@@ -12,6 +12,11 @@ _FIRST_SEGMENT_RE = re.compile(
 _FOLLOWING_SEGMENT_RE = re.compile(
     rf"^(?P<start>\d+)(?:{_DASH}(?P<end>\d+))?$"
 )
+_REPEATED_PREFIX_WORD_RANGE_RE = re.compile(
+    r"^(?P<prefix>.*?\D)(?P<start>\d+)\s+(?:to|through)\s+"
+    r"(?P<end_prefix>.*?\D)(?P<end>\d+)$",
+    re.IGNORECASE,
+)
 _TRAILING_REMAINDER_RE = re.compile(r"\s+(?P<remainder>and\s+others)\s*$", re.IGNORECASE)
 
 
@@ -53,6 +58,19 @@ def expand_range_notation(
         notation = notation[: remainder_match.start()].rstrip()
     if not notation:
         return _failure("range notation has no enumerable members", remainder)
+
+    word_range = _REPEATED_PREFIX_WORD_RANGE_RE.fullmatch(notation)
+    if word_range is not None:
+        prefix = word_range.group("prefix")
+        if prefix != word_range.group("end_prefix"):
+            return _failure(
+                "word-delimited range bounds must repeat the same identifier prefix",
+                remainder,
+            )
+        notation = (
+            f"{prefix}{word_range.group('start')}-"
+            f"{word_range.group('end')}"
+        )
 
     segments = notation.split(",")
     if any(not segment.strip() for segment in segments):

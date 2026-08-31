@@ -943,9 +943,15 @@ def drift_violations(
         ):
             return [f"{path} changed type"]
         if isinstance(old, dict):
-            if set(old) != set(new):
+            old_keys = set(old)
+            new_keys = set(new)
+            changed_keys = old_keys ^ new_keys
+            if any(
+                f"{path}.{key}" not in allowed_roots
+                for key in changed_keys
+            ):
                 return [f"{path} changed keys"]
-            for key in old:
+            for key in old_keys & new_keys:
                 found.extend(compare(old[key], new[key], f"{path}.{key}"))
         elif isinstance(old, list):
             if len(new) > len(old):
@@ -1025,12 +1031,22 @@ def project_allowed_corrections(
         ):
             raise ValueError("changed type")
         if isinstance(old, dict):
-            if set(old) != set(new):
-                raise ValueError("changed keys")
-            return {
-                key: project(old[key], new[key], f"{path}.{key}")
-                for key in old
-            }
+            projected: dict[str, Any] = {}
+            for key in old:
+                child_path = f"{path}.{key}"
+                if key not in new:
+                    if child_path not in allowed_roots:
+                        raise ValueError("changed keys")
+                    continue
+                projected[key] = project(old[key], new[key], child_path)
+            for key in new:
+                if key in old:
+                    continue
+                child_path = f"{path}.{key}"
+                if child_path not in allowed_roots:
+                    raise ValueError("changed keys")
+                projected[key] = copy.deepcopy(new[key])
+            return projected
         if isinstance(old, list):
             if len(old) != len(new):
                 raise ValueError("changed length")
@@ -1157,22 +1173,6 @@ def execute_with_evidence_correction(
         )
     assert second.payload is not None
     new_issues = validate_fn(second.payload)
-    if new_issues:
-        repair_history[0].update(
-            {
-                "final_status": EVIDENCE_VALIDATION_FAILURE,
-                "final_result": "failed",
-                "result_errors": [issue.render() for issue in new_issues],
-            }
-        )
-        return EvidenceCorrectionResult(
-            status=EVIDENCE_VALIDATION_FAILURE,
-            attempts=attempts,
-            initial_errors=initial_errors,
-            correction_errors=[issue.render() for issue in new_issues],
-            usages=usages,
-            repair_history=repair_history,
-        )
     violations = drift_violations(previous_payload, second.payload, allowed_roots)
     if violations:
         projected = project_allowed_corrections(
@@ -1214,6 +1214,22 @@ def execute_with_evidence_correction(
             attempts=attempts,
             initial_errors=initial_errors,
             unexpected_changes=violations,
+            usages=usages,
+            repair_history=repair_history,
+        )
+    if new_issues:
+        repair_history[0].update(
+            {
+                "final_status": EVIDENCE_VALIDATION_FAILURE,
+                "final_result": "failed",
+                "result_errors": [issue.render() for issue in new_issues],
+            }
+        )
+        return EvidenceCorrectionResult(
+            status=EVIDENCE_VALIDATION_FAILURE,
+            attempts=attempts,
+            initial_errors=initial_errors,
+            correction_errors=[issue.render() for issue in new_issues],
             usages=usages,
             repair_history=repair_history,
         )

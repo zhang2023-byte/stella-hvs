@@ -23,9 +23,13 @@ from stella.lit.coordinates import (
     _coordinate_value_degrees,
 )
 from stella.lit.extraction.field_validate import (
+    COORDINATE_FORMAT_INCONSISTENT,
+    DEGREE_UNITS,
     DIRECT_EVIDENCE_MISSING,
     FieldIssue,
     FieldValidationContext,
+    HOUR_UNITS,
+    _SEXAGESIMAL_COLON_RE,
     _hydrate_source,
     _hydrate_text,
     _issues_for_coordinate,
@@ -325,11 +329,13 @@ def _scientific_value_key(value: dict[str, Any]) -> str:
 def normalize_quantity_submission(
     payload: dict[str, Any],
 ) -> tuple[dict[str, Any], dict[str, int]]:
-    """Merge duplicate groups and exact scientific duplicates without guessing.
+    """Normalize syntax metadata, groups, and exact duplicates without guessing.
 
     Group order and first-seen value order are retained. Only byte-equivalent
     scientific records are deduplicated after ignoring their evidence locators;
     scientifically distinct alternatives remain separate multiset members.
+    Colon-form coordinates retain their printed value and evidence while their
+    representation metadata is made consistent with that unambiguous syntax.
     """
 
     normalized = copy.deepcopy(payload)
@@ -338,6 +344,7 @@ def normalize_quantity_submission(
     seen_value_keys: dict[Any, set[str]] = {}
     merged_duplicate_groups = 0
     deduplicated_values = 0
+    normalized_coordinate_values = 0
 
     for source_group in normalized.get("quantities") or []:
         quantity = source_group.get("quantity")
@@ -351,6 +358,22 @@ def normalize_quantity_submission(
             seen_value_keys[quantity] = set()
 
         for value in source_group.get("values") or []:
+            raw_value = value.get("value")
+            if (
+                quantity in COORDINATE_QUANTITY_PATHS
+                and isinstance(raw_value, str)
+                and _SEXAGESIMAL_COLON_RE.fullmatch(raw_value.strip())
+            ):
+                changed = value.get("coordinate_format") != "sexagesimal_colon"
+                value["coordinate_format"] = "sexagesimal_colon"
+                field = str(quantity).rsplit(".", 1)[-1]
+                unit = str(value.get("unit") or "").strip().lower()
+                allowed_units = HOUR_UNITS if field == "ra" else DEGREE_UNITS
+                if unit not in allowed_units:
+                    value["unit"] = "hourangle" if field == "ra" else "deg"
+                    changed = True
+                if changed:
+                    normalized_coordinate_values += 1
             key = _scientific_value_key(value)
             if key in seen_value_keys[quantity]:
                 deduplicated_values += 1
@@ -362,6 +385,7 @@ def normalize_quantity_submission(
     return normalized, {
         "merged_duplicate_groups": merged_duplicate_groups,
         "deduplicated_values": deduplicated_values,
+        "normalized_coordinate_values": normalized_coordinate_values,
     }
 
 
@@ -614,7 +638,13 @@ def quantity_allowed_roots(issues: list[Any]) -> set[str]:
     roots: set[str] = set()
     for issue in issues:
         path = issue.path
-        if path.startswith("$.quantities[") and ".values[" in path:
+        if issue.code in {
+            COORDINATE_FORMAT_REQUIRED,
+            COORDINATE_FORMAT_FORBIDDEN,
+            COORDINATE_FORMAT_INCONSISTENT,
+        }:
+            roots.add(path)
+        elif path.startswith("$.quantities[") and ".values[" in path:
             head = path.split(".values[", 1)[0]
             value_index = path.split(".values[", 1)[1].split("]", 1)[0]
             roots.add(f"{head}.values[{value_index}]")

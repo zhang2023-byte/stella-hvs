@@ -16,6 +16,7 @@ from tests.hvs_contribution_fixtures import (
 )
 from stella.lit.extraction.ecsv import EcsvStructure
 from stella.lit.extraction.field_validate import (
+    COORDINATE_FORMAT_INCONSISTENT,
     ECSV_COMPONENT_NOT_FOUND,
     ECSV_COMPONENT_REQUIRED,
     FieldValidationContext,
@@ -38,6 +39,7 @@ from stella.lit.extraction.quantity_validate import (
     VALUES_EMPTY,
     hydrate_quantity_submission,
     normalize_quantity_submission,
+    quantity_allowed_roots,
     validate_quantity_submission,
 )
 
@@ -137,6 +139,108 @@ class MeasurementValidateTest(unittest.TestCase):
         self.assertEqual(len(normalized["quantities"]), 1)
         self.assertEqual(len(normalized["quantities"][0]["values"]), 2)
         self.assertEqual(validate_quantity_submission(normalized, context()), [])
+
+    def test_colon_coordinates_are_deterministically_normalized_without_value_drift(self) -> None:
+        ra_printed = "09:05:35.55"
+        dec_printed = "+10:20:30"
+        tex = measurement_manuscript_text().replace(
+            "09h05m35.55s, Dec +10d20m30s",
+            f"{ra_printed}, Dec {dec_printed}",
+        )
+        ra = coordinate_value(
+            value=ra_printed,
+            unit="deg",
+            coordinate_format="sexagesimal_hms",
+            direct_evidence=[
+                {
+                    "part": "value",
+                    "source": {
+                        "kind": "text",
+                        "path": "main.tex",
+                        "start_line": 8,
+                        "end_line": 8,
+                        "raw_value": ra_printed,
+                    },
+                }
+            ],
+        )
+        dec = coordinate_value(
+            value=dec_printed,
+            unit="hourangle",
+            coordinate_format="sexagesimal_dms",
+            direct_evidence=[
+                {
+                    "part": "value",
+                    "source": {
+                        "kind": "text",
+                        "path": "main.tex",
+                        "start_line": 8,
+                        "end_line": 8,
+                        "raw_value": dec_printed,
+                    },
+                }
+            ],
+        )
+        payload = {
+            "quantities": [
+                {"quantity": "observed_phase_space.ra", "values": [ra]},
+                {"quantity": "observed_phase_space.dec", "values": [dec]},
+            ]
+        }
+
+        normalized, stats = normalize_quantity_submission(payload)
+
+        ra_normalized = normalized["quantities"][0]["values"][0]
+        dec_normalized = normalized["quantities"][1]["values"][0]
+        self.assertEqual(ra_normalized["value"], ra_printed)
+        self.assertEqual(dec_normalized["value"], dec_printed)
+        self.assertEqual(ra_normalized["direct_evidence"], ra["direct_evidence"])
+        self.assertEqual(dec_normalized["direct_evidence"], dec["direct_evidence"])
+        self.assertEqual(ra_normalized["coordinate_format"], "sexagesimal_colon")
+        self.assertEqual(dec_normalized["coordinate_format"], "sexagesimal_colon")
+        self.assertEqual(ra_normalized["unit"], "hourangle")
+        self.assertEqual(dec_normalized["unit"], "deg")
+        self.assertEqual(stats["normalized_coordinate_values"], 2)
+        self.assertEqual(validate_quantity_submission(normalized, context(tex)), [])
+
+    def test_coordinate_correction_roots_are_field_exact(self) -> None:
+        printed = "09:05:35.55"
+        tex = measurement_manuscript_text().replace("09h05m35.55s", printed)
+        value = coordinate_value(
+            value=printed,
+            unit="deg",
+            coordinate_format="sexagesimal_hms",
+            direct_evidence=[
+                {
+                    "part": "value",
+                    "source": {
+                        "kind": "text",
+                        "path": "main.tex",
+                        "start_line": 8,
+                        "end_line": 8,
+                        "raw_value": printed,
+                    },
+                }
+            ],
+        )
+        payload = {
+            "quantities": [
+                {"quantity": "observed_phase_space.ra", "values": [value]}
+            ]
+        }
+        coordinate_issues = [
+            issue
+            for issue in validate_quantity_submission(payload, context(tex))
+            if issue.code == COORDINATE_FORMAT_INCONSISTENT
+        ]
+
+        self.assertEqual(
+            quantity_allowed_roots(coordinate_issues),
+            {
+                "$.quantities[0].values[0].coordinate_format",
+                "$.quantities[0].values[0].unit",
+            },
+        )
 
     def test_required_per_value_fields(self) -> None:
         no_condition = measurement_value()

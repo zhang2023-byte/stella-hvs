@@ -206,11 +206,11 @@ def _issues_for_coordinate(path: str, field: str, quantity: dict[str, Any]) -> l
     if coordinate_format == "decimal_degrees":
         if value is not None and not _PLAIN_NUMBER_RE.match(str(value).strip()):
             issues.append(
-                FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, "decimal_degrees requires a plain numeric value")
+                FieldIssue(f"{path}.coordinate_format", COORDINATE_FORMAT_INCONSISTENT, "decimal_degrees requires a plain numeric value")
             )
         if unit and unit.lower() not in DEGREE_UNITS:
             issues.append(
-                FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, f"decimal_degrees requires a degree unit, got {unit!r}")
+                FieldIssue(f"{path}.unit", COORDINATE_FORMAT_INCONSISTENT, f"decimal_degrees requires a degree unit, got {unit!r}")
             )
         if value is not None:
             degrees = _coordinate_value_degrees(
@@ -219,7 +219,7 @@ def _issues_for_coordinate(path: str, field: str, quantity: dict[str, Any]) -> l
             if degrees is not None and field == "ra" and not 0 <= degrees <= 360:
                 issues.append(
                     FieldIssue(
-                        path,
+                        f"{path}.value",
                         COORDINATE_FORMAT_INCONSISTENT,
                         f"right ascension must lie between 0 and 360 degrees, got {degrees}",
                     )
@@ -227,7 +227,7 @@ def _issues_for_coordinate(path: str, field: str, quantity: dict[str, Any]) -> l
             if degrees is not None and field == "dec" and not -90 <= degrees <= 90:
                 issues.append(
                     FieldIssue(
-                        path,
+                        f"{path}.value",
                         COORDINATE_FORMAT_INCONSISTENT,
                         f"declination must lie between -90 and 90 degrees, got {degrees}",
                     )
@@ -239,25 +239,25 @@ def _issues_for_coordinate(path: str, field: str, quantity: dict[str, Any]) -> l
         space_form = bool(_SEXAGESIMAL_SPACE_RE.match(str(value).strip()))
         if coordinate_format == "sexagesimal_colon" and not colon_form:
             issues.append(
-                FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, "sexagesimal_colon requires a colon-separated value")
+                FieldIssue(f"{path}.coordinate_format", COORDINATE_FORMAT_INCONSISTENT, "sexagesimal_colon requires a colon-separated value")
             )
         if coordinate_format in ("sexagesimal_hms", "sexagesimal_dms") and not (
             letter_form or space_form
         ):
             issues.append(
-                FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, f"{coordinate_format} requires a letter-marked or whitespace-separated sexagesimal value")
+                FieldIssue(f"{path}.coordinate_format", COORDINATE_FORMAT_INCONSISTENT, f"{coordinate_format} requires a letter-marked or whitespace-separated sexagesimal value")
             )
         if (colon_form or letter_form or space_form) and not _sexagesimal_bounds_ok(str(value).strip()):
             issues.append(
-                FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, "sexagesimal minutes/seconds are out of bounds")
+                FieldIssue(f"{path}.value", COORDINATE_FORMAT_INCONSISTENT, "sexagesimal minutes/seconds are out of bounds")
             )
     if coordinate_format == "sexagesimal_hms" and field != "ra":
         issues.append(
-            FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, "sexagesimal_hms is valid only for ra")
+            FieldIssue(f"{path}.coordinate_format", COORDINATE_FORMAT_INCONSISTENT, "sexagesimal_hms is valid only for ra")
         )
     if coordinate_format == "sexagesimal_dms" and field != "dec":
         issues.append(
-            FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, "sexagesimal_dms is valid only for dec")
+            FieldIssue(f"{path}.coordinate_format", COORDINATE_FORMAT_INCONSISTENT, "sexagesimal_dms is valid only for dec")
         )
     hour_like = coordinate_format == "sexagesimal_hms" or (
         coordinate_format == "sexagesimal_colon" and field == "ra"
@@ -265,11 +265,11 @@ def _issues_for_coordinate(path: str, field: str, quantity: dict[str, Any]) -> l
     if unit:
         if hour_like and unit.lower() not in HOUR_UNITS:
             issues.append(
-                FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, f"sexagesimal ra requires an hour-angle unit, got {unit!r}")
+                FieldIssue(f"{path}.unit", COORDINATE_FORMAT_INCONSISTENT, f"sexagesimal ra requires an hour-angle unit, got {unit!r}")
             )
         if not hour_like and unit.lower() not in DEGREE_UNITS:
             issues.append(
-                FieldIssue(path, COORDINATE_FORMAT_INCONSISTENT, f"this coordinate form requires a degree unit, got {unit!r}")
+                FieldIssue(f"{path}.unit", COORDINATE_FORMAT_INCONSISTENT, f"this coordinate form requires a degree unit, got {unit!r}")
             )
     if value is not None:
         coordinate_path = f"observed_phase_space.{field}"
@@ -285,7 +285,7 @@ def _issues_for_coordinate(path: str, field: str, quantity: dict[str, Any]) -> l
             if field == "ra" and not 0 <= degrees <= 360:
                 issues.append(
                     FieldIssue(
-                        path,
+                        f"{path}.value",
                         COORDINATE_FORMAT_INCONSISTENT,
                         f"right ascension must lie between 0 and 360 degrees, got {degrees}",
                     )
@@ -293,7 +293,7 @@ def _issues_for_coordinate(path: str, field: str, quantity: dict[str, Any]) -> l
             if field == "dec" and not -90 <= degrees <= 90:
                 issues.append(
                     FieldIssue(
-                        path,
+                        f"{path}.value",
                         COORDINATE_FORMAT_INCONSISTENT,
                         f"declination must lie between -90 and 90 degrees, got {degrees}",
                     )

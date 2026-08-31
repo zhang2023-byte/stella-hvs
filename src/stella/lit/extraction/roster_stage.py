@@ -40,6 +40,7 @@ from stella.lit.extraction.roster_prompts import (
 )
 from stella.lit.extraction.roster_validate import (
     hydrate_contribution_source_refs,
+    normalize_contribution_roster_submission,
     validate_contribution_roster_submission,
 )
 from stella.lit.extraction.submission_schema import (
@@ -285,11 +286,21 @@ class _ContributionRosterStage:
             proposal["repair_history"] = list(first.repair_history)
             return proposal
         assert first.payload is not None
-        issues = self.validate(first.payload)
-        payload = first.payload
+        payload, normalization = normalize_contribution_roster_submission(
+            first.payload,
+            original_texts=self.original_texts,
+        )
+        issues = self.validate(payload)
         attempts = first.attempts
         usages = list(first.usages)
         repair_history = list(first.repair_history)
+        if normalization["normalized_range_identifiers"]:
+            repair_history.append(
+                {
+                    "type": "deterministic_roster_normalization",
+                    **normalization,
+                }
+            )
         if issues:
             second = execute_with_evidence_correction(
                 transport=self.transport,
@@ -297,7 +308,7 @@ class _ContributionRosterStage:
                 tool_name=SUBMIT_CONTRIBUTION_ROSTER,
                 schema=self.schema,
                 messages=messages,
-                previous_payload=first.payload,
+                previous_payload=payload,
                 issues=issues,
                 validate_fn=self.validate,
                 sleep=self.sleep,

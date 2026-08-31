@@ -39,7 +39,9 @@ Before submission, revisit every identifiable member of each qualifying group
 or table, preserve any conditional or model-dependent anchor that the paper
 keeps scientifically viable, and assign boundness from the paper's explicit
 synthesis rather than from a candidate label or a probability threshold you
-choose.
+choose. For range_groups, copy the entire compressed notation exactly as printed,
+including shared-prefix comma segments and any trailing "and others"; never
+split, abbreviate, or rewrite that notation.
 
 ===== CONTRIBUTION ROSTER RULES =====
 

@@ -10,6 +10,7 @@ valid current-paper coordinates and that identifiers occur verbatim.
 
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass
 from typing import Any
 
@@ -20,6 +21,7 @@ SOURCE_LINE_RANGE_REVERSED = "source_line_range_reversed"
 SOURCE_LINE_OUT_OF_BOUNDS = "source_line_out_of_bounds"
 SOURCE_RANGE_COMMENT_ONLY = "source_range_comment_only"
 IDENTIFIER_NOT_VERBATIM = "identifier_not_verbatim"
+IDENTIFIER_RANGE_NOTATION_FORBIDDEN = "identifier_range_notation_forbidden"
 DUPLICATE_IDENTIFIER_WITHIN_CONTRIBUTION = "duplicate_identifier_within_contribution"
 DUPLICATE_IDENTIFIER_ACROSS_CONTRIBUTIONS = "duplicate_identifier_across_contributions"
 CONTRIBUTION_SUMMARY_REQUIRED = "contribution_summary_required"
@@ -225,6 +227,61 @@ def _check_contribution(
             issues.append(
                 EvidenceIssue(item_path, IDENTIFIER_NOT_VERBATIM, f"identifier {value!r} does not occur verbatim in any of its resolved source references")
             )
+        expansion = expand_range_notation(value)
+        if not expansion.error and len(expansion.identifiers) > 1:
+            issues.append(
+                EvidenceIssue(
+                    item_path,
+                    IDENTIFIER_RANGE_NOTATION_FORBIDDEN,
+                    f"identifier {value!r} expands to multiple objects; submit the exact notation through range_groups",
+                )
+            )
+
+
+def normalize_contribution_roster_submission(
+    payload: dict[str, Any],
+    *,
+    original_texts: dict[str, str],
+) -> tuple[dict[str, Any], dict[str, int]]:
+    """Move an exact one-identifier range into ``range_groups``.
+
+    This is a structural normalization only. It does not repair approximate
+    notation, infer missing members, or change any scientific classification.
+    """
+
+    normalized = copy.deepcopy(payload)
+    retained: list[dict[str, Any]] = []
+    moved: list[dict[str, Any]] = []
+    for contribution in normalized.get("object_contributions") or []:
+        identifiers = contribution.get("identifiers") or []
+        if len(identifiers) != 1:
+            retained.append(contribution)
+            continue
+        identifier = identifiers[0]
+        value = identifier.get("value")
+        refs = identifier.get("source_refs") or []
+        expansion = expand_range_notation(value) if isinstance(value, str) else None
+        if (
+            expansion is None
+            or expansion.error
+            or len(expansion.identifiers) <= 1
+            or not _occurs_verbatim(value, refs, original_texts)
+        ):
+            retained.append(contribution)
+            continue
+        moved.append(
+            {
+                "range_notation": value,
+                "source_refs": refs,
+                "contribution_type": contribution.get("contribution_type"),
+                "contribution_summary": contribution.get("contribution_summary"),
+                "contribution_evidence": contribution.get("contribution_evidence") or [],
+                "paper_boundness": contribution.get("paper_boundness") or {},
+            }
+        )
+    normalized["object_contributions"] = retained
+    normalized["range_groups"] = [*(normalized.get("range_groups") or []), *moved]
+    return normalized, {"normalized_range_identifiers": len(moved)}
 
 
 def validate_contribution_roster_submission(

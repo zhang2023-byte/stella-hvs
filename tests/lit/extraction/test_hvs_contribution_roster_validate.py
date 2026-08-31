@@ -25,6 +25,7 @@ from stella.lit.extraction.roster_validate import (
     DUPLICATE_IDENTIFIER_ACROSS_CONTRIBUTIONS,
     DUPLICATE_IDENTIFIER_WITHIN_CONTRIBUTION,
     IDENTIFIER_NOT_VERBATIM,
+    IDENTIFIER_RANGE_NOTATION_FORBIDDEN,
     RANGE_EXPANSION_COLLISION,
     RANGE_NOTATION_NOT_VERBATIM,
     RANGE_NOTATION_UNPARSEABLE,
@@ -34,6 +35,7 @@ from stella.lit.extraction.roster_validate import (
     SOURCE_PATH_NOT_ALLOWED,
     SOURCE_RANGE_COMMENT_ONLY,
     hydrate_contribution_source_refs,
+    normalize_contribution_roster_submission,
     validate_contribution_roster_submission,
 )
 
@@ -71,6 +73,58 @@ class ContributionRosterValidateTest(unittest.TestCase):
             EXTERNAL_KNOWLEDGE_SUBMISSION, **context()
         )
         self.assertIn(IDENTIFIER_NOT_VERBATIM, codes(issues))
+
+    def test_range_notation_is_forbidden_as_a_normal_identifier(self) -> None:
+        contribution = {
+            "identifiers": [
+                {
+                    "value": "J10-13",
+                    "source_refs": [
+                        {"path": "main.tex", "start_line": LINE_RANGE, "end_line": LINE_RANGE}
+                    ],
+                }
+            ],
+            "contribution_type": RANGE_GROUP["contribution_type"],
+            "contribution_summary": RANGE_GROUP["contribution_summary"],
+            "contribution_evidence": RANGE_GROUP["contribution_evidence"],
+            "paper_boundness": RANGE_GROUP["paper_boundness"],
+        }
+        issues = validate_contribution_roster_submission(
+            {
+                "object_contributions": [contribution],
+                "reviewed_exclusions": [],
+                "range_groups": [],
+            },
+            **context(),
+        )
+        self.assertIn(IDENTIFIER_RANGE_NOTATION_FORBIDDEN, codes(issues))
+
+    def test_exact_single_range_identifier_is_normalized_to_range_group(self) -> None:
+        contribution = {
+            "identifiers": [
+                {
+                    "value": "J10-13",
+                    "source_refs": [
+                        {"path": "main.tex", "start_line": LINE_RANGE, "end_line": LINE_RANGE}
+                    ],
+                }
+            ],
+            "contribution_type": RANGE_GROUP["contribution_type"],
+            "contribution_summary": RANGE_GROUP["contribution_summary"],
+            "contribution_evidence": RANGE_GROUP["contribution_evidence"],
+            "paper_boundness": RANGE_GROUP["paper_boundness"],
+        }
+        normalized, stats = normalize_contribution_roster_submission(
+            {
+                "object_contributions": [contribution],
+                "reviewed_exclusions": [],
+                "range_groups": [],
+            },
+            original_texts=context()["original_texts"],
+        )
+        self.assertEqual(normalized["object_contributions"], [])
+        self.assertEqual(normalized["range_groups"], [RANGE_GROUP])
+        self.assertEqual(stats["normalized_range_identifiers"], 1)
 
     def test_duplicate_identifiers_rejected(self) -> None:
         payload = {

@@ -136,6 +136,51 @@ class ContributionRosterStageTest(unittest.TestCase):
             self.assertEqual(artifact["status"], ROSTER_COMPLETE)
             self.assertEqual(len(artifact["object_contributions"]), 3)
 
+    def test_exact_range_identifier_is_normalized_without_correction_call(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = make_workspace(tmp)
+            range_as_identifier = {
+                "identifiers": [
+                    {
+                        "value": RANGE_GROUP["range_notation"],
+                        "source_refs": RANGE_GROUP["source_refs"],
+                    }
+                ],
+                "contribution_type": RANGE_GROUP["contribution_type"],
+                "contribution_summary": RANGE_GROUP["contribution_summary"],
+                "contribution_evidence": RANGE_GROUP["contribution_evidence"],
+                "paper_boundness": RANGE_GROUP["paper_boundness"],
+            }
+            submission = {
+                "object_contributions": [range_as_identifier],
+                "reviewed_exclusions": [],
+                "range_groups": [],
+            }
+            transport = RecordingTransport(
+                lambda kwargs: fake_response(submission, tool_name=tool_name_of(kwargs))
+            )
+            run_dir = run_dir_for(workspace)
+            artifact = run_contribution_roster_stage(
+                workspace,
+                RUN_ID,
+                ARXIV_ID,
+                config=frozen_contribution_config(),
+                transport=transport,
+                sleep=lambda _: None,
+                run_dir=run_dir,
+            )
+            self.assertEqual(artifact["status"], ROSTER_COMPLETE)
+            self.assertEqual(len(artifact["object_contributions"]), 4)
+            self.assertEqual(len(transport.calls), 1)
+            proposal = json.loads(
+                (run_dir / "papers" / ARXIV_ID / "contribution_roster_proposal-slot-0.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertEqual(
+                proposal["repair_history"][-1]["normalized_range_identifiers"], 1
+            )
+
     def test_evidence_correction_recovers_from_invalid_identifier(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             workspace = make_workspace(tmp)

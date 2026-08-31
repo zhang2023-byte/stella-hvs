@@ -642,6 +642,111 @@ class EvidenceCorrectionTest(unittest.TestCase):
             "accepted_with_unrelated_changes_discarded",
         )
 
+    def test_projection_can_discard_an_unrelated_change_that_is_itself_invalid(self) -> None:
+        previous = {
+            "candidates": [
+                {"value": "bad", "unrelated": "valid"}
+            ]
+        }
+        corrected = {
+            "candidates": [
+                {"value": "good", "unrelated": "invalid"}
+            ]
+        }
+        issues = [EvidenceIssue("$.candidates[0].value", "bad_value", "repair value")]
+
+        def validate(payload):
+            if payload["candidates"][0]["unrelated"] == "invalid":
+                return [
+                    EvidenceIssue(
+                        "$.candidates[0].unrelated",
+                        "new_error",
+                        "unrelated rewrite is invalid",
+                    )
+                ]
+            return []
+
+        _, transport = script_transport([fake_response(corrected)])
+        result = self.run_evidence(
+            transport,
+            previous,
+            issues=issues,
+            validate_fn=validate,
+        )
+
+        self.assertEqual(result.status, OK)
+        self.assertEqual(
+            result.payload,
+            {"candidates": [{"value": "good", "unrelated": "valid"}]},
+        )
+        self.assertEqual(
+            result.repair_history[0]["final_result"],
+            "accepted_with_unrelated_changes_discarded",
+        )
+
+    def test_exactly_allowed_missing_field_can_be_added(self) -> None:
+        previous = {
+            "candidates": [
+                {"value": "09:05:35.55", "unit": "hourangle", "note": "keep"}
+            ]
+        }
+        corrected = {
+            "candidates": [
+                {
+                    "value": "09:05:35.55",
+                    "unit": "hourangle",
+                    "coordinate_format": "sexagesimal_colon",
+                    "note": "rewritten",
+                }
+            ]
+        }
+        issues = [
+            EvidenceIssue(
+                "$.candidates[0].coordinate_format",
+                "coordinate_format_required",
+                "coordinate values require coordinate_format",
+            )
+        ]
+
+        def validate(payload):
+            if "coordinate_format" not in payload["candidates"][0]:
+                return issues
+            return []
+
+        _, transport = script_transport([fake_response(corrected)])
+        result = self.run_evidence(
+            transport,
+            previous,
+            issues=issues,
+            validate_fn=validate,
+        )
+
+        self.assertEqual(result.status, OK)
+        self.assertEqual(
+            result.payload,
+            {
+                "candidates": [
+                    {
+                        "value": "09:05:35.55",
+                        "unit": "hourangle",
+                        "coordinate_format": "sexagesimal_colon",
+                        "note": "keep",
+                    }
+                ]
+            },
+        )
+
+    def test_unflagged_missing_field_addition_remains_drift(self) -> None:
+        previous = {"candidates": [{"value": "bad"}]}
+        corrected = {
+            "candidates": [{"value": "good", "invented": "not allowed"}]
+        }
+        _, transport = script_transport([fake_response(corrected)])
+
+        result = self.run_evidence(transport, previous)
+
+        self.assertEqual(result.status, CORRECTION_DRIFT)
+
     def test_drift_guard_rejects_membership_change(self) -> None:
         previous = {"candidates": [{"identifiers": [{"value": "X"}]}]}
         corrected = {"candidates": []}
