@@ -1,0 +1,80 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:45:46+00:00",
+  "paper": {
+    "arxiv_id": "1803.02794"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1803.02794",
+    "paper_context_sha256": "102d81336e2f9669bd8ccfcd593fe6a7b0fab0379c7d0412c3e890426382f037"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The paper's full sample of 20 bowshock-producing stars (Table 1 and Table 2: IDs 13 ζ Oph, 67 NGC 6611 ESL 45, 329 KGK 2010 10, 331 LS II +39 53, 338 CPR2002A10, 339 CPR2002A37, 341 KGK2010 1, 342 KGK2010 2, 344 BD +43 3654, 368 KM Cas, 369 BD +60 586, 380 HD 53367, 381 HD 54662, 382 FN CMa, 406 HD 92607, 407 HD 93249, 409 HD 93027, 410 HD 305536, 411 HD 305599, 413 HD 93683) receives substantive object-level analysis (derivation of ambient densities and mass-loss rates via momentum balance), but no qualifying Galactic-unbound anchor exists. The paper labels the stars only as 'runaway'/'high-velocity' and adopts an assumed space velocity Va = 30 km/s (26.5 km/s for ζ Oph), never stating or testing that any object is unbound from or escaping the Milky Way; it contains no escape-velocity comparison, no unbound classification, and no assessment of Galactic boundness. 'Runaway' here is a kinematic label, not a defined Galactic-unbound class, so per the no-proxy rule it cannot anchor a contribution.",
+      "evidence": [
+        {
+          "path": "ms.tex",
+          "start_line": 334,
+          "end_line": 412
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 414,
+          "end_line": 429
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 605,
+          "end_line": 628
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 966,
+          "end_line": 985
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 1018,
+          "end_line": 1037
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

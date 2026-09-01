@@ -1,0 +1,1195 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:50:33+00:00",
+  "paper": {
+    "arxiv_id": "2510.03393"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2510.03393",
+    "paper_context_sha256": "4ce33330e8d875b0eb86b5ee9d8c58cbaae9c4db5b1209f9da2f38f3fa064432"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "HVS 5 receives some object-level analysis in a robustness test (doubling the Galactic disk mass alters its orbit by ~7% compared to the spread from observational uncertainties), but the paper never explicitly states that HVS 5 is unbound from or escaping the Milky Way, nor ties it to the anchored group of 21 unbound late B-type stars, so it lacks a qualifying Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 125,
+          "end_line": 125
+        }
+      ]
+    },
+    {
+      "reason": "The paper reports that the HVS Survey dataset analyzed by Han2025 comprises 21 unbound late B-type main sequence stars and notes that additional HVSs may also be consistent with an LMC origin, but only HVS 3, HVS 7, and HVS 15 are individually identifiable; the remaining members of this anchored unbound sample are neither directly identifiable nor deterministically enumerable in this paper.",
+      "evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 78,
+          "end_line": 78
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "HVS 3",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 78,
+              "end_line": 78
+            },
+            {
+              "path": "main.tex",
+              "start_line": 108,
+              "end_line": 108
+            },
+            {
+              "path": "main.tex",
+              "start_line": 167,
+              "end_line": 167
+            },
+            {
+              "path": "main.tex",
+              "start_line": 194,
+              "end_line": 194
+            },
+            {
+              "path": "main.tex",
+              "start_line": 271,
+              "end_line": 271
+            }
+          ]
+        },
+        {
+          "value": "4777328613382967040",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 108,
+              "end_line": 108
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "The paper preselects HVS 3 (Gaia source_id 4777328613382967040, Table 1) as one of the three LMC-origin HVSs with the highest LMC-origin likelihood from Han2025's sample of unbound HVS Survey stars (noting its long-standing LMC association from Gualandris2007, Bonanos2008, Przybilla2008, Erkal2019) and performs substantive dynamical work: 10,000 Monte Carlo back-integrations of its orbit as a test particle in the live LMC-Milky Way potential using its Table 1 distance, proper motion, and radial velocity uncertainties, using its trajectory to constrain the LMC's past orbit and the present-day position of the LMC's dynamical center, and inferring an ejection time of 19 +/- 2 Myr ago from the LMC's central black hole. The paper reports no new assessment of the star's Milky-Way boundness; its unbound status is inherited from prior work.",
+      "contribution_evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 78,
+          "end_line": 78
+        },
+        {
+          "path": "main.tex",
+          "start_line": 107,
+          "end_line": 110
+        },
+        {
+          "path": "main.tex",
+          "start_line": 116,
+          "end_line": 120
+        },
+        {
+          "path": "main.tex",
+          "start_line": 167,
+          "end_line": 167
+        },
+        {
+          "path": "main.tex",
+          "start_line": 188,
+          "end_line": 190
+        },
+        {
+          "path": "main.tex",
+          "start_line": 194,
+          "end_line": 194
+        },
+        {
+          "path": "main.tex",
+          "start_line": 208,
+          "end_line": 208
+        },
+        {
+          "path": "main.tex",
+          "start_line": 271,
+          "end_line": 271
+        }
+      ],
+      "paper_boundness": {
+        "status": "not_assessed",
+        "evidence": []
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "69.55",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 108,
+                    "end_line": 108,
+                    "raw_value": "69.55"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-54.55",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 108,
+                    "end_line": 108,
+                    "raw_value": "-54.55"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "61",
+              "error": "10",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 108,
+                    "end_line": 108,
+                    "raw_value": "61"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 108,
+                    "end_line": 108,
+                    "raw_value": "10"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "0.851",
+              "error": "0.11",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas yr^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 108,
+                    "end_line": 108,
+                    "raw_value": "0.851"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 108,
+                    "end_line": 108,
+                    "raw_value": "0.11"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "1.936",
+              "error": "0.162",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas yr^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 108,
+                    "end_line": 108,
+                    "raw_value": "1.936"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 108,
+                    "end_line": 108,
+                    "raw_value": "0.162"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "723",
+              "error": "3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 108,
+                    "end_line": 108,
+                    "raw_value": "723"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 108,
+                    "end_line": 108,
+                    "raw_value": "3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "HVS 7",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 78,
+              "end_line": 78
+            },
+            {
+              "path": "main.tex",
+              "start_line": 109,
+              "end_line": 109
+            },
+            {
+              "path": "main.tex",
+              "start_line": 167,
+              "end_line": 167
+            },
+            {
+              "path": "main.tex",
+              "start_line": 194,
+              "end_line": 194
+            },
+            {
+              "path": "main.tex",
+              "start_line": 271,
+              "end_line": 271
+            }
+          ]
+        },
+        {
+          "value": "3799146650623432704",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 109,
+              "end_line": 109
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "The paper preselects HVS 7 (Gaia source_id 3799146650623432704, Table 1) as one of the three LMC-origin HVSs from Han2025's sample of unbound HVS Survey stars and performs substantive dynamical work: 10,000 Monte Carlo back-integrations of its orbit as a test particle in the live LMC-Milky Way potential using its Table 1 distance, proper motion, and radial velocity uncertainties, using its trajectory to constrain the LMC's past orbit and the present-day position of the LMC's dynamical center, and inferring an ejection time of 219 +27/-40 Myr ago from the LMC's central black hole. Its posterior was also re-examined under varied MW and LMC masses (Appendix, Figure masses). The paper reports no new assessment of the star's Milky-Way boundness; its unbound status is inherited from prior work.",
+      "contribution_evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 78,
+          "end_line": 78
+        },
+        {
+          "path": "main.tex",
+          "start_line": 107,
+          "end_line": 110
+        },
+        {
+          "path": "main.tex",
+          "start_line": 116,
+          "end_line": 120
+        },
+        {
+          "path": "main.tex",
+          "start_line": 167,
+          "end_line": 167
+        },
+        {
+          "path": "main.tex",
+          "start_line": 188,
+          "end_line": 190
+        },
+        {
+          "path": "main.tex",
+          "start_line": 194,
+          "end_line": 194
+        },
+        {
+          "path": "main.tex",
+          "start_line": 208,
+          "end_line": 208
+        },
+        {
+          "path": "main.tex",
+          "start_line": 271,
+          "end_line": 271
+        },
+        {
+          "path": "main.tex",
+          "start_line": 295,
+          "end_line": 295
+        }
+      ],
+      "paper_boundness": {
+        "status": "not_assessed",
+        "evidence": []
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "173.30",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Initial condition for HVS 7 from the Han2025 HVS Survey dataset",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 109,
+                    "end_line": 109,
+                    "raw_value": "173.30"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "1.14",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Initial condition for HVS 7 from the Han2025 HVS Survey dataset",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 109,
+                    "end_line": 109,
+                    "raw_value": "1.14"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "52.17",
+              "error": "6.25",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Initial condition for HVS 7 from the Han2025 HVS Survey dataset",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 109,
+                    "end_line": 109,
+                    "raw_value": "52.17"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 109,
+                    "end_line": 109,
+                    "raw_value": "6.25"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-0.09",
+              "error": "0.18",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "mu_alpha component",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Initial condition for HVS 7 from the Han2025 HVS Survey dataset",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 109,
+                    "end_line": 109,
+                    "raw_value": "-0.09"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 109,
+                    "end_line": 109,
+                    "raw_value": "0.18"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "0.02",
+              "error": "0.13",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "mu_delta component",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Initial condition for HVS 7 from the Han2025 HVS Survey dataset",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 109,
+                    "end_line": 109,
+                    "raw_value": "0.02"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 109,
+                    "end_line": 109,
+                    "raw_value": "0.13"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "526.9",
+              "error": "3.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Initial condition for HVS 7 from the Han2025 HVS Survey dataset",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 109,
+                    "end_line": 109,
+                    "raw_value": "526.9"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 109,
+                    "end_line": 109,
+                    "raw_value": "3.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "HVS 15",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 78,
+              "end_line": 78
+            },
+            {
+              "path": "main.tex",
+              "start_line": 110,
+              "end_line": 110
+            },
+            {
+              "path": "main.tex",
+              "start_line": 167,
+              "end_line": 167
+            },
+            {
+              "path": "main.tex",
+              "start_line": 194,
+              "end_line": 194
+            },
+            {
+              "path": "main.tex",
+              "start_line": 271,
+              "end_line": 271
+            }
+          ]
+        },
+        {
+          "value": "3794074603484360704",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 110,
+              "end_line": 110
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "The paper preselects HVS 15 (Gaia source_id 3794074603484360704, Table 1) as one of the three LMC-origin HVSs from Han2025's sample of unbound HVS Survey stars and performs substantive dynamical work: 10,000 Monte Carlo back-integrations of its orbit as a test particle in the live LMC-Milky Way potential using its Table 1 distance, proper motion, and radial velocity uncertainties, using its trajectory to constrain the LMC's past orbit and the present-day position of the LMC's dynamical center, and inferring an ejection time of 299 +36/-51 Myr ago from the LMC's central black hole. The paper reports no new assessment of the star's Milky-Way boundness; its unbound status is inherited from prior work.",
+      "contribution_evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 78,
+          "end_line": 78
+        },
+        {
+          "path": "main.tex",
+          "start_line": 107,
+          "end_line": 110
+        },
+        {
+          "path": "main.tex",
+          "start_line": 116,
+          "end_line": 120
+        },
+        {
+          "path": "main.tex",
+          "start_line": 167,
+          "end_line": 167
+        },
+        {
+          "path": "main.tex",
+          "start_line": 188,
+          "end_line": 190
+        },
+        {
+          "path": "main.tex",
+          "start_line": 194,
+          "end_line": 194
+        },
+        {
+          "path": "main.tex",
+          "start_line": 208,
+          "end_line": 208
+        },
+        {
+          "path": "main.tex",
+          "start_line": 271,
+          "end_line": 271
+        }
+      ],
+      "paper_boundness": {
+        "status": "not_assessed",
+        "evidence": []
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "173.42",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Initial condition from the HVS Survey sample (Han2025), used for orbit integration",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey / Han2025 catalogue value tabulated in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 110,
+                    "end_line": 110,
+                    "raw_value": "173.42"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-1.35",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Initial condition from the HVS Survey sample (Han2025), used for orbit integration",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey / Han2025 catalogue value tabulated in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 110,
+                    "end_line": 110,
+                    "raw_value": "-1.35"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "66.16",
+              "error": "9.75",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Initial condition used for orbit integration; heliocentric distance",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey / Han2025 catalogue value tabulated in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 110,
+                    "end_line": 110,
+                    "raw_value": "66.16"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 110,
+                    "end_line": 110,
+                    "raw_value": "9.75"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-1.30",
+              "error": "0.36",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Initial condition used for orbit integration; mu_alpha component as tabulated",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey / Han2025 catalogue value tabulated in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 110,
+                    "end_line": 110,
+                    "raw_value": "-1.30"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 110,
+                    "end_line": 110,
+                    "raw_value": "0.36"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.48",
+              "error": "0.23",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Initial condition used for orbit integration; mu_delta component as tabulated",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey / Han2025 catalogue value tabulated in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 110,
+                    "end_line": 110,
+                    "raw_value": "-0.48"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 110,
+                    "end_line": 110,
+                    "raw_value": "0.23"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "461.0",
+              "error": "6.3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Initial condition used for orbit integration",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey / Han2025 catalogue value tabulated in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 110,
+                    "end_line": 110,
+                    "raw_value": "461.0"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 110,
+                    "end_line": 110,
+                    "raw_value": "6.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 103,
+                  "end_line": 104
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

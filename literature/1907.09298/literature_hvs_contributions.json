@@ -1,0 +1,2544 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:48:22+00:00",
+  "paper": {
+    "arxiv_id": "1907.09298"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1907.09298",
+    "paper_context_sha256": "c12bca5ab5afcad7f63cbe08745426120a849c22e1b3767f21132352ac76c111"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "Remaining members of the paper's HVS selections (1649-star main selection with P_ub>0.5 and 1747-star alternative selection with P_ub>0.9, plus Marchetti et al.'s 20-star selection with P_ub>0.8 searched in the conclusions) carry the same prior-work unbound-probability anchor as the five Table 4 stars but are not individually identifiable in the manuscript (catalogs are only available as ancillary arXiv files), so they cannot be enumerated.",
+      "evidence": [
+        {
+          "path": "gaiadm.tex",
+          "start_line": 115,
+          "end_line": 122
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 575,
+          "end_line": 575
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 621,
+          "end_line": 621
+        }
+      ]
+    },
+    {
+      "reason": "The 52 globular clusters (Table 1) are analyzed by the paper (orbits integrated back in time, impact-parameter likelihoods and Bayes factors computed) as scattering targets, but they lack a Galactic-unbound anchor: the paper treats them as bound Milky Way clusters.",
+      "evidence": [
+        {
+          "path": "gaiadm.tex",
+          "start_line": 179,
+          "end_line": 182
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 671,
+          "end_line": 690
+        }
+      ]
+    },
+    {
+      "reason": "The 35 galaxies (Table 2), including Sagittarius dSph, LMC, SMC, Andromeda and dwarf satellites, are analyzed by the paper as scattering targets for the HVS search, but they lack a Galactic-unbound anchor: they are bound Milky Way satellites or external galaxies.",
+      "evidence": [
+        {
+          "path": "gaiadm.tex",
+          "start_line": 184,
+          "end_line": 200
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 692,
+          "end_line": 782
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "6198594250104473728",
+          "evidence": [
+            {
+              "path": "gaiadm.tex",
+              "start_line": 840,
+              "end_line": 840
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "The paper reports this Gaia DR2 star as one of two candidates for a past scattering with compact objects within the Sagittarius dSph (lower prior threshold theta_0=0.36, Bayes factor peaking at theta_*~1, intersection ~20-40 Myr ago, assuming Marchetti et al. 2018 distances), integrates its orbit back in time, and verifies evolutionary consistency via SED fitting and HR-diagram placement (mass 3.5-6 Msun, lower age bound ~100 Myr). The positive scattering evidence is not confirmed with Anders et al. 2019 distances. The star entered the sample through the P_ub>0.5 unbound-probability cut (P_ub=0.87 from Marchetti et al.); the paper does not itself assess Galactic boundness.",
+      "contribution_evidence": [
+        {
+          "path": "gaiadm.tex",
+          "start_line": 534,
+          "end_line": 541
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 562,
+          "end_line": 562
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 840,
+          "end_line": 840
+        }
+      ],
+      "paper_boundness": {
+        "status": "not_assessed",
+        "evidence": []
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "223.0436",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "coordinate_format": "decimal_degrees",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "ICRS, Gaia DR2 astrometric reference epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 source 6198594250104473728",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_002",
+                    "component_raw_value": "223.0436"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-37.9298",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "coordinate_format": "decimal_degrees",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "ICRS, Gaia DR2 astrometric reference epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 source 6198594250104473728",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_002",
+                    "component_raw_value": "-37.9298"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.10",
+              "error": "0.04",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometric reference epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 source 6198594250104473728",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_003",
+                    "component_raw_value": "0.10"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_003",
+                    "component_raw_value": "0.04"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-21.14",
+              "error": "0.06",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, mu_alpha* = mu_alpha cos(delta), astrometric reference epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 source 6198594250104473728",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_004",
+                    "component_raw_value": "-21.14"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_004",
+                    "component_raw_value": "0.06"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "2.40",
+              "error": "0.05",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, astrometric reference epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 source 6198594250104473728",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_005",
+                    "component_raw_value": "2.40"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_005",
+                    "component_raw_value": "0.05"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "96.0",
+              "error": "1.3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, astrometric reference epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 source 6198594250104473728",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_007",
+                    "component_raw_value": "96.0"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_007",
+                    "component_raw_value": "1.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "9.4",
+              "error": null,
+              "lower_error": "2.0",
+              "upper_error": "3.3",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance from Marchetti et al. 2018 (2018MNRAS.tmp.2466M)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "d_Marchetti from Marchetti et al. 2018",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_008",
+                    "component_raw_value": "9.4"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_008",
+                    "component_raw_value": "2.0"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_008",
+                    "component_raw_value": "3.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            },
+            {
+              "value": "5.8",
+              "error": null,
+              "lower_error": "1.3",
+              "upper_error": "1.9",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance from Anders et al. 2019 (2019A&A...628A..94A)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "d_Anders from Anders et al. 2019",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_009",
+                    "component_raw_value": "5.8"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_009",
+                    "component_raw_value": "1.3"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_009",
+                    "component_raw_value": "1.9"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.87",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of being unbound to the Milky Way potential, based on Marchetti et al. 2018 distances",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "P_ub from Marchetti et al. 2018 (2018MNRAS.tmp.2466M); adopted for the paper's P_ub>0.5 selection cut",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 44,
+                    "column": "col_010",
+                    "component_raw_value": "0.87"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 115,
+                  "end_line": 126
+                },
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "6242065813132837376",
+          "evidence": [
+            {
+              "path": "gaiadm.tex",
+              "start_line": 841,
+              "end_line": 841
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "The paper reports this Gaia DR2 star as the second of two candidates for a past scattering with compact objects within the Sagittarius dSph (theta_0=0.36, Bayes factor peaking at theta_*~1, intersection ~20-40 Myr ago, assuming Marchetti et al. 2018 distances), integrates its orbit back in time, and verifies evolutionary consistency via SED fitting and HR-diagram placement (mass 3.5-6 Msun, lower age bound ~100 Myr). The positive scattering evidence is not confirmed with Anders et al. 2019 distances. The star entered the sample through the P_ub>0.5 unbound-probability cut (P_ub=0.54 from Marchetti et al.); the paper does not itself assess Galactic boundness.",
+      "contribution_evidence": [
+        {
+          "path": "gaiadm.tex",
+          "start_line": 534,
+          "end_line": 541
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 562,
+          "end_line": 562
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 841,
+          "end_line": 841
+        }
+      ],
+      "paper_boundness": {
+        "status": "not_assessed",
+        "evidence": []
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "241.4245",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2, ICRS at epoch J2015.5 (table tab:hvs reports epoch J2015.5)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalog value reproduced by the paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_002",
+                    "component_raw_value": "241.4245"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-24.0908",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2, ICRS at epoch J2015.5 (table tab:hvs reports epoch J2015.5)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalog value reproduced by the paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_002",
+                    "component_raw_value": "-24.0908"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.08",
+              "error": "0.04",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalog value reproduced by the paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_003",
+                    "component_raw_value": "0.08"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_003",
+                    "component_raw_value": "0.04"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-11.97",
+              "error": "0.07",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, epoch J2015.5; mu_alpha* = mu_alpha* cos(delta)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalog value reproduced by the paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_004",
+                    "component_raw_value": "-11.97"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_004",
+                    "component_raw_value": "0.07"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "2.71",
+              "error": "0.04",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalog value reproduced by the paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_005",
+                    "component_raw_value": "2.71"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_005",
+                    "component_raw_value": "0.04"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-60.5",
+              "error": "1.3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalog value reproduced by the paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_007",
+                    "component_raw_value": "-60.5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_007",
+                    "component_raw_value": "1.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "11.7",
+              "error": null,
+              "lower_error": "3.0",
+              "upper_error": "4.8",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. 2018 (2018MNRAS.tmp.2466M) heliocentric distance estimate, used for the main scattering analysis",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Distance derived in Marchetti et al. 2018",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_008",
+                    "component_raw_value": "11.7"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_008",
+                    "component_raw_value": "3.0"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_008",
+                    "component_raw_value": "4.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                },
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 125,
+                  "end_line": 126
+                }
+              ]
+            },
+            {
+              "value": "7.2",
+              "error": null,
+              "lower_error": "1.8",
+              "upper_error": "1.8",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Anders et al. 2019 (2019A&A...628A..94A) heliocentric distance estimate, comparison value",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Distance derived in Anders et al. 2019",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_009",
+                    "component_raw_value": "7.2"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_009",
+                    "component_raw_value": "1.8"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_009",
+                    "component_raw_value": "1.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                },
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 125,
+                  "end_line": 126
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.54",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of being unbound from the Milky Way potential, relying on Marchetti et al. 2018 distances",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "P_ub provided by Marchetti et al. 2018; used for sample selection (P_ub > 0.5 cut), not assessed by this paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 45,
+                    "column": "col_010",
+                    "component_raw_value": "0.54"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                },
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 115,
+                  "end_line": 117
+                },
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 126,
+                  "end_line": 126
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "5229262874909180928",
+          "evidence": [
+            {
+              "path": "gaiadm.tex",
+              "start_line": 843,
+              "end_line": 843
+            }
+          ]
+        },
+        {
+          "value": "52292628",
+          "evidence": [
+            {
+              "path": "gaiadm.tex",
+              "start_line": 632,
+              "end_line": 632
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Under the alternative stellar selection (P_ub>0.9, 1747 stars), the paper identifies this Gaia DR2 star as compatible with having scattered with compact objects within Sagittarius dSph 10-30 Myr ago, with maximum Bayes factor K~2 at theta_0=0.36 (theta_0=0 in the figure), and verifies it is at least ~80 Myr old. Results are not confirmed with Anders et al. 2019 distances and the star is flagged as possible spurious astrometry due to large RUWE. It entered the sample through the prior unbound-probability cut (P_ub=0.97 from Marchetti et al.); the paper does not itself assess Galactic boundness.",
+      "contribution_evidence": [
+        {
+          "path": "gaiadm.tex",
+          "start_line": 621,
+          "end_line": 621
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 632,
+          "end_line": 632
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 634,
+          "end_line": 634
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 843,
+          "end_line": 843
+        }
+      ],
+      "paper_boundness": {
+        "status": "not_assessed",
+        "evidence": []
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "162.8655",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric value reproduced by the paper.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_002",
+                    "component_raw_value": "162.8655"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-73.4932",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric value reproduced by the paper.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_002",
+                    "component_raw_value": "-73.4932"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "-3.79",
+              "error": "1.14",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric value reproduced by the paper.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_003",
+                    "component_raw_value": "-3.79"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_003",
+                    "component_raw_value": "1.14"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-30.45",
+              "error": "2.16",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 epoch J2015.5; mu_alpha* = mu_alpha*cos(delta)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric value reproduced by the paper.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_004",
+                    "component_raw_value": "-30.45"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_004",
+                    "component_raw_value": "2.16"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "38.96",
+              "error": "2.12",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric value reproduced by the paper.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_005",
+                    "component_raw_value": "38.96"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_005",
+                    "component_raw_value": "2.12"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "51.9",
+              "error": "1.3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 radial velocity reproduced by the paper.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_007",
+                    "component_raw_value": "51.9"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_007",
+                    "component_raw_value": "1.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "8.6",
+              "error": null,
+              "lower_error": "3.2",
+              "upper_error": "4.8",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance from Marchetti et al. 2018 distance estimates",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "d_Marchetti from Marchetti et al. 2018.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_008",
+                    "component_raw_value": "8.6"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_008",
+                    "component_raw_value": "3.2"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_008",
+                    "component_raw_value": "4.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                },
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 125,
+                  "end_line": 126
+                }
+              ]
+            },
+            {
+              "value": "2.0",
+              "error": null,
+              "lower_error": "0.5",
+              "upper_error": "1.8",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance from Anders et al. 2019 distance estimates",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "d_Anders from Anders et al. 2019.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_009",
+                    "component_raw_value": "2.0"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_009",
+                    "component_raw_value": "0.5"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_009",
+                    "component_raw_value": "1.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                },
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 125,
+                  "end_line": 126
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.97",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of being unbound from the Milky Way potential, based on Marchetti et al. 2018 distances; used as a selection cut",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "P_ub from Marchetti et al. 2018; reported by the paper but not assessed by it.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 46,
+                    "column": "col_010",
+                    "component_raw_value": "0.97"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 815,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-004",
+      "identifiers": [
+        {
+          "value": "6255724732546338688",
+          "evidence": [
+            {
+              "path": "gaiadm.tex",
+              "start_line": 844,
+              "end_line": 844
+            }
+          ]
+        },
+        {
+          "value": "62557247",
+          "evidence": [
+            {
+              "path": "gaiadm.tex",
+              "start_line": 632,
+              "end_line": 632
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Under the alternative stellar selection (P_ub>0.9, 1747 stars), the paper identifies this Gaia DR2 star as compatible with having scattered with compact objects within Sagittarius dSph 10-30 Myr ago, with maximum Bayes factor K~10 at theta_0=0.36, and verifies it is at least ~80 Myr old. Results are not confirmed with Anders et al. 2019 distances and the star is flagged as possible spurious astrometry due to large RUWE. It entered the sample through the prior unbound-probability cut (P_ub=0.93 from Marchetti et al.); the paper does not itself assess Galactic boundness.",
+      "contribution_evidence": [
+        {
+          "path": "gaiadm.tex",
+          "start_line": 621,
+          "end_line": 621
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 632,
+          "end_line": 632
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 634,
+          "end_line": 634
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 844,
+          "end_line": 844
+        }
+      ],
+      "paper_boundness": {
+        "status": "not_assessed",
+        "evidence": []
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "228.2981",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_002",
+                    "component_raw_value": "228.2981"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-20.7720",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_002",
+                    "component_raw_value": "-20.7720"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "-2.59",
+              "error": "0.73",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_003",
+                    "component_raw_value": "-2.59"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_003",
+                    "component_raw_value": "0.73"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-31.37",
+              "error": "1.42",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Epoch J2015.5; mu_alpha* = mu_alpha cos(delta)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_004",
+                    "component_raw_value": "-31.37"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_004",
+                    "component_raw_value": "1.42"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "10.88",
+              "error": "1.36",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_005",
+                    "component_raw_value": "10.88"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_005",
+                    "component_raw_value": "1.36"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-109.3",
+              "error": "0.8",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_007",
+                    "component_raw_value": "-109.3"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_007",
+                    "component_raw_value": "0.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "8.6",
+              "error": null,
+              "lower_error": "3.6",
+              "upper_error": "5.3",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. 2018 (2018MNRAS.tmp.2466M) distance estimate",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Heliocentric distance from Marchetti et al. 2018",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_008",
+                    "component_raw_value": "8.6"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_008",
+                    "component_raw_value": "3.6"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_008",
+                    "component_raw_value": "5.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            },
+            {
+              "value": "2.3",
+              "error": null,
+              "lower_error": "0.8",
+              "upper_error": "1.9",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Anders et al. 2019 (2019A&A...628A..94A) distance estimate",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Heliocentric distance from Anders et al. 2019",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_009",
+                    "component_raw_value": "2.3"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_009",
+                    "component_raw_value": "0.8"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_009",
+                    "component_raw_value": "1.9"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.93",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. 2018 unbound probability based on Marchetti distances",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "source_note": "P_ub from Marchetti et al. 2018 (2018MNRAS.tmp.2466M); used for the P_ub>0.9 selection",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 47,
+                    "column": "col_010",
+                    "component_raw_value": "0.93"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 115,
+                  "end_line": 126
+                },
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 621,
+                  "end_line": 621
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-005",
+      "identifiers": [
+        {
+          "value": "6277913053288720512",
+          "evidence": [
+            {
+              "path": "gaiadm.tex",
+              "start_line": 845,
+              "end_line": 845
+            }
+          ]
+        },
+        {
+          "value": "62779130",
+          "evidence": [
+            {
+              "path": "gaiadm.tex",
+              "start_line": 632,
+              "end_line": 632
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Under the alternative stellar selection (P_ub>0.9, 1747 stars), the paper identifies this Gaia DR2 star as a third candidate with positive scattering evidence (K>=1) within Sagittarius dSph at theta_0=0.36, and verifies it is at least ~80 Myr old. Results are not confirmed with Anders et al. 2019 distances and the star is flagged as possible spurious astrometry due to large RUWE. It entered the sample through the prior unbound-probability cut (P_ub=1.00 from Marchetti et al.); the paper does not itself assess Galactic boundness.",
+      "contribution_evidence": [
+        {
+          "path": "gaiadm.tex",
+          "start_line": 621,
+          "end_line": 621
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 632,
+          "end_line": 632
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 634,
+          "end_line": 634
+        },
+        {
+          "path": "gaiadm.tex",
+          "start_line": 845,
+          "end_line": 845
+        }
+      ],
+      "paper_boundness": {
+        "status": "not_assessed",
+        "evidence": []
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "214.1732",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometric epoch J2015.5 (ICRS)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "coordinate_format": "decimal_degrees",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_002",
+                    "component_raw_value": "214.1732"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ],
+              "source_note": "Gaia DR2"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-20.3474",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometric epoch J2015.5 (ICRS)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "coordinate_format": "decimal_degrees",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_002",
+                    "component_raw_value": "-20.3474"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ],
+              "source_note": "Gaia DR2"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "-2.02",
+              "error": "0.43",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometric epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_003",
+                    "component_raw_value": "-2.02"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_003",
+                    "component_raw_value": "0.43"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ],
+              "source_note": "Gaia DR2"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-40.19",
+              "error": "0.69",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometric epoch J2015.5; mu_alpha* = mu_alpha*cos(delta) convention",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_004",
+                    "component_raw_value": "-40.19"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_004",
+                    "component_raw_value": "0.69"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ],
+              "source_note": "Gaia DR2"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "11.60",
+              "error": "0.54",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometric epoch J2015.5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_005",
+                    "component_raw_value": "11.60"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_005",
+                    "component_raw_value": "0.54"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ],
+              "source_note": "Gaia DR2"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-39.7",
+              "error": "2.9",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, line-of-sight radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_007",
+                    "component_raw_value": "-39.7"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_007",
+                    "component_raw_value": "2.9"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ],
+              "source_note": "Gaia DR2"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "10.1",
+              "error": null,
+              "lower_error": "-3.3",
+              "upper_error": "+5.5",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance from Marchetti et al. (2018MNRAS.tmp.2466M)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_008",
+                    "component_raw_value": "10.1"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_008",
+                    "component_raw_value": "-3.3"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_008",
+                    "component_raw_value": "+5.5"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ],
+              "source_note": "Marchetti et al. 2019"
+            },
+            {
+              "value": "4.3",
+              "error": null,
+              "lower_error": "-1.4",
+              "upper_error": "+2.5",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance from Anders et al. (2019A&A...628A..94A)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_009",
+                    "component_raw_value": "4.3"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_009",
+                    "component_raw_value": "-1.4"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_009",
+                    "component_raw_value": "+2.5"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ],
+              "source_note": "Anders et al. 2019"
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "1.00",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of being unbound to the Milky Way potential, based on Marchetti et al. (2018MNRAS.tmp.2466M) distances",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvs.ecsv",
+                    "line": 48,
+                    "column": "col_010",
+                    "component_raw_value": "1.00"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "gaiadm.tex",
+                  "start_line": 811,
+                  "end_line": 815
+                }
+              ],
+              "source_note": "Marchetti et al. 2019"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

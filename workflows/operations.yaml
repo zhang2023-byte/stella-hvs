@@ -100,19 +100,44 @@ operations:
   tests:
   - tests/lit/test_catalog_extraction.py
   - tests/integration/test_literature_pipeline.py
+- id: literature.freeze_contribution_method
+  owner: stella.lit
+  callable: stella.lit.extraction.production:freeze_method
+  input_model: stella.workflows:LiteraturePipelineRequest
+  output_model: stella.workflows:OperationResult
+  reads:
+  - literature/<paper_id>/arxiv_source/
+  - literature/<paper_id>/arxiv.pdf
+  - literature/<paper_id>/catalog_review.json
+  - literature/<paper_id>/catalog_extraction.json
+  writes:
+  - runs/literature_pipeline/<run_id>/method_config.json
+  - runs/literature_pipeline/<run_id>/input_manifest.json
+  validators:
+  - stella.lit.extraction.production:validate_freeze
+  authorities: []
+  per_paper: workflow_scoped
+  retry_classification: terminal
+  risk: freezes exact production method, runtime, execution policy, and archived inputs before provider calls
+  contracts:
+  - contracts/hvs-contributions/rules/profiles.yaml
+  tests:
+  - tests/lit/extraction/test_production_freeze.py
 - id: literature.extract_contributions
   owner: stella.lit
   callable: stella.lit.extraction.runner:run_paper
   input_model: stella.workflows:LiteraturePipelineRequest
   output_model: stella.workflows:OperationResult
   reads:
-  - literature/<paper_id>/assets/
+  - runs/literature_pipeline/<run_id>/method_config.json
+  - runs/literature_pipeline/<run_id>/input_manifest.json
+  - literature/<paper_id>/arxiv_source/
   - literature/<paper_id>/catalog_extraction.json
   writes:
   - literature/<paper_id>/literature_hvs_contributions.json
   validators:
   - stella.lit.extraction.runner:validate_paper_result
-  authorities: [llm, supersede]
+  authorities: [network, llm, supersede]
   per_paper: worker_per_paper
   retry_classification: network_retryable
   risk: canonical contribution write; replacement needs explicit supersede authority
@@ -128,7 +153,8 @@ operations:
   reads:
   - literature/<paper_id>/literature_hvs_contributions.json
   writes:
-  - literature/hvs_contributions_index.json
+  - literature/01_literature_hvs_contributions_index.json
+  - literature/01_literature_hvs_contributions_index.md
   validators:
   - stella.lit.hvs_contributions_index:validate_index
   authorities: []
@@ -217,7 +243,7 @@ operations:
   input_model: stella.workflows:LiteraturePipelineRequest
   output_model: stella.workflows:OperationResult
   reads:
-  - literature/hvs_contributions_index.json
+  - literature/01_literature_hvs_contributions_index.json
   - literature/hvs_contribution_catalog/
   - literature/hvs_dynamics_results/
   writes:

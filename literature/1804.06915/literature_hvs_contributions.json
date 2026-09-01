@@ -1,0 +1,115 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:45:52+00:00",
+  "paper": {
+    "arxiv_id": "1804.06915"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1804.06915",
+    "paper_context_sha256": "379100482a5075718d9a66704a7d55474fcfde81ab3dd082a4457d5baf8c145d"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "All 76 runaway candidates listed in Tables tabs1, tabs2, tabs3a, and tabs3b (including the 29 previously known O-type runaways, the 13 Paper-I candidates, the 7 O-type candidates not in Paper I, and the 27 BA-supergiant candidates) receive substantive object-level work (TGAS/Hipparcos proper-motion analysis, GOSSS spectroscopy, CHORIZOS photometry, WISE bow-shock imaging, origin tracing), but the paper defines runaway stars solely by large peculiar velocities with respect to the mean Galactic rotation, using a 2-D proper-motion cut Delta = 3.5 benchmarked to a 28 km/s peculiar-velocity threshold from Tetzlaff et al. (2011). The paper never reports any of these objects as unbound from or escaping the Milky Way and never mentions escape velocity or orbital unboundness, so no qualifying Galactic-unbound anchor exists for any candidate.",
+      "evidence": [
+        {
+          "path": "ms.tex",
+          "start_line": 176,
+          "end_line": 181
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 316,
+          "end_line": 371
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 526,
+          "end_line": 532
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 1070,
+          "end_line": 1091
+        },
+        {
+          "path": "tabs1.tex",
+          "start_line": 1,
+          "end_line": 55
+        },
+        {
+          "path": "tabs2.tex",
+          "start_line": 1,
+          "end_line": 30
+        },
+        {
+          "path": "tabs3a.tex",
+          "start_line": 1,
+          "end_line": 27
+        },
+        {
+          "path": "tabs3b.tex",
+          "start_line": 1,
+          "end_line": 47
+        }
+      ]
+    },
+    {
+      "reason": "HD 93 521, HD 108, and HDE 227 018 are discussed in the completeness analysis as Tetzlaff et al. (2011) runaway candidates with high peculiar-velocity probability that this paper's 2-D method fails to detect. They are mentioned only in that context and carry only peculiar-velocity runaway claims, with no report of Milky-Way unboundness or escape, so they lack a qualifying Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "ms.tex",
+          "start_line": 903,
+          "end_line": 919
+        }
+      ]
+    },
+    {
+      "reason": "HD 8065: the only escape language in the paper concerning this object is a quoted speculation that it may have 'escaped from h and χ Persei'. Escape from a star cluster is not Milky-Way unboundness, and the paper gives no separate Galactic-unbound anchor for the star (its status is listed as 'unclear').",
+      "evidence": [
+        {
+          "path": "ms.tex",
+          "start_line": 837,
+          "end_line": 842
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

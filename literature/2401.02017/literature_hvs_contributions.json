@@ -1,0 +1,3454 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:50:12+00:00",
+  "paper": {
+    "arxiv_id": "2401.02017"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2401.02017",
+    "paper_context_sha256": "bf1187443d7955154332634ac4dd914f5fda1a6bbe809c6f4f2603d277a84cb6"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "partial",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "Gaia DR3 6236463526512162944 (Table 2): the paper performs detailed object-level analysis (backward trajectory crossing the Galactic midplane once, closest approach r_closest = 0.79 kpc to the Galactic Center, Hills-mechanism and VVV CL002 comparison) and calls it a HiVel tracking back to the Galactic Center, but it reports no Galactic-unbound anchor for it: it is not among the 9 unbound candidates and no P_ub is given for it.",
+      "evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 171,
+          "end_line": 171
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 177,
+          "end_line": 183
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 258,
+          "end_line": 258
+        }
+      ]
+    },
+    {
+      "reason": "Gaia DR3 3702750168409332864, 3653273996289384832, 3793871060689209984 (Table 5, ref (1) this work): presented as HiVels with probable Sgr dSph origin (P_Sgr > 0.5, supported by chemistry or color-magnitude), but the paper provides no Milky-Way-unbound anchor for them; an origin from or encounter with the Sgr dSph is not Galactic unboundness.",
+      "evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 202,
+          "end_line": 202
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 236,
+          "end_line": 238
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 258,
+          "end_line": 258
+        }
+      ]
+    },
+    {
+      "reason": "Gaia DR3 564961308084113152, 1805174788871484800, 4423441557511145088, 6716076404123420288, 6734684023516484096, 383206057417413248, 1282270187101294592, 1962742265496273920 (Table 5, refs (2) Lihf2022 and (3) LiQZ2023): prior Sgr dSph-origin candidate HiVels whose P_Sgr was recalculated here under the LMC potential, but the paper provides no Galactic-unbound anchor for them.",
+      "evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 204,
+          "end_line": 204
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 239,
+          "end_line": 246
+        }
+      ]
+    },
+    {
+      "reason": "The remaining members of the 519-HiVel sample (57 runaway stars and 453 high-velocity halo stars): explicitly classified with P_ub < 0.5 (bound, not unbound), so they lack a qualifying Galactic-unbound anchor; their individual parameters are not printed in the manuscript (catalog only via China-VO).",
+      "evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 112,
+          "end_line": 112
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 130,
+          "end_line": 131
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 255,
+          "end_line": 255
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "1309092223502856576",
+          "evidence": [
+            {
+              "path": "ljw.tex",
+              "start_line": 154,
+              "end_line": 154
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected into the 519-HiVel sample through the v_GC > 0.7 v_esc workflow and identified as one of the 9 unbound candidates, with P_ub = 0.729 (probability of exceeding the Galactic escape velocity under the Gala MilkyWayPotential), v_GC = 570 km/s and P_disk = 0.002; basic parameters listed in Table 4.",
+      "contribution_evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 154,
+          "end_line": 154
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 112,
+          "end_line": 112
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 130,
+          "end_line": 131
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "ljw.tex",
+            "start_line": 60,
+            "end_line": 60
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 112,
+            "end_line": 112
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 255,
+            "end_line": 255
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "257.4199",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3, ICRS",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "257.4199"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 295,
+                  "end_line": 296
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "29.9771",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3, ICRS",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "29.9771"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 296,
+                  "end_line": 296
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "16.12",
+              "error": null,
+              "lower_error": "2.24",
+              "upper_error": "3.00",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian geometric distance after Du2019 (Gala MilkyWayPotential analysis)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "16.12"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "2.24"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "3.00"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 96,
+                  "end_line": 96
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-487",
+              "error": "1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "weighted mean radial velocity",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "-487"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "570",
+              "error": null,
+              "lower_error": "70",
+              "upper_error": "92",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric total velocity v_GC under the Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "570"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "70"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "92"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 112,
+                  "end_line": 112
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 116,
+                  "end_line": 116
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.729",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "P_ub: probability of exceeding the Galactic escape velocity under the Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "0.729"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 112,
+                  "end_line": 112
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "1204061267883975040",
+          "evidence": [
+            {
+              "path": "ljw.tex",
+              "start_line": 155,
+              "end_line": 155
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected into the 519-HiVel sample through the v_GC > 0.7 v_esc workflow and identified as one of the 9 unbound candidates, with P_ub = 0.825 (probability of exceeding the Galactic escape velocity under the Gala MilkyWayPotential), v_GC = 652 km/s and P_disk = 0.007; basic parameters listed in Table 4.",
+      "contribution_evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 155,
+          "end_line": 155
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 112,
+          "end_line": 112
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 130,
+          "end_line": 131
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "ljw.tex",
+            "start_line": 60,
+            "end_line": 60
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 112,
+            "end_line": 112
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 255,
+            "end_line": 255
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "238.1112",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 155,
+                    "end_line": 155,
+                    "raw_value": "238.1112"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "20.1969",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 155,
+                    "end_line": 155,
+                    "raw_value": "20.1969"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "10.36",
+              "error": null,
+              "lower_error": "1.36",
+              "upper_error": "1.77",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian geometric distance",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 155,
+                    "end_line": 155,
+                    "raw_value": "$10.36_{-1.36}^{+1.77}$"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 155,
+                    "end_line": 155,
+                    "raw_value": "$10.36_{-1.36}^{+1.77}$"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 155,
+                    "end_line": 155,
+                    "raw_value": "$10.36_{-1.36}^{+1.77}$"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 96,
+                  "end_line": 101
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-263",
+              "error": "1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Weighted mean radial velocity",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 155,
+                    "end_line": 155,
+                    "raw_value": "$-263\\pm1$"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 155,
+                    "end_line": 155,
+                    "raw_value": "$-263\\pm1$"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "652",
+              "error": null,
+              "lower_error": "103",
+              "upper_error": "149",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric restframe total velocity under Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 155,
+                    "end_line": 155,
+                    "raw_value": "$652_{-103}^{+149}$"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 155,
+                    "end_line": 155,
+                    "raw_value": "$652_{-103}^{+149}$"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 155,
+                    "end_line": 155,
+                    "raw_value": "$652_{-103}^{+149}$"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 112,
+                  "end_line": 112
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.825",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": null,
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of exceeding the Galactic escape velocity under Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 155,
+                    "end_line": 155,
+                    "raw_value": "0.825"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 112,
+                  "end_line": 112
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "1297316350890352000",
+          "evidence": [
+            {
+              "path": "ljw.tex",
+              "start_line": 156,
+              "end_line": 156
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected into the 519-HiVel sample through the v_GC > 0.7 v_esc workflow and identified as one of the 9 unbound candidates, with P_ub = 0.505 (probability of exceeding the Galactic escape velocity under the Gala MilkyWayPotential), v_GC = 559 km/s and P_disk = 0.045; basic parameters listed in Table 4.",
+      "contribution_evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 156,
+          "end_line": 156
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 112,
+          "end_line": 112
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 130,
+          "end_line": 131
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "ljw.tex",
+            "start_line": 60,
+            "end_line": 60
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 112,
+            "end_line": 112
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 255,
+            "end_line": 255
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "248.1776",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3, ICRS at Epoch=2016.0",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 156,
+                    "end_line": 156,
+                    "raw_value": "248.1776"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 150,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 295,
+                  "end_line": 296
+                }
+              ],
+              "source_note": "Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "21.2721",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3, ICRS at Epoch=2016.0",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 156,
+                    "end_line": 156,
+                    "raw_value": "21.2721"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 150,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 295,
+                  "end_line": 296
+                }
+              ],
+              "source_note": "Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "9.60",
+              "error": null,
+              "lower_error": "1.05",
+              "upper_error": "1.33",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance from Bayesian analysis",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 156,
+                    "end_line": 156,
+                    "raw_value": "9.60"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 156,
+                    "end_line": 156,
+                    "raw_value": "1.05"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 156,
+                    "end_line": 156,
+                    "raw_value": "1.33"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 150,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 96,
+                  "end_line": 101
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-335",
+              "error": "1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Weighted mean radial velocity",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 156,
+                    "end_line": 156,
+                    "raw_value": "-335"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 156,
+                    "end_line": 156,
+                    "raw_value": "1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 150,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 84,
+                  "end_line": 88
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "559",
+              "error": null,
+              "lower_error": "72",
+              "upper_error": "88",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Total velocity in Galactocentric restframe under Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 156,
+                    "end_line": 156,
+                    "raw_value": "559"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 156,
+                    "end_line": 156,
+                    "raw_value": "72"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 156,
+                    "end_line": 156,
+                    "raw_value": "88"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 150,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 112,
+                  "end_line": 112
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.505",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of exceeding the Galactic escape velocity under Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 156,
+                    "end_line": 156,
+                    "raw_value": "0.505"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 150,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-004",
+      "identifiers": [
+        {
+          "value": "4263403134667526144",
+          "evidence": [
+            {
+              "path": "ljw.tex",
+              "start_line": 157,
+              "end_line": 157
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected into the 519-HiVel sample through the v_GC > 0.7 v_esc workflow and identified as one of the 9 unbound candidates, with P_ub = 0.793 (probability of exceeding the Galactic escape velocity under the Gala MilkyWayPotential), v_GC = 694 km/s and P_disk = 1; basic parameters listed in Table 4.",
+      "contribution_evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 157,
+          "end_line": 157
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 112,
+          "end_line": 112
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 130,
+          "end_line": 131
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "ljw.tex",
+            "start_line": 60,
+            "end_line": 60
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 112,
+            "end_line": 112
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 255,
+            "end_line": 255
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "292.1825",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3 (ICRS at Epoch=2016.0)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 157,
+                    "end_line": 157,
+                    "raw_value": "292.1825"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ],
+              "source_note": "Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-0.0883",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3 (ICRS at Epoch=2016.0)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 157,
+                    "end_line": 157,
+                    "raw_value": "-0.0883"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ],
+              "source_note": "Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-25",
+              "error": "2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Weighted mean radial velocity (Equation 1)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 157,
+                    "end_line": 157,
+                    "raw_value": "-25"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 157,
+                    "end_line": 157,
+                    "raw_value": "2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 84,
+                  "end_line": 88
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "8.44",
+              "error": null,
+              "lower_error": "1.04",
+              "upper_error": "1.48",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance from Bayesian analysis (Du2019 method)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 157,
+                    "end_line": 157,
+                    "raw_value": "8.44"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 157,
+                    "end_line": 157,
+                    "raw_value": "1.04"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 157,
+                    "end_line": 157,
+                    "raw_value": "1.48"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 96,
+                  "end_line": 103
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "694",
+              "error": null,
+              "lower_error": "108",
+              "upper_error": "142",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric total velocity under Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 157,
+                    "end_line": 157,
+                    "raw_value": "694"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 157,
+                    "end_line": 157,
+                    "raw_value": "108"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 157,
+                    "end_line": 157,
+                    "raw_value": "142"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 112,
+                  "end_line": 112
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.793",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of exceeding the Galactic escape velocity under Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 157,
+                    "end_line": 157,
+                    "raw_value": "0.793"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-005",
+      "identifiers": [
+        {
+          "value": "6098873935647575552",
+          "evidence": [
+            {
+              "path": "ljw.tex",
+              "start_line": 158,
+              "end_line": 158
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected into the 519-HiVel sample through the v_GC > 0.7 v_esc workflow and identified as one of the 9 unbound candidates, with P_ub = 0.530 (probability of exceeding the Galactic escape velocity under the Gala MilkyWayPotential), v_GC = 582 km/s and P_disk = 0.999; basic parameters listed in Table 4.",
+      "contribution_evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 158,
+          "end_line": 158
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 112,
+          "end_line": 112
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 130,
+          "end_line": 131
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "ljw.tex",
+            "start_line": 60,
+            "end_line": 60
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 112,
+            "end_line": 112
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 255,
+            "end_line": 255
+          }
+        ]
+      },
+      "quantity_extraction_status": "failed",
+      "quantities": [],
+      "failure": {
+        "code": "correction_drift",
+        "detail": "no trustworthy quantity result was delivered"
+      }
+    },
+    {
+      "record_id": "obj-006",
+      "identifiers": [
+        {
+          "value": "6241679678390298880",
+          "evidence": [
+            {
+              "path": "ljw.tex",
+              "start_line": 159,
+              "end_line": 159
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected into the 519-HiVel sample through the v_GC > 0.7 v_esc workflow and identified as one of the 9 unbound candidates, with P_ub = 0.549 (probability of exceeding the Galactic escape velocity under the Gala MilkyWayPotential), v_GC = 616 km/s and P_disk = 0.043; basic parameters listed in Table 4.",
+      "contribution_evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 159,
+          "end_line": 159
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 112,
+          "end_line": 112
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 130,
+          "end_line": 131
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "ljw.tex",
+            "start_line": 60,
+            "end_line": 60
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 112,
+            "end_line": 112
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 255,
+            "end_line": 255
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "236.9944",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3 (ICRS at Epoch=2016.0)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 159,
+                    "end_line": 159,
+                    "raw_value": "236.9944"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ],
+              "source_note": "R.A. from Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-20.5118",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3 (ICRS at Epoch=2016.0)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 159,
+                    "end_line": 159,
+                    "raw_value": "-20.5118"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ],
+              "source_note": "Decl. from Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "10.90",
+              "error": null,
+              "lower_error": "1.31",
+              "upper_error": "1.61",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance from Bayesian analysis (Du2019 method)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 159,
+                    "end_line": 159,
+                    "raw_value": "10.90"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 159,
+                    "end_line": 159,
+                    "raw_value": "1.31"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 159,
+                    "end_line": 159,
+                    "raw_value": "1.61"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 96,
+                  "end_line": 96
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-305",
+              "error": "1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Weighted mean radial velocity",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 159,
+                    "end_line": 159,
+                    "raw_value": "-305"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 159,
+                    "end_line": 159,
+                    "raw_value": "1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 84,
+                  "end_line": 88
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "616",
+              "error": null,
+              "lower_error": "103",
+              "upper_error": "171",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Total velocity in Galactocentric restframe under Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 159,
+                    "end_line": 159,
+                    "raw_value": "616"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 159,
+                    "end_line": 159,
+                    "raw_value": "103"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 159,
+                    "end_line": 159,
+                    "raw_value": "171"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 112,
+                  "end_line": 112
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.549",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of exceeding the Galactic escape velocity under Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 159,
+                    "end_line": 159,
+                    "raw_value": "0.549"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-007",
+      "identifiers": [
+        {
+          "value": "6235773131986833792",
+          "evidence": [
+            {
+              "path": "ljw.tex",
+              "start_line": 160,
+              "end_line": 160
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected into the 519-HiVel sample through the v_GC > 0.7 v_esc workflow and identified as one of the 9 unbound candidates, with P_ub = 0.549 (probability of exceeding the Galactic escape velocity under the Gala MilkyWayPotential), v_GC = 620 km/s and P_disk = 0.972; basic parameters listed in Table 4.",
+      "contribution_evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 160,
+          "end_line": 160
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 112,
+          "end_line": 112
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 130,
+          "end_line": 131
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "ljw.tex",
+            "start_line": 60,
+            "end_line": 60
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 112,
+            "end_line": 112
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 255,
+            "end_line": 255
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "239.3821",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3, ICRS at Epoch=2016.0",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 160,
+                    "end_line": 160,
+                    "raw_value": "239.3821"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 150,
+                  "end_line": 152
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-24.9635",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3, ICRS at Epoch=2016.0",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 160,
+                    "end_line": 160,
+                    "raw_value": "-24.9635"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 150,
+                  "end_line": 152
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-156",
+              "error": "1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Corrected weighted-mean radial velocity",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 160,
+                    "end_line": 160,
+                    "raw_value": "$-156\\pm1$"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 160,
+                    "end_line": 160,
+                    "raw_value": "$-156\\pm1$"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 84,
+                  "end_line": 88
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "10.78",
+              "error": null,
+              "lower_error": "1.55",
+              "upper_error": "1.92",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance, Bayesian posterior (Du2019 method)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 160,
+                    "end_line": 160,
+                    "raw_value": "$10.78_{-1.55}^{+1.92}$"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 160,
+                    "end_line": 160,
+                    "raw_value": "$10.78_{-1.55}^{+1.92}$"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 160,
+                    "end_line": 160,
+                    "raw_value": "$10.78_{-1.55}^{+1.92}$"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 96,
+                  "end_line": 96
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "620",
+              "error": null,
+              "lower_error": "103",
+              "upper_error": "140",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric restframe total velocity, Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 160,
+                    "end_line": 160,
+                    "raw_value": "$620_{-103}^{+140}$"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 160,
+                    "end_line": 160,
+                    "raw_value": "$620_{-103}^{+140}$"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 160,
+                    "end_line": 160,
+                    "raw_value": "$620_{-103}^{+140}$"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 112,
+                  "end_line": 112
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.549",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gala MilkyWayPotential escape velocity",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 160,
+                    "end_line": 160,
+                    "raw_value": "0.549"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 130,
+                  "end_line": 131
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-008",
+      "identifiers": [
+        {
+          "value": "1383279090527227264",
+          "evidence": [
+            {
+              "path": "ljw.tex",
+              "start_line": 162,
+              "end_line": 162
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Recovered through the paper's 519-HiVel selection workflow and identified as one of the 9 unbound candidates with P_ub = 0.967 (probability of exceeding the Galactic escape velocity under the Gala MilkyWayPotential), v_GC = 676 km/s and P_disk = 1; previously reported by Marchetti2021 and Li.Yinbi2021 (last two rows of Table 4).",
+      "contribution_evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 162,
+          "end_line": 162
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 112,
+          "end_line": 112
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 165,
+          "end_line": 165
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "ljw.tex",
+            "start_line": 60,
+            "end_line": 60
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 112,
+            "end_line": 112
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 255,
+            "end_line": 255
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "240.3373",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3 (ICRS at Epoch=2016.0)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "RAdeg from Gaia DR3",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 162,
+                    "end_line": 162,
+                    "raw_value": "240.3373"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "41.1668",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3 (ICRS at Epoch=2016.0)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "DEdeg from Gaia DR3",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 162,
+                    "end_line": 162,
+                    "raw_value": "41.1668"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "6.59",
+              "error": null,
+              "lower_error": "0.52",
+              "upper_error": "0.61",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian heliocentric distance (after Du2019)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 162,
+                    "end_line": 162,
+                    "raw_value": "6.59"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 162,
+                    "end_line": 162,
+                    "raw_value": "0.52"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 162,
+                    "end_line": 162,
+                    "raw_value": "0.61"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 151
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-185",
+              "error": "1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Weighted mean radial velocity",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 162,
+                    "end_line": 162,
+                    "raw_value": "-185"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 162,
+                    "end_line": 162,
+                    "raw_value": "1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 151
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "676",
+              "error": null,
+              "lower_error": "68",
+              "upper_error": "80",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric restframe total velocity, Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 162,
+                    "end_line": 162,
+                    "raw_value": "676"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 162,
+                    "end_line": 162,
+                    "raw_value": "68"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 162,
+                    "end_line": 162,
+                    "raw_value": "80"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 151
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.967",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of exceeding the Galactic escape velocity, Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 162,
+                    "end_line": 162,
+                    "raw_value": "0.967"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 151
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-009",
+      "identifiers": [
+        {
+          "value": "1375165725506487424",
+          "evidence": [
+            {
+              "path": "ljw.tex",
+              "start_line": 163,
+              "end_line": 163
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Recovered through the paper's 519-HiVel selection workflow and identified as one of the 9 unbound candidates with P_ub = 0.546 (probability of exceeding the Galactic escape velocity under the Gala MilkyWayPotential), v_GC = 553 km/s and P_disk = 1; previously reported by Marchetti2021 and Li.Yinbi2021 (last two rows of Table 4).",
+      "contribution_evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 163,
+          "end_line": 163
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 112,
+          "end_line": 112
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 165,
+          "end_line": 165
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "ljw.tex",
+            "start_line": 60,
+            "end_line": 60
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 112,
+            "end_line": 112
+          },
+          {
+            "path": "ljw.tex",
+            "start_line": 255,
+            "end_line": 255
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "231.8486",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3, ICRS at Epoch=2016.0",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "231.8486"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "36.0344",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3, ICRS at Epoch=2016.0",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "36.0344"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "7.79",
+              "error": null,
+              "lower_error": "-0.70",
+              "upper_error": "+0.83",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian geometric heliocentric distance",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "7.79"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "-0.70"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "+0.83"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-86",
+              "error": "1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Corrected radial velocity",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "-86"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "553",
+              "error": null,
+              "lower_error": "-65",
+              "upper_error": "+79",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric restframe total velocity, Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "553"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "-65"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "+79"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 112,
+                  "end_line": 112
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.546",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": null,
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of exceeding the Galactic escape velocity, Gala MilkyWayPotential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "0.546"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 112,
+                  "end_line": 112
+                },
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 151,
+                  "end_line": 152
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-010",
+      "identifiers": [
+        {
+          "value": "HVS3",
+          "evidence": [
+            {
+              "path": "ljw.tex",
+              "start_line": 75,
+              "end_line": 75
+            },
+            {
+              "path": "ljw.tex",
+              "start_line": 204,
+              "end_line": 204
+            },
+            {
+              "path": "ljw.tex",
+              "start_line": 258,
+              "end_line": 258
+            }
+          ]
+        },
+        {
+          "value": "HE 0437-5439",
+          "evidence": [
+            {
+              "path": "ljw.tex",
+              "start_line": 75,
+              "end_line": 75
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up analysis of the previously known hypervelocity star HVS3 (HE 0437-5439; the paper's intro defines HVSs as unbound stars exceeding the Milky Way escape velocity): the paper recalculated its backward trajectory with Gaia DR3 proper motions (Table 3), finding a 37% probability of passing within 5 kpc of the LMC, closest-approach velocity 790 km/s at a backward time of 24.9 Myr (Figure 5), and concludes HVS3 may still originate from the LMC. No new Milky-Way boundness assessment was reported.",
+      "contribution_evidence": [
+        {
+          "path": "ljw.tex",
+          "start_line": 75,
+          "end_line": 75
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 204,
+          "end_line": 205
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 210,
+          "end_line": 221
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 225,
+          "end_line": 225
+        },
+        {
+          "path": "ljw.tex",
+          "start_line": 258,
+          "end_line": 258
+        }
+      ],
+      "paper_boundness": {
+        "status": "not_assessed",
+        "evidence": []
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "04:38:12.8",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "hourangle",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 210,
+                    "end_line": 210,
+                    "raw_value": "04:38:12.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 220,
+                  "end_line": 220
+                }
+              ],
+              "source_note": "From Erkal2019"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-54:33:12",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 211,
+                    "end_line": 211,
+                    "raw_value": "-54:33:12"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 220,
+                  "end_line": 220
+                }
+              ],
+              "source_note": "From Erkal2019"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "723",
+              "error": "3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 212,
+                    "end_line": 212,
+                    "raw_value": "723"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 212,
+                    "end_line": 212,
+                    "raw_value": "3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 220,
+                  "end_line": 220
+                }
+              ],
+              "source_note": "From Erkal2019"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "61",
+              "error": "10",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 213,
+                    "end_line": 213,
+                    "raw_value": "61"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 213,
+                    "end_line": 213,
+                    "raw_value": "10"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 220,
+                  "end_line": 220
+                }
+              ],
+              "source_note": "From Erkal2019"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "0.853",
+              "error": "0.049",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3, mu_alpha*",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 215,
+                    "end_line": 215,
+                    "raw_value": "0.853"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 215,
+                    "end_line": 215,
+                    "raw_value": "0.049"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 220,
+                  "end_line": 220
+                }
+              ],
+              "source_note": "From Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "1.614",
+              "error": "0.061",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 216,
+                    "end_line": 216,
+                    "raw_value": "1.614"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "ljw.tex",
+                    "start_line": 216,
+                    "end_line": 216,
+                    "raw_value": "0.061"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "ljw.tex",
+                  "start_line": 220,
+                  "end_line": 220
+                }
+              ],
+              "source_note": "From Gaia DR3"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:47:29+00:00",
+  "paper": {
+    "arxiv_id": "2302.01349"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2302.01349",
+    "paper_context_sha256": "2811e4e311783542b611c9dbd470b92b535843b5e3bc600634bc6fa44a0a0a71"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The complete programme sample of 54 fast-rotating Galactic O-type stars (the 50 LS/SB1 stars of Table 1 plus the four SB2 systems in Table 3) receives substantive object-level work (multi-epoch spectroscopy, vsini and RV measurements, TESS photometry, Gaia astrometry, literature compilation), but no member has a qualifying Galactic-unbound anchor: the paper never reports any of them as unbound from or escaping the Milky Way. The paper's 'unbound'/'unbounded' wording (BPASS discussion) refers only to disruption of binary systems after supernova, not to Milky-Way unboundness.",
+      "evidence": [
+        {
+          "path": "45145corr.tex",
+          "start_line": 165,
+          "end_line": 180
+        },
+        {
+          "path": "45145corr.tex",
+          "start_line": 225,
+          "end_line": 296
+        },
+        {
+          "path": "45145corr.tex",
+          "start_line": 1301,
+          "end_line": 1368
+        },
+        {
+          "path": "45145corr.tex",
+          "start_line": 994,
+          "end_line": 1008
+        }
+      ]
+    },
+    {
+      "reason": "The 26 stars tagged as runaways in Table 1 (column 10), including literature runaways HD 191423, HD 117490, HD 15642 and bow-shock-tagged BD+60°2522 and HD 41161, were identified via Gaia-EDR3 proper motions using a tangential-velocity threshold of v_t,lsr > 30 km/s (or 20 km/s) relative to the LSR. This is a runaway criterion, not a Milky-Way-escape criterion, and the paper nowhere claims these stars are unbound from or escaping the Galaxy; runaway status therefore cannot supply a Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "45145corr.tex",
+          "start_line": 467,
+          "end_line": 496
+        },
+        {
+          "path": "45145corr.tex",
+          "start_line": 236,
+          "end_line": 285
+        }
+      ]
+    },
+    {
+      "reason": "HD 149757 and HD 93521 receive detailed kinematic discussion (possible dynamical ejection, post-interaction binary, possible merger product), but they are characterized only as runaways/peculiar-velocity stars; no claim of Milky-Way unboundness is made for either.",
+      "evidence": [
+        {
+          "path": "45145corr.tex",
+          "start_line": 848,
+          "end_line": 848
+        },
+        {
+          "path": "45145corr.tex",
+          "start_line": 1045,
+          "end_line": 1045
+        }
+      ]
+    },
+    {
+      "reason": "SB1/eclipsing/ellipsoidal systems of the slow-rotating sample substantively analyzed in this paper (HD 36486, HD 152590, HD 226868/Cyg X-1, HD 12323, HD 94024, HD 53975, BD+60°498, HD 130298; TESS variability, orbital periods, hidden-companion discussion) lack any Galactic-unbound anchor, so they are not contributions.",
+      "evidence": [
+        {
+          "path": "45145corr.tex",
+          "start_line": 731,
+          "end_line": 731
+        },
+        {
+          "path": "45145corr.tex",
+          "start_line": 741,
+          "end_line": 741
+        },
+        {
+          "path": "45145corr.tex",
+          "start_line": 953,
+          "end_line": 955
+        },
+        {
+          "path": "45145corr.tex",
+          "start_line": 1493,
+          "end_line": 1499
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

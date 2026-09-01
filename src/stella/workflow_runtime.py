@@ -798,6 +798,7 @@ def run_workflow(
     directory = run_dir(root, workflow_id, resolved_run_id)
     env_extra = dict(env_extra or {})
     env_extra.setdefault("STELLA_WORKER_RUN_ID", resolved_run_id)
+    env_extra.setdefault("STELLA_WORKER_WORKFLOW_ID", workflow_id)
     # Workflow-scoped operations run in this process, so the declared run
     # environment (session injections, credentials) must be visible here
     # exactly as it is in every worker process.
@@ -929,7 +930,18 @@ def _execute_workflow_plan(
             else [
                 paper
                 for paper in papers
-                if attempt_allowed(root, workflow_id, resolved_run_id, paper)
+                if paper_states.get(paper, "pending")
+                not in ("failed", "network_failed", "interrupted")
+                and any(
+                    attempt_allowed(
+                        root,
+                        workflow_id,
+                        resolved_run_id,
+                        paper,
+                        operation_id=operation.id,
+                    )
+                    for operation in segment["operations"]
+                )
             ]
         )
         if not eligible:
@@ -995,6 +1007,8 @@ def _execute_workflow_plan(
         # An empty executable paper set is a failed precondition, never a
         # synthesized success.
         summary_status = _summarize_statuses(statuses)
+        if failures and summary_status == "complete":
+            summary_status = "partial"
     elif failures:
         summary_status = "failed"
     else:
@@ -1301,7 +1315,7 @@ def _initial_concurrency(
 ) -> int:
     import os
 
-    if workflow_id == "benchmark":
+    if workflow_id in ("benchmark", "literature_pipeline"):
         from stella.workflows import BenchmarkExecutionPolicy
 
         policy = BenchmarkExecutionPolicy.model_validate(

@@ -131,11 +131,10 @@ class WorkerIsolationTest(unittest.TestCase):
         }
         self.assertEqual(
             len(pids),
-            1,
-            "one paper must be owned by exactly one fresh worker process",
+            2,
+            "the workflow-scoped production freeze is a worker barrier",
         )
-        worker_pid = next(iter(pids))
-        self.assertNotEqual(worker_pid, os.getpid())
+        self.assertNotIn(os.getpid(), pids)
         for attempt in attempts:
             telemetry = self._telemetry(
                 "iso-one", MEASUREMENT_ARXIV_ID, attempt

@@ -90,7 +90,9 @@ def build_hvs_contributions_index(
                 "contribution_count": len(contributions),
                 "contribution_types": type_counts,
                 "reviewed_exclusion_count": len(payload.get("reviewed_exclusions") or []),
-                "contributions_json_path": str(path),
+                "contributions_json_path": path.relative_to(
+                    Path(literature_dir)
+                ).as_posix(),
                 "contributions_sha256": _sha256_file(path),
             }
         )

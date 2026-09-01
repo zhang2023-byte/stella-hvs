@@ -171,7 +171,7 @@ class DocumentationContractTest(unittest.TestCase):
     def test_current_data_contract_uses_current_contribution_paths(self) -> None:
         text = (ROOT / "docs" / "data-contract.md").read_text(encoding="utf-8")
         for path in (
-            "literature/hvs_contributions_index.json",
+            "literature/01_literature_hvs_contributions_index.json",
             "literature/hvs_contribution_catalog/",
             "pages/contributions/",
             "benchmark/" + "gold_selections/<selection_id>.json",

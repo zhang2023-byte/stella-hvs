@@ -1,0 +1,1480 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:52:44+00:00",
+  "paper": {
+    "arxiv_id": "2602.23900"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2602.23900",
+    "paper_context_sha256": "323cc722bbe92f443b77aee9378398192935ee57f97ce45470eb4741c1c006c1"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "Known LP 40-365 type stars (LP 40-365, J1825-3757, J1603-6613) and the suspected LP 40-365 star J1240+6710 appear only as comparison objects in spectral, Kiel-diagram, colour-magnitude, and velocity-mass figures; the paper gives them no Galactic-unbound anchor (the class is described as high-velocity runaway remnants, with 'bound remnants' left behind by partial deflagrations) and performs no substantive object-level work on them.",
+      "evidence": [
+        {
+          "path": "aanda.tex",
+          "start_line": 130,
+          "end_line": 130
+        },
+        {
+          "path": "aanda.tex",
+          "start_line": 164,
+          "end_line": 164
+        },
+        {
+          "path": "aanda.tex",
+          "start_line": 185,
+          "end_line": 185
+        },
+        {
+          "path": "aanda.tex",
+          "start_line": 464,
+          "end_line": 466
+        },
+        {
+          "path": "aanda.tex",
+          "start_line": 484,
+          "end_line": 484
+        }
+      ]
+    },
+    {
+      "reason": "US 708 is described as an 'unbound He-sdO' in the discussion, but it is only a comparison/background mention (also referenced for its distance); the paper performs no object-level work on it and provides no current-paper Galactic-boundness assessment of it.",
+      "evidence": [
+        {
+          "path": "aanda.tex",
+          "start_line": 317,
+          "end_line": 317
+        },
+        {
+          "path": "aanda.tex",
+          "start_line": 512,
+          "end_line": 512
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "Gaia DR3 5446737753669901568",
+          "evidence": [
+            {
+              "path": "aanda.tex",
+              "start_line": 44,
+              "end_line": 44
+            },
+            {
+              "path": "aanda.tex",
+              "start_line": 140,
+              "end_line": 140
+            }
+          ]
+        },
+        {
+          "value": "J102230.26-341420.5",
+          "evidence": [
+            {
+              "path": "aanda.tex",
+              "start_line": 140,
+              "end_line": 140
+            }
+          ]
+        },
+        {
+          "value": "J1022-3414",
+          "evidence": [
+            {
+              "path": "aanda.tex",
+              "start_line": 45,
+              "end_line": 45
+            },
+            {
+              "path": "aanda.tex",
+              "start_line": 140,
+              "end_line": 140
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "This paper reports the serendipitous discovery and full analysis of a new LP 40-365 type runaway star, found through a reproducible Gaia DR3 search for runaway subdwarfs (proper motions 20-50 mas/yr, SED model pre-selection) and observed with FORS2. It derives Teff = 19600 +/- 700 K, log g = 5.1 +/- 0.4, a neon- and oxygen-dominated atmosphere, barycentric radial velocity -390 +/- 20 km/s, and kinematic modeling (emcee posterior sampling plus 10^5 numerically integrated Galactic trajectories) giving an ejection velocity of about 600-1190 km/s and a flight time of ~2.8 Myr; the star is bound in only 0.005% of simulated trajectories, and the paper concludes it has a high probability of being unbound from the Milky Way and was ejected from the Galactic disk.",
+      "contribution_evidence": [
+        {
+          "path": "aanda.tex",
+          "start_line": 134,
+          "end_line": 140
+        },
+        {
+          "path": "aanda.tex",
+          "start_line": 164,
+          "end_line": 164
+        },
+        {
+          "path": "aanda.tex",
+          "start_line": 179,
+          "end_line": 179
+        },
+        {
+          "path": "aanda.tex",
+          "start_line": 214,
+          "end_line": 216
+        },
+        {
+          "path": "aanda.tex",
+          "start_line": 317,
+          "end_line": 318
+        },
+        {
+          "path": "aanda.tex",
+          "start_line": 374,
+          "end_line": 382
+        },
+        {
+          "path": "aanda.tex",
+          "start_line": 448,
+          "end_line": 451
+        },
+        {
+          "path": "aanda.tex",
+          "start_line": 500,
+          "end_line": 500
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "aanda.tex",
+            "start_line": 113,
+            "end_line": 113
+          },
+          {
+            "path": "aanda.tex",
+            "start_line": 317,
+            "end_line": 318
+          },
+          {
+            "path": "aanda.tex",
+            "start_line": 382,
+            "end_line": 382
+          },
+          {
+            "path": "aanda.tex",
+            "start_line": 448,
+            "end_line": 451
+          },
+          {
+            "path": "aanda.tex",
+            "start_line": 500,
+            "end_line": 500
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "155.62617",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 149,
+                    "end_line": 149,
+                    "raw_value": "$155.62617$"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                },
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-34.23891",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 150,
+                    "end_line": 150,
+                    "raw_value": "$-34.23891$"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.099",
+              "error": "0.230",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3; zero-point corrected in kinematic analysis",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 152,
+                    "end_line": 152,
+                    "raw_value": "0.099"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 152,
+                    "end_line": 152,
+                    "raw_value": "0.230"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                },
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 310,
+                  "end_line": 310
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "17.56",
+              "error": "0.18",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3; mu_alpha* includes cos(delta)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 153,
+                    "end_line": 153,
+                    "raw_value": "17.56"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 153,
+                    "end_line": 153,
+                    "raw_value": "0.18"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                },
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 159,
+                  "end_line": 159
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "23.75",
+              "error": "0.19",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "23.75"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 154,
+                    "end_line": 154,
+                    "raw_value": "0.19"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-390",
+              "error": "20",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "barycentric",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 271,
+                    "end_line": 271,
+                    "raw_value": "-390"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 271,
+                    "end_line": 271,
+                    "raw_value": "20"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 179,
+                  "end_line": 179
+                },
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 206,
+                  "end_line": 206
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "3.49",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "flat magnitude prior (p(M)=const); posterior mode",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "emcee sampling",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 363,
+                    "end_line": 363,
+                    "raw_value": "3.49"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 356,
+                  "end_line": 356
+                },
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 337,
+                  "end_line": 337
+                }
+              ]
+            },
+            {
+              "value": "4.17",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "flat magnitude prior (p(M)=const); posterior median",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "emcee sampling",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 363,
+                    "end_line": 363,
+                    "raw_value": "4.17"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 356,
+                  "end_line": 356
+                }
+              ]
+            },
+            {
+              "value": null,
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "range",
+              "range_lower": "2.79",
+              "range_upper": "6.41",
+              "condition": "flat magnitude prior (p(M)=const); 68% CI",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "emcee sampling",
+              "direct_evidence": [
+                {
+                  "part": "range_lower",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 363,
+                    "end_line": 363,
+                    "raw_value": "2.79"
+                  }
+                },
+                {
+                  "part": "range_upper",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 363,
+                    "end_line": 363,
+                    "raw_value": "6.41"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 356,
+                  "end_line": 356
+                }
+              ]
+            },
+            {
+              "value": "4.86",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "constant density distance prior; posterior mode",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "emcee sampling",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 540,
+                    "end_line": 540,
+                    "raw_value": "4.86"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                },
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 376,
+                  "end_line": 376
+                }
+              ]
+            },
+            {
+              "value": "6.06",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "constant density distance prior; posterior median",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "emcee sampling",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 540,
+                    "end_line": 540,
+                    "raw_value": "6.06"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ]
+            },
+            {
+              "value": null,
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "range",
+              "range_lower": "3.93",
+              "range_upper": "9.50",
+              "condition": "constant density distance prior; 68% CI",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "emcee sampling",
+              "direct_evidence": [
+                {
+                  "part": "range_lower",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 540,
+                    "end_line": 540,
+                    "raw_value": "3.93"
+                  }
+                },
+                {
+                  "part": "range_upper",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 540,
+                    "end_line": 540,
+                    "raw_value": "9.50"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ]
+            },
+            {
+              "value": "2.66",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "mass prior M<0.5 Msun; posterior mode",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "emcee sampling",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 576,
+                    "end_line": 576,
+                    "raw_value": "2.66"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 569,
+                  "end_line": 569
+                },
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 562,
+                  "end_line": 562
+                }
+              ]
+            },
+            {
+              "value": "3.19",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "mass prior M<0.5 Msun; posterior median",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "emcee sampling",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 576,
+                    "end_line": 576,
+                    "raw_value": "3.19"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 569,
+                  "end_line": 569
+                }
+              ]
+            },
+            {
+              "value": null,
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "range",
+              "range_lower": "2.27",
+              "range_upper": "4.67",
+              "condition": "mass prior M<0.5 Msun; 68% CI",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "emcee sampling",
+              "direct_evidence": [
+                {
+                  "part": "range_lower",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 576,
+                    "end_line": 576,
+                    "raw_value": "2.27"
+                  }
+                },
+                {
+                  "part": "range_upper",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 576,
+                    "end_line": 576,
+                    "raw_value": "4.67"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 569,
+                  "end_line": 569
+                }
+              ]
+            },
+            {
+              "value": "1.8",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "lower_limit",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "from 2-sigma Gaia parallax upper limit",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 317,
+                    "end_line": 317,
+                    "raw_value": "1.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 317,
+                  "end_line": 318
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.tangential_velocity",
+          "values": [
+            {
+              "value": "252",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "at lower distance limit of 1.8 kpc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 317,
+                    "end_line": 317,
+                    "raw_value": "252"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 317,
+                  "end_line": 317
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_x",
+          "values": [
+            {
+              "value": "-8.31",
+              "error": null,
+              "lower_error": "0.06",
+              "upper_error": "0.07",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current Galactic state; orbital integration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "-8.31"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "0.07"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "0.06"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 396,
+                  "end_line": 397
+                },
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 374,
+                  "end_line": 374
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_y",
+          "values": [
+            {
+              "value": "-3.52",
+              "error": null,
+              "lower_error": "3.58",
+              "upper_error": "0.77",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current Galactic state; orbital integration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 409,
+                    "end_line": 409,
+                    "raw_value": "-3.52"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 409,
+                    "end_line": 409,
+                    "raw_value": "0.77"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 409,
+                    "end_line": 409,
+                    "raw_value": "3.58"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 396,
+                  "end_line": 397
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_z",
+          "values": [
+            {
+              "value": "1.32",
+              "error": null,
+              "lower_error": "0.36",
+              "upper_error": "1.16",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current Galactic state; orbital integration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 414,
+                    "end_line": 414,
+                    "raw_value": "1.32"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 414,
+                    "end_line": 414,
+                    "raw_value": "1.16"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 414,
+                    "end_line": 414,
+                    "raw_value": "0.36"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 396,
+                  "end_line": 397
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "9.09",
+              "error": null,
+              "lower_error": "0.39",
+              "upper_error": "1.89",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current Galactic state; orbital integration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 419,
+                    "end_line": 419,
+                    "raw_value": "9.09"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 419,
+                    "end_line": 419,
+                    "raw_value": "1.89"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 419,
+                    "end_line": 419,
+                    "raw_value": "0.39"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 396,
+                  "end_line": 397
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vx",
+          "values": [
+            {
+              "value": "20.0",
+              "error": null,
+              "lower_error": "6.7",
+              "upper_error": "11.2",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current Galactic state; orbital integration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 424,
+                    "end_line": 424,
+                    "raw_value": "20.0"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 424,
+                    "end_line": 424,
+                    "raw_value": "11.2"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 424,
+                    "end_line": 424,
+                    "raw_value": "6.7"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 396,
+                  "end_line": 397
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vy",
+          "values": [
+            {
+              "value": "814",
+              "error": null,
+              "lower_error": "58",
+              "upper_error": "160",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current Galactic state; orbital integration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 429,
+                    "end_line": 429,
+                    "raw_value": "814"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 429,
+                    "end_line": 429,
+                    "raw_value": "160"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 429,
+                    "end_line": 429,
+                    "raw_value": "58"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 396,
+                  "end_line": 397
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vz",
+          "values": [
+            {
+              "value": "406",
+              "error": null,
+              "lower_error": "140",
+              "upper_error": "468",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current Galactic state; orbital integration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 434,
+                    "end_line": 434,
+                    "raw_value": "406"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 434,
+                    "end_line": 434,
+                    "raw_value": "468"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 434,
+                    "end_line": 434,
+                    "raw_value": "140"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 396,
+                  "end_line": 397
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "872",
+              "error": null,
+              "lower_error": "87",
+              "upper_error": "410",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current Galactic state; orbital integration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 439,
+                    "end_line": 439,
+                    "raw_value": "872"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 439,
+                    "end_line": 439,
+                    "raw_value": "410"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 439,
+                    "end_line": 439,
+                    "raw_value": "87"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 396,
+                  "end_line": 397
+                },
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 380,
+                  "end_line": 380
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.bound_probability",
+          "values": [
+            {
+              "value": "0.005",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "%",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "from 10^5 computed Galactic trajectories",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "star is bound for 0.005% of simulated trajectories",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "aanda.tex",
+                    "start_line": 382,
+                    "end_line": 382,
+                    "raw_value": "0.005\\%"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 382,
+                  "end_line": 382
+                },
+                {
+                  "kind": "text",
+                  "path": "aanda.tex",
+                  "start_line": 448,
+                  "end_line": 449
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

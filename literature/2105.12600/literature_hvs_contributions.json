@@ -1,0 +1,185 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:46:57+00:00",
+  "paper": {
+    "arxiv_id": "2105.12600"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2105.12600",
+    "paper_context_sha256": "44751bd848d0431d73e4a2eca78419081b110da1afb7fb305dc9327c08fa001a"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "Runaway stars AE Aur (HD 34078, Hip 24575), μCol (HD 38666, Hip 27204), and ιOri (HD 37043, Hip 26241) receive extensive Monte Carlo trajectory analysis (pair and triple encounters), but the paper's conclusions are limited to a multiple-system breakup ~2.5 Myr ago with the Orion Trapezium as a possible parent cluster, and to rejecting a common origin for ιOri from Gaia EDR3 data. No Milky-Way-unbound or Galactic-escape claim is made; the escape discussed is from the Orion Nebula/cluster region, which does not constitute a Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 40,
+          "end_line": 42
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 72,
+          "end_line": 78
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 301,
+          "end_line": 320
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 394,
+          "end_line": 398
+        }
+      ]
+    },
+    {
+      "reason": "The paper confirms close pair encounters between HD 30112 and HD 43112 and that they escaped from the parent cluster Col 69 ~1.1 Myr ago (close triple encounters). This is escape from a star cluster, not Milky-Way unboundness, and no Galactic-unbound anchor is provided for these stars or for the cluster Col 69 used as reference center.",
+      "evidence": [
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 41,
+          "end_line": 41
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 182,
+          "end_line": 185
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 379,
+          "end_line": 390
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 400,
+          "end_line": 412
+        }
+      ]
+    },
+    {
+      "reason": "HIP 28133 (Gaia EDR3 2998537847270106240) and TYC 5368-1541-1 (Gaia EDR3 3003060825792025088) are analyzed via Monte Carlo simulations, with a nonzero probability of escape from the region within 10 pc of the Orion Trapezium center ~2.5 Myr ago and ~8% probability both within 20 pc. These are Orion-Nebula/cluster-region escape claims only; the paper makes no Milky-Way-unbound assessment.",
+      "evidence": [
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 41,
+          "end_line": 42
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 337,
+          "end_line": 350
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 416,
+          "end_line": 417
+        }
+      ]
+    },
+    {
+      "reason": "Gaia EDR3 3021115184676332288 and Gaia EDR3 2983790269606043648 are analyzed for pair encounters (nonzero probability of binary breakup ~1.1 Myr ago; 49 events with separation <2 pc out of 10 000) and for encounters with the Orion Nebula center (~16% probability that Gaia EDR3 3021115184676332288 escaped the Orion Trapezium region). These are cluster-region escape claims only; no Galactic-unbound anchor is given.",
+      "evidence": [
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 42,
+          "end_line": 42
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 352,
+          "end_line": 360
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 419,
+          "end_line": 420
+        }
+      ]
+    },
+    {
+      "reason": "Gaia EDR3 3012438796685305728, 2986587942582891264, and 2989899774685582592 are tabulated in Table 2 and their trajectories appear in Fig. 5 as runaway candidates selected from Schoettler et al. (2020)/Farias et al. (2020) lists using an escape velocity >35 km/s from the Orion Nebula, but the paper performs no boundness analysis for them and makes no Galactic-unbound claim.",
+      "evidence": [
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 85,
+          "end_line": 85
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 134,
+          "end_line": 155
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 337,
+          "end_line": 339
+        }
+      ]
+    },
+    {
+      "reason": "The Orion Trapezium and Col 69 are used as parent-cluster centers in the simulations (kinematics in Tables 1 and 3, tidal-radius discussion) rather than as objects with escape claims; the note that the θ1 Ori multiple system is gravitationally unstable refers to internal multiple-system instability, not Milky-Way unboundness.",
+      "evidence": [
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 60,
+          "end_line": 61
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 120,
+          "end_line": 126
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 168,
+          "end_line": 173
+        },
+        {
+          "path": "ArXiv-Enc-Orion=2021.tex",
+          "start_line": 258,
+          "end_line": 262
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

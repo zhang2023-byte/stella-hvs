@@ -1,0 +1,1250 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:41:30+00:00",
+  "paper": {
+    "arxiv_id": "1901.10460"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-canary-20260901-1901.10460",
+    "paper_context_sha256": "cecec1c84b7090c745ad04da379e1e1fe5e8be4aa4b64dec1a108444e7bae702"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "Nearby stars Gaia DR2 5932173855446724352 (Gaia DR2 593...352) and Gaia DR2 5932173851032088576 (Gaia DR2 593...576) received substantive object-level work (single-epoch ground-based spectroscopy and radial velocities, 0.96±0.56 and -58.62±1.41 km/s respectively) and are discussed as potential co-moving companions, but the paper never treats them as unbound from or escaping the Milky Way; they lack a qualifying Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 241,
+          "end_line": 248
+        },
+        {
+          "path": "main.tex",
+          "start_line": 284,
+          "end_line": 284
+        }
+      ]
+    },
+    {
+      "reason": "Gaia RVS sources flagged by the paper's companion-blend quality cut (sample rows in Table 4, e.g., 83154861954304, 739666383070976, 969837975192832, 969842270721536, 990629912562048, and the full 63764/70365-source populations) are analyzed for contamination risk and recommended for cutting, but they carry no Galactic-unbound anchor and are not hypervelocity/unbound candidates.",
+      "evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 340,
+          "end_line": 344
+        },
+        {
+          "path": "main.tex",
+          "start_line": 366,
+          "end_line": 366
+        },
+        {
+          "path": "main.tex",
+          "start_line": 374,
+          "end_line": 389
+        }
+      ]
+    },
+    {
+      "reason": "Gaia DR2 5926621184202272256 appears only in the neighbour-density comparison among the 34 Gaia DR2 RVS stars with |v_r|>500 km/s meeting Marchetti et al. quality criteria (second-most neighbours, none within 4 arcsec); it has no Galactic-unbound anchor and receives no object-level analysis.",
+      "evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 142,
+          "end_line": 142
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "\\textit{Gaia} DR2 5932173855446728064",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 103,
+              "end_line": 103
+            },
+            {
+              "path": "main.tex",
+              "start_line": 126,
+              "end_line": 126
+            },
+            {
+              "path": "main.tex",
+              "start_line": 131,
+              "end_line": 131
+            }
+          ]
+        },
+        {
+          "value": "\\textit{Gaia} DR2 593...064",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 131,
+              "end_line": 131
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "The paper conducted dedicated follow-up of this premier hypervelocity candidate: eight epochs of SOAR Goodman spectroscopy give a median heliocentric radial velocity of -56.5±5.3 km/s, offset by 557.8±5.9 km/s from the Gaia DR2 value of -614.3±2.5 km/s; FERRE/PARSEC analysis yields T_eff=6627 K, log g=2.94, v sin i=110 km/s and M=2.84 Msun (A-type main-sequence or sub-giant); The Joker binary modeling shows the Gaia measurement would require an intermediate-mass black hole companion, and the paper concludes the Gaia RV is spurious, caused by blending with the nearby bright star Gaia DR2 5932173855446724352, making the star a typical bound disk star rather than a hypervelocity star.",
+      "contribution_evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 135,
+          "end_line": 135
+        },
+        {
+          "path": "main.tex",
+          "start_line": 169,
+          "end_line": 172
+        },
+        {
+          "path": "main.tex",
+          "start_line": 194,
+          "end_line": 200
+        },
+        {
+          "path": "main.tex",
+          "start_line": 210,
+          "end_line": 239
+        },
+        {
+          "path": "main.tex",
+          "start_line": 260,
+          "end_line": 296
+        },
+        {
+          "path": "main.tex",
+          "start_line": 319,
+          "end_line": 329
+        },
+        {
+          "path": "main.tex",
+          "start_line": 396,
+          "end_line": 402
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "main.tex",
+            "start_line": 329,
+            "end_line": 329
+          },
+          {
+            "path": "main.tex",
+            "start_line": 396,
+            "end_line": 402
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-614.286",
+              "error": "2.492",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 median of seven RVS radial velocity measurements",
+              "paper_preferred": false,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "-614.286"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "2.492"
+                  }
+                }
+              ],
+              "context_evidence": [],
+              "source_note": "Gaia DR2 RVS"
+            },
+            {
+              "value": "-56.5",
+              "error": "5.3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "median of eight SOAR Goodman heliocentric epochs",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 188,
+                    "end_line": 188,
+                    "raw_value": "-56.5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 188,
+                    "end_line": 188,
+                    "raw_value": "5.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 176,
+                  "end_line": 176
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-62.5",
+              "error": "5.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "concluded systemic line-of-sight velocity (medium-period binary solution)",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 329,
+                    "end_line": 329,
+                    "raw_value": "-62.5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 329,
+                    "end_line": 329,
+                    "raw_value": "5.0"
+                  }
+                }
+              ],
+              "context_evidence": [],
+              "source_note": ""
+            },
+            {
+              "value": "-70.0",
+              "error": "9.8",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "SOAR Goodman heliocentric epoch at Julian Date 2458243.76",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 180,
+                    "end_line": 180,
+                    "raw_value": "-70.0"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 180,
+                    "end_line": 180,
+                    "raw_value": "9.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 176,
+                  "end_line": 176
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-43.3",
+              "error": "10.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "SOAR Goodman heliocentric epoch at Julian Date 2458278.58",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 181,
+                    "end_line": 181,
+                    "raw_value": "-43.3"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 181,
+                    "end_line": 181,
+                    "raw_value": "10.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 176,
+                  "end_line": 176
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-59.0",
+              "error": "9.6",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "SOAR Goodman heliocentric epoch at Julian Date 2458288.50",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 182,
+                    "end_line": 182,
+                    "raw_value": "-59.0"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 182,
+                    "end_line": 182,
+                    "raw_value": "9.6"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 176,
+                  "end_line": 176
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-54.7",
+              "error": "9.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "SOAR Goodman heliocentric epoch at Julian Date 2458289.46",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 183,
+                    "end_line": 183,
+                    "raw_value": "-54.7"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 183,
+                    "end_line": 183,
+                    "raw_value": "9.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 176,
+                  "end_line": 176
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-82.5",
+              "error": "8.2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "SOAR Goodman heliocentric epoch at Julian Date 2458309.58",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 184,
+                    "end_line": 184,
+                    "raw_value": "-82.5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 184,
+                    "end_line": 184,
+                    "raw_value": "8.2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 176,
+                  "end_line": 176
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-46.7",
+              "error": "8.2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "SOAR Goodman heliocentric epoch at Julian Date 2458322.45",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 185,
+                    "end_line": 185,
+                    "raw_value": "-46.7"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 185,
+                    "end_line": 185,
+                    "raw_value": "8.2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 176,
+                  "end_line": 176
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-58.2",
+              "error": "8.5",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "SOAR Goodman heliocentric epoch at Julian Date 2458372.51",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 186,
+                    "end_line": 186,
+                    "raw_value": "-58.2"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 186,
+                    "end_line": 186,
+                    "raw_value": "8.5"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 176,
+                  "end_line": 176
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-52.3",
+              "error": "3.9",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "SOAR Goodman heliocentric epoch at Julian Date 2458377.50",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 187,
+                    "end_line": 187,
+                    "raw_value": "-52.3"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 187,
+                    "end_line": 187,
+                    "raw_value": "3.9"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 176,
+                  "end_line": 176
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "2.08",
+              "error": "0.12",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Open Fast Stars Catalog methodology with Gaia DR2 parallax offset",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "2.08"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "0.12"
+                  }
+                }
+              ],
+              "context_evidence": [],
+              "source_note": ""
+            },
+            {
+              "value": "2197",
+              "error": null,
+              "lower_error": "120",
+              "upper_error": "162",
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. (2018MNRAS.tmp.2466M), without parallax offset",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "2197"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "120"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "162"
+                  }
+                }
+              ],
+              "context_evidence": [],
+              "source_note": "Marchetti et al."
+            },
+            {
+              "value": "2.2",
+              "error": "0.1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Brown et al. (2018ApJ...868...25B), without parallax offset",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "2.2"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "0.1"
+                  }
+                }
+              ],
+              "context_evidence": [],
+              "source_note": "Brown et al."
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.4540",
+              "error": "0.0290",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometric parallax",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 284,
+                    "end_line": 284,
+                    "raw_value": "0.4540"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 284,
+                    "end_line": 284,
+                    "raw_value": "0.0290"
+                  }
+                }
+              ],
+              "context_evidence": [],
+              "source_note": "Gaia DR2"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-2.676",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "mu_alpha cos(delta), assumed proper motion for disk-star analysis",
+              "paper_preferred": null,
+              "source": "unclear",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 329,
+                    "end_line": 329,
+                    "raw_value": "-2.676"
+                  }
+                }
+              ],
+              "context_evidence": [],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-4.991",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "mu_delta, assumed proper motion for disk-star analysis",
+              "paper_preferred": null,
+              "source": "unclear",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 329,
+                    "end_line": 329,
+                    "raw_value": "-4.991"
+                  }
+                }
+              ],
+              "context_evidence": [],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "749.6",
+              "error": "6.8",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "total Galactocentric space velocity from Gaia DR2 radial velocity, proper motions and parallax-offset distance",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "749.6"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "6.8"
+                  }
+                }
+              ],
+              "context_evidence": [],
+              "source_note": ""
+            },
+            {
+              "value": "747",
+              "error": null,
+              "lower_error": "3",
+              "upper_error": "2",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "total Galactocentric space velocity reported by Marchetti et al. (2018MNRAS.tmp.2466M)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "747"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "3"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "2"
+                  }
+                }
+              ],
+              "context_evidence": [],
+              "source_note": "Marchetti et al."
+            },
+            {
+              "value": "747",
+              "error": "3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "total Galactocentric space velocity reported by Brown et al. (2018ApJ...868...25B)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "747"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "3"
+                  }
+                }
+              ],
+              "context_evidence": [],
+              "source_note": "Brown et al."
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "\\textit{Gaia} DR2 5958197813784543872",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 392,
+              "end_line": 392
+            }
+          ]
+        },
+        {
+          "value": "2MASS 17464606-3937523",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 392,
+              "end_line": 392
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Included because of its prior possible-hypervelocity-star status in the literature: the paper cross-matched The Open Fast Stars Catalog against its list of Gaia DR2 RVS stars with unreliable radial velocities and flagged this star because its median Gaia DR2 radial velocity of 421.63±3.09 km/s rests on only two measurements, while noting that this value is consistent with Koposov et al.'s 447 km/s measurement. No new Galactic boundness assessment is given.",
+      "contribution_evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 391,
+          "end_line": 392
+        }
+      ],
+      "paper_boundness": {
+        "status": "not_assessed",
+        "evidence": [
+          {
+            "path": "main.tex",
+            "start_line": 392,
+            "end_line": 392
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "421.63",
+              "error": "3.09",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 median radial velocity, based on only two measurements",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Median Gaia DR2 radial velocity",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 392,
+                    "end_line": 392,
+                    "raw_value": "421.63"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 392,
+                    "end_line": 392,
+                    "raw_value": "3.09"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                }
+              ]
+            },
+            {
+              "value": "447",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Radial velocity measured by Koposov et al. (2012AJ....143...57K)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Value reported by Koposov et al. 2012; the paper notes it is consistent with the Gaia DR2 value",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 392,
+                    "end_line": 392,
+                    "raw_value": "447"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "\\textit{Gaia} DR2 5300505902646873088",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 392,
+              "end_line": 392
+            }
+          ]
+        },
+        {
+          "value": "Gaia-T-ES2",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 392,
+              "end_line": 392
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Included because of its prior unbound-candidate status (ranked by Hattori et al. as the second most likely unbound candidate): the paper flagged this star as having an unreliable Gaia DR2 radial velocity (160.22±4.00 km/s based on only three measurements) via its cross-match of literature candidates against its list of unreliable Gaia DR2 radial velocities. No new Galactic boundness assessment is given.",
+      "contribution_evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 391,
+          "end_line": 392
+        }
+      ],
+      "paper_boundness": {
+        "status": "not_assessed",
+        "evidence": [
+          {
+            "path": "main.tex",
+            "start_line": 392,
+            "end_line": 392
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "160.22",
+              "error": "4.00",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 RVS median radial velocity, based on only three measurements",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 median radial velocity for Gaia DR2 5300505902646873088 (Gaia-T-ES2), flagged by this paper as unreliable",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 392,
+                    "end_line": 392,
+                    "raw_value": "160.22"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 392,
+                    "end_line": 392,
+                    "raw_value": "4.00"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

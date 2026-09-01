@@ -13,60 +13,25 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import time
 from pathlib import Path
 from typing import Any
 
 from stella.lit.extraction.method_config import HvsContributionMethodConfig
 from stella.lit.extraction.paper_runner import run_contribution_paper
+from stella.lit.extraction.provider_execution import (
+    ObservingTransport,
+    build_execution_transports,
+)
+from stella.lit.extraction.production import load_frozen_execution
 from stella.lit.extraction.run_policy import (
-    contribution_run_dir,
     new_contribution_run_id,
     reserve_contribution_run_dir,
+    reserve_workflow_contribution_run_dir,
 )
 from stella.lit.extraction.transport import (
-    ScriptedTransport,
     TransportExhausted,
-    build_transport,
-    scripted_tool_response,
 )
-
-
-class ObservingTransport:
-    """Transport wrapper recording provider-side failures.
-
-    A paper result is classified ``network_failed`` exactly when the
-    provider transport itself reported failures (quota, exhaustion,
-    gateway, timeout); scientific validation failures stay terminal.
-    """
-
-    def __init__(self, inner: Any, *, network_failures=None, lock=None) -> None:
-        self.inner = inner
-        self.network_failures: list[str] = (
-            network_failures if network_failures is not None else []
-        )
-        self._lock = lock
-
-    def _record_network_failure(self, detail: str) -> None:
-        if self._lock is None:
-            self.network_failures.append(detail)
-            return
-        with self._lock:
-            self.network_failures.append(detail)
-
-    def __call__(self, **kwargs: Any) -> dict[str, Any]:
-        try:
-            return self.inner(**kwargs)
-        except TransportExhausted as error:
-            self._record_network_failure(f"transport_exhausted: {error}")
-            raise
-        except Exception as error:  # noqa: BLE001 - classified below
-            import urllib.error
-
-            if isinstance(
-                error, (urllib.error.URLError, TimeoutError, ConnectionError)
-            ) or type(error).__name__ == "LLMTransportError":
-                self._record_network_failure(f"{type(error).__name__}: {error}")
-            raise
 from stella.lit.hvs_contribution_models import (
     validate_literature_hvs_contributions_document,
 )
@@ -149,8 +114,8 @@ def run_paper(
         session_model_responses,
     )
 
-    # The frozen method comes from the run payload (request-carried), the
-    # declared session, or the worker config file, in that order.
+    # Unified production workflows load only their parent-side freeze. The
+    # environment config remains as a direct-adapter test compatibility path.
     config_payload = payload.get("method")
     config_path = os.environ.get("STELLA_WORKER_METHOD_CONFIG")
     transcript_path = os.environ.get("STELLA_WORKER_TRANSCRIPT")
@@ -160,23 +125,35 @@ def run_paper(
         return operation_failed(
             f"invalid test session: {error}", kind="validation"
         )
-    if config_payload is None:
-        session_method = session_method_config(session)
-        if session_method:
-            config_payload = session_method
-    if config_payload is None and not config_path:
-        return operation_failed(
-            "worker execution inputs missing: the request must carry the "
-            "frozen method configuration (or STELLA_WORKER_METHOD_CONFIG "
-            "must point at it)",
-            kind="precondition",
-            next_action="freeze the method configuration for the worker",
-        )
     transcript_file = Path(transcript_path) if transcript_path else None
     if transcript_file is not None and transcript_file.is_dir():
         transcript_file = transcript_file / f"{paper_id}.json"
+    outer_run_id = str(payload.get("run_id") or "")
+    frozen_path = (
+        Path(root)
+        / "runs"
+        / "literature_pipeline"
+        / outer_run_id
+        / "method_config.json"
+    )
     try:
-        if config_payload is not None:
+        if outer_run_id and frozen_path.is_file():
+            config, execution_policy = load_frozen_execution(
+                Path(root), payload, paper_id
+            )
+        else:
+            if config_payload is None:
+                session_method = session_method_config(session)
+                if session_method:
+                    config_payload = session_method
+            if config_payload is None and not config_path:
+                raise ValueError(
+                    "the production method must be frozen before extraction"
+                )
+            execution_policy = payload.get("execution_policy") or {}
+        if outer_run_id and frozen_path.is_file():
+            pass
+        elif config_payload is not None:
             config = HvsContributionMethodConfig.model_validate(config_payload)
         else:
             config = HvsContributionMethodConfig.model_validate(
@@ -192,29 +169,52 @@ def run_paper(
             if session is not None
             else None
         )
-        transport = ObservingTransport(
-            build_transport(
-                config,
-                session_model_responses=responses,
-                transcript_path=str(transcript_file) if transcript_file else None,
-            )
+        bundle = build_execution_transports(
+            config,
+            execution_policy,
+            root=Path(root),
+            session_model_responses=responses,
+            transcript_path=str(transcript_file) if transcript_file else None,
         )
+        transport = bundle.transport
     except Exception as error:  # noqa: BLE001
         return operation_failed(
             f"transport construction failed: {error}", kind="precondition"
         )
     run_id = os.environ.get("STELLA_WORKER_CONTRIBUTION_RUN_ID") or (
-        new_contribution_run_id()
+        f"production-{outer_run_id}-{paper_id}" if outer_run_id and frozen_path.is_file()
+        else new_contribution_run_id()
     )
     try:
-        run_dir = reserve_contribution_run_dir(Path(root), run_id)
+        if outer_run_id and frozen_path.is_file():
+            run_dir = reserve_workflow_contribution_run_dir(
+                Path(root), "literature_pipeline", outer_run_id, run_id
+            )
+        else:
+            run_dir = reserve_contribution_run_dir(Path(root), run_id)
+        method_copy = run_dir / "method_config.json"
+        method_copy.write_text(
+            json.dumps(
+                config.model_dump(mode="json", by_alias=True)
+                | {"method_fingerprint": config.method_fingerprint()},
+                ensure_ascii=False,
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
         result = run_contribution_paper(
             Path(root),
             run_id,
             paper_id,
             config=config,
             transport=transport,
-            sleep=lambda _: None,
+            sleep=(lambda _: None)
+            if responses is not None or transcript_file is not None
+            else time.sleep,
+            quantity_transport_factory=bundle.quantity_transport_factory,
+            quantity_concurrency=bundle.quantity_concurrency,
             run_dir=run_dir,
         )
     except TransportExhausted as error:

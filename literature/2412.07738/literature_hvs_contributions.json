@@ -1,0 +1,105 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:48:21+00:00",
+  "paper": {
+    "arxiv_id": "2412.07738"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2412.07738",
+    "paper_context_sha256": "5fbf71a6d8af725b0a98e966b72bfc2039ca5a9a85416d5a979dde973fd0bc02"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The 106 GOSC-Gaia DR3 runaways (42 newly discovered) and 69 BeSS-Gaia DR3 runaways (47 newly discovered), 175 total, are classified only as runaways via the E>1 2D-velocity criterion (a 3-sigma deviation from the field-star velocity distributions relative to the mean Galactic rotation). The paper never defines or applies a Galactic-unbound test, escape-velocity criterion, or hypervelocity flag, and the runaway label is explicitly a peculiar-velocity classification, so no qualifying Galactic-unbound anchor exists for any member.",
+      "evidence": [
+        {
+          "path": "M_RIBO.tex",
+          "start_line": 174,
+          "end_line": 175
+        },
+        {
+          "path": "M_RIBO.tex",
+          "start_line": 178,
+          "end_line": 182
+        },
+        {
+          "path": "M_RIBO.tex",
+          "start_line": 266,
+          "end_line": 266
+        },
+        {
+          "path": "M_RIBO.tex",
+          "start_line": 355,
+          "end_line": 355
+        }
+      ]
+    },
+    {
+      "reason": "The 13 new stellar bow-shock/bubble candidates and 16 previously known bow shocks (plus the two 'mini-bubble' examples) are IR structures found around the runaway stars and characterized geometrically, but the paper makes no claim that the associated stars are unbound from or escaping the Milky Way; they carry only the runaway/peculiar-velocity label.",
+      "evidence": [
+        {
+          "path": "M_RIBO.tex",
+          "start_line": 315,
+          "end_line": 324
+        },
+        {
+          "path": "M_RIBO.tex",
+          "start_line": 356,
+          "end_line": 356
+        }
+      ]
+    },
+    {
+      "reason": "The high-energy binaries among the runaways (LS 5039, Vela X-1, 4U 1700-377, IGR J08408-4503, Cygnus X-1, SAX J2103.5+4545, V 0332+53) are identified as runaways (Vela X-1 and SAX J2103.5+4545 as runaway HMXBs for the first time), but the paper provides no Galactic-unbound anchor for them; runaway and HMXB labels are not proxies for Milky-Way unboundness.",
+      "evidence": [
+        {
+          "path": "M_RIBO.tex",
+          "start_line": 345,
+          "end_line": 345
+        },
+        {
+          "path": "M_RIBO.tex",
+          "start_line": 357,
+          "end_line": 357
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

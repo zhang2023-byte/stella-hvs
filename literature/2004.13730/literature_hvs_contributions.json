@@ -1,0 +1,190 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:46:55+00:00",
+  "paper": {
+    "arxiv_id": "2004.13730"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2004.13730",
+    "paper_context_sha256": "9c59fd03c8eccb2fe2e56dd77d72be9d32db55cddc91a2f9b03cb43d4cd935a7"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The 31 RW 2D-candidates in Table 2 (e.g., HD 288089 = 3222673430030590592, HD 41288 = 3122639449820663040, V* HP Ori = 3209498394512739968) receive substantive analysis (trace-back, ONC-rest-frame velocities >30 km/s, isochronal ages, flight times), but the paper's runaway/walkaway criterion is explicitly defined as unbound from the ONC birth region (escape speed ~5.8 km/s), not unbound from the Milky Way; no Galactic-unbound anchor is claimed for any candidate, so they do not qualify.",
+      "evidence": [
+        {
+          "path": "Main_document.tex",
+          "start_line": 141,
+          "end_line": 141
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 425,
+          "end_line": 469
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 553,
+          "end_line": 563
+        }
+      ]
+    },
+    {
+      "reason": "The 54 WW 2D-candidates in Table 3 (including upsilon Ori = 3016424530632449280, 2MASS J05332200-0458321 = 3209590577396377856, and the seven McBride & Kounkel 2019 trace-backs) are classified by 10-30 km/s rest-frame velocities relative to the ONC; this concerns unboundness from the ONC cluster, not Milky-Way unboundness, so no qualifying Galactic-unbound anchor exists.",
+      "evidence": [
+        {
+          "path": "Main_document.tex",
+          "start_line": 141,
+          "end_line": 141
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 471,
+          "end_line": 539
+        }
+      ]
+    },
+    {
+      "reason": "The paper's final confirmed sample - 9 3D RW stars and 24 3D WW stars (e.g., fastest RW 3216203177762381952 at ~123 km/s; Brun 609 = 3017250019053914368; BD-05 1307 = 3017265515291765760; V1961 Ori = 3209424108758593408; Brun 259 = 3209424108758593536; V1321 Ori = 3209531650444835840; V1440 Ori = 3209624872711454976; Haro 4-379 = 3017166907140904320; Brun 519 = 3017252600328207104) - are traced back to the ONC in three dimensions and concluded to originate from the ONC, but the paper only establishes ejection from/unboundness to the ONC (space velocities ~10-123 km/s, far below the Galactic escape speed) and never claims Milky-Way unboundness; no Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "Main_document.tex",
+          "start_line": 578,
+          "end_line": 601
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 618,
+          "end_line": 618
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 630,
+          "end_line": 636
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 660,
+          "end_line": 662
+        }
+      ]
+    },
+    {
+      "reason": "Excluded 2D-candidates in Table 5 (8 RW and 9 WW stars, e.g., 3011539434830106624, 3209554744485606400) were removed from the sample because their RVs point towards the ONC or the required RV exceeds |500| km/s; they are rejected by the paper and have no Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "Main_document.tex",
+          "start_line": 694,
+          "end_line": 729
+        }
+      ]
+    },
+    {
+      "reason": "The past visitors in Table 7 (30 sources at RW velocities and 13 at WW velocities) trace back to the ONC in 3D but lie on the main sequence with isochronal ages ~5-40 Myr; the paper concludes they merely 'visited' the ONC and were not born there, so they are neither ONC-ejected nor Galactic-unbound, and no qualifying anchor exists.",
+      "evidence": [
+        {
+          "path": "Main_document.tex",
+          "start_line": 605,
+          "end_line": 605
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 650,
+          "end_line": 650
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 754,
+          "end_line": 816
+        }
+      ]
+    },
+    {
+      "reason": "TYC 4774-868-1 (3209532135777678208), HD 36697 (3016354436766366848), and the four stars in Table 6 (incl. 3017270669252519680, 3209528012609165440, 3209521037582290304) are analyzed as potential RW/WW stars whose status depends on conflicting RV measurements (3D-cand. marked '?'); the paper leaves their RW/WW status unconfirmed and claims no Milky-Way unboundness.",
+      "evidence": [
+        {
+          "path": "Main_document.tex",
+          "start_line": 586,
+          "end_line": 586
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 620,
+          "end_line": 624
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 731,
+          "end_line": 751
+        }
+      ]
+    },
+    {
+      "reason": "AE Aur and mu Col are cited as historically known runaways from the ONC (~100 km/s), but the paper only mentions them in the introduction/discussion and performs no object-level analysis on them; their status concerns ejection from the ONC, and the paper makes no Milky-Way-unbound claim.",
+      "evidence": [
+        {
+          "path": "Main_document.tex",
+          "start_line": 143,
+          "end_line": 143
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 632,
+          "end_line": 632
+        }
+      ]
+    },
+    {
+      "reason": "The nine McBride & Kounkel (2019) runaway candidates: the paper re-traces seven through its workflow as WW candidates, while 2MASS J05382070-0610007 (3016971567730386432) and V360 Ori (3209528081326372864) were excluded from the outset due to high RUWE (~8 and ~28); the prior 'runaway' label refers to ejection from the ONC, and the paper does not claim Galactic unboundness for them.",
+      "evidence": [
+        {
+          "path": "Main_document.tex",
+          "start_line": 149,
+          "end_line": 149
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 565,
+          "end_line": 576
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

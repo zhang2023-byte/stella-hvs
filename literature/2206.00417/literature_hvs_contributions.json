@@ -1,0 +1,4020 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:50:08+00:00",
+  "paper": {
+    "arxiv_id": "2206.00417"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2206.00417",
+    "paper_context_sha256": "113b9fd98f114a130e139b18b821d7661f841444017497e62ab2e2910c53ac92"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "HV-RRL-03 was selected by the paper's P_unb > 0.5 search (P_unb = 1.00) but its Galactic-unbound anchor is explicitly rejected in the final disposition: Gaia parallax indicates d ~ 2182 pc instead of the PLZ distance of 19 kpc, which the paper says would mark it bound; its RR Lyrae classification is uncertain (BY Dra-type variable in ZTF); and the conclusions state it is likely misclassified and thus probably bound.",
+      "evidence": [
+        {
+          "path": "high_vel.tex",
+          "start_line": 246,
+          "end_line": 250
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 458,
+          "end_line": 458
+        }
+      ]
+    },
+    {
+      "reason": "HV-RRL-04 was selected by the paper's P_unb > 0.5 search (P_unb = 1.00) but its Galactic-unbound anchor is explicitly rejected: it was reclassified as an EA-type (Algol-type) binary in ZTF with an incorrect RR Lyrae classification and period, and the conclusions state it is likely misclassified and thus probably bound.",
+      "evidence": [
+        {
+          "path": "high_vel.tex",
+          "start_line": 246,
+          "end_line": 250
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 458,
+          "end_line": 458
+        }
+      ]
+    },
+    {
+      "reason": "The bound halo RR Lyrae stars forming the high-velocity tail used for the escape-velocity modeling (234 stars at 4-12 kpc, 102 at 12-20 kpc, 97 at 20-28 kpc) are analyzed by the paper but explicitly described as remaining bound to the MW, with the HV-RRL candidates removed from that analysis; they lack a qualifying Galactic-unbound anchor and their members are not individually identified in the paper.",
+      "evidence": [
+        {
+          "path": "high_vel.tex",
+          "start_line": 302,
+          "end_line": 306
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 362,
+          "end_line": 362
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 378,
+          "end_line": 386
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "HV-RRL-01",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 261,
+              "end_line": 261
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 513,
+              "end_line": 513
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 540,
+              "end_line": 540
+            }
+          ]
+        },
+        {
+          "value": "2471437298673558400",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 513,
+              "end_line": 513
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 540,
+              "end_line": 540
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected by the paper's reproducible P_unb > 0.5 criterion for exceeding the escape velocity of the adopted MW potentials (P_unb = 0.95); classified as an RRc pulsator with [Fe/H] = -0.90, at d = 53 kpc with v_GC = 655 km/s on a tangential orbit ruling out disk/bulge ejection; the paper's final synthesis describes it as standing out as an unbound RR Lyrae star.",
+      "contribution_evidence": [
+        {
+          "path": "high_vel.tex",
+          "start_line": 238,
+          "end_line": 240
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 261,
+          "end_line": 261
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 513,
+          "end_line": 513
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 540,
+          "end_line": 540
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 458,
+          "end_line": 458
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "high_vel.tex",
+            "start_line": 458,
+            "end_line": 458
+          },
+          {
+            "path": "high_vel.tex",
+            "start_line": 513,
+            "end_line": 513
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "18.0789",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 69,
+                    "column": "col_003",
+                    "component_raw_value": "18.0789"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 540
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-10.1312",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 69,
+                    "column": "col_004",
+                    "component_raw_value": "-10.1312"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 540
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "53",
+              "error": "2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance estimated in Prudil2021Orphan",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "estimated in Prudil2021Orphan",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 71,
+                    "column": "col_003",
+                    "component_raw_value": "53"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 71,
+                    "column": "col_004",
+                    "component_raw_value": "2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 513
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.257",
+              "error": "0.424",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 69,
+                    "column": "col_011",
+                    "component_raw_value": "0.257"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 69,
+                    "column": "col_012",
+                    "component_raw_value": "0.424"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 540
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-0.707",
+              "error": "0.506",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3; mu_alpha-star convention",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 69,
+                    "column": "col_007",
+                    "component_raw_value": "-0.707"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 69,
+                    "column": "col_008",
+                    "component_raw_value": "0.506"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 540
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-2.994",
+              "error": "0.670",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 69,
+                    "column": "col_009",
+                    "component_raw_value": "-2.994"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 69,
+                    "column": "col_010",
+                    "component_raw_value": "0.670"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 540
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-146.4",
+              "error": "37.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "systemic velocity estimated in Prudil2021Orphan",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "estimated in Prudil2021Orphan",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 71,
+                    "column": "col_005",
+                    "component_raw_value": "-146.4"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 71,
+                    "column": "col_006",
+                    "component_raw_value": "37.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 513
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "55.9",
+              "error": "2.9",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "galpy MWPotential2014 setup; R_sun=8.2 kpc, Z_sun=20.8 pc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "computed with galpy",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 71,
+                    "column": "col_015",
+                    "component_raw_value": "55.9"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 71,
+                    "column": "col_016",
+                    "component_raw_value": "2.9"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 513
+                },
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 203,
+                  "end_line": 203
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "655",
+              "error": "189",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "total Galactocentric velocity v_GC from galpy MWPotential2014 setup",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "computed with galpy",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 71,
+                    "column": "col_013",
+                    "component_raw_value": "655"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 71,
+                    "column": "col_014",
+                    "component_raw_value": "189"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 513
+                },
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 458,
+                  "end_line": 458
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.95",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "P_unb > 0.5 criterion; MWPotential2014",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "fraction of MC iterations exceeding escape velocity",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 71,
+                    "column": "col_007",
+                    "component_raw_value": "0.95"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 229,
+                  "end_line": 233
+                },
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 513
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "HV-RRL-02",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 262,
+              "end_line": 262
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 514,
+              "end_line": 514
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 541,
+              "end_line": 541
+            }
+          ]
+        },
+        {
+          "value": "3664033198603611520",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 514,
+              "end_line": 514
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 541,
+              "end_line": 541
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected with P_unb = 0.56; an RRab at d = 49 kpc with v_GC = 388 km/s; previously associated with the Sagittarius stream and tentatively linked to the Sgr dwarf galaxy via backward orbit integration (association probability 0.13); the paper retains its unbound classification but states that a more massive MW halo could potentially change it to bound.",
+      "contribution_evidence": [
+        {
+          "path": "high_vel.tex",
+          "start_line": 238,
+          "end_line": 240
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 293,
+          "end_line": 297
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 514,
+          "end_line": 514
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 541,
+          "end_line": 541
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 458,
+          "end_line": 458
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "high_vel.tex",
+            "start_line": 458,
+            "end_line": 458
+          },
+          {
+            "path": "high_vel.tex",
+            "start_line": 514,
+            "end_line": 514
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "207.1866",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometric coordinate",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 70,
+                    "column": "col_003",
+                    "component_raw_value": "207.1866"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 538
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "1.0410",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometric coordinate",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 70,
+                    "column": "col_004",
+                    "component_raw_value": "1.0410"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 538
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "49",
+              "error": "2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Heliocentric distance estimated in Prudil2021Orphan",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 72,
+                    "column": "col_003",
+                    "component_raw_value": "49"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 72,
+                    "column": "col_004",
+                    "component_raw_value": "2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 512
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.244",
+              "error": "0.345",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometric parallax",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 70,
+                    "column": "col_011",
+                    "component_raw_value": "0.244"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 70,
+                    "column": "col_012",
+                    "component_raw_value": "0.345"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 538
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-2.157",
+              "error": "0.440",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 proper motion in right ascension (mu_alpha_star)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 70,
+                    "column": "col_007",
+                    "component_raw_value": "-2.157"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 70,
+                    "column": "col_008",
+                    "component_raw_value": "0.440"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 538
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.359",
+              "error": "0.234",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 proper motion in declination",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 70,
+                    "column": "col_009",
+                    "component_raw_value": "-0.359"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 70,
+                    "column": "col_010",
+                    "component_raw_value": "0.234"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 538
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "21.9",
+              "error": "31.9",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Systemic velocity estimated in Prudil2021Orphan",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 72,
+                    "column": "col_005",
+                    "component_raw_value": "21.9"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 72,
+                    "column": "col_006",
+                    "component_raw_value": "31.9"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 512
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "46.6",
+              "error": "2.7",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014, R_sun=8.2 kpc, Z_sun=20.8 pc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 72,
+                    "column": "col_015",
+                    "component_raw_value": "46.6"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 72,
+                    "column": "col_016",
+                    "component_raw_value": "2.7"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 512
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "388",
+              "error": "105",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014, R_sun=8.2 kpc, Z_sun=20.8 pc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 72,
+                    "column": "col_013",
+                    "component_raw_value": "388"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 72,
+                    "column": "col_014",
+                    "component_raw_value": "105"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 512
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vy",
+          "values": [
+            {
+              "value": "-141",
+              "error": "71",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014, R_sun=8.2 kpc, Z_sun=20.8 pc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 72,
+                    "column": "col_008",
+                    "component_raw_value": "-141"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 72,
+                    "column": "col_009",
+                    "component_raw_value": "71"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 512
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.56",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014; fraction of 100000 Monte-Carlo iterations where v_GC exceeds local v_esc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 72,
+                    "column": "col_007",
+                    "component_raw_value": "0.56"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 512
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "HV-RRL-05",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 265,
+              "end_line": 265
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 517,
+              "end_line": 517
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 544,
+              "end_line": 544
+            }
+          ]
+        },
+        {
+          "value": "3903031502808975616",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 517,
+              "end_line": 517
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 544,
+              "end_line": 544
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected with P_unb = 0.81; an RRc at d = 54 kpc with v_GC = 483 km/s; pulsation type and period confirmed by ZTF; on a tangential orbit not originating in the disk or bulge; the paper concludes it would require an even higher MW mass (up to M200 ~ 1.4x10^12 Msun and above) to be considered bound.",
+      "contribution_evidence": [
+        {
+          "path": "high_vel.tex",
+          "start_line": 238,
+          "end_line": 240
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 252,
+          "end_line": 252
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 517,
+          "end_line": 517
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 544,
+          "end_line": 544
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 458,
+          "end_line": 458
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "high_vel.tex",
+            "start_line": 458,
+            "end_line": 458
+          },
+          {
+            "path": "high_vel.tex",
+            "start_line": 517,
+            "end_line": 517
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "189.5793",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 73,
+                    "column": "col_003",
+                    "component_raw_value": "189.5793"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 538,
+                  "end_line": 538
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "9.1371",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 73,
+                    "column": "col_004",
+                    "component_raw_value": "9.1371"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 538,
+                  "end_line": 538
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "54",
+              "error": "3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance from period-metallicity-luminosity relation",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Distance estimated in Prudil2021Orphan",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 75,
+                    "column": "col_003",
+                    "component_raw_value": "54"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 75,
+                    "column": "col_004",
+                    "component_raw_value": "3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.494",
+              "error": "0.387",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 73,
+                    "column": "col_011",
+                    "component_raw_value": "0.494"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 73,
+                    "column": "col_012",
+                    "component_raw_value": "0.387"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 538,
+                  "end_line": 538
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-1.833",
+              "error": "0.396",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3; mu_alpha_star convention",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 73,
+                    "column": "col_007",
+                    "component_raw_value": "-1.833"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 73,
+                    "column": "col_008",
+                    "component_raw_value": "0.396"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 538,
+                  "end_line": 538
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "0.433",
+              "error": "0.528",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 73,
+                    "column": "col_009",
+                    "component_raw_value": "0.433"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 73,
+                    "column": "col_010",
+                    "component_raw_value": "0.528"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 538,
+                  "end_line": 538
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "57.5",
+              "error": "32.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "systemic velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Systemic velocity estimated in Prudil2021Orphan",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 75,
+                    "column": "col_005",
+                    "component_raw_value": "57.5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 75,
+                    "column": "col_006",
+                    "component_raw_value": "32.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "54.0",
+              "error": "3.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014, galpy",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 75,
+                    "column": "col_015",
+                    "component_raw_value": "54.0"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 75,
+                    "column": "col_016",
+                    "component_raw_value": "3.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "483",
+              "error": "143",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014, galpy, Galactocentric rest frame",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 75,
+                    "column": "col_013",
+                    "component_raw_value": "483"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 75,
+                    "column": "col_014",
+                    "component_raw_value": "143"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.81",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014; fraction of MC iterations where star exceeds escape velocity (P_unb > 0.5 threshold)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 75,
+                    "column": "col_007",
+                    "component_raw_value": "0.81"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 225,
+                  "end_line": 233
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-004",
+      "identifiers": [
+        {
+          "value": "HV-RRL-06",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 266,
+              "end_line": 266
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 518,
+              "end_line": 518
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 545,
+              "end_line": 545
+            }
+          ]
+        },
+        {
+          "value": "674694939356598528",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 518,
+              "end_line": 518
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 545,
+              "end_line": 545
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected with P_unb = 0.73; an RRab at d = 60 kpc with v_GC = 432 km/s; on a tangential orbit not originating in the disk or bulge; the paper concludes it would require an even higher MW mass (up to M200 ~ 1.4x10^12 Msun and above) to be considered bound.",
+      "contribution_evidence": [
+        {
+          "path": "high_vel.tex",
+          "start_line": 238,
+          "end_line": 240
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 518,
+          "end_line": 518
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 545,
+          "end_line": 545
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 458,
+          "end_line": 458
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "high_vel.tex",
+            "start_line": 458,
+            "end_line": 458
+          },
+          {
+            "path": "high_vel.tex",
+            "start_line": 518,
+            "end_line": 518
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "117.3741",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3",
+              "coordinate_format": "decimal_degrees",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 catalog astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 74,
+                    "column": "col_003",
+                    "component_raw_value": "117.3741"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 538,
+                  "end_line": 539
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "22.6240",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3",
+              "coordinate_format": "decimal_degrees",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 catalog astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 74,
+                    "column": "col_004",
+                    "component_raw_value": "22.6240"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 538,
+                  "end_line": 539
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "60",
+              "error": "3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Distance as estimated in Prudil2021Orphan",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 76,
+                    "column": "col_003",
+                    "component_raw_value": "60"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 76,
+                    "column": "col_004",
+                    "component_raw_value": "3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "-0.144",
+              "error": "0.448",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 catalog astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 74,
+                    "column": "col_011",
+                    "component_raw_value": "-0.144"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 74,
+                    "column": "col_012",
+                    "component_raw_value": "0.448"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 538,
+                  "end_line": 539
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-1.243",
+              "error": "0.547",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3, mu_alpha_star",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 catalog astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 74,
+                    "column": "col_007",
+                    "component_raw_value": "-1.243"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 74,
+                    "column": "col_008",
+                    "component_raw_value": "0.547"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 538,
+                  "end_line": 539
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-1.053",
+              "error": "0.305",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 catalog astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 74,
+                    "column": "col_009",
+                    "component_raw_value": "-1.053"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 74,
+                    "column": "col_010",
+                    "component_raw_value": "0.305"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 538,
+                  "end_line": 539
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "85.5",
+              "error": "4.9",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "systemic velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Systemic velocity as estimated in Prudil2021Orphan",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 76,
+                    "column": "col_005",
+                    "component_raw_value": "85.5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 76,
+                    "column": "col_006",
+                    "component_raw_value": "4.9"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "68.1",
+              "error": "3.4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric radius, MWPotential2014",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "Computed with galpy v1.6 in this paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 76,
+                    "column": "col_015",
+                    "component_raw_value": "68.1"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 76,
+                    "column": "col_016",
+                    "component_raw_value": "3.4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "432",
+              "error": "153",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "total Galactocentric velocity, MWPotential2014",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "Computed with galpy v1.6 in this paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 76,
+                    "column": "col_013",
+                    "component_raw_value": "432"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 76,
+                    "column": "col_014",
+                    "component_raw_value": "153"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.73",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "P_unb in MWPotential2014",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "Computed in this paper via Monte Carlo sampling",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 76,
+                    "column": "col_007",
+                    "component_raw_value": "0.73"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-005",
+      "identifiers": [
+        {
+          "value": "HV-RRL-07",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 267,
+              "end_line": 267
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 519,
+              "end_line": 519
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 546,
+              "end_line": 546
+            }
+          ]
+        },
+        {
+          "value": "3942539665718239360",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 519,
+              "end_line": 519
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 546,
+              "end_line": 546
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected with P_unb = 0.94; an RRab at d = 53 kpc with v_GC = 511 km/s; previously linked with the Sagittarius stream by Hernitschek et al. (2017) based on spatial properties; on a tangential orbit; the paper concludes it would require an even higher MW mass to be considered bound.",
+      "contribution_evidence": [
+        {
+          "path": "high_vel.tex",
+          "start_line": 238,
+          "end_line": 240
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 293,
+          "end_line": 293
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 519,
+          "end_line": 519
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 546,
+          "end_line": 546
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 458,
+          "end_line": 458
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "high_vel.tex",
+            "start_line": 458,
+            "end_line": 458
+          },
+          {
+            "path": "high_vel.tex",
+            "start_line": 519,
+            "end_line": 519
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "194.9736",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry as tabulated by this paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 75,
+                    "column": "col_003",
+                    "component_raw_value": "194.9736"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "20.8361",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry as tabulated by this paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 75,
+                    "column": "col_004",
+                    "component_raw_value": "20.8361"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "53",
+              "error": "2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance estimated in Prudil2021Orphan",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Distance as estimated in Prudil2021Orphan",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 77,
+                    "column": "col_003",
+                    "component_raw_value": "53"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 77,
+                    "column": "col_004",
+                    "component_raw_value": "2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "-0.102",
+              "error": "0.278",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry as tabulated by this paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 75,
+                    "column": "col_011",
+                    "component_raw_value": "-0.102"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 75,
+                    "column": "col_012",
+                    "component_raw_value": "0.278"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-1.990",
+              "error": "0.326",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3; mu_alpha* convention",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry as tabulated by this paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 75,
+                    "column": "col_007",
+                    "component_raw_value": "-1.990"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 75,
+                    "column": "col_008",
+                    "component_raw_value": "0.326"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "0.451",
+              "error": "0.383",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia EDR3 astrometry as tabulated by this paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 75,
+                    "column": "col_009",
+                    "component_raw_value": "0.451"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 75,
+                    "column": "col_010",
+                    "component_raw_value": "0.383"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "79.7",
+              "error": "46.9",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "systemic velocity as estimated in Prudil2021Orphan",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Systemic velocity as estimated in Prudil2021Orphan",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 77,
+                    "column": "col_005",
+                    "component_raw_value": "79.7"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 77,
+                    "column": "col_006",
+                    "component_raw_value": "46.9"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "53.5",
+              "error": "2.9",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric distance R_GC under MWPotential2014",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 77,
+                    "column": "col_015",
+                    "component_raw_value": "53.5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 77,
+                    "column": "col_016",
+                    "component_raw_value": "2.9"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "511",
+              "error": "101",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "total Galactocentric velocity v_GC under MWPotential2014",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 77,
+                    "column": "col_013",
+                    "component_raw_value": "511"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 77,
+                    "column": "col_014",
+                    "component_raw_value": "101"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.94",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014; fraction of MC iterations exceeding v_esc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 77,
+                    "column": "col_007",
+                    "component_raw_value": "0.94"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 229,
+                  "end_line": 233
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-006",
+      "identifiers": [
+        {
+          "value": "HV-RRL-08",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 268,
+              "end_line": 268
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 520,
+              "end_line": 520
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 547,
+              "end_line": 547
+            }
+          ]
+        },
+        {
+          "value": "3661050979472106880",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 520,
+              "end_line": 520
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 547,
+              "end_line": 547
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected with P_unb = 0.62; an RRab at d = 48 kpc with v_GC = 409 km/s; its pulsation period alias was resolved in favor of P = 0.500229 d over the ZTF candidate period of 0.33348 d; previously linked with the Sagittarius stream and tentatively linked to the Sgr dwarf galaxy (association probability 0.13); the paper retains its unbound classification but states a more massive MW halo could potentially change it to bound.",
+      "contribution_evidence": [
+        {
+          "path": "high_vel.tex",
+          "start_line": 238,
+          "end_line": 240
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 252,
+          "end_line": 252
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 293,
+          "end_line": 297
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 520,
+          "end_line": 520
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 547,
+          "end_line": 547
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 458,
+          "end_line": 458
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "high_vel.tex",
+            "start_line": 458,
+            "end_line": 458
+          },
+          {
+            "path": "high_vel.tex",
+            "start_line": 520,
+            "end_line": 520
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "212.2624",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3 equatorial coordinate",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "coordinate_format": "decimal_degrees",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 76,
+                    "column": "col_003",
+                    "component_raw_value": "212.2624"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ],
+              "source_note": "Adopted from Gaia EDR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "1.1819",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3 equatorial coordinate",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "coordinate_format": "decimal_degrees",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 76,
+                    "column": "col_004",
+                    "component_raw_value": "1.1819"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ],
+              "source_note": "Adopted from Gaia EDR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "48",
+              "error": "2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance from PLZ relation as estimated in Prudil2021Orphan",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 78,
+                    "column": "col_003",
+                    "component_raw_value": "48"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 78,
+                    "column": "col_004",
+                    "component_raw_value": "2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ],
+              "source_note": "Estimated in Prudil2021Orphan, adopted here"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "-0.244",
+              "error": "0.377",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3 astrometric parallax",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 76,
+                    "column": "col_011",
+                    "component_raw_value": "-0.244"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 76,
+                    "column": "col_012",
+                    "component_raw_value": "0.377"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ],
+              "source_note": "Adopted from Gaia EDR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-2.163",
+              "error": "0.435",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3 proper motion in RA, mu_alpha* convention",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 76,
+                    "column": "col_007",
+                    "component_raw_value": "-2.163"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 76,
+                    "column": "col_008",
+                    "component_raw_value": "0.435"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ],
+              "source_note": "Adopted from Gaia EDR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.041",
+              "error": "0.373",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3 proper motion in declination",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 76,
+                    "column": "col_009",
+                    "component_raw_value": "-0.041"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 76,
+                    "column": "col_010",
+                    "component_raw_value": "0.373"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ],
+              "source_note": "Adopted from Gaia EDR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-24.5",
+              "error": "13.8",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Systemic radial velocity as estimated in Prudil2021Orphan",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 78,
+                    "column": "col_005",
+                    "component_raw_value": "-24.5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 78,
+                    "column": "col_006",
+                    "component_raw_value": "13.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ],
+              "source_note": "Estimated in Prudil2021Orphan, adopted here"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "44.9",
+              "error": "2.7",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric radius R_GC from galpy v1.6 with MWPotential2014, MC error sampling",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 78,
+                    "column": "col_015",
+                    "component_raw_value": "44.9"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 78,
+                    "column": "col_016",
+                    "component_raw_value": "2.7"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "409",
+              "error": "107",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Total Galactocentric velocity v_GC from galpy v1.6 with MWPotential2014, MC error sampling",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 78,
+                    "column": "col_013",
+                    "component_raw_value": "409"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 78,
+                    "column": "col_014",
+                    "component_raw_value": "107"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.62",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Fraction of MC realizations (100000 iterations) in which the star exceeds the escape velocity of MWPotential2014 at its Galactocentric radius; selected as unbound candidate since P_unb > 0.5",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 78,
+                    "column": "col_007",
+                    "component_raw_value": "0.62"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                },
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 229,
+                  "end_line": 233
+                }
+              ],
+              "source_note": "P_unb in the paper; the authors note it does not represent a strict physical bound/unbound probability"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-007",
+      "identifiers": [
+        {
+          "value": "HV-RRL-09",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 269,
+              "end_line": 269
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 521,
+              "end_line": 521
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 548,
+              "end_line": 548
+            }
+          ]
+        },
+        {
+          "value": "3692326965681261184",
+          "evidence": [
+            {
+              "path": "high_vel.tex",
+              "start_line": 521,
+              "end_line": 521
+            },
+            {
+              "path": "high_vel.tex",
+              "start_line": 548,
+              "end_line": 548
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected with P_unb = 0.95; an RRc at d = 42 kpc with v_GC = 495 km/s; pulsation type and period confirmed by ZTF; on a tangential orbit not originating in the disk or bulge; the paper concludes it would require an even higher MW mass to be considered bound.",
+      "contribution_evidence": [
+        {
+          "path": "high_vel.tex",
+          "start_line": 238,
+          "end_line": 240
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 252,
+          "end_line": 252
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 521,
+          "end_line": 521
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 548,
+          "end_line": 548
+        },
+        {
+          "path": "high_vel.tex",
+          "start_line": 458,
+          "end_line": 458
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "high_vel.tex",
+            "start_line": 458,
+            "end_line": 458
+          },
+          {
+            "path": "high_vel.tex",
+            "start_line": 521,
+            "end_line": 521
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "195.0834",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 77,
+                    "column": "col_003",
+                    "component_raw_value": "195.0834"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ],
+              "source_note": "Gaia EDR3 astrometric coordinate from table tab:HV-RRastr"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "2.9494",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 77,
+                    "column": "col_004",
+                    "component_raw_value": "2.9494"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ],
+              "source_note": "Gaia EDR3 astrometric coordinate from table tab:HV-RRastr"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "42",
+              "error": "2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance from Prudil2021Orphan",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 79,
+                    "column": "col_003",
+                    "component_raw_value": "42"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 79,
+                    "column": "col_004",
+                    "component_raw_value": "2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ],
+              "source_note": "heliocentric distance estimated in Prudil2021Orphan"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "-0.045",
+              "error": "0.226",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 77,
+                    "column": "col_011",
+                    "component_raw_value": "-0.045"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 77,
+                    "column": "col_012",
+                    "component_raw_value": "0.226"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ],
+              "source_note": "Gaia EDR3 astrometric parallax from table tab:HV-RRastr"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-2.964",
+              "error": "0.314",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3; mu_alpha* convention",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 77,
+                    "column": "col_007",
+                    "component_raw_value": "-2.964"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 77,
+                    "column": "col_008",
+                    "component_raw_value": "0.314"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ],
+              "source_note": "Gaia EDR3 proper motion in right ascension (mu_alpha*) from table tab:HV-RRastr"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.415",
+              "error": "0.239",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 77,
+                    "column": "col_009",
+                    "component_raw_value": "-0.415"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RRastr.ecsv",
+                    "line": 77,
+                    "column": "col_010",
+                    "component_raw_value": "0.239"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 534,
+                  "end_line": 534
+                }
+              ],
+              "source_note": "Gaia EDR3 proper motion in declination from table tab:HV-RRastr"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "185.3",
+              "error": "7.1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "systemic velocity from Prudil2021Orphan",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 79,
+                    "column": "col_005",
+                    "component_raw_value": "185.3"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 79,
+                    "column": "col_006",
+                    "component_raw_value": "7.1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ],
+              "source_note": "systemic velocity estimated in Prudil2021Orphan"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "40.9",
+              "error": "2.4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current (t=0) Galactocentric distance using MWPotential2014",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 79,
+                    "column": "col_015",
+                    "component_raw_value": "40.9"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 79,
+                    "column": "col_016",
+                    "component_raw_value": "2.4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ],
+              "source_note": "Galactocentric distance R_GC computed with galpy in this work"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "495",
+              "error": "69",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current (t=0) Galactic rest-frame velocity using MWPotential2014",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 79,
+                    "column": "col_013",
+                    "component_raw_value": "495"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 79,
+                    "column": "col_014",
+                    "component_raw_value": "69"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ],
+              "source_note": "total Galactocentric velocity v_GC computed with galpy in this work"
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.95",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014; fraction of MC iterations exceeding escape velocity (P_unb > 0.5)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-HV-RR.ecsv",
+                    "line": 79,
+                    "column": "col_007",
+                    "component_raw_value": "0.95"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 225,
+                  "end_line": 233
+                },
+                {
+                  "kind": "text",
+                  "path": "high_vel.tex",
+                  "start_line": 507,
+                  "end_line": 507
+                }
+              ],
+              "source_note": "P_unb reported in table tab:HV-RR"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

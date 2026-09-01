@@ -1,0 +1,422 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:47:16+00:00",
+  "paper": {
+    "arxiv_id": "1804.09677"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1804.09677",
+    "paper_context_sha256": "410e472af8eb0b194fb0929e2882e587a567f79322473c2f561a38fa6ed13979"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "US 708 is a hypervelocity hot subdwarf (~1200 km/s) mentioned only for comparison in the discussion of progenitor scenarios; the paper performs no substantive object-level work on it and assigns it no Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "lp40-365_kin.tex",
+          "start_line": 219,
+          "end_line": 219
+        },
+        {
+          "path": "lp40-365_kin.tex",
+          "start_line": 225,
+          "end_line": 225
+        }
+      ]
+    },
+    {
+      "reason": "The three hyper-runaway 'expanded' white dwarfs of Shen et al. (2018) are discussed only as a related class; they are not individually identified in the manuscript, are not analyzed by this paper, and receive no qualifying Galactic-unbound anchor here.",
+      "evidence": [
+        {
+          "path": "lp40-365_kin.tex",
+          "start_line": 223,
+          "end_line": 223
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "LP\\,$40$--$365$",
+          "evidence": [
+            {
+              "path": "lp40-365_kin.tex",
+              "start_line": 58,
+              "end_line": 58
+            }
+          ]
+        },
+        {
+          "value": "GD\\,492",
+          "evidence": [
+            {
+              "path": "lp40-365_kin.tex",
+              "start_line": 94,
+              "end_line": 94
+            },
+            {
+              "path": "lp40-365_kin.tex",
+              "start_line": 100,
+              "end_line": 100
+            },
+            {
+              "path": "lp40-365_kin.tex",
+              "start_line": 114,
+              "end_line": 114
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "The paper carries out the first detailed kinematic analysis of LP 40-365 (aka GD 492) using the Gaia DR2 parallax and proper motion together with the Paper I radial velocity, deriving a rest-frame velocity of 852±10 km/s (about 1.5 times the Solar-neighbourhood escape velocity of 520-533 km/s, or ~550 km/s in the adopted model) and confirming the star as gravitationally unbound from the Milky Way. It also derives physical parameters (d = 632±14 pc, R = 0.18±0.01 R_sun, M = 0.37(+0.29/-0.17) M_sun), back-traces its trajectory across the Galactic disc ~5.0±0.3 Myr ago toward Carina, and estimates an ejection velocity of at least ~600 km/s from its progenitor binary.",
+      "contribution_evidence": [
+        {
+          "path": "lp40-365_kin.tex",
+          "start_line": 94,
+          "end_line": 94
+        },
+        {
+          "path": "lp40-365_kin.tex",
+          "start_line": 150,
+          "end_line": 155
+        },
+        {
+          "path": "lp40-365_kin.tex",
+          "start_line": 177,
+          "end_line": 182
+        },
+        {
+          "path": "lp40-365_kin.tex",
+          "start_line": 191,
+          "end_line": 191
+        },
+        {
+          "path": "lp40-365_kin.tex",
+          "start_line": 234,
+          "end_line": 236
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "lp40-365_kin.tex",
+            "start_line": 94,
+            "end_line": 94
+          },
+          {
+            "path": "lp40-365_kin.tex",
+            "start_line": 177,
+            "end_line": 177
+          },
+          {
+            "path": "lp40-365_kin.tex",
+            "start_line": 234,
+            "end_line": 234
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "1.58",
+              "error": "0.03",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40-365_kin.tex",
+                    "start_line": 150,
+                    "end_line": 150,
+                    "raw_value": "1.58"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40-365_kin.tex",
+                    "start_line": 150,
+                    "end_line": 150,
+                    "raw_value": "0.03"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40-365_kin.tex",
+                  "start_line": 94,
+                  "end_line": 94
+                },
+                {
+                  "kind": "text",
+                  "path": "lp40-365_kin.tex",
+                  "start_line": 150,
+                  "end_line": 150
+                }
+              ],
+              "source_note": "Adopted Gaia DR2 parallax"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "632",
+              "error": "14",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "median (1 sigma)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40-365_kin.tex",
+                    "start_line": 150,
+                    "end_line": 150,
+                    "raw_value": "632"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40-365_kin.tex",
+                    "start_line": 150,
+                    "end_line": 150,
+                    "raw_value": "14"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40-365_kin.tex",
+                  "start_line": 132,
+                  "end_line": 147
+                },
+                {
+                  "kind": "text",
+                  "path": "lp40-365_kin.tex",
+                  "start_line": 150,
+                  "end_line": 150
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": null,
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "range",
+              "range_lower": "610",
+              "range_upper": "655",
+              "condition": "5-95 per cent range",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "range_lower",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40-365_kin.tex",
+                    "start_line": 143,
+                    "end_line": 143,
+                    "raw_value": "610"
+                  }
+                },
+                {
+                  "part": "range_upper",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40-365_kin.tex",
+                    "start_line": 143,
+                    "end_line": 143,
+                    "raw_value": "655"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40-365_kin.tex",
+                  "start_line": 132,
+                  "end_line": 147
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "499",
+              "error": "6",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "from Paper I (raddi18)",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40-365_kin.tex",
+                    "start_line": 177,
+                    "end_line": 177,
+                    "raw_value": "499"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40-365_kin.tex",
+                    "start_line": 177,
+                    "end_line": 177,
+                    "raw_value": "6"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40-365_kin.tex",
+                  "start_line": 177,
+                  "end_line": 177
+                }
+              ],
+              "source_note": "From Paper I (Raddi et al. 2018), used as boundary condition"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "852",
+              "error": "10",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "galpy Galactic potential (Bovy+2013), R0=8.27 kpc, Vc=238 km/s",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40-365_kin.tex",
+                    "start_line": 177,
+                    "end_line": 177,
+                    "raw_value": "852"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40-365_kin.tex",
+                    "start_line": 177,
+                    "end_line": 177,
+                    "raw_value": "10"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40-365_kin.tex",
+                  "start_line": 177,
+                  "end_line": 177
+                },
+                {
+                  "kind": "text",
+                  "path": "lp40-365_kin.tex",
+                  "start_line": 180,
+                  "end_line": 180
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

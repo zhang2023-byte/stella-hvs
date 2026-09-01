@@ -47,6 +47,10 @@ class HvsContributionsIndexTest(unittest.TestCase):
             papers = record["papers"]
             self.assertEqual(papers[0]["arxiv_id"], "2601.00001")
             self.assertEqual(papers[0]["contribution_types"], {"candidates_found": 1})
+            self.assertEqual(
+                papers[0]["contributions_json_path"],
+                "2601.00001/literature_hvs_contributions.json",
+            )
             self.assertEqual(len(papers[0]["contributions_sha256"]), 64)
 
     def test_malformed_documents_are_skipped(self) -> None:

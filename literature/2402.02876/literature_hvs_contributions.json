@@ -1,0 +1,725 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:49:31+00:00",
+  "paper": {
+    "arxiv_id": "2402.02876"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2402.02876",
+    "paper_context_sha256": "65cde7736a3f33ad3902a696bf59c3aa327633180168dfec28933de15149b446"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The other nine young stars (GHS108, GHS110, GHS114, GHS117, GHS120, GHS145, GHS189, GHS209, GHS212) receive substantive work (masses, ages, metallicities, encounter searches) but the paper assigns them no Galactic-unbound anchor; only GHS143 is classified as unbound among the young stars.",
+      "evidence": [
+        {
+          "path": "47865HAL.tex",
+          "start_line": 587,
+          "end_line": 607
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 987,
+          "end_line": 1012
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 1545,
+          "end_line": 1548
+        }
+      ]
+    },
+    {
+      "reason": "The 16 SpiteF bulge stars (named members include GHS108, GHS110, GHS247) and the 102 Aurora candidates are characterised kinematically and chemically but carry no Galactic-unbound anchor; their full member lists are not printed in the paper.",
+      "evidence": [
+        {
+          "path": "47865HAL.tex",
+          "start_line": 448,
+          "end_line": 459
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 1251,
+          "end_line": 1252
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 1438,
+          "end_line": 1542
+        }
+      ]
+    },
+    {
+      "reason": "GHS69 and GHS70 received dedicated UVES follow-up (Li 670.7 nm upper limits and new metallicities) as blue straggler candidates from Paper I, but the paper provides no Galactic-unbound anchor for them (they are old, low-mass subgiants, 0.78-0.81 M_sun).",
+      "evidence": [
+        {
+          "path": "47865HAL.tex",
+          "start_line": 388,
+          "end_line": 414
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 853,
+          "end_line": 901
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 1238,
+          "end_line": 1246
+        }
+      ]
+    },
+    {
+      "reason": "GHS076 is analysed in the appendix as a highly reddened B-type star (Teff=21000 K, log g=3.4) and is excluded from the kinematic statistics; it has no Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "47865HAL.tex",
+          "start_line": 339,
+          "end_line": 341
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 454,
+          "end_line": 454
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 2051,
+          "end_line": 2090
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "GHS143",
+          "evidence": [
+            {
+              "path": "47865HAL.tex",
+              "start_line": 538,
+              "end_line": 543
+            },
+            {
+              "path": "47865HAL.tex",
+              "start_line": 1819,
+              "end_line": 1819
+            }
+          ]
+        },
+        {
+          "value": "6632370485122299776",
+          "evidence": [
+            {
+              "path": "47865HAL.tex",
+              "start_line": 543,
+              "end_line": 543
+            },
+            {
+              "path": "47865HAL.tex",
+              "start_line": 1819,
+              "end_line": 1819
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Entered the sample through the paper's reproducible selection of Gaia stars with transverse velocity |V_T| > 500 km/s and was observed with FORS2. The galpy kinematic analysis (MWPotential2014) gives a total galactocentric space velocity of ~1440 km/s, roughly three times the local escape velocity of 521.7 km/s, and the paper classifies GHS143 as unbound to the Milky Way — the only star classified as unbound in the sample — while noting it is falling into, not escaping, the Galaxy. The paper also derives [Fe/H] = -1.74, mass 3.1-3.8 M_sun and age 156-279 Ma (one of the ten young stars), and back-integrates its orbit to search for past encounters with globular clusters, dwarf galaxies and streams (closest: NGC 6584 ~1 Ma ago at 2.5 kpc; Sgr dSph ~8-10 Ma ago at 9.8 kpc).",
+      "contribution_evidence": [
+        {
+          "path": "47865HAL.tex",
+          "start_line": 110,
+          "end_line": 113
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 446,
+          "end_line": 446
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 538,
+          "end_line": 543
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 950,
+          "end_line": 976
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 1581,
+          "end_line": 1590
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "47865HAL.tex",
+            "start_line": 119,
+            "end_line": 122
+          },
+          {
+            "path": "47865HAL.tex",
+            "start_line": 446,
+            "end_line": 446
+          },
+          {
+            "path": "47865HAL.tex",
+            "start_line": 538,
+            "end_line": 543
+          },
+          {
+            "path": "47865HAL.tex",
+            "start_line": 1581,
+            "end_line": 1582
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "1439.8",
+              "error": "438",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "galpy kinematic analysis with MWPotential2014; Gaia DR3 zero-point-corrected parallaxes, proper motions and radial velocities as inputs; solar distance 8 kpc and circular velocity 220 km/s",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "47865HAL.tex",
+                    "start_line": 446,
+                    "end_line": 446,
+                    "raw_value": "1439.8"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "47865HAL.tex",
+                    "start_line": 543,
+                    "end_line": 543,
+                    "raw_value": "438"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "47865HAL.tex",
+                  "start_line": 421,
+                  "end_line": 424
+                },
+                {
+                  "kind": "text",
+                  "path": "47865HAL.tex",
+                  "start_line": 541,
+                  "end_line": 543
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vx",
+          "values": [
+            {
+              "value": "535",
+              "error": "149",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current-state galactocentric Cartesian X velocity component from galpy analysis with MWPotential2014; Gaia DR3 zero-point-corrected inputs; solar distance 8 kpc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "47865HAL.tex",
+                    "start_line": 543,
+                    "end_line": 543,
+                    "raw_value": "535"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "47865HAL.tex",
+                    "start_line": 543,
+                    "end_line": 543,
+                    "raw_value": "149"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "47865HAL.tex",
+                  "start_line": 421,
+                  "end_line": 424
+                },
+                {
+                  "kind": "text",
+                  "path": "47865HAL.tex",
+                  "start_line": 543,
+                  "end_line": 543
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vy",
+          "values": [
+            {
+              "value": "-1318",
+              "error": "408",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current-state galactocentric Cartesian Y velocity component from galpy analysis with MWPotential2014; Gaia DR3 zero-point-corrected inputs; solar distance 8 kpc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "47865HAL.tex",
+                    "start_line": 543,
+                    "end_line": 543,
+                    "raw_value": "-1318"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "47865HAL.tex",
+                    "start_line": 543,
+                    "end_line": 543,
+                    "raw_value": "408"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "47865HAL.tex",
+                  "start_line": 421,
+                  "end_line": 424
+                },
+                {
+                  "kind": "text",
+                  "path": "47865HAL.tex",
+                  "start_line": 543,
+                  "end_line": 543
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vz",
+          "values": [
+            {
+              "value": "222",
+              "error": "59",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current-state galactocentric Cartesian Z velocity component from galpy analysis with MWPotential2014; Gaia DR3 zero-point-corrected inputs; solar distance 8 kpc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "47865HAL.tex",
+                    "start_line": 543,
+                    "end_line": 543,
+                    "raw_value": "222"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "47865HAL.tex",
+                    "start_line": 543,
+                    "end_line": 543,
+                    "raw_value": "59"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "47865HAL.tex",
+                  "start_line": 421,
+                  "end_line": 424
+                },
+                {
+                  "kind": "text",
+                  "path": "47865HAL.tex",
+                  "start_line": 543,
+                  "end_line": 543
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "GHS22",
+          "evidence": [
+            {
+              "path": "47865HAL.tex",
+              "start_line": 446,
+              "end_line": 446
+            }
+          ]
+        },
+        {
+          "value": "6425686935027126016",
+          "evidence": [
+            {
+              "path": "47865HAL.tex",
+              "start_line": 1697,
+              "end_line": 1697
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Paper I had indicated this star as unbound; the present paper re-analyses its orbit with galpy using Gaia DR3 astrometry, zero-point-corrected parallaxes and radial velocities (FORS or Gaia RVS), and finds it bound in the current analysis, attributing the change to the parallax zero-point correction.",
+      "contribution_evidence": [
+        {
+          "path": "47865HAL.tex",
+          "start_line": 421,
+          "end_line": 424
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 446,
+          "end_line": 446
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 1581,
+          "end_line": 1584
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "47865HAL.tex",
+            "start_line": 446,
+            "end_line": 446
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "GHS33",
+          "evidence": [
+            {
+              "path": "47865HAL.tex",
+              "start_line": 446,
+              "end_line": 446
+            }
+          ]
+        },
+        {
+          "value": "5371147153902398080",
+          "evidence": [
+            {
+              "path": "47865HAL.tex",
+              "start_line": 1708,
+              "end_line": 1708
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Paper I had indicated this star as unbound; the present paper re-analyses its orbit with galpy using Gaia DR3 astrometry, zero-point-corrected parallaxes and radial velocities (FORS or Gaia RVS), and finds it bound in the current analysis, attributing the change to the parallax zero-point correction.",
+      "contribution_evidence": [
+        {
+          "path": "47865HAL.tex",
+          "start_line": 421,
+          "end_line": 424
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 446,
+          "end_line": 446
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 1581,
+          "end_line": 1584
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "47865HAL.tex",
+            "start_line": 446,
+            "end_line": 446
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [],
+      "failure": null
+    },
+    {
+      "record_id": "obj-004",
+      "identifiers": [
+        {
+          "value": "GHS37",
+          "evidence": [
+            {
+              "path": "47865HAL.tex",
+              "start_line": 446,
+              "end_line": 446
+            }
+          ]
+        },
+        {
+          "value": "5792409434759815680",
+          "evidence": [
+            {
+              "path": "47865HAL.tex",
+              "start_line": 1712,
+              "end_line": 1712
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Paper I had indicated this star as unbound; the present paper re-analyses its orbit with galpy using Gaia DR3 astrometry, zero-point-corrected parallaxes and radial velocities (FORS or Gaia RVS), and finds it bound in the current analysis, attributing the change to the parallax zero-point correction.",
+      "contribution_evidence": [
+        {
+          "path": "47865HAL.tex",
+          "start_line": 421,
+          "end_line": 424
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 446,
+          "end_line": 446
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 1581,
+          "end_line": 1584
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "47865HAL.tex",
+            "start_line": 446,
+            "end_line": 446
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [],
+      "failure": null
+    },
+    {
+      "record_id": "obj-005",
+      "identifiers": [
+        {
+          "value": "GHS58",
+          "evidence": [
+            {
+              "path": "47865HAL.tex",
+              "start_line": 446,
+              "end_line": 446
+            }
+          ]
+        },
+        {
+          "value": "4924385446036517760",
+          "evidence": [
+            {
+              "path": "47865HAL.tex",
+              "start_line": 1733,
+              "end_line": 1733
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Paper I had indicated this star as unbound; the present paper re-analyses its orbit with galpy using Gaia DR3 astrometry, zero-point-corrected parallaxes and radial velocities (FORS or Gaia RVS), and finds it bound in the current analysis, attributing the change to the parallax zero-point correction.",
+      "contribution_evidence": [
+        {
+          "path": "47865HAL.tex",
+          "start_line": 421,
+          "end_line": 424
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 446,
+          "end_line": 446
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 1581,
+          "end_line": 1584
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "47865HAL.tex",
+            "start_line": 446,
+            "end_line": 446
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [],
+      "failure": null
+    },
+    {
+      "record_id": "obj-006",
+      "identifiers": [
+        {
+          "value": "GHS64",
+          "evidence": [
+            {
+              "path": "47865HAL.tex",
+              "start_line": 446,
+              "end_line": 446
+            }
+          ]
+        },
+        {
+          "value": "6567028295783009664",
+          "evidence": [
+            {
+              "path": "47865HAL.tex",
+              "start_line": 1739,
+              "end_line": 1739
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Paper I had indicated this star as unbound; the present paper re-analyses its orbit with galpy using Gaia DR3 astrometry, zero-point-corrected parallaxes and radial velocities (FORS or Gaia RVS), and finds it bound in the current analysis, attributing the change to the parallax zero-point correction.",
+      "contribution_evidence": [
+        {
+          "path": "47865HAL.tex",
+          "start_line": 421,
+          "end_line": 424
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 446,
+          "end_line": 446
+        },
+        {
+          "path": "47865HAL.tex",
+          "start_line": 1581,
+          "end_line": 1584
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "47865HAL.tex",
+            "start_line": 446,
+            "end_line": 446
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [],
+      "failure": null
+    }
+  ]
+}

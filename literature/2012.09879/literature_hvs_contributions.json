@@ -1,0 +1,105 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:46:30+00:00",
+  "paper": {
+    "arxiv_id": "2012.09879"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2012.09879",
+    "paper_context_sha256": "34bef2af9a3d8fffba9219b836d9b898286e8bfb1d50e7151cac6704989e0903"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The five disc-candidate stars in Table 1 (Gaia DR2 3017265515291765760, 3209424108758593536, 3017367151399567872, 3209637203559481728, 3017376325447976576) are the paper's central analysed objects (disc searches, trace-backs, RUWE/binary discussion), but the paper's only boundness-related claims concern ejection from or passage through the ONC star-forming region, with velocities quoted in the ONC rest frame. Neither the 'ONC ejected' status nor the runaway/walkaway labels are defined as unbound from or escaping the Milky Way, and escaping a star cluster is not a Galactic-unbound anchor; the paper never assesses Milky-Way unboundness for these stars.",
+      "evidence": [
+        {
+          "path": "Main_document.tex",
+          "start_line": 157,
+          "end_line": 176
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 180,
+          "end_line": 197
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 201,
+          "end_line": 217
+        },
+        {
+          "path": "Main_document.tex",
+          "start_line": 226,
+          "end_line": 232
+        }
+      ]
+    },
+    {
+      "reason": "The four 2D RW/WW candidates with disc indicators (Gaia DR2 3209497088842680704, 3209498394512739968, 3014834946056441984, 3015714967674577024) are analysed by the paper as potential ejected stars with discs, but they are missing RVs and their ONC origin is unconfirmed; the paper makes no claim that they are unbound from or escaping the Milky Way, so no Galactic-unbound anchor exists.",
+      "evidence": [
+        {
+          "path": "Main_document.tex",
+          "start_line": 186,
+          "end_line": 186
+        }
+      ]
+    },
+    {
+      "reason": "The ten ONC-ejected high-velocity stars without a circumstellar disc in Appendix Table 2 (Gaia DR2 3209624872711454976, 3017166907140904320, 3017242051888552704, 3209424108758593408, 3017402614955763200, 3017260022031719040, 3209529112120792320, 3209531650444835840, 3017341385903759744, 3017252600328207104) are analysed by the paper for disc signatures, but the boundness-relevant claim is ejection from the ONC cluster only (velocities in the ONC rest frame); no Milky-Way-unbound status is reported or implied.",
+      "evidence": [
+        {
+          "path": "Main_document.tex",
+          "start_line": 276,
+          "end_line": 299
+        }
+      ]
+    },
+    {
+      "reason": "V1589 Ori (Gaia DR2 3017199755050720384), a 2D visitor with a clear disc, is reviewed in detail but the paper concludes it does not trace to the ONC in 3D and is likely not associated with the ONC at all; the paper makes no Galactic-unbound claim for it.",
+      "evidence": [
+        {
+          "path": "Main_document.tex",
+          "start_line": 192,
+          "end_line": 192
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

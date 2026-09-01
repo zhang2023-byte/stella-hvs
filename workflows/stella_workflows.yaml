@@ -31,6 +31,7 @@ workflows:
     - literature.extract_catalog
   - id: contributions
     operations:
+    - literature.freeze_contribution_method
     - literature.extract_contributions
   - id: indexes
     operations:

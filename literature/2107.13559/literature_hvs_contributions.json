@@ -1,0 +1,155 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:47:22+00:00",
+  "paper": {
+    "arxiv_id": "2107.13559"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2107.13559",
+    "paper_context_sha256": "3138db08a26a85e2f7ca3122a3560badbc32c982ac4cca380692d1ec66fb1ca8"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "HD 37424 (Gaia EDR3 3441732292729818752), the paper's single confirmed 'unbound binary' companion in G180.0-01.7, receives extensive object-level work (SED fit, local-standard-of-rest kinematics, orbit modeling, mass 10-15 Msun), but the paper's 'unbound' is explicitly defined as having moved away from the compact object (binary disruption by the SN), not as unbound from or escaping the Milky Way. No Galactic-unbound anchor exists for it.",
+      "evidence": [
+        {
+          "path": "ms.tex",
+          "start_line": 67,
+          "end_line": 68
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 497,
+          "end_line": 497
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 578,
+          "end_line": 581
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 857,
+          "end_line": 860
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 1018,
+          "end_line": 1081
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 1373,
+          "end_line": 1381
+        }
+      ]
+    },
+    {
+      "reason": "The disrupted-binary candidates of Table 4 (tab:candbin; Gaia EDR3 IDs 2034331673776151552, 2034320300712461184, 2013340789887658240, 2013340381858998016, 2013340175700592384, 3441706518633166080, 5526330988095223552, 5526330472698907904, 5526330403979671552, 5526325387457616128, 5526325284378390272, 5526325284378390144, 5526319099625741184, 5526319095324073856, 6125329220509401984, 6125328945636431104) enter through the paper's reproducible search workflow, but they are candidates for stars unbound from the compact objects and all except HD 37424 are assessed as likely false positives. The paper's 'unbound' means disruption from the neutron-star binary, not Milky-Way escape, so no qualifying anchor.",
+      "evidence": [
+        {
+          "path": "ms.tex",
+          "start_line": 464,
+          "end_line": 515
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 877,
+          "end_line": 907
+        }
+      ]
+    },
+    {
+      "reason": "The disrupted-triple candidates of Table 5 (tab:candtrip; pairs of Gaia EDR3 IDs for G069.0+02.7, G180.0-01.7, G260.4-03.4 and G296.5+10.0) are candidate fully unbound triples; all have high false-positive probabilities and the paper concludes none of the seven single-neutron-star SNRs contains a disrupted massive triple system. 'Unbound' again refers to disruption from the compact-object system, not unboundness from the Milky Way, so no qualifying anchor.",
+      "evidence": [
+        {
+          "path": "ms.tex",
+          "start_line": 518,
+          "end_line": 558
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 941,
+          "end_line": 976
+        }
+      ]
+    },
+    {
+      "reason": "HD 261393, Boubert2017's candidate disrupted companion for G205.5+00.5, is reviewed and rejected because its Gaia EDR3 parallax (0.923 ± 0.025 mas) is inconsistent with MWC 148 at ~130 sigma; the prior claim was as a companion disrupted from the compact object, not unbound from the Milky Way.",
+      "evidence": [
+        {
+          "path": "ms.tex",
+          "start_line": 920,
+          "end_line": 923
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 1706,
+          "end_line": 1708
+        }
+      ]
+    },
+    {
+      "reason": "The 10 compact-object search anchors (7 single neutron stars PSR B1951+32, 1E 2259+586, PSR J0205+6449, PSR J0538+2817, PSR J0821-4300, PSR J0835-4510, PSR J1210-5226, and 3 interacting binaries SS 433, MWC 148/HESS J0632+057, 2MASS J10185560-5856459/1FGL J1018.6-5856) are the subjects of the unbound-companion and unbound-triple searches, but the paper defines an 'unbound star' as one that has moved away from the compact object and never claims any of these systems or their companions is unbound from or escaping the Milky Way.",
+      "evidence": [
+        {
+          "path": "ms.tex",
+          "start_line": 229,
+          "end_line": 232
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 561,
+          "end_line": 569
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 578,
+          "end_line": 581
+        },
+        {
+          "path": "ms.tex",
+          "start_line": 909,
+          "end_line": 925
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

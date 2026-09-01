@@ -1,0 +1,3477 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:48:29+00:00",
+  "paper": {
+    "arxiv_id": "1812.00559"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1812.00559",
+    "paper_context_sha256": "2988c2c519c8f599dd6698cc4555ec9bb4b9fe2cf7ea70d5360edd331cb15b4c"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "OUT candidates GLHV-9, GLHV-14, GLHV-19, GLHV-20, GLHV-23 were selected and analyzed by the paper (orbits integrated, P_ub computed) but are classified solely by origin as fast halo stars from the tidal debris of a disrupted dwarf galaxy (criterion P_gc < 0.16, P_MW > 0.5, with no P_ub criterion applied). The paper's synthesis for them concerns accretion origin rather than escape, so no qualifying Galactic-unbound anchor is established.",
+      "evidence": [
+        {
+          "path": "dch-hv.tex",
+          "start_line": 143,
+          "end_line": 143
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 354,
+          "end_line": 359
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 394,
+          "end_line": 399
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 158,
+          "end_line": 158
+        }
+      ]
+    },
+    {
+      "reason": "RS candidates GLHV-1, GLHV-2, GLHV-3, GLHV-4, GLHV-5, GLHV-6, GLHV-7, GLHV-8, GLHV-10, GLHV-11, GLHV-15, GLHV-17, GLHV-18 were selected and analyzed by the paper but are classified as runaway stars originating from the disk with P_ub < 0.5, i.e., the paper treats them as not unbound from the Milky Way; no qualifying Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "dch-hv.tex",
+          "start_line": 145,
+          "end_line": 145
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 367,
+          "end_line": 380
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 407,
+          "end_line": 420
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 158,
+          "end_line": 158
+        }
+      ]
+    },
+    {
+      "reason": "13 of the initial 37 HiVel candidates (v_gc > 0.85 v_esc) were removed by the astrometric-uncertainty filters (sigma_vgc/vgc < 0.3 and sigma_rgc < 2 kpc) before classification; they are not individually identified anywhere in the paper and received no Galactic-unbound assessment, so they cannot be enumerated or anchored.",
+      "evidence": [
+        {
+          "path": "dch-hv.tex",
+          "start_line": 103,
+          "end_line": 103
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 111,
+          "end_line": 111
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "GLHV-12",
+          "evidence": [
+            {
+              "path": "dch-hv.tex",
+              "start_line": 361,
+              "end_line": 361
+            },
+            {
+              "path": "dch-hv.tex",
+              "start_line": 401,
+              "end_line": 401
+            }
+          ]
+        },
+        {
+          "value": "4443717204762199552",
+          "evidence": [
+            {
+              "path": "dch-hv.tex",
+              "start_line": 361,
+              "end_line": 361
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected through the paper's Gaia DR2 + LAMOST DR5 cross-match with v_gc > 0.85 v_esc and astrometric-uncertainty filtering; backward orbits integrated in the McMillan (2017) Galactic potential gave P_ub = 0.62 (probability of reaching the maximum Galactic potential, i.e., of being unbound, within 2 Gyr), and the star was classified as an HRS (hyper-runaway star) candidate with P_ub > 0.5.",
+      "contribution_evidence": [
+        {
+          "path": "dch-hv.tex",
+          "start_line": 103,
+          "end_line": 103
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 111,
+          "end_line": 111
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 131,
+          "end_line": 131
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 144,
+          "end_line": 144
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 361,
+          "end_line": 361
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 401,
+          "end_line": 401
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 158,
+          "end_line": 158
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "dch-hv.tex",
+            "start_line": 131,
+            "end_line": 131
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 144,
+            "end_line": 144
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 401,
+            "end_line": 401
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 158,
+            "end_line": 158
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "256.21663",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric position adopted in the paper's cross-match",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 361,
+                    "end_line": 361,
+                    "raw_value": "256.21663"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 351,
+                  "end_line": 352
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "9.35535",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric position adopted in the paper's cross-match",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 361,
+                    "end_line": 361,
+                    "raw_value": "9.35535"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 351,
+                  "end_line": 352
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "7.2",
+              "error": null,
+              "lower_error": "1.1",
+              "upper_error": "1.6",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "Bayesian distance derived from Gaia DR2 parallax with exponentially decreasing space density prior",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "7.2"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "1.6"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "1.1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 90,
+                  "end_line": 98
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-276",
+              "error": "4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "LAMOST DR5 radial velocity (rv_L)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "LAMOST radial velocity",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "-276"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                }
+              ]
+            },
+            {
+              "value": "-277",
+              "error": "0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 radial velocity (rv_G)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 radial velocity",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "-277"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                }
+              ]
+            },
+            {
+              "value": "-277",
+              "error": "0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "weighted mean of Gaia and LAMOST radial velocities (rv)",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "Weighted mean radial velocity adopted by the paper for its analysis",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "-277"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 84,
+                  "end_line": 88
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "5.3",
+              "error": null,
+              "lower_error": "0.1",
+              "upper_error": "0.5",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "Galactocentric distance r_gc derived from adopted solar position",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "5.3"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "0.5"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "0.1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 101,
+                  "end_line": 101
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "593",
+              "error": null,
+              "lower_error": "102",
+              "upper_error": "163",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "Total Galactic rest-frame velocity v_gc, corrected for solar and LSR motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "593"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "163"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "102"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 100,
+                  "end_line": 103
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.62",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "probability of reaching the maximum Galactic potential point within 2 Gyr backward integration in the McMillan (2017) potential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "P_ub from 4000 MCMC orbital realizations",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "0.62"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 130,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "GLHV-13",
+          "evidence": [
+            {
+              "path": "dch-hv.tex",
+              "start_line": 362,
+              "end_line": 362
+            },
+            {
+              "path": "dch-hv.tex",
+              "start_line": 402,
+              "end_line": 402
+            }
+          ]
+        },
+        {
+          "value": "4015088951907615744",
+          "evidence": [
+            {
+              "path": "dch-hv.tex",
+              "start_line": 362,
+              "end_line": 362
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected through the paper's Gaia DR2 + LAMOST DR5 cross-match with v_gc > 0.85 v_esc and astrometric-uncertainty filtering; backward orbits integrated in the McMillan (2017) Galactic potential gave P_ub = 0.50 (probability of reaching the maximum Galactic potential, i.e., of being unbound, within 2 Gyr), and the star was classified as an HRS (hyper-runaway star) candidate with P_ub > 0.5.",
+      "contribution_evidence": [
+        {
+          "path": "dch-hv.tex",
+          "start_line": 103,
+          "end_line": 103
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 111,
+          "end_line": 111
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 131,
+          "end_line": 131
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 144,
+          "end_line": 144
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 362,
+          "end_line": 362
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 402,
+          "end_line": 402
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 158,
+          "end_line": 158
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "dch-hv.tex",
+            "start_line": 131,
+            "end_line": 131
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 144,
+            "end_line": 144
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 402,
+            "end_line": 402
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 158,
+            "end_line": 158
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "185.47443",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 astrometric position",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric position",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 362,
+                    "end_line": 362,
+                    "raw_value": "185.47443"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 352,
+                  "end_line": 352
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "31.07946",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 astrometric position",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric position",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 362,
+                    "end_line": 362,
+                    "raw_value": "31.07946"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 352,
+                  "end_line": 352
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "2.1",
+              "error": null,
+              "lower_error": "0.3",
+              "upper_error": "0.4",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian analysis with exponentially decreasing space density prior (Luri18/Bailer18)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "2.1"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "0.3"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "0.4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 98,
+                  "end_line": 98
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-56",
+              "error": "8",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "LAMOST DR5 radial velocity (rv_L)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "LAMOST DR5 radial velocity",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "-56"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                }
+              ]
+            },
+            {
+              "value": "-55",
+              "error": "1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 radial velocity (rv_G)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 radial velocity",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "-55"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                }
+              ]
+            },
+            {
+              "value": "-55",
+              "error": "1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Weighted mean of Gaia DR2 and LAMOST DR5 radial velocities (overline rv)",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "Adopted weighted mean of rv_G and rv_L",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "-55"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 84,
+                  "end_line": 88
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "8.7",
+              "error": null,
+              "lower_error": "0.1",
+              "upper_error": "0.1",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric distance r_gc at current position (McMillan17 potential)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "8.7"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "0.1"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "0.1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 101,
+                  "end_line": 101
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "516",
+              "error": null,
+              "lower_error": "72",
+              "upper_error": "99",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Total velocity in the Galactic rest frame v_gc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "516"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "72"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "99"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 100,
+                  "end_line": 103
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.50",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of reaching maximum Galactic potential (unbound) within 2 Gyr backward orbit integration in McMillan (2017) potential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "P_ub = 0.50, star classified as HRS candidate",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "0.50"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 131,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "GLHV-16",
+          "evidence": [
+            {
+              "path": "dch-hv.tex",
+              "start_line": 363,
+              "end_line": 363
+            },
+            {
+              "path": "dch-hv.tex",
+              "start_line": 403,
+              "end_line": 403
+            }
+          ]
+        },
+        {
+          "value": "4491237203962217088",
+          "evidence": [
+            {
+              "path": "dch-hv.tex",
+              "start_line": 363,
+              "end_line": 363
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected through the paper's Gaia DR2 + LAMOST DR5 cross-match with v_gc > 0.85 v_esc and astrometric-uncertainty filtering; backward orbits integrated in the McMillan (2017) Galactic potential gave P_ub = 0.63 (probability of reaching the maximum Galactic potential, i.e., of being unbound, within 2 Gyr), and the star was classified as an HRS (hyper-runaway star) candidate with P_ub > 0.5.",
+      "contribution_evidence": [
+        {
+          "path": "dch-hv.tex",
+          "start_line": 103,
+          "end_line": 103
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 111,
+          "end_line": 111
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 131,
+          "end_line": 131
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 144,
+          "end_line": 144
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 363,
+          "end_line": 363
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 403,
+          "end_line": 403
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 158,
+          "end_line": 158
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "dch-hv.tex",
+            "start_line": 131,
+            "end_line": 131
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 144,
+            "end_line": 144
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 403,
+            "end_line": 403
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 158,
+            "end_line": 158
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "259.88425",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 astrometric position",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 363,
+                    "end_line": 363,
+                    "raw_value": "259.88425"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 363,
+                  "end_line": 363
+                }
+              ],
+              "source_note": "Reproduced Gaia DR2 position in Appendix catalog"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "8.67324",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 astrometric position",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 363,
+                    "end_line": 363,
+                    "raw_value": "8.67324"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 363,
+                  "end_line": 363
+                }
+              ],
+              "source_note": "Reproduced Gaia DR2 position in Appendix catalog"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "7.0",
+              "error": null,
+              "lower_error": "1.2",
+              "upper_error": "1.5",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian estimate with exponentially decreasing space density prior (Bailer-Jones 2018) using Gaia DR2 astrometry",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "7.0"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "1.2"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "1.5"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 98,
+                  "end_line": 98
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-302",
+              "error": "6",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "LAMOST DR5 radial velocity (rv_L)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "-302"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "6"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                }
+              ],
+              "source_note": "LAMOST DR5 measurement"
+            },
+            {
+              "value": "-296",
+              "error": "2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 radial velocity (rv_G)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "-296"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                }
+              ],
+              "source_note": "Gaia DR2 measurement"
+            },
+            {
+              "value": "-297",
+              "error": "1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Weighted mean of rv_G and rv_L",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "-297"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 84,
+                  "end_line": 87
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                }
+              ],
+              "source_note": "Adopted weighted mean radial velocity"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "5.1",
+              "error": null,
+              "lower_error": "0.1",
+              "upper_error": "0.3",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric distance r_gc derived with McMillan (2017) Galactic potential; adopted R_sun=8.2 kpc, z_sun=25 pc",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "5.1"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "0.1"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "0.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "603",
+              "error": null,
+              "lower_error": "115",
+              "upper_error": "149",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactic rest-frame total velocity v_gc, corrected for solar and LSR motion (V_LSR=232.8 km/s; solar peculiar motion (10,11,7) km/s)",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "603"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "115"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "149"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 100,
+                  "end_line": 103
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.63",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of reaching the maximum Galactic potential Phi_max (being unbound) within 2 Gyr backward orbit in McMillan (2017) potential",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "0.63"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 131,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-004",
+      "identifiers": [
+        {
+          "value": "GLHV-21",
+          "evidence": [
+            {
+              "path": "dch-hv.tex",
+              "start_line": 364,
+              "end_line": 364
+            },
+            {
+              "path": "dch-hv.tex",
+              "start_line": 404,
+              "end_line": 404
+            }
+          ]
+        },
+        {
+          "value": "4443836776652403072",
+          "evidence": [
+            {
+              "path": "dch-hv.tex",
+              "start_line": 364,
+              "end_line": 364
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected through the paper's Gaia DR2 + LAMOST DR5 cross-match with v_gc > 0.85 v_esc and astrometric-uncertainty filtering; backward orbits integrated in the McMillan (2017) Galactic potential gave P_ub = 0.84 (probability of reaching the maximum Galactic potential, i.e., of being unbound, within 2 Gyr), and the star was classified as an HRS (hyper-runaway star) candidate with P_ub > 0.5.",
+      "contribution_evidence": [
+        {
+          "path": "dch-hv.tex",
+          "start_line": 103,
+          "end_line": 103
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 111,
+          "end_line": 111
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 131,
+          "end_line": 131
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 144,
+          "end_line": 144
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 364,
+          "end_line": 364
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 404,
+          "end_line": 404
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 158,
+          "end_line": 158
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "dch-hv.tex",
+            "start_line": 131,
+            "end_line": 131
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 144,
+            "end_line": 144
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 404,
+            "end_line": 404
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 158,
+            "end_line": 158
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "257.86499",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 position",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 364,
+                    "end_line": 364,
+                    "raw_value": "257.86499"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 352,
+                  "end_line": 352
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "10.21303",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 position",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 364,
+                    "end_line": 364,
+                    "raw_value": "10.21303"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 352,
+                  "end_line": 352
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "13.0",
+              "error": null,
+              "lower_error": "2.1",
+              "upper_error": "2.8",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian analysis with exponentially decreasing space density prior; Gaia DR2 parallax",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "13.0"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "2.1"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "2.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-183",
+              "error": "1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "weighted mean of Gaia and LAMOST radial velocities",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "-183"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 84,
+                  "end_line": 88
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                }
+              ]
+            },
+            {
+              "value": "-184",
+              "error": "4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "LAMOST radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "LAMOST DR5",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "-184"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                }
+              ]
+            },
+            {
+              "value": "-182",
+              "error": "1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "-182"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "8.5",
+              "error": null,
+              "lower_error": "1.5",
+              "upper_error": "2.3",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric distance, McMillan (2017) potential model",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "8.5"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "1.5"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "2.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "619",
+              "error": null,
+              "lower_error": "90",
+              "upper_error": "120",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "total velocity in Galactic rest-frame, corrected for solar and LSR motion",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "619"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "90"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "120"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 392,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 100,
+                  "end_line": 103
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.84",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "probability of reaching maximum Galactic potential (unbound) within 2 Gyr backwards orbit, McMillan (2017) potential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 404,
+                    "end_line": 404,
+                    "raw_value": "0.84"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 131,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-005",
+      "identifiers": [
+        {
+          "value": "GLHV-22",
+          "evidence": [
+            {
+              "path": "dch-hv.tex",
+              "start_line": 365,
+              "end_line": 365
+            },
+            {
+              "path": "dch-hv.tex",
+              "start_line": 405,
+              "end_line": 405
+            }
+          ]
+        },
+        {
+          "value": "2629296824480015744",
+          "evidence": [
+            {
+              "path": "dch-hv.tex",
+              "start_line": 365,
+              "end_line": 365
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected through the paper's Gaia DR2 + LAMOST DR5 cross-match with v_gc > 0.85 v_esc and astrometric-uncertainty filtering; backward orbits integrated in the McMillan (2017) Galactic potential gave P_ub = 0.98 (probability of reaching the maximum Galactic potential, i.e., of being unbound, within 2 Gyr), and the star was classified as an HRS (hyper-runaway star) candidate with P_ub > 0.5.",
+      "contribution_evidence": [
+        {
+          "path": "dch-hv.tex",
+          "start_line": 103,
+          "end_line": 103
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 111,
+          "end_line": 111
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 131,
+          "end_line": 131
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 144,
+          "end_line": 144
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 365,
+          "end_line": 365
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 405,
+          "end_line": 405
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 158,
+          "end_line": 158
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "dch-hv.tex",
+            "start_line": 131,
+            "end_line": 131
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 144,
+            "end_line": 144
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 405,
+            "end_line": 405
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 158,
+            "end_line": 158
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "335.83338",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 position",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 365,
+                    "end_line": 365,
+                    "raw_value": "335.83338"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 351,
+                  "end_line": 352
+                }
+              ],
+              "source_note": "Gaia DR2 astrometric position"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-2.51967",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 position",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 365,
+                    "end_line": 365,
+                    "raw_value": "-2.51967"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 351,
+                  "end_line": 352
+                }
+              ],
+              "source_note": "Gaia DR2 astrometric position"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "0.9",
+              "error": null,
+              "lower_error": "0.0",
+              "upper_error": "0.0",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian analysis with exponentially decreasing space density prior (Bailer-Jones 2018)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "$0.9^{+0.0}_{-0.0}$"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "0.0"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "0.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 90,
+                  "end_line": 98
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-220",
+              "error": "4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "-220 $\\pm$ 4"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                }
+              ],
+              "source_note": "Gaia DR2 radial velocity rv_G"
+            },
+            {
+              "value": "-215",
+              "error": "5",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "LAMOST DR5 radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "-215 $\\pm$ 5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "5"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                }
+              ],
+              "source_note": "LAMOST DR5 radial velocity rv_L"
+            },
+            {
+              "value": "-218",
+              "error": "3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Weighted mean of Gaia and LAMOST radial velocities",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "-218 $\\pm$ 3"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 84,
+                  "end_line": 88
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                }
+              ],
+              "source_note": "Adopted weighted mean radial velocity overline{rv}"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "8.0",
+              "error": null,
+              "lower_error": "0.0",
+              "upper_error": "0.0",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric distance r_gc at current epoch, McMillan (2017) potential orbit",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "$8.0^{+0.0}_{-0.0}$"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "0.0"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "0.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 100,
+                  "end_line": 103
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "568",
+              "error": null,
+              "lower_error": "22",
+              "upper_error": "22",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Total velocity in the Galactic rest frame v_gc at current epoch",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "$568^{+22}_{-22}$"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "22"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "22"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 391,
+                  "end_line": 392
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 100,
+                  "end_line": 103
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.98",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of being unbound, i.e. reaching the maximum Galactic potential Phi_max within 2 Gyr backwards integration, McMillan (2017) potential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 405,
+                    "end_line": 405,
+                    "raw_value": "0.98"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 131,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                }
+              ],
+              "source_note": "P_ub, used to classify GLHV-22 as an HRS candidate (P_ub > 0.5)"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-006",
+      "identifiers": [
+        {
+          "value": "GLHV-24",
+          "evidence": [
+            {
+              "path": "dch-hv.tex",
+              "start_line": 366,
+              "end_line": 366
+            },
+            {
+              "path": "dch-hv.tex",
+              "start_line": 406,
+              "end_line": 406
+            }
+          ]
+        },
+        {
+          "value": "1383279090527227264",
+          "evidence": [
+            {
+              "path": "dch-hv.tex",
+              "start_line": 366,
+              "end_line": 366
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected through the paper's Gaia DR2 + LAMOST DR5 cross-match with v_gc > 0.85 v_esc and astrometric-uncertainty filtering; backward orbits integrated in the McMillan (2017) Galactic potential gave P_ub = 0.96 (probability of reaching the maximum Galactic potential, i.e., of being unbound, within 2 Gyr), and the star was classified as an HRS (hyper-runaway star) candidate with P_ub > 0.5.",
+      "contribution_evidence": [
+        {
+          "path": "dch-hv.tex",
+          "start_line": 103,
+          "end_line": 103
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 111,
+          "end_line": 111
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 131,
+          "end_line": 131
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 144,
+          "end_line": 144
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 366,
+          "end_line": 366
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 406,
+          "end_line": 406
+        },
+        {
+          "path": "dch-hv.tex",
+          "start_line": 158,
+          "end_line": 158
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "dch-hv.tex",
+            "start_line": 131,
+            "end_line": 131
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 144,
+            "end_line": 144
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 406,
+            "end_line": 406
+          },
+          {
+            "path": "dch-hv.tex",
+            "start_line": 158,
+            "end_line": 158
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "240.33735",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 366,
+                    "end_line": 366,
+                    "raw_value": "240.33735"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 351,
+                  "end_line": 352
+                }
+              ],
+              "source_note": "Gaia DR2 position"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "41.16677",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 366,
+                    "end_line": 366,
+                    "raw_value": "41.16677"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 351,
+                  "end_line": 352
+                }
+              ],
+              "source_note": "Gaia DR2 position"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "6.2",
+              "error": null,
+              "lower_error": "0.5",
+              "upper_error": "0.7",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian distance from Gaia DR2 parallax with exponentially decreasing space density prior (Bailer-Jones 2018, following Luri 2018)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "6.2"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "0.5"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "0.7"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 90,
+                  "end_line": 98
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 388,
+                  "end_line": 392
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-181",
+              "error": "2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Adopted weighted mean of Gaia DR2 and LAMOST DR5 radial velocities",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "-181"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 84,
+                  "end_line": 88
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 388,
+                  "end_line": 392
+                }
+              ],
+              "source_note": "Weighted mean rv_bar adopted per Section 2.2"
+            },
+            {
+              "value": "-179",
+              "error": "5",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "LAMOST DR5 radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "-179"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "5"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 388,
+                  "end_line": 392
+                }
+              ],
+              "source_note": "LAMOST DR5 rv_L"
+            },
+            {
+              "value": "-181",
+              "error": "2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "-181"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 388,
+                  "end_line": 392
+                }
+              ],
+              "source_note": "Gaia DR2 rv_G"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "8.8",
+              "error": null,
+              "lower_error": "0.2",
+              "upper_error": "0.3",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric distance at current epoch from Bayesian analysis; McMillan (2017) potential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "8.8"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "0.2"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "0.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 100,
+                  "end_line": 103
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 388,
+                  "end_line": 392
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "629",
+              "error": null,
+              "lower_error": "66",
+              "upper_error": "88",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Total velocity in the Galactic rest frame (v_gc)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "629"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "66"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "88"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 100,
+                  "end_line": 103
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 388,
+                  "end_line": 392
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.96",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "P_ub: probability of reaching the maximum Galactic potential (being unbound) within 2 Gyr backwards orbit; McMillan (2017) potential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "dch-hv.tex",
+                    "start_line": 406,
+                    "end_line": 406,
+                    "raw_value": "0.96"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 130,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                },
+                {
+                  "kind": "text",
+                  "path": "dch-hv.tex",
+                  "start_line": 388,
+                  "end_line": 392
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

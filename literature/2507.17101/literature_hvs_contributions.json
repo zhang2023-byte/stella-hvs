@@ -1,0 +1,684 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:50:52+00:00",
+  "paper": {
+    "arxiv_id": "2507.17101"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2507.17101",
+    "paper_context_sha256": "a154bb0eeb753b200808c6fdd14187c3e22322e9ba9a60aa00f9cba54c0d44d2"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "J0725-2351 (WISE J072543.88-235119.7), the 'extreme-velocity' sdF comparison star, receives substantive object-level work (archival X-shooter reanalysis, atmospheric parameters, SED fit, MIST evolutionary tracks, Galactic orbit integration) but has no qualifying Galactic-unbound anchor: the paper describes it as an 'extreme-velocity' ancient halo star whose Galactic restframe velocity decreases from 460 to 240 km/s on a typical bound halo orbit, and the HVS/unbound classification is applied only to the J1903-0023 candidate selection, not to this star.",
+      "evidence": [
+        {
+          "path": "letter3.tex",
+          "start_line": 129,
+          "end_line": 129
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 146,
+          "end_line": 146
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 158,
+          "end_line": 158
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 168,
+          "end_line": 168
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 303,
+          "end_line": 303
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 306,
+          "end_line": 306
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 346,
+          "end_line": 346
+        }
+      ]
+    },
+    {
+      "reason": "The other late-type HVS candidates from the paper's Gaia DR3 search query, including the 72 stars with Galactic transversal velocities exceeding 700 km/s discussed by scholz2024, share the HVS-candidate selection context but are not individually identifiable or analyzed in this paper; only J1903-0023 is identified as the sole star with HVS-level tangential velocity (the unidentifiable remainder of the candidate population).",
+      "evidence": [
+        {
+          "path": "letter3.tex",
+          "start_line": 127,
+          "end_line": 128
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 152,
+          "end_line": 152
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "J1903-0023",
+          "evidence": [
+            {
+              "path": "letter3.tex",
+              "start_line": 56,
+              "end_line": 56
+            },
+            {
+              "path": "letter3.tex",
+              "start_line": 128,
+              "end_line": 128
+            }
+          ]
+        },
+        {
+          "value": "Gaia\\,DR3\\,4265540383431508736",
+          "evidence": [
+            {
+              "path": "letter3.tex",
+              "start_line": 57,
+              "end_line": 57
+            },
+            {
+              "path": "letter3.tex",
+              "start_line": 143,
+              "end_line": 143
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up of the Gaia DR3 hypervelocity-star candidate (selected as the only object in the search with tangential velocity high enough to indicate HVS kinematics, ~800 km/s, and listed among the top-10 priority extreme-velocity stars): X-shooter@VLT spectroscopy plus NOT/ALFOSC and SOAR/Goodman RV checks yield Teff=6416±130 K, log g=4.32±0.15, [Fe/H]=−2.63±0.10, [α/Fe]=0.447±0.05, v sin i=42.3±2.0 km/s; Gaia and ZTF light curves reveal a 1.179-day eclipsing, tidally-locked binary with a metal-poor M dwarf companion (pre-blue lurker system); SED fitting and MIST evolutionary tracks give a mass of 0.75±0.03 Msun and a spectroscopic distance of 1.46±0.1 kpc (smaller than the parallax distance); Galactic trajectory integration and kinematics show the star is bound to the Galaxy (heliocentric tangential velocity 585±40 km/s), explicitly rejecting its unbound/HVS status.",
+      "contribution_evidence": [
+        {
+          "path": "letter3.tex",
+          "start_line": 127,
+          "end_line": 128
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 141,
+          "end_line": 141
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 152,
+          "end_line": 152
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 157,
+          "end_line": 176
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 178,
+          "end_line": 196
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 210,
+          "end_line": 219
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 221,
+          "end_line": 222
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 250,
+          "end_line": 291
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 293,
+          "end_line": 307
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 344,
+          "end_line": 354
+        },
+        {
+          "path": "letter3.tex",
+          "start_line": 356,
+          "end_line": 361
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "letter3.tex",
+            "start_line": 299,
+            "end_line": 299
+          },
+          {
+            "path": "letter3.tex",
+            "start_line": 304,
+            "end_line": 304
+          },
+          {
+            "path": "letter3.tex",
+            "start_line": 361,
+            "end_line": 361
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.40",
+              "error": "0.06",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 catalogue value",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 152,
+                    "end_line": 152,
+                    "raw_value": "0.40"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 152,
+                    "end_line": 152,
+                    "raw_value": "0.06"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "letter3.tex",
+                  "start_line": 152,
+                  "end_line": 152
+                }
+              ],
+              "source_note": "Gaia DR3 astrometric parallax"
+            },
+            {
+              "value": "0.19",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 catalogue value",
+              "paper_preferred": false,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 291,
+                    "end_line": 291,
+                    "raw_value": "0.19"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "letter3.tex",
+                  "start_line": 291,
+                  "end_line": 291
+                }
+              ],
+              "source_note": "Gaia DR2 parallax, superseded by DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "1.46",
+              "error": "0.1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "spectroscopic distance from angular diameter and radius",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 277,
+                    "end_line": 277,
+                    "raw_value": "1.46"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 277,
+                    "end_line": 277,
+                    "raw_value": "0.1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "letter3.tex",
+                  "start_line": 291,
+                  "end_line": 291
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "2.22",
+              "error": null,
+              "lower_error": "0.29",
+              "upper_error": "0.37",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "parallax-based distance (Gaia DR3)",
+              "paper_preferred": false,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 291,
+                    "end_line": 291,
+                    "raw_value": "2.22"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 291,
+                    "end_line": 291,
+                    "raw_value": "0.29"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 291,
+                    "end_line": 291,
+                    "raw_value": "0.37"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "letter3.tex",
+                  "start_line": 291,
+                  "end_line": 291
+                }
+              ],
+              "source_note": "Distance derived from the Gaia parallax, doubted by the paper"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-120",
+              "error": "2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "X-shooter spectral fit, statistical uncertainty",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 192,
+                    "end_line": 192,
+                    "raw_value": "-120"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 192,
+                    "end_line": 192,
+                    "raw_value": "2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "letter3.tex",
+                  "start_line": 185,
+                  "end_line": 192
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-120",
+              "error": "3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "X-shooter, systematic uncertainty",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "-120"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 401,
+                    "end_line": 401,
+                    "raw_value": "3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "letter3.tex",
+                  "start_line": 396,
+                  "end_line": 401
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-196",
+              "error": "20",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "NOT/ALFOSC spectrum",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "-196"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "20"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "letter3.tex",
+                  "start_line": 396,
+                  "end_line": 403
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-203",
+              "error": "20",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "SOAR/GOODMAN spectrum",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "-203"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 403,
+                    "end_line": 403,
+                    "raw_value": "20"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "letter3.tex",
+                  "start_line": 396,
+                  "end_line": 403
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-130",
+              "error": "40",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "systemic velocity (gamma) of the binary from ephemeris and RVs",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 299,
+                    "end_line": 299,
+                    "raw_value": "-130"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 299,
+                    "end_line": 299,
+                    "raw_value": "40"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "letter3.tex",
+                  "start_line": 455,
+                  "end_line": 455
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.tangential_velocity",
+          "values": [
+            {
+              "value": "585",
+              "error": "40",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric tangential velocity from spectroscopic distance",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 279,
+                    "end_line": 279,
+                    "raw_value": "585"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "letter3.tex",
+                    "start_line": 279,
+                    "end_line": 279,
+                    "raw_value": "40"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "letter3.tex",
+                  "start_line": 291,
+                  "end_line": 291
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

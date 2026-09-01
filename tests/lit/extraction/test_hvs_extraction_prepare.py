@@ -160,6 +160,27 @@ class BuildPreparedInputTest(unittest.TestCase):
                 artifact["failure"]["code"], "multiple_root_tex_candidates"
             )
 
+    def test_text_fallback_is_frozen_and_has_no_ecsv_mapping(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp)
+            paper_dir = workspace / "literature" / ARXIV_ID
+            paper_dir.mkdir(parents=True)
+            (paper_dir / "arxiv_text.txt").write_text(
+                "A plain-text paper view.\nSecond line.\n", encoding="utf-8"
+            )
+            artifact = build_prepared_input(
+                workspace, ARXIV_ID, roster_budget=GENEROUS, field_budget=GENEROUS
+            )
+            self.assertEqual(artifact["status"], STATUS_PREPARED)
+            self.assertEqual(artifact["manuscript"]["source_kind"], "text")
+            self.assertEqual(artifact["manuscript"]["root"], "arxiv_text.txt")
+            self.assertIn(
+                "===== BEGIN FILE: arxiv_text.txt =====",
+                artifact["manuscript"]["view"],
+            )
+            self.assertEqual(artifact["ecsv"]["status"], "unavailable")
+            self.assertEqual(artifact["bibliography"], [])
+
     def test_reviewed_root_resolves_multiple_manuscripts(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             workspace, paper_dir = make_paper(tmp)

@@ -1,0 +1,1179 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:48:25+00:00",
+  "paper": {
+    "arxiv_id": "1907.11725"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1907.11725",
+    "paper_context_sha256": "be103c3b44e4d9d20817df4d9898183d42ac9a4175e68fa751dd6b0b9ecbcab4"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "Stars from the Boubert2018 HVS list (e.g., HVS1, HVS20, HVS24), LAMOST-HVS4, and J01020100-7122208 are analyzed by this paper (ejection-point X_pl,Y_pl calculations within the Galactic disk and 90% contour comparison in Figure 2, plus ejection-velocity distribution in Figure vejection_distr) but receive no qualifying Galactic-unbound anchor here: the paper never states that these objects are unbound from or escaping the Milky Way, and J01020100-7122208 is explicitly described as a bound runaway star with a velocity of only 296 km/s.",
+      "evidence": [
+        {
+          "path": "mnras_template.tex",
+          "start_line": 108,
+          "end_line": 108
+        },
+        {
+          "path": "mnras_template.tex",
+          "start_line": 321,
+          "end_line": 321
+        },
+        {
+          "path": "mnras_template.tex",
+          "start_line": 453,
+          "end_line": 453
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "S5-HVS1",
+          "evidence": [
+            {
+              "path": "mnras_template.tex",
+              "start_line": 110,
+              "end_line": 110
+            },
+            {
+              "path": "mnras_template.tex",
+              "start_line": 128,
+              "end_line": 128
+            }
+          ]
+        },
+        {
+          "value": "6513109241989477504",
+          "evidence": [
+            {
+              "path": "mnras_template.tex",
+              "start_line": 127,
+              "end_line": 127
+            },
+            {
+              "path": "mnras_template.tex",
+              "start_line": 146,
+              "end_line": 146
+            }
+          ]
+        },
+        {
+          "value": "HE~2251--5127",
+          "evidence": [
+            {
+              "path": "mnras_template.tex",
+              "start_line": 128,
+              "end_line": 128
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "This paper discovered S5-HVS1 (Gaia DR2 source 6513109241989477504, previously designated HE 2251-5127) by inspecting the S5 survey radial-velocity catalogue for stars with velocities larger than 800 km/s, finding a single star with a confident RV of ~1020 km/s. The paper measured its properties (heliocentric RV 1017.0+/-2.7 km/s, Teff 9630+/-110 K, log g 4.23, ~2.35 Msun A-type main-sequence star at ~9 kpc), ruled out a binary origin through repeat AAT and WiFeS observations, and used backward orbit integration to trace it to the Galactic Centre, concluding it was ejected by Sgr A* at ~1800 km/s about 4.8 Myr ago and is unbound from the Milky Way (Galactic rest-frame velocity 1755(+55/-45) km/s).",
+      "contribution_evidence": [
+        {
+          "path": "mnras_template.tex",
+          "start_line": 127,
+          "end_line": 128
+        },
+        {
+          "path": "mnras_template.tex",
+          "start_line": 182,
+          "end_line": 200
+        },
+        {
+          "path": "mnras_template.tex",
+          "start_line": 205,
+          "end_line": 209
+        },
+        {
+          "path": "mnras_template.tex",
+          "start_line": 304,
+          "end_line": 323
+        },
+        {
+          "path": "mnras_template.tex",
+          "start_line": 470,
+          "end_line": 473
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "mnras_template.tex",
+            "start_line": 110,
+            "end_line": 110
+          },
+          {
+            "path": "mnras_template.tex",
+            "start_line": 127,
+            "end_line": 127
+          },
+          {
+            "path": "mnras_template.tex",
+            "start_line": 472,
+            "end_line": 472
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "343.715345",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 astrometry",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 9,
+                    "column": "col_002",
+                    "component_raw_value": "343.715345"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 137,
+                  "end_line": 137
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-51.195607",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 astrometry",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 10,
+                    "column": "col_002",
+                    "component_raw_value": "-51.195607"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 137,
+                  "end_line": 137
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "-0.042",
+              "error": "0.091",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometry",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 14,
+                    "column": "col_002",
+                    "component_raw_value": "-0.042"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 14,
+                    "column": "col_002",
+                    "component_raw_value": "0.091"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 149,
+                  "end_line": 149
+                }
+              ]
+            },
+            {
+              "value": "0.11",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "predicted true parallax for future Gaia DR3, assuming Galactic Centre origin",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 463,
+                    "end_line": 463,
+                    "raw_value": "0.11"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 463,
+                  "end_line": 463
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "35.328",
+              "error": "0.084",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, mu_alpha cos(delta) convention",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 12,
+                    "column": "col_002",
+                    "component_raw_value": "35.328"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 12,
+                    "column": "col_002",
+                    "component_raw_value": "0.084"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 304,
+                  "end_line": 304
+                }
+              ]
+            },
+            {
+              "value": "35.333",
+              "error": "0.080",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "predicted proper motion assuming Galactic Centre origin",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 29,
+                    "column": "col_002",
+                    "component_raw_value": "35.333"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 29,
+                    "column": "col_002",
+                    "component_raw_value": "0.080"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 137,
+                  "end_line": 137
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "0.587",
+              "error": "0.125",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 13,
+                    "column": "col_002",
+                    "component_raw_value": "0.587"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 13,
+                    "column": "col_002",
+                    "component_raw_value": "0.125"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 304,
+                  "end_line": 304
+                }
+              ]
+            },
+            {
+              "value": "0.617",
+              "error": "0.011",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "predicted proper motion assuming Galactic Centre origin",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 30,
+                    "column": "col_002",
+                    "component_raw_value": "0.617"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 30,
+                    "column": "col_002",
+                    "component_raw_value": "0.011"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 137,
+                  "end_line": 137
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "1017.0",
+              "error": "2.7",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric radial velocity, SSSS main catalogue (red arm)",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 20,
+                    "column": "col_002",
+                    "component_raw_value": "1017.0"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 20,
+                    "column": "col_002",
+                    "component_raw_value": "2.7"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 200,
+                  "end_line": 200
+                }
+              ]
+            },
+            {
+              "value": "1017",
+              "error": "23",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric radial velocity, blue arm independent measurement",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 200,
+                    "end_line": 200,
+                    "raw_value": "1017\\pm23"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 200,
+                    "end_line": 200,
+                    "raw_value": "23"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 200,
+                  "end_line": 200
+                }
+              ]
+            },
+            {
+              "value": "1017",
+              "error": "24",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "repeat AAT 580V observation on 2019 April 6",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 205,
+                    "end_line": 205,
+                    "raw_value": "1017\\pm 24"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 205,
+                    "end_line": 205,
+                    "raw_value": "24"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 205,
+                  "end_line": 205
+                }
+              ]
+            },
+            {
+              "value": "1005",
+              "error": "15",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "WiFeS observation on 2019 April 26",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 207,
+                    "end_line": 207,
+                    "raw_value": "1005 \\pm 15"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 207,
+                    "end_line": 207,
+                    "raw_value": "15"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 207,
+                  "end_line": 207
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "0.936",
+              "error": "0.015",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": null,
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "log10(D_hel/kpc); Model SP spectro-photometric isochrone fit",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 24,
+                    "column": "col_002",
+                    "component_raw_value": "0.936"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 24,
+                    "column": "col_002",
+                    "component_raw_value": "0.015"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 282,
+                  "end_line": 282
+                }
+              ]
+            },
+            {
+              "value": "0.836",
+              "error": "0.083",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": null,
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "log10(D_hel/kpc); Model P photometric isochrone fit",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 276,
+                    "end_line": 276,
+                    "raw_value": "0.836\\pm0.083"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 276,
+                    "end_line": 276,
+                    "raw_value": "0.083"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 276,
+                  "end_line": 277
+                }
+              ]
+            },
+            {
+              "value": "0.807",
+              "error": "0.148",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": null,
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "log10(D_hel/kpc); StarHorse code",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "StarHorse code, Anders et al. 2019",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 283,
+                    "end_line": 283,
+                    "raw_value": "0.807\\pm0.148"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 283,
+                    "end_line": 283,
+                    "raw_value": "0.148"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 282,
+                  "end_line": 283
+                }
+              ]
+            },
+            {
+              "value": "8884",
+              "error": "11",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance constrained assuming Galactic Centre origin",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 28,
+                    "column": "col_002",
+                    "component_raw_value": "8884"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 28,
+                    "column": "col_002",
+                    "component_raw_value": "11"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 340,
+                  "end_line": 340
+                }
+              ]
+            },
+            {
+              "value": "8.828",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "predicted distance corresponding to predicted parallax for future Gaia DR3, assuming Galactic Centre origin",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 463,
+                    "end_line": 463,
+                    "raw_value": "8.828"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 463,
+                  "end_line": 463
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "1755",
+              "error": null,
+              "lower_error": "-45",
+              "upper_error": "55",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "GSR total velocity, without Galactocentric origin assumption",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 25,
+                    "column": "col_002",
+                    "component_raw_value": "1755"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 25,
+                    "column": "col_002",
+                    "component_raw_value": "-45"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 25,
+                    "column": "col_002",
+                    "component_raw_value": "55"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 472,
+                  "end_line": 472
+                }
+              ]
+            },
+            {
+              "value": "1717.4",
+              "error": "3.5",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "GSR total velocity with Galactocentric origin assumption",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 26,
+                    "column": "col_002",
+                    "component_raw_value": "1717.4"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-hvspar.ecsv",
+                    "line": 26,
+                    "column": "col_002",
+                    "component_raw_value": "3.5"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 137,
+                  "end_line": 137
+                }
+              ]
+            },
+            {
+              "value": "1470",
+              "error": null,
+              "lower_error": "-147",
+              "upper_error": "166",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current velocity in Galactocentric frame, Model P (photometric distance)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 304,
+                    "end_line": 304,
+                    "raw_value": "1470_{-147}^{+166}"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 304,
+                    "end_line": 304,
+                    "raw_value": "147"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 304,
+                    "end_line": 304,
+                    "raw_value": "166"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 304,
+                  "end_line": 304
+                }
+              ]
+            },
+            {
+              "value": "1470",
+              "error": null,
+              "lower_error": "-150",
+              "upper_error": "170",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current velocity in Galactocentric frame, Model P (photometric distance), orbit backward integration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 311,
+                    "end_line": 311,
+                    "raw_value": "1470_{-150}^{+170}"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 311,
+                    "end_line": 311,
+                    "raw_value": "150"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 311,
+                    "end_line": 311,
+                    "raw_value": "170"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 311,
+                  "end_line": 311
+                }
+              ]
+            },
+            {
+              "value": "1687",
+              "error": null,
+              "lower_error": "-37",
+              "upper_error": "39",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current velocity in Galactocentric frame, Model SP (spectro-photometric distance), orbit backward integration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 311,
+                    "end_line": 311,
+                    "raw_value": "1687_{-37}^{+39}"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 311,
+                    "end_line": 311,
+                    "raw_value": "37"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "mnras_template.tex",
+                    "start_line": 311,
+                    "end_line": 311,
+                    "raw_value": "39"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "mnras_template.tex",
+                  "start_line": 311,
+                  "end_line": 311
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

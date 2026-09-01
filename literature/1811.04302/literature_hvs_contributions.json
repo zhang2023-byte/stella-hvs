@@ -1,0 +1,1386 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:47:55+00:00",
+  "paper": {
+    "arxiv_id": "1811.04302"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1811.04302",
+    "paper_context_sha256": "04bc13401a8d273852788d6fb6fe9b822bb87dbf4d143cc221de55c72c2cfc28"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "D6-1 (= Gaia DR2 5805243926609660032) and D6-3 (= LSPM J1852+6202), two of the three Shen et al. (2018) HVR WDs: they passed the initial selection (all three HVR WDs are among the 39 candidates with vt,g>700 km/s passing the quality criteria) but were explicitly excluded from the paper's reliable extreme tangential velocity candidates because of their only moderately significant parallaxes (parallax<5σ), so the paper does not retain a qualifying Galactic-unbound anchor for them; their HVR WD label is not defined in the paper as a Milky-Way-unbound class.",
+      "evidence": [
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 77,
+          "end_line": 79
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 91,
+          "end_line": 94
+        }
+      ]
+    },
+    {
+      "reason": "The remaining 33 members of the 39-candidate sample, and the 109-object pre-quality selection, also satisfy the paper's vt,g>700 km/s numerical rule well above the local escape velocity of 580±63 km/s, but they are not individually identifiable in the manuscript; only the six Table 1 objects and the three named HVR WDs are named.",
+      "evidence": [
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 67,
+          "end_line": 79
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "1798008584396457088",
+          "evidence": [
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 134,
+              "end_line": 134
+            }
+          ]
+        },
+        {
+          "value": "NLTT 51732",
+          "evidence": [
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 94,
+              "end_line": 94
+            },
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 141,
+              "end_line": 141
+            }
+          ]
+        },
+        {
+          "value": "D6-2",
+          "evidence": [
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 94,
+              "end_line": 94
+            },
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 141,
+              "end_line": 141
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Recovered by the paper's Gaia DR2 high proper motion search workflow (μ>60 mas/yr, parallax>5σ, Galactocentric tangential velocity vt,g>700 km/s, well above the local escape velocity of 580±63 km/s) as one of six high-priority extreme tangential velocity candidates; listed in Table 1 with vt,g=1248±122 km/s and identified as the previously classified HVR WD D6-2 (= NLTT 51732), the nearest among all candidates, though regarded as a doubtful candidate because its quality parameters are close to the maximum allowed values, visibility_periods_used is low, and the measured radial velocity is zero; the paper leaves its high-speed and possibly unbound status to radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 81,
+          "end_line": 83
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 91,
+          "end_line": 101
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 134,
+          "end_line": 134
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 141,
+          "end_line": 141
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "rnaas_hv1.tex",
+            "start_line": 67,
+            "end_line": 68
+          },
+          {
+            "path": "rnaas_hv1.tex",
+            "start_line": 110,
+            "end_line": 110
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "1.05",
+              "error": "0.11",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 41,
+                    "column": "col_004",
+                    "component_raw_value": "1.05"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 41,
+                    "column": "col_004",
+                    "component_raw_value": "0.11"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 128,
+                  "end_line": 131
+                }
+              ],
+              "source_note": "Gaia DR2 astrometric parallax reproduced in Table 1 for Gaia DR2 1798008584396457088"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "98.39",
+              "error": "0.21",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2; mu_alpha cos delta (mu_alpha*) convention",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 41,
+                    "column": "col_005",
+                    "component_raw_value": "+ 98.39"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 41,
+                    "column": "col_005",
+                    "component_raw_value": "0.21"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 128,
+                  "end_line": 131
+                }
+              ],
+              "source_note": "Gaia DR2 proper motion in right ascension (mu_alpha cos delta) reproduced in Table 1"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "240.35",
+              "error": "0.17",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 41,
+                    "column": "col_006",
+                    "component_raw_value": "+ 240.35"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 41,
+                    "column": "col_006",
+                    "component_raw_value": "0.17"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 128,
+                  "end_line": 131
+                }
+              ],
+              "source_note": "Gaia DR2 proper motion in declination reproduced in Table 1"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "1540013339194597376",
+          "evidence": [
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 102,
+              "end_line": 102
+            },
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 135,
+              "end_line": 135
+            },
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 141,
+              "end_line": 141
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected by the paper's Gaia DR2 high proper motion search workflow (vt,g>700 km/s well above the local escape velocity, parallax>5σ) as one of six high-priority extreme tangential velocity candidates; listed in Table 1 with vt,g=917±104 km/s and described as probably the best high-speed star candidate (small astrometric quality parameters and high visibility_periods_used); previously found as a nearby high-speed star candidate by Bromley et al. (2018); the paper leaves its possibly unbound status to radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 81,
+          "end_line": 83
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 102,
+          "end_line": 104
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 135,
+          "end_line": 135
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 141,
+          "end_line": 141
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "rnaas_hv1.tex",
+            "start_line": 67,
+            "end_line": 68
+          },
+          {
+            "path": "rnaas_hv1.tex",
+            "start_line": 110,
+            "end_line": 110
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.59",
+              "error": "0.05",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric catalogue data (Gaia Collaboration et al. 2018), tabulated in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 42,
+                    "column": "col_004",
+                    "component_raw_value": "0.59"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 42,
+                    "column": "col_004",
+                    "component_raw_value": "0.05"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 130,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 84,
+                  "end_line": 87
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-82.03",
+              "error": "0.05",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, reported as μ_α cos δ (μα cos δ convention)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric catalogue data (Gaia Collaboration et al. 2018), tabulated in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 42,
+                    "column": "col_005",
+                    "component_raw_value": "- 82.03"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 42,
+                    "column": "col_005",
+                    "component_raw_value": "0.05"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 130,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 84,
+                  "end_line": 87
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-118.29",
+              "error": "0.05",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric catalogue data (Gaia Collaboration et al. 2018), tabulated in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 42,
+                    "column": "col_006",
+                    "component_raw_value": "- 118.29"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 42,
+                    "column": "col_006",
+                    "component_raw_value": "0.05"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 130,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 84,
+                  "end_line": 87
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "6698855754225352192",
+          "evidence": [
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 136,
+              "end_line": 136
+            },
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 141,
+              "end_line": 141
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected by the paper's Gaia DR2 high proper motion search workflow (vt,g>700 km/s well above the local escape velocity, parallax>5σ) as one of six high-priority extreme tangential velocity candidates; listed in Table 1 with vt,g=733±99 km/s; previously found as a nearby high-speed star candidate by Bromley et al. (2018); the paper leaves its possibly unbound status to radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 81,
+          "end_line": 83
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 136,
+          "end_line": 136
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 141,
+          "end_line": 141
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "rnaas_hv1.tex",
+            "start_line": 67,
+            "end_line": 68
+          },
+          {
+            "path": "rnaas_hv1.tex",
+            "start_line": 110,
+            "end_line": 110
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.47",
+              "error": "0.05",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric data (2018A&A...616A...1G), listed in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "rnaas_hv1.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "0.47"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "rnaas_hv1.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "0.05"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 127,
+                  "end_line": 142
+                },
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 84,
+                  "end_line": 87
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-38.97",
+              "error": "0.07",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2; reported as mu_alpha*cos(delta)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric data (2018A&A...616A...1G), listed in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "rnaas_hv1.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "$-$38.97"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "rnaas_hv1.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "0.07"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 127,
+                  "end_line": 142
+                },
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 130,
+                  "end_line": 131
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-86.57",
+              "error": "0.05",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2; reported as mu_delta",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric data (2018A&A...616A...1G), listed in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "rnaas_hv1.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "$-$86.57"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "rnaas_hv1.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "0.05"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 127,
+                  "end_line": 142
+                },
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 130,
+                  "end_line": 131
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-004",
+      "identifiers": [
+        {
+          "value": "3841458366321558656",
+          "evidence": [
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 137,
+              "end_line": 137
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected by the paper's Gaia DR2 high proper motion search workflow (vt,g>700 km/s well above the local escape velocity, parallax>5σ) as one of six high-priority extreme tangential velocity candidates; listed in Table 1 with vt,g=978±220 km/s; the paper leaves its possibly unbound status to radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 81,
+          "end_line": 83
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 137,
+          "end_line": 137
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "rnaas_hv1.tex",
+            "start_line": 67,
+            "end_line": 68
+          },
+          {
+            "path": "rnaas_hv1.tex",
+            "start_line": 110,
+            "end_line": 110
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.33",
+              "error": "0.06",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometric data",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 (Gaia Collaboration et al. 2018) astrometric data listed in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 44,
+                    "column": "col_004",
+                    "component_raw_value": "0.33"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 44,
+                    "column": "col_004",
+                    "component_raw_value": "0.06"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 130,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 84,
+                  "end_line": 85
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "7.29",
+              "error": "0.11",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, mu_alpha cos(delta) (mu_alpha*)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 (Gaia Collaboration et al. 2018) astrometric data listed in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 44,
+                    "column": "col_005",
+                    "component_raw_value": "7.29"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 44,
+                    "column": "col_005",
+                    "component_raw_value": "0.11"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 130,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 84,
+                  "end_line": 85
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-81.39",
+              "error": "0.11",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometric data",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 (Gaia Collaboration et al. 2018) astrometric data listed in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 44,
+                    "column": "col_006",
+                    "component_raw_value": "- 81.39"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 44,
+                    "column": "col_006",
+                    "component_raw_value": "0.11"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 130,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 84,
+                  "end_line": 85
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-005",
+      "identifiers": [
+        {
+          "value": "3593446274383096448",
+          "evidence": [
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 138,
+              "end_line": 138
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected by the paper's Gaia DR2 high proper motion search workflow (vt,g>700 km/s well above the local escape velocity, parallax>5σ) as one of six high-priority extreme tangential velocity candidates; listed in Table 1 with vt,g=855±156 km/s; the paper leaves its possibly unbound status to radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 81,
+          "end_line": 83
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 138,
+          "end_line": 138
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "rnaas_hv1.tex",
+            "start_line": 67,
+            "end_line": 68
+          },
+          {
+            "path": "rnaas_hv1.tex",
+            "start_line": 110,
+            "end_line": 110
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.27",
+              "error": "0.04",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometric data",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue astrometric data (2018A&A...616A...1G) reproduced in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 45,
+                    "column": "col_004",
+                    "component_raw_value": "0.27"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 45,
+                    "column": "col_004",
+                    "component_raw_value": "0.04"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 127,
+                  "end_line": 131
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-36.35",
+              "error": "0.06",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometric data; reported as mu_alpha*cos(delta)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue astrometric data (2018A&A...616A...1G) reproduced in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 45,
+                    "column": "col_005",
+                    "component_raw_value": "- 36.35"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 45,
+                    "column": "col_005",
+                    "component_raw_value": "0.06"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 127,
+                  "end_line": 131
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-47.95",
+              "error": "0.04",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 astrometric data",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue astrometric data (2018A&A...616A...1G) reproduced in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 45,
+                    "column": "col_006",
+                    "component_raw_value": "- 47.95"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 45,
+                    "column": "col_006",
+                    "component_raw_value": "0.04"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 127,
+                  "end_line": 131
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-006",
+      "identifiers": [
+        {
+          "value": "6097052289696317952",
+          "evidence": [
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 106,
+              "end_line": 106
+            },
+            {
+              "path": "rnaas_hv1.tex",
+              "start_line": 139,
+              "end_line": 139
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected by the paper's Gaia DR2 high proper motion search workflow (vt,g>700 km/s well above the local escape velocity, parallax>5σ) as the most distant of the six high-priority extreme tangential velocity candidates, with the highest vt,g=1617±347 km/s; noted as slightly questionable for its low visibility_periods_used but interesting for its bright G magnitude (absolute magnitude about −0.3) and relatively blue BP−RP colour; the paper leaves its possibly unbound status to radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 81,
+          "end_line": 83
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 105,
+          "end_line": 109
+        },
+        {
+          "path": "rnaas_hv1.tex",
+          "start_line": 139,
+          "end_line": 139
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "rnaas_hv1.tex",
+            "start_line": 67,
+            "end_line": 68
+          },
+          {
+            "path": "rnaas_hv1.tex",
+            "start_line": 110,
+            "end_line": 110
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.17",
+              "error": "0.03",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 parallax",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 46,
+                    "column": "col_004",
+                    "component_raw_value": "0.17"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 46,
+                    "column": "col_004",
+                    "component_raw_value": "0.03"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 128,
+                  "end_line": 131
+                },
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 105,
+                  "end_line": 109
+                }
+              ],
+              "source_note": "Gaia DR2 catalogue value (2018A&A...616A...1G) tabulated by the paper."
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-61.10",
+              "error": "0.05",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 proper motion in RA, reported as mu_alpha*cos(delta)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 46,
+                    "column": "col_005",
+                    "component_raw_value": "- 61.10"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 46,
+                    "column": "col_005",
+                    "component_raw_value": "0.05"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 128,
+                  "end_line": 131
+                }
+              ],
+              "source_note": "Gaia DR2 catalogue value (2018A&A...616A...1G) tabulated by the paper."
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-24.73",
+              "error": "0.05",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 proper motion in Dec",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 46,
+                    "column": "col_006",
+                    "component_raw_value": "- 24.73"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-1.ecsv",
+                    "line": 46,
+                    "column": "col_006",
+                    "component_raw_value": "0.05"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "rnaas_hv1.tex",
+                  "start_line": 128,
+                  "end_line": 131
+                }
+              ],
+              "source_note": "Gaia DR2 catalogue value (2018A&A...616A...1G) tabulated by the paper."
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

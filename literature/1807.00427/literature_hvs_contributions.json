@@ -1,0 +1,1814 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:46:59+00:00",
+  "paper": {
+    "arxiv_id": "1807.00427"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1807.00427",
+    "paper_context_sha256": "6755d898c5f50a84f198f6e0ad67fb74ae50abb8e11acf22fbb04a455368a15c"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "HiVel1 through HiVel13 are the paper's remaining HiVel candidates that received substantive object-level work (atmospheric parameters, positions, velocities, backward orbit integrations, and chemical-origin analysis), but they lack a qualifying Galactic-unbound anchor: the paper explicitly states that only HiVel14, HiVel15 and HiVel16 are unbound due to very high velocity and that orbits could be determined for the other 13 stars, implying they are not reported as unbound from the Milky Way.",
+      "evidence": [
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 261,
+          "end_line": 273
+        },
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 290,
+          "end_line": 302
+        },
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 373,
+          "end_line": 373
+        },
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 377,
+          "end_line": 377
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "HiVel14",
+          "evidence": [
+            {
+              "path": "dch.hjn.tex",
+              "start_line": 274,
+              "end_line": 274
+            }
+          ]
+        },
+        {
+          "value": "3817216883707348352",
+          "evidence": [
+            {
+              "path": "dch.hjn.tex",
+              "start_line": 274,
+              "end_line": 274
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected by the paper's reproducible HiVel workflow (V_gsr > 300 km/s applied to the kinematically defined local halo sample from Gaia DR1/TGAS + LAMOST DR4, with proper-motion/distance error cuts); the paper measured its atmospheric parameters, position, and velocity (V_gsr = 644 km/s) and concluded it is unbound due to its very high velocity, so its orbit could not be integrated.",
+      "contribution_evidence": [
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 243,
+          "end_line": 246
+        },
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 274,
+          "end_line": 274
+        },
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 303,
+          "end_line": 303
+        },
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 373,
+          "end_line": 373
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "dch.hjn.tex",
+            "start_line": 373,
+            "end_line": 373
+          },
+          {
+            "path": "dch.hjn.tex",
+            "start_line": 303,
+            "end_line": 303
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "14.31",
+              "error": "2.82",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "TGAS (Gaia DR1) proper motion in mu_alpha*cos(delta) convention",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 39,
+                    "column": "col_005",
+                    "component_raw_value": "14.31"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 39,
+                    "column": "col_005",
+                    "component_raw_value": "2.82"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 258,
+                  "end_line": 259
+                }
+              ]
+            },
+            {
+              "value": "-31.89",
+              "error": "1.38",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "TGAS (Gaia DR1) proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 39,
+                    "column": "col_006",
+                    "component_raw_value": "-31.89"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 39,
+                    "column": "col_006",
+                    "component_raw_value": "1.38"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 258,
+                  "end_line": 259
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-31.89",
+              "error": "1.38",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "TGAS (Gaia DR1) proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 39,
+                    "column": "col_006",
+                    "component_raw_value": "-31.89"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 39,
+                    "column": "col_006",
+                    "component_raw_value": "1.38"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 258,
+                  "end_line": 259
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "753",
+              "error": "3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "LAMOST DR4 (LSP3) line-of-sight velocity",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 39,
+                    "column": "col_007",
+                    "component_raw_value": "753"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 39,
+                    "column": "col_007",
+                    "component_raw_value": "3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 258,
+                  "end_line": 259
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "334.7",
+              "error": "185.5",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian distance from parallax with Milky Way prior",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "source_note": "adopted from Astraatmadja & Bailer-Jones (2016)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 31,
+                    "column": "col_009",
+                    "component_raw_value": "334.7"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 31,
+                    "column": "col_009",
+                    "component_raw_value": "185.5"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 109,
+                  "end_line": 109
+                },
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 287,
+                  "end_line": 288
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_x",
+          "values": [
+            {
+              "value": "8.3",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 31,
+                    "column": "col_002",
+                    "component_raw_value": "8.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 118,
+                  "end_line": 130
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_y",
+          "values": [
+            {
+              "value": "0.2",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 31,
+                    "column": "col_003",
+                    "component_raw_value": "0.2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 118,
+                  "end_line": 130
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_z",
+          "values": [
+            {
+              "value": "0.3",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 31,
+                    "column": "col_004",
+                    "component_raw_value": "0.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 118,
+                  "end_line": 130
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vx",
+          "values": [
+            {
+              "value": "-81",
+              "error": "24",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 31,
+                    "column": "col_005",
+                    "component_raw_value": "-81"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 31,
+                    "column": "col_005",
+                    "component_raw_value": "24"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 137,
+                  "end_line": 146
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vy",
+          "values": [
+            {
+              "value": "-169",
+              "error": "19",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 31,
+                    "column": "col_006",
+                    "component_raw_value": "-169"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 31,
+                    "column": "col_006",
+                    "component_raw_value": "19"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 137,
+                  "end_line": 146
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vz",
+          "values": [
+            {
+              "value": "641",
+              "error": "6",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 31,
+                    "column": "col_007",
+                    "component_raw_value": "641"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 31,
+                    "column": "col_007",
+                    "component_raw_value": "6"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 137,
+                  "end_line": 146
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "644",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactic rest frame total speed",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 31,
+                    "column": "col_008",
+                    "component_raw_value": "644"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 245,
+                  "end_line": 246
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "HiVel15",
+          "evidence": [
+            {
+              "path": "dch.hjn.tex",
+              "start_line": 275,
+              "end_line": 275
+            }
+          ]
+        },
+        {
+          "value": "645807259905057664",
+          "evidence": [
+            {
+              "path": "dch.hjn.tex",
+              "start_line": 275,
+              "end_line": 275
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected by the paper's reproducible HiVel workflow (V_gsr > 300 km/s applied to the kinematically defined local halo sample from Gaia DR1/TGAS + LAMOST DR4, with proper-motion/distance error cuts); the paper measured its atmospheric parameters, position, and velocity (V_gsr = 753 km/s) and concluded it is unbound due to its very high velocity, so its orbit could not be integrated.",
+      "contribution_evidence": [
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 243,
+          "end_line": 246
+        },
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 275,
+          "end_line": 275
+        },
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 304,
+          "end_line": 304
+        },
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 373,
+          "end_line": 373
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "dch.hjn.tex",
+            "start_line": 373,
+            "end_line": 373
+          },
+          {
+            "path": "dch.hjn.tex",
+            "start_line": 304,
+            "end_line": 304
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-23.12",
+              "error": "2.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "mu_alpha cos(delta) equatorial RA proper-motion component (TGAS)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "TGAS catalog",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 40,
+                    "column": "col_005",
+                    "component_raw_value": "-23.12"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 40,
+                    "column": "col_005",
+                    "component_raw_value": "2.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 258,
+                  "end_line": 259
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "10.5",
+              "error": "1.37",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "equatorial Dec proper-motion component (TGAS)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "TGAS catalog",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 40,
+                    "column": "col_006",
+                    "component_raw_value": "10.5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 40,
+                    "column": "col_006",
+                    "component_raw_value": "1.37"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 258,
+                  "end_line": 259
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "818",
+              "error": "3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric radial velocity (RV_sun, LAMOST LSP3)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "LAMOST LSS-GAC DR4 / LSP3",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 40,
+                    "column": "col_007",
+                    "component_raw_value": "818"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 40,
+                    "column": "col_007",
+                    "component_raw_value": "3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 258,
+                  "end_line": 259
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "315.3",
+              "error": "85.8",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance (D_sun)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "adopted from Astraatmadja & Bailer-Jones (2016) Bayesian distance",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 32,
+                    "column": "col_009",
+                    "component_raw_value": "315.3"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 32,
+                    "column": "col_009",
+                    "component_raw_value": "85.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 109,
+                  "end_line": 109
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_x",
+          "values": [
+            {
+              "value": "8.4",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current position, right-handed Galactocentric Cartesian X",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 32,
+                    "column": "col_002",
+                    "component_raw_value": "8.4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 118,
+                  "end_line": 130
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_y",
+          "values": [
+            {
+              "value": "0.1",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current position, right-handed Galactocentric Cartesian Y",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 32,
+                    "column": "col_003",
+                    "component_raw_value": "0.1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 118,
+                  "end_line": 130
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_z",
+          "values": [
+            {
+              "value": "0.2",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current position, right-handed Galactocentric Cartesian Z",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 32,
+                    "column": "col_004",
+                    "component_raw_value": "0.2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 118,
+                  "end_line": 130
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vx",
+          "values": [
+            {
+              "value": "-544",
+              "error": "8",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric velocity component U = V_X (current state)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 32,
+                    "column": "col_005",
+                    "component_raw_value": "-544"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 32,
+                    "column": "col_005",
+                    "component_raw_value": "8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 137,
+                  "end_line": 145
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vy",
+          "values": [
+            {
+              "value": "18",
+              "error": "4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric velocity component V = V_Y (current state)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 32,
+                    "column": "col_006",
+                    "component_raw_value": "18"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 32,
+                    "column": "col_006",
+                    "component_raw_value": "4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 137,
+                  "end_line": 145
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vz",
+          "values": [
+            {
+              "value": "571",
+              "error": "6",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric velocity component W = V_Z (current state)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 32,
+                    "column": "col_007",
+                    "component_raw_value": "571"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 32,
+                    "column": "col_007",
+                    "component_raw_value": "6"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 137,
+                  "end_line": 145
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "753",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactic rest-frame total speed V_gsr (current state)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 32,
+                    "column": "col_008",
+                    "component_raw_value": "753"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 245,
+                  "end_line": 246
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "HiVel16",
+          "evidence": [
+            {
+              "path": "dch.hjn.tex",
+              "start_line": 276,
+              "end_line": 276
+            }
+          ]
+        },
+        {
+          "value": "2086860081541233408",
+          "evidence": [
+            {
+              "path": "dch.hjn.tex",
+              "start_line": 276,
+              "end_line": 276
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected by the paper's reproducible HiVel workflow (V_gsr > 300 km/s applied to the kinematically defined local halo sample from Gaia DR1/TGAS + LAMOST DR4, with proper-motion/distance error cuts); the paper measured its atmospheric parameters, position, and velocity (V_gsr = 734 km/s) and concluded it is unbound due to its very high velocity, so its orbit could not be integrated.",
+      "contribution_evidence": [
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 243,
+          "end_line": 246
+        },
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 276,
+          "end_line": 276
+        },
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 305,
+          "end_line": 305
+        },
+        {
+          "path": "dch.hjn.tex",
+          "start_line": 373,
+          "end_line": 373
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "dch.hjn.tex",
+            "start_line": 373,
+            "end_line": 373
+          },
+          {
+            "path": "dch.hjn.tex",
+            "start_line": 305,
+            "end_line": 305
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "513.1",
+              "error": "151.3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance D_⊙ estimated from TGAS parallax with the Bayesian model of Astraatmadja & Bailer-Jones (2016)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 33,
+                    "column": "col_009",
+                    "component_raw_value": "513.1"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 33,
+                    "column": "col_009",
+                    "component_raw_value": "151.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 283,
+                  "end_line": 288
+                },
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 109,
+                  "end_line": 109
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-7.17",
+              "error": "1.98",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "μ_α cos(δ), TGAS (Gaia DR1)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 41,
+                    "column": "col_005",
+                    "component_raw_value": "-7.17"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 41,
+                    "column": "col_005",
+                    "component_raw_value": "1.98"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 258,
+                  "end_line": 260
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-13.75",
+              "error": "0.98",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "μ_δ, TGAS (Gaia DR1)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 41,
+                    "column": "col_006",
+                    "component_raw_value": "-13.75"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 41,
+                    "column": "col_006",
+                    "component_raw_value": "0.98"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 258,
+                  "end_line": 260
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-962",
+              "error": "10",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric radial velocity RV_⊙ from LAMOST DR4 (LSP3)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 41,
+                    "column": "col_007",
+                    "component_raw_value": "-962"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-Table-2.ecsv",
+                    "line": 41,
+                    "column": "col_007",
+                    "component_raw_value": "10"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 258,
+                  "end_line": 260
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_x",
+          "values": [
+            {
+              "value": "8.1",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric Cartesian X, current position",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 33,
+                    "column": "col_002",
+                    "component_raw_value": "8.1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 283,
+                  "end_line": 288
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_y",
+          "values": [
+            {
+              "value": "-0.5",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric Cartesian Y, current position",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 33,
+                    "column": "col_003",
+                    "component_raw_value": "-0.5"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 283,
+                  "end_line": 288
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_z",
+          "values": [
+            {
+              "value": "0.1",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric Cartesian Z, current position",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 33,
+                    "column": "col_004",
+                    "component_raw_value": "0.1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 283,
+                  "end_line": 288
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vx",
+          "values": [
+            {
+              "value": "-78",
+              "error": "12",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric Cartesian velocity component V_X=U (V_LSR=220 km/s and solar peculiar motion applied)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 33,
+                    "column": "col_005",
+                    "component_raw_value": "-78"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 33,
+                    "column": "col_005",
+                    "component_raw_value": "12"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 137,
+                  "end_line": 146
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vy",
+          "values": [
+            {
+              "value": "-712",
+              "error": "10",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric Cartesian velocity component V_Y=V (V_LSR=220 km/s and solar peculiar motion applied)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 33,
+                    "column": "col_006",
+                    "component_raw_value": "-712"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 33,
+                    "column": "col_006",
+                    "component_raw_value": "10"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 137,
+                  "end_line": 146
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vz",
+          "values": [
+            {
+              "value": "-166",
+              "error": "5",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric Cartesian velocity component V_Z=W (V_LSR=220 km/s and solar peculiar motion applied)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 33,
+                    "column": "col_007",
+                    "component_raw_value": "-166"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 33,
+                    "column": "col_007",
+                    "component_raw_value": "5"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 137,
+                  "end_line": 146
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "734",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Total speed V_gsr in the Galactic rest frame (current state)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-003.ecsv",
+                    "line": 33,
+                    "column": "col_008",
+                    "component_raw_value": "734"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 245,
+                  "end_line": 246
+                },
+                {
+                  "kind": "text",
+                  "path": "dch.hjn.tex",
+                  "start_line": 283,
+                  "end_line": 288
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

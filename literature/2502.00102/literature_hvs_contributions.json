@@ -1,0 +1,6105 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:51:37+00:00",
+  "paper": {
+    "arxiv_id": "2502.00102"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2502.00102",
+    "paper_context_sha256": "93a740e2e0ac30cc4017062a3df2b4ff06814a3d1a33f0553173fc82e5e4dea8"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "US 708 (HVS 2) is mentioned only in the introduction as a helium-burning hot subdwarf candidate HVS almost certainly ejected by a thermonuclear supernova. The paper performs no object-level analysis of it and states no Milky-Way-unbound anchor for it, so it is not a qualifying contribution.",
+      "evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 63,
+          "end_line": 63
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "1",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 129,
+              "end_line": 129
+            }
+          ]
+        },
+        {
+          "value": "577294697514301440",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 129,
+              "end_line": 129
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential (GC19 Simulation 7), Mahalanobis-distance hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with both origins (p_MW=0.72, p_LMC=0.12) with a slight preference for the Galactic Center (log L_LMC/L_MW = -0.49).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 129,
+          "end_line": 129
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "831.10",
+              "error": "5.70",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric velocity; HVS Survey data",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey radial velocity (Brown2014), compiled by this paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 129,
+                    "end_line": 129,
+                    "raw_value": "831.10"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 129,
+                    "end_line": 129,
+                    "raw_value": "5.70"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-0.60",
+              "error": "0.60",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 129,
+                    "end_line": 129,
+                    "raw_value": "-0.60"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 129,
+                    "end_line": 129,
+                    "raw_value": "0.60"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.47",
+              "error": "0.39",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 129,
+                    "end_line": 129,
+                    "raw_value": "-0.47"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 129,
+                    "end_line": 129,
+                    "raw_value": "0.39"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "102.24",
+              "error": "14.60",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance inferred from stellar model fitting to effective temperature and surface gravity (Brown2014)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey distance (Brown2014), compiled by this paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 129,
+                    "end_line": 129,
+                    "raw_value": "102.24"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 129,
+                    "end_line": 129,
+                    "raw_value": "14.60"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "4",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 130,
+              "end_line": 130
+            }
+          ]
+        },
+        {
+          "value": "699811079173836928",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 130,
+              "end_line": 130
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent only with a Galactic Center origin (p_MW=0.92, p_LMC=0.01, log L_LMC/L_MW = -2.6); used as the GC-origin example in the paper.",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 130,
+          "end_line": 130
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "600.90",
+              "error": "6.20",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric radial velocity v_helio compiled from the HVS Survey sample",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey radial velocity (Brown2014) compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 130,
+                    "end_line": 130,
+                    "raw_value": "600.90"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 130,
+                    "end_line": 130,
+                    "raw_value": "6.20"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-0.20",
+              "error": "0.26",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 pmra",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 130,
+                    "end_line": 130,
+                    "raw_value": "-0.20"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 130,
+                    "end_line": 130,
+                    "raw_value": "0.26"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.60",
+              "error": "0.19",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 pmdec",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 130,
+                    "end_line": 130,
+                    "raw_value": "-0.60"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 130,
+                    "end_line": 130,
+                    "raw_value": "0.19"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "63.80",
+              "error": "9.70",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance d_helio inferred from fitting observed temperatures and surface gravities with stellar models (Brown2014)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey distance (Brown2014) compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 130,
+                    "end_line": 130,
+                    "raw_value": "63.80"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 130,
+                    "end_line": 130,
+                    "raw_value": "9.70"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "5",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 131,
+              "end_line": 131
+            }
+          ]
+        },
+        {
+          "value": "1069326945513133952",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 131,
+              "end_line": 131
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with neither origin center (p_MW=0.00, p_LMC=0.00; grey/ambiguous category).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 131,
+          "end_line": 131
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "545.50",
+              "error": "4.30",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "HVS Survey heliocentric radial velocity compiled with Gaia DR3 data",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey radial velocity (Brown 2014) compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "545.50"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "4.30"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "44.20",
+              "error": "5.09",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance inferred from photospheric fitting of the HVS Survey star (Brown 2014), compiled with Gaia DR3 data",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Distance inferred by Brown 2014 and compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "44.20"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "5.09"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "0.00",
+              "error": "0.08",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "pmra equatorial component from Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "0.00"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "0.08"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.99",
+              "error": "0.11",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "pmdec equatorial component from Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "-0.99"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "0.11"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-004",
+      "identifiers": [
+        {
+          "value": "6",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 132,
+              "end_line": 132
+            }
+          ]
+        },
+        {
+          "value": "3867267443277880320",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 132,
+              "end_line": 132
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent only with an LMC center origin (p_MW=0.00, p_LMC=0.46, log L_LMC/L_MW = 7.0).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 132,
+          "end_line": 132
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "609.40",
+              "error": "6.80",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric radial velocity (v_helio) compiled from HVS Survey data",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey (Brown14) radial velocity",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 132,
+                    "end_line": 132,
+                    "raw_value": "609.40"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 132,
+                    "end_line": 132,
+                    "raw_value": "6.80"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "55.36",
+              "error": "6.88",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance (d_helio) inferred from fitting observed temperatures and surface gravities with stellar models",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey (Brown14) distance estimate",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 132,
+                    "end_line": 132,
+                    "raw_value": "55.36"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 132,
+                    "end_line": 132,
+                    "raw_value": "6.88"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "0.12",
+              "error": "0.30",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 pmra, as reported in Table 1",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 132,
+                    "end_line": 132,
+                    "raw_value": "0.12"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 132,
+                    "end_line": 132,
+                    "raw_value": "0.30"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "0.12",
+              "error": "0.23",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 pmdec, as reported in Table 1",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 132,
+                    "end_line": 132,
+                    "raw_value": "0.12"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 132,
+                    "end_line": 132,
+                    "raw_value": "0.23"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-005",
+      "identifiers": [
+        {
+          "value": "7",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 133,
+              "end_line": 133
+            }
+          ]
+        },
+        {
+          "value": "3799146650623432704",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 133,
+              "end_line": 133
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent only with an LMC center origin (p_MW=0.00, p_LMC=0.49, log L_LMC/L_MW = 27.0); highlighted as the LMC-origin example (trajectory offset ~30 kpc from the Galactic Center).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 133,
+          "end_line": 133
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "526.90",
+              "error": "3.00",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric radial velocity compiled from the HVS Survey; Gaia DR3-era epoch",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Radial velocity from HVS Survey (Brown2014)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 133,
+                    "end_line": 133,
+                    "raw_value": "526.90"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 133,
+                    "end_line": 133,
+                    "raw_value": "3.00"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-0.09",
+              "error": "0.18",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 proper motion in RA (pmra column, mu_alpha* convention)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 133,
+                    "end_line": 133,
+                    "raw_value": "-0.09"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 133,
+                    "end_line": 133,
+                    "raw_value": "0.18"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "0.02",
+              "error": "0.13",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 proper motion in Dec (pmdec column)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 133,
+                    "end_line": 133,
+                    "raw_value": "0.02"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 133,
+                    "end_line": 133,
+                    "raw_value": "0.13"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "52.17",
+              "error": "6.25",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance inferred from stellar model fits to effective temperature and surface gravity (Brown2014); Gaia parallaxes unconstraining",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Distance from HVS Survey (Brown2014)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 133,
+                    "end_line": 133,
+                    "raw_value": "52.17"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 133,
+                    "end_line": 133,
+                    "raw_value": "6.25"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-006",
+      "identifiers": [
+        {
+          "value": "8",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 134,
+              "end_line": 134
+            }
+          ]
+        },
+        {
+          "value": "633599760258827776",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 134,
+              "end_line": 134
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with neither origin center (p_MW=0.00, p_LMC=0.00; grey/ambiguous category).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 134,
+          "end_line": 134
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "53.19",
+              "error": "9.80",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance inferred from fitting observed temperatures and surface gravities with stellar models (Brown2014), used at the Gaia DR3 epoch",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Reproduced from Brown2014 stellar-model distance",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 134,
+                    "end_line": 134,
+                    "raw_value": "53.19"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 134,
+                    "end_line": 134,
+                    "raw_value": "9.80"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-0.88",
+              "error": "0.16",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Equatorial proper motion in right ascension (pmra) from Gaia DR3, reported in the paper's convention",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 134,
+                    "end_line": 134,
+                    "raw_value": "-0.88"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 134,
+                    "end_line": 134,
+                    "raw_value": "0.16"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.28",
+              "error": "0.14",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Equatorial proper motion in declination (pmdec) from Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 134,
+                    "end_line": 134,
+                    "raw_value": "-0.28"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 134,
+                    "end_line": 134,
+                    "raw_value": "0.14"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "499.30",
+              "error": "2.90",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric radial velocity (v_helio) compiled from the HVS Survey (Brown2014)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey radial velocity",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 134,
+                    "end_line": 134,
+                    "raw_value": "499.30"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 134,
+                    "end_line": 134,
+                    "raw_value": "2.90"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-007",
+      "identifiers": [
+        {
+          "value": "9",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 135,
+              "end_line": 135
+            }
+          ]
+        },
+        {
+          "value": "3830584196322129920",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 135,
+              "end_line": 135
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with both origins (p_MW=0.44, p_LMC=0.77) with a slight preference for the Galactic Center (log L_LMC/L_MW = -0.13).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 135,
+          "end_line": 135
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "74.10",
+              "error": "11.60",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Heliocentric distance inferred from fitting observed temperatures and surface gravities with stellar models (Brown2014).",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 135,
+                    "end_line": 135,
+                    "raw_value": "74.10"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 135,
+                    "end_line": 135,
+                    "raw_value": "11.60"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "0.26",
+              "error": "0.43",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Proper motion from Gaia DR3.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 135,
+                    "end_line": 135,
+                    "raw_value": "0.26"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 135,
+                    "end_line": 135,
+                    "raw_value": "0.43"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.81",
+              "error": "0.65",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Proper motion from Gaia DR3.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 135,
+                    "end_line": 135,
+                    "raw_value": "-0.81"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 135,
+                    "end_line": 135,
+                    "raw_value": "0.65"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "616.80",
+              "error": "5.10",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Heliocentric radial velocity compiled from the HVS Survey.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 135,
+                    "end_line": 135,
+                    "raw_value": "616.80"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 135,
+                    "end_line": 135,
+                    "raw_value": "5.10"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-008",
+      "identifiers": [
+        {
+          "value": "10",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 136,
+              "end_line": 136
+            }
+          ]
+        },
+        {
+          "value": "3926757653770374272",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 136,
+              "end_line": 136
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with both origins (p_MW=0.57, p_LMC=0.80) with a slight preference for the Galactic Center (log L_LMC/L_MW = -0.38).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 136,
+          "end_line": 136
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "467.90",
+              "error": "5.60",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "HVS Survey radial velocity (Brown et al. 2014); heliocentric",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey spectroscopic radial velocity compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "467.90"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "5.60"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-1.09",
+              "error": "0.45",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 pmra",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "-1.09"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "0.45"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.99",
+              "error": "0.21",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 pmdec",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "-0.99"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "0.21"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "51.76",
+              "error": "5.72",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance inferred from stellar model fits to temperature and surface gravity (Brown et al. 2014)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Distance from Brown et al. 2014 stellar-model fitting; Gaia parallaxes unconstraining",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "51.76"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "5.72"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-009",
+      "identifiers": [
+        {
+          "value": "12",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 137,
+              "end_line": 137
+            }
+          ]
+        },
+        {
+          "value": "3809777626689513216",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 137,
+              "end_line": 137
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with both origins (p_MW=0.17, p_LMC=0.33) with a slight preference for the LMC center (log L_LMC/L_MW = 0.18).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 137,
+          "end_line": 137
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "64.83",
+              "error": "8.36",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Heliocentric distance inferred from fitting observed temperatures and surface gravities with stellar models (Brown2014), compiled in the HVS Survey data table.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 137,
+                    "end_line": 137,
+                    "raw_value": "64.83"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 137,
+                    "end_line": 137,
+                    "raw_value": "8.36"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "0.93",
+              "error": "0.88",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion in right ascension compiled in the HVS Survey data table.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 137,
+                    "end_line": 137,
+                    "raw_value": "0.93"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 137,
+                    "end_line": 137,
+                    "raw_value": "0.88"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.19",
+              "error": "0.58",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion in declination compiled in the HVS Survey data table.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 137,
+                    "end_line": 137,
+                    "raw_value": "-0.19"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 137,
+                    "end_line": 137,
+                    "raw_value": "0.58"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "552.20",
+              "error": "6.60",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Heliocentric radial velocity from the HVS Survey (Brown2014), compiled in the HVS Survey data table.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 137,
+                    "end_line": 137,
+                    "raw_value": "552.20"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 137,
+                    "end_line": 137,
+                    "raw_value": "6.60"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-010",
+      "identifiers": [
+        {
+          "value": "13",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 138,
+              "end_line": 138
+            }
+          ]
+        },
+        {
+          "value": "3804790100211231104",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 138,
+              "end_line": 138
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with both origins (p_MW=0.54, p_LMC=0.42) with a slight preference for the LMC center (log L_LMC/L_MW = 0.098).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 138,
+          "end_line": 138
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "569.30",
+              "error": "6.10",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "HVS Survey heliocentric radial velocity (Brown et al. 2014)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey radial velocity compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 138,
+                    "end_line": 138,
+                    "raw_value": "569.30"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 138,
+                    "end_line": 138,
+                    "raw_value": "6.10"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "0.07",
+              "error": "0.79",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 proper motion",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 pmra compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 138,
+                    "end_line": 138,
+                    "raw_value": "0.07"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 138,
+                    "end_line": 138,
+                    "raw_value": "0.79"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.20",
+              "error": "0.63",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 proper motion",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 pmdec compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 138,
+                    "end_line": 138,
+                    "raw_value": "-0.20"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 138,
+                    "end_line": 138,
+                    "raw_value": "0.63"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "105.58",
+              "error": "19.45",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "HVS Survey heliocentric distance inferred from stellar models (Brown et al. 2014)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey heliocentric distance compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 138,
+                    "end_line": 138,
+                    "raw_value": "105.58"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 138,
+                    "end_line": 138,
+                    "raw_value": "19.45"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-011",
+      "identifiers": [
+        {
+          "value": "14",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 139,
+              "end_line": 139
+            }
+          ]
+        },
+        {
+          "value": "3859275333773935488",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 139,
+              "end_line": 139
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with neither origin center (p_MW=0.00, p_LMC=0.00; grey/ambiguous category).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 139,
+          "end_line": 139
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "537.30",
+              "error": "7.20",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 139,
+                    "end_line": 139,
+                    "raw_value": "537.30"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 139,
+                    "end_line": 139,
+                    "raw_value": "7.20"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ],
+              "source_note": "HVS Survey heliocentric radial velocity (Brown2014), compiled in Table 1"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-2.17",
+              "error": "1.38",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 139,
+                    "end_line": 139,
+                    "raw_value": "-2.17"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 139,
+                    "end_line": 139,
+                    "raw_value": "1.38"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ],
+              "source_note": "Gaia DR3 proper motion"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "2.28",
+              "error": "1.68",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 139,
+                    "end_line": 139,
+                    "raw_value": "2.28"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 139,
+                    "end_line": 139,
+                    "raw_value": "1.68"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ],
+              "source_note": "Gaia DR3 proper motion"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "102.66",
+              "error": "16.55",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 139,
+                    "end_line": 139,
+                    "raw_value": "102.66"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 139,
+                    "end_line": 139,
+                    "raw_value": "16.55"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ],
+              "source_note": "Heliocentric distance inferred from fitting observed temperatures and surface gravities with stellar models (Brown2014)"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-012",
+      "identifiers": [
+        {
+          "value": "15",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 140,
+              "end_line": 140
+            }
+          ]
+        },
+        {
+          "value": "3794074603484360704",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 140,
+              "end_line": 140
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent only with an LMC center origin (p_MW=0.02, p_LMC=0.45, log L_LMC/L_MW = 0.15).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 140,
+          "end_line": 140
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "461.00",
+              "error": "6.30",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey kinematic measurement (Brown2014), compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 140,
+                    "end_line": 140,
+                    "raw_value": "461.00"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 140,
+                    "end_line": 140,
+                    "raw_value": "6.30"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-1.30",
+              "error": "0.36",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 proper motion, reported as pmra",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 (GaiaCollaboration2021), compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 140,
+                    "end_line": 140,
+                    "raw_value": "-1.30"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 140,
+                    "end_line": 140,
+                    "raw_value": "0.36"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.48",
+              "error": "0.23",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 proper motion, reported as pmdec",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 (GaiaCollaboration2021), compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 140,
+                    "end_line": 140,
+                    "raw_value": "-0.48"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 140,
+                    "end_line": 140,
+                    "raw_value": "0.23"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "66.16",
+              "error": "9.75",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance inferred from stellar model fitting",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Distance from HVS Survey stellar model fits (Brown2014), compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 140,
+                    "end_line": 140,
+                    "raw_value": "66.16"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 140,
+                    "end_line": 140,
+                    "raw_value": "9.75"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-013",
+      "identifiers": [
+        {
+          "value": "16",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 141,
+              "end_line": 141
+            }
+          ]
+        },
+        {
+          "value": "3708104343359742848",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 141,
+              "end_line": 141
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with both origins (p_MW=0.37, p_LMC=0.73) with a slight preference for the Galactic Center (log L_LMC/L_MW = -0.22).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 141,
+          "end_line": 141
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "70.93",
+              "error": "11.43",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Heliocentric distance inferred from fitting observed temperatures and surface gravities with stellar models (Brown2014), as compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 141,
+                    "end_line": 141,
+                    "raw_value": "70.93"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 141,
+                    "end_line": 141,
+                    "raw_value": "11.43"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "429.80",
+              "error": "7.00",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Heliocentric radial velocity from the HVS Survey (Brown2014), as compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 141,
+                    "end_line": 141,
+                    "raw_value": "429.80"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 141,
+                    "end_line": 141,
+                    "raw_value": "7.00"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-1.29",
+              "error": "0.50",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion in RA (pmra convention)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 141,
+                    "end_line": 141,
+                    "raw_value": "-1.29"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 141,
+                    "end_line": 141,
+                    "raw_value": "0.50"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.54",
+              "error": "0.29",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion in Dec",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 141,
+                    "end_line": 141,
+                    "raw_value": "-0.54"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 141,
+                    "end_line": 141,
+                    "raw_value": "0.29"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-014",
+      "identifiers": [
+        {
+          "value": "17",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 142,
+              "end_line": 142
+            }
+          ]
+        },
+        {
+          "value": "1407293627068696192",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 142,
+              "end_line": 142
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with neither origin center (p_MW=0.00, p_LMC=0.00); the paper notes its origin remains ambiguous (also flagged by Brown 2018 as inconsistent with a Galactic Center origin).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 142,
+          "end_line": 142
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "49.82",
+              "error": "3.90",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance inferred from fitting observed temperatures and surface gravities with stellar models (Brown2014); compiled in Table 1",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 142,
+                    "end_line": 142,
+                    "raw_value": "49.82"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 142,
+                    "end_line": 142,
+                    "raw_value": "3.90"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ],
+              "source_note": "Distance compiled from Brown2014 stellar model fits, adopted for orbit integration"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-1.13",
+              "error": "0.09",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas yr^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 pmra",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 142,
+                    "end_line": 142,
+                    "raw_value": "-1.13"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 142,
+                    "end_line": 142,
+                    "raw_value": "0.09"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ],
+              "source_note": "Gaia DR3 proper motion"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.93",
+              "error": "0.10",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas yr^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 pmdec",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 142,
+                    "end_line": 142,
+                    "raw_value": "-0.93"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 142,
+                    "end_line": 142,
+                    "raw_value": "0.10"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ],
+              "source_note": "Gaia DR3 proper motion"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "250.20",
+              "error": "2.90",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric radial velocity; compiled in Table 1",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 142,
+                    "end_line": 142,
+                    "raw_value": "250.20"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 142,
+                    "end_line": 142,
+                    "raw_value": "2.90"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ],
+              "source_note": "Heliocentric velocity from HVS Survey (Brown2014)"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-015",
+      "identifiers": [
+        {
+          "value": "18",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 143,
+              "end_line": 143
+            }
+          ]
+        },
+        {
+          "value": "2872564390598678016",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 143,
+              "end_line": 143
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent only with a Galactic Center origin (p_MW=0.71, p_LMC=0.00, log L_LMC/L_MW = -1.0).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 143,
+          "end_line": 143
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "237.30",
+              "error": "6.40",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "HVS Survey heliocentric radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "v_helio compiled from the HVS Survey (Brown et al. 2014)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 143,
+                    "end_line": 143,
+                    "raw_value": "237.30"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 143,
+                    "end_line": 143,
+                    "raw_value": "6.40"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "77.34",
+              "error": "10.68",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance inferred from photometry and stellar models",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "d_helio inferred from fitting temperatures and surface gravities (Brown et al. 2014)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 143,
+                    "end_line": 143,
+                    "raw_value": "77.34"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 143,
+                    "end_line": 143,
+                    "raw_value": "10.68"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "0.01",
+              "error": "0.34",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "pmra from Gaia DR3 (Gaia Collaboration 2021)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 143,
+                    "end_line": 143,
+                    "raw_value": "0.01"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 143,
+                    "end_line": 143,
+                    "raw_value": "0.34"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.24",
+              "error": "0.32",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "pmdec from Gaia DR3 (Gaia Collaboration 2021)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 143,
+                    "end_line": 143,
+                    "raw_value": "-0.24"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 143,
+                    "end_line": 143,
+                    "raw_value": "0.32"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-016",
+      "identifiers": [
+        {
+          "value": "19",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 144,
+              "end_line": 144
+            }
+          ]
+        },
+        {
+          "value": "3911105521632982400",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 144,
+              "end_line": 144
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with both origins (p_MW=0.23, p_LMC=0.14) with a slight preference for the LMC center (log L_LMC/L_MW = 0.29).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 144,
+          "end_line": 144
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "97.32",
+              "error": "15.24",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance, HVS Survey data (Brown 2014 stellar model fits), compiled in Table 1",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Distance for HVS 19 from Brown 2014 model fits",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 144,
+                    "end_line": 144,
+                    "raw_value": "97.32"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 144,
+                    "end_line": 144,
+                    "raw_value": "15.24"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "0.52",
+              "error": "1.08",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 proper motion in right ascension (mu-alpha-star convention)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion for HVS 19, compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 144,
+                    "end_line": 144,
+                    "raw_value": "0.52"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 144,
+                    "end_line": 144,
+                    "raw_value": "1.08"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.98",
+              "error": "1.14",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 proper motion in declination",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion for HVS 19, compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 144,
+                    "end_line": 144,
+                    "raw_value": "-0.98"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 144,
+                    "end_line": 144,
+                    "raw_value": "1.14"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "592.80",
+              "error": "11.80",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Heliocentric velocity for HVS 19, compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 144,
+                    "end_line": 144,
+                    "raw_value": "592.80"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 144,
+                    "end_line": 144,
+                    "raw_value": "11.80"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-017",
+      "identifiers": [
+        {
+          "value": "20",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 145,
+              "end_line": 145
+            }
+          ]
+        },
+        {
+          "value": "3800802102817768832",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 145,
+              "end_line": 145
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with both origins (p_MW=0.60, p_LMC=0.71) with a slight preference for the LMC center (log L_LMC/L_MW = 0.14).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 145,
+          "end_line": 145
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "512.10",
+              "error": "8.50",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric radial velocity from the HVS Survey",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 145,
+                    "end_line": 145,
+                    "raw_value": "512.10"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 145,
+                    "end_line": 145,
+                    "raw_value": "8.50"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "75.40",
+              "error": "10.76",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance inferred from fitting observed temperatures and surface gravities with stellar models (Brown2014)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 145,
+                    "end_line": 145,
+                    "raw_value": "75.40"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 145,
+                    "end_line": 145,
+                    "raw_value": "10.76"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-0.18",
+              "error": "0.66",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 proper motion, pmra as reported",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 145,
+                    "end_line": 145,
+                    "raw_value": "-0.18"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 145,
+                    "end_line": 145,
+                    "raw_value": "0.66"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.99",
+              "error": "0.56",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 proper motion, pmdec as reported",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 145,
+                    "end_line": 145,
+                    "raw_value": "-0.99"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 145,
+                    "end_line": 145,
+                    "raw_value": "0.56"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-018",
+      "identifiers": [
+        {
+          "value": "21",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 146,
+              "end_line": 146
+            }
+          ]
+        },
+        {
+          "value": "834069905715968640",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 146,
+              "end_line": 146
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with both origins (p_MW=0.85, p_LMC=0.66) with a slight preference for the Galactic Center (log L_LMC/L_MW = -0.59).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 146,
+          "end_line": 146
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "356.80",
+              "error": "7.50",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Compiled from HVS Survey (Brown et al. 2014)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 146,
+                    "end_line": 146,
+                    "raw_value": "356.80"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 146,
+                    "end_line": 146,
+                    "raw_value": "7.50"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-0.20",
+              "error": "0.41",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 146,
+                    "end_line": 146,
+                    "raw_value": "-0.20"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 146,
+                    "end_line": 146,
+                    "raw_value": "0.41"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.65",
+              "error": "0.65",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 146,
+                    "end_line": 146,
+                    "raw_value": "-0.65"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 146,
+                    "end_line": 146,
+                    "raw_value": "0.65"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "72.11",
+              "error": "13.95",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Inferred from fitting observed temperatures and surface gravities with stellar models (Brown et al. 2014)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 146,
+                    "end_line": 146,
+                    "raw_value": "72.11"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 146,
+                    "end_line": 146,
+                    "raw_value": "13.95"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-019",
+      "identifiers": [
+        {
+          "value": "22",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 147,
+              "end_line": 147
+            }
+          ]
+        },
+        {
+          "value": "3897063727354575488",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 147,
+              "end_line": 147
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with both origins (p_MW=0.62, p_LMC=0.65) with a slight preference for the LMC center (log L_LMC/L_MW = 0.17).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 147,
+          "end_line": 147
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "597.80",
+              "error": "13.40",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric radial velocity (v_helio) compiled from the HVS Survey",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey radial velocity (Brown et al. 2014)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 147,
+                    "end_line": 147,
+                    "raw_value": "597.80"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 147,
+                    "end_line": 147,
+                    "raw_value": "13.40"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "0.07",
+              "error": "0.87",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 equatorial proper motion pmra in mas/yr",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 astrometry (Gaia Collaboration 2021)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 147,
+                    "end_line": 147,
+                    "raw_value": "0.07"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 147,
+                    "end_line": 147,
+                    "raw_value": "0.87"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.59",
+              "error": "0.67",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 equatorial proper motion pmdec in mas/yr",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 astrometry (Gaia Collaboration 2021)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 147,
+                    "end_line": 147,
+                    "raw_value": "-0.59"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 147,
+                    "end_line": 147,
+                    "raw_value": "0.67"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "83.98",
+              "error": "13.15",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric distance (d_helio) inferred from stellar model fits to temperature and surface gravity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey distance (Brown et al. 2014)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 147,
+                    "end_line": 147,
+                    "raw_value": "83.98"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 147,
+                    "end_line": 147,
+                    "raw_value": "13.15"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-020",
+      "identifiers": [
+        {
+          "value": "23",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 148,
+              "end_line": 148
+            }
+          ]
+        },
+        {
+          "value": "2681450921590663296",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 148,
+              "end_line": 148
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with neither origin center (p_MW=0.00, p_LMC=0.00; grey/ambiguous category).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 148,
+          "end_line": 148
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "259.30",
+              "error": "9.80",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric radial velocity (v_helio), HVS Survey data",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 148,
+                    "end_line": 148,
+                    "raw_value": "259.30"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 148,
+                    "end_line": 148,
+                    "raw_value": "9.80"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 128
+                }
+              ],
+              "source_note": "Radial velocity from HVS Survey (Brown 2014), compiled in Table 1."
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-1.21",
+              "error": "1.29",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 pmra",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 148,
+                    "end_line": 148,
+                    "raw_value": "-1.21"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 148,
+                    "end_line": 148,
+                    "raw_value": "1.29"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 128
+                }
+              ],
+              "source_note": "Gaia DR3 proper motion in RA, compiled in Table 1."
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-2.46",
+              "error": "1.50",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 pmdec",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 148,
+                    "end_line": 148,
+                    "raw_value": "-2.46"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 148,
+                    "end_line": 148,
+                    "raw_value": "1.50"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 128
+                }
+              ],
+              "source_note": "Gaia DR3 proper motion in Dec, compiled in Table 1."
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "114.87",
+              "error": "20.10",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance (d_helio), inferred from stellar-model fits (Brown 2014)",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 148,
+                    "end_line": 148,
+                    "raw_value": "114.87"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 148,
+                    "end_line": 148,
+                    "raw_value": "20.10"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 128
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                }
+              ],
+              "source_note": "Distance from HVS Survey (Brown 2014) stellar-model fits, compiled in Table 1."
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-021",
+      "identifiers": [
+        {
+          "value": "24",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 149,
+              "end_line": 149
+            }
+          ]
+        },
+        {
+          "value": "3810351984075984768",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 149,
+              "end_line": 149
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up re-analysis of this HVS Survey unbound star: backward orbit integration with Gaia DR3 proper motions in the time-varying MW-LMC potential, hypothesis test for Galactic Center vs LMC center origin, and ejection-velocity estimate. Classified as consistent with both origins (p_MW=0.05, p_LMC=0.69) with a preference for the LMC center (log L_LMC/L_MW = 0.45).",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 149,
+          "end_line": 149
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 154,
+          "end_line": 169
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 54,
+            "end_line": 54
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 79,
+            "end_line": 79
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 331,
+            "end_line": 331
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "492.50",
+              "error": "5.30",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "HVS Survey heliocentric radial velocity (v_helio), epoch of HVS Survey data",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey (Brown2014) heliocentric radial velocity compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 149,
+                    "end_line": 149,
+                    "raw_value": "492.50"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 149,
+                    "end_line": 149,
+                    "raw_value": "5.30"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "54.08",
+              "error": "7.47",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance (d_helio) inferred from fitting observed temperatures and surface gravities with stellar models (Brown2014); Gaia parallaxes unconstraining",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "HVS Survey (Brown2014) distance compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 149,
+                    "end_line": 149,
+                    "raw_value": "54.08"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 149,
+                    "end_line": 149,
+                    "raw_value": "7.47"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 156,
+                  "end_line": 156
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "0.10",
+              "error": "0.31",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 astrometry, pmra component (epoch of Gaia DR3)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 149,
+                    "end_line": 149,
+                    "raw_value": "0.10"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 149,
+                    "end_line": 149,
+                    "raw_value": "0.31"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.40",
+              "error": "0.26",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 astrometry, pmdec component (epoch of Gaia DR3)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 proper motion compiled in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 149,
+                    "end_line": 149,
+                    "raw_value": "-0.40"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 149,
+                    "end_line": 149,
+                    "raw_value": "0.26"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 127,
+                  "end_line": 127
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 123,
+                  "end_line": 123
+                },
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 79,
+                  "end_line": 79
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-022",
+      "identifiers": [
+        {
+          "value": "HE 0437-5439",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 71,
+              "end_line": 71
+            },
+            {
+              "path": "sample631.tex",
+              "start_line": 301,
+              "end_line": 301
+            }
+          ]
+        },
+        {
+          "value": "HVS 3",
+          "evidence": [
+            {
+              "path": "sample631.tex",
+              "start_line": 71,
+              "end_line": 71
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up object-level work on this historically known HVS (not part of the 21-star sample): the paper integrates the star's orbit with its own MW-LMC potential model, obtaining results similar to Erkal et al. (2019; ejection from the LMC ~21 Myr ago at v_ejection ~ 870 km/s), shows that even an optimistic Blaauw-kick runaway scenario cannot reach the inferred ejection velocity unless the companion is an implausible >80 Msun He star, and concludes the star was launched from a massive black hole via the Hills mechanism.",
+      "contribution_evidence": [
+        {
+          "path": "sample631.tex",
+          "start_line": 71,
+          "end_line": 71
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 299,
+          "end_line": 303
+        },
+        {
+          "path": "sample631.tex",
+          "start_line": 308,
+          "end_line": 308
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "sample631.tex",
+            "start_line": 59,
+            "end_line": 59
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 71,
+            "end_line": 71
+          },
+          {
+            "path": "sample631.tex",
+            "start_line": 301,
+            "end_line": 301
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "60",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Approximate three-dimensional spherical distance from the Galactic Center",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "sample631.tex",
+                    "start_line": 71,
+                    "end_line": 71,
+                    "raw_value": "$\\sim 60$"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "sample631.tex",
+                  "start_line": 71,
+                  "end_line": 71
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

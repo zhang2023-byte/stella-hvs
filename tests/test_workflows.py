@@ -22,6 +22,7 @@ REQUIRED_OPERATION_IDS = {
     "literature.assess_catalog",
     "literature.review_catalog",
     "literature.extract_catalog",
+    "literature.freeze_contribution_method",
     "literature.extract_contributions",
     "literature.build_contribution_index",
     "literature.build_object_timelines",

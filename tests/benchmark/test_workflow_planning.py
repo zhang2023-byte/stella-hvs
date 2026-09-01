@@ -84,6 +84,18 @@ class BenchmarkPlanningTest(unittest.TestCase):
             ),
             10,
         )
+        self.assertEqual(
+            _initial_concurrency(
+                "literature_pipeline",
+                {
+                    "execution_policy": policy,
+                    "method": {
+                        "roster_model": {"provider": "deepseek_official"}
+                    },
+                },
+            ),
+            50,
+        )
 
     def test_default_plan_excludes_optional_score_and_resume(self) -> None:
         request = BenchmarkRequest(authorities=Authorities(execute=True))

@@ -1,0 +1,378 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:48:58+00:00",
+  "paper": {
+    "arxiv_id": "2404.07731"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2404.07731",
+    "paper_context_sha256": "de3a0ed47da37a28ef1f7cfe3376a53d7e9fd950dd7fa71af28d89c32b7c347e"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "GHS143",
+          "evidence": [
+            {
+              "path": "49485corr.tex",
+              "start_line": 124,
+              "end_line": 127
+            }
+          ]
+        },
+        {
+          "value": "6632370485122299776",
+          "evidence": [
+            {
+              "path": "49485corr.tex",
+              "start_line": 124,
+              "end_line": 127
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Follow-up study of the extreme-speed, metal-poor star GHS143, preselected because Paper II (ghs2) derived from Gaia DR3 astrometry that it is unbound to the Galaxy (not bound, falling into it). The paper obtained two UVES high-resolution spectra, measured radial velocities (22.71±0.30 km/s in August 2023 and 25.58±0.40 km/s in November 2023, versus Gaia DR3 17.5±1.64 km/s) establishing it as a single-spectrum spectroscopic binary, redetermined stellar parameters (Teff=5160 K, log g=2.1, [Fe/H]≈−1.8) and a detailed chemical inventory (C-poor, O-rich, [(C+N+O)/Fe]=+0.65), and re-evaluated the Galactic dynamics over the parallax range allowed by the iron ionisation balance (0.098–0.222 mas), concluding the star is probably still unbound but could be bound, and proposing an external-galaxy origin whether bound or unbound.",
+      "contribution_evidence": [
+        {
+          "path": "49485corr.tex",
+          "start_line": 138,
+          "end_line": 148
+        },
+        {
+          "path": "49485corr.tex",
+          "start_line": 183,
+          "end_line": 196
+        },
+        {
+          "path": "49485corr.tex",
+          "start_line": 309,
+          "end_line": 341
+        },
+        {
+          "path": "49485corr.tex",
+          "start_line": 441,
+          "end_line": 455
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "49485corr.tex",
+            "start_line": 105,
+            "end_line": 106
+          },
+          {
+            "path": "49485corr.tex",
+            "start_line": 333,
+            "end_line": 341
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "22.71",
+              "error": "0.30",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "UVES spectrum of August 2023, template matching, barycentric-corrected",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "49485corr.tex",
+                    "start_line": 183,
+                    "end_line": 183,
+                    "raw_value": "22.71"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "49485corr.tex",
+                    "start_line": 183,
+                    "end_line": 183,
+                    "raw_value": "0.30"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "49485corr.tex",
+                  "start_line": 183,
+                  "end_line": 185
+                }
+              ]
+            },
+            {
+              "value": "25.58",
+              "error": "0.40",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "UVES spectrum of November 2023, template matching, barycentric-corrected",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "49485corr.tex",
+                    "start_line": 184,
+                    "end_line": 184,
+                    "raw_value": "25.58"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "49485corr.tex",
+                    "start_line": 184,
+                    "end_line": 184,
+                    "raw_value": "0.40"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "49485corr.tex",
+                  "start_line": 183,
+                  "end_line": 185
+                }
+              ]
+            },
+            {
+              "value": "17.5",
+              "error": "1.64",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 radial velocity, comparison value",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 catalogue value",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "49485corr.tex",
+                    "start_line": 185,
+                    "end_line": 185,
+                    "raw_value": "17.5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "49485corr.tex",
+                    "start_line": 185,
+                    "end_line": 185,
+                    "raw_value": "1.64"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "49485corr.tex",
+                  "start_line": 183,
+                  "end_line": 185
+                }
+              ]
+            },
+            {
+              "value": "-27.7",
+              "error": "4.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "low-resolution FORS spectrum, Paper II, error estimate purely statistical",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Value discussed in Paper II (ghs2)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "49485corr.tex",
+                    "start_line": 189,
+                    "end_line": 189,
+                    "raw_value": "-27.7"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "49485corr.tex",
+                    "start_line": 189,
+                    "end_line": 189,
+                    "raw_value": "4.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "49485corr.tex",
+                  "start_line": 188,
+                  "end_line": 191
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": null,
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "range",
+              "range_lower": "0.098",
+              "range_upper": "0.222",
+              "condition": "parallax range translating the surface gravity interval 1.8-2.5 dex (from Fe ionisation balance) via the Stefan-Boltzmann equation",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "range_lower",
+                  "source": {
+                    "kind": "text",
+                    "path": "49485corr.tex",
+                    "start_line": 322,
+                    "end_line": 322,
+                    "raw_value": "0.098"
+                  }
+                },
+                {
+                  "part": "range_upper",
+                  "source": {
+                    "kind": "text",
+                    "path": "49485corr.tex",
+                    "start_line": 323,
+                    "end_line": 323,
+                    "raw_value": "0.222"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "49485corr.tex",
+                  "start_line": 321,
+                  "end_line": 323
+                }
+              ]
+            },
+            {
+              "value": "0.168",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "boundary parallax corresponding to log g = 2.24; at this parallax the star is partially unbound (unbound for 609 of 1000 realisations)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "49485corr.tex",
+                    "start_line": 335,
+                    "end_line": 335,
+                    "raw_value": "0.168"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "49485corr.tex",
+                  "start_line": 333,
+                  "end_line": 336
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

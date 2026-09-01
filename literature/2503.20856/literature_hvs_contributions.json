@@ -1,0 +1,110 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:48:43+00:00",
+  "paper": {
+    "arxiv_id": "2503.20856"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2503.20856",
+    "paper_context_sha256": "57fdac35046bddd9bea18fb35e6cd36c8680f65b74d3cf0312d7bf137cdc06da"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "All 188 runaway candidates (Table 1 sample, including the 44 spectroscopic binaries with new orbits and the traceback targets such as HIP076768) received the paper's substantive spectroscopic, binary, and peculiar-velocity analysis, but they lack a Galactic-unbound anchor. The paper defines 'runaway' purely by peculiar LSR velocities above the conventional ~30 km/s threshold, and nowhere states that any target was treated by this paper or prior work (e.g., Tetzlaff et al. 2011) as unbound from or escaping the Milky Way; a runaway/candidate/high-velocity label does not qualify as a Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "ms_arxiv_corr.tex",
+          "start_line": 219,
+          "end_line": 234
+        },
+        {
+          "path": "ms_arxiv_corr.tex",
+          "start_line": 884,
+          "end_line": 891
+        },
+        {
+          "path": "ms_arxiv_corr.tex",
+          "start_line": 1117,
+          "end_line": 1120
+        }
+      ]
+    },
+    {
+      "reason": "HIP004106 and HIP084038, the two fastest targets (V_LSR = 253 +/- 5 km/s and 129 km/s, respectively), are the most plausible near misses for unbound status, but the paper only reports their high LSR velocities relative to the 30 km/s runaway threshold and makes no statement that either is unbound from or escaping the Milky Way.",
+      "evidence": [
+        {
+          "path": "ms_arxiv_corr.tex",
+          "start_line": 876,
+          "end_line": 881
+        },
+        {
+          "path": "ms_arxiv_corr.tex",
+          "start_line": 893,
+          "end_line": 898
+        },
+        {
+          "path": "ms_arxiv_corr.tex",
+          "start_line": 1119,
+          "end_line": 1120
+        }
+      ]
+    },
+    {
+      "reason": "The four Magnificent Seven neutron stars (RX J0720.4-3125, RX J1308.6+2127, RX J1605.3+3249, RX J1856.5-3754) were traced back together with the sample stars in the pilot study and received object-level analysis, but they are comparison objects rather than runaway candidates, no Galactic-unbound status is claimed for them, and the traceback concerns past spatial encounters (origin) rather than Milky-Way unboundness.",
+      "evidence": [
+        {
+          "path": "ms_arxiv_corr.tex",
+          "start_line": 947,
+          "end_line": 954
+        },
+        {
+          "path": "ms_arxiv_corr.tex",
+          "start_line": 978,
+          "end_line": 986
+        },
+        {
+          "path": "ms_arxiv_corr.tex",
+          "start_line": 1015,
+          "end_line": 1045
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

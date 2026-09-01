@@ -1,0 +1,175 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:49:41+00:00",
+  "paper": {
+    "arxiv_id": "2602.06465"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2602.06465",
+    "paper_context_sha256": "ab58034e2c2c9bb64a4fbcdad6fa7b799fa4ed4f4c00d2b2574ae36957e7738b"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "HP Tau/G2 (also V1025 Tau, 2MASS J04355415+2254134) is the paper's central object and receives extensive substantive work (optical/IR spectroscopy, photometry, TESS/ASAS-SN light curves, merger modeling), and it is labelled a 'walkaway star'. However, the walkaway/escape language refers exclusively to ejection from the HP Tau multiple system ~5600 yr ago (tangential velocity 5.65 km/s, space velocity 5.7 km/s), not to unboundness from or escape from the Milky Way; the paper contains no Galactic-unbound claim for it.",
+      "evidence": [
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 286,
+          "end_line": 309
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 845,
+          "end_line": 1007
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 950,
+          "end_line": 959
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 2817,
+          "end_line": 2820
+        }
+      ]
+    },
+    {
+      "reason": "KPNO 15 (KPNO Tau-15, 2MASS J04355109+2252401) is substantively analyzed (optical and near-IR spectra, TESS light curve, proper-motion pair with G2) and labelled a walkaway star, but its 8.4-9.3 km/s motion and 'escape' are framed as the final ejection from the young multiple system, with no Milky-Way-unbound anchor in the paper.",
+      "evidence": [
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 668,
+          "end_line": 669
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 754,
+          "end_line": 754
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 1521,
+          "end_line": 1565
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 2806,
+          "end_line": 2811
+        }
+      ]
+    },
+    {
+      "reason": "G1 (2MASS J04355209+2255039) receives substantive work (optical/near-IR spectra, photometry, proper-motion and space-velocity analysis, ~17.5 km/s space velocity) and is called a walkaway star, but the paper's escape scenario is the breakup of the G1+G3 multiple system ~4900 yr ago; no Galactic-unbound claim is made.",
+      "evidence": [
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 677,
+          "end_line": 678
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 763,
+          "end_line": 763
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 978,
+          "end_line": 998
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 1600,
+          "end_line": 1638
+        }
+      ]
+    },
+    {
+      "reason": "HP Tau is listed among the four stars with higher proper motions that are 'known or suspected walkaway stars' and is excluded from the rest-frame determination, yet the paper later states its velocity is 'not high enough to be labeled a walkaway star'; in no case is a Milky-Way-unbound anchor claimed.",
+      "evidence": [
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 899,
+          "end_line": 902
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 2792,
+          "end_line": 2795
+        }
+      ]
+    },
+    {
+      "reason": "FK Com is compared in detail with G2 (Table 3, Section on FK Com stars, Appendix E including a TESS light curve) and prior work (Tetzlaff et al. 2011) is cited calling it a high-probability runaway star with ~33 km/s velocity; a runaway label is not a Galactic-unbound anchor and the paper makes no Milky-Way-unbound claim for FK Com.",
+      "evidence": [
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 2556,
+          "end_line": 2561
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 2607,
+          "end_line": 2608
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 5567,
+          "end_line": 5588
+        }
+      ]
+    },
+    {
+      "reason": "HD 283572 (V987 Tau) is substantively analyzed as G2's near-twin merger candidate (TESS confirmation, Doppler-imaging and radius discussion, HR-diagram placement), but the paper explicitly states it is not a walkaway star (proper motion nearly identical to surrounding YSOs) and no Galactic-unbound claim is made.",
+      "evidence": [
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 2945,
+          "end_line": 3052
+        },
+        {
+          "path": "hptau-arXiv.tex",
+          "start_line": 3035,
+          "end_line": 3040
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

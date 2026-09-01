@@ -1,0 +1,130 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:47:14+00:00",
+  "paper": {
+    "arxiv_id": "2108.06234"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2108.06234",
+    "paper_context_sha256": "825655705ede8e653a26081f20f9c21eab163cb96736c51685f95f985a8b08bd"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The 15 HDBSCAN stellar groups (CMa00, CMa01, CMa02, CMa03, CMa05, CMa06, CMa07, CMa08, CMa09, CMa13, CMa15, CMa17, CMa18, CMa19, CMa23) are the paper's principal analyzed objects: they are found by the 5D Gaia DR2 clustering workflow and characterized with astrometric parameters, isochrone-fit ages/distances/extinctions/metallicities, and kinematic set assignments. However, the paper never reports them as unbound from or escaping the Milky Way. Statements that the youngest groups 'are expanding', may 'leave to be a bound system and dissolving in field stars', and 'may lose their members in the coming Myr' concern internal cluster/association binding and predicted dissolution, not Galactic escape, so no qualifying Galactic-unbound anchor exists.",
+      "evidence": [
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 375,
+          "end_line": 389
+        },
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 428,
+          "end_line": 428
+        },
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 733,
+          "end_line": 741
+        },
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 749,
+          "end_line": 751
+        },
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 774,
+          "end_line": 780
+        }
+      ]
+    },
+    {
+      "reason": "The runaway stars HD 53974, HD 54662 and HD 57682 (from 2019A&A...628A..44F) are mentioned as 'runaway stars that were probably ejected from approximately the same location within the CMa Shell' by successive supernovae, and their predicted crossing point is used to suggest CMa08 may be the progenitor cluster that expelled them. The runaway label and ejection-from-the-association/shell claim do not constitute a Milky-Way-unbound anchor (escaping the cluster/shell is not Galactic unboundness), and the paper performs no Galactic boundness assessment on these stars.",
+      "evidence": [
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 168,
+          "end_line": 168
+        },
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 191,
+          "end_line": 191
+        },
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 741,
+          "end_line": 741
+        },
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 749,
+          "end_line": 749
+        }
+      ]
+    },
+    {
+      "reason": "Other objects analyzed by the paper without a qualifying Galactic-unbound anchor: the distant/unreliable groups CMa04, CMa10, CMa11, CMa20, CMa25 and CMa26 (Table A1), the literature-star subgroups CMaS1-CMaS4, and the BDSB 96 cluster (including its comparison with CMa06/CMa07) are cross-matched, characterized astrometrically and kinematically, and discussed as possible association members, but the paper makes no Milky-Way-unbound claim for any of them; the comparisons concern CMa OB1 association membership and proper-motion/parallax similarity only.",
+      "evidence": [
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 838,
+          "end_line": 838
+        },
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 892,
+          "end_line": 896
+        },
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 931,
+          "end_line": 935
+        },
+        {
+          "path": "CMa_gaia_paper.tex",
+          "start_line": 1040,
+          "end_line": 1048
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

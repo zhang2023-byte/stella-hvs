@@ -1,0 +1,130 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:45:54+00:00",
+  "paper": {
+    "arxiv_id": "1804.08678"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1804.08678",
+    "paper_context_sha256": "91dd869a86bc45998d4c0680bd9c4d74a44b9125e1f5a88748ed65fbcd82f32f"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "Table 1 candidate OB proper-motion runaway stars (VFTS 8, 65, 219, 285, 290, 406, 838; identifiers 188822, 259107, 349614, 294979, 292849, 332741, 143204) are analyzed as candidate runaways within the LMC (ejection from R136 or a binary-SN scenario inside the LMC). The paper never treats them as unbound from or escaping the Milky Way; escaping a star cluster or the LMC is not Galactic unboundness, so no qualifying anchor exists.",
+      "evidence": [
+        {
+          "path": "paper_b_v2.tex",
+          "start_line": 611,
+          "end_line": 668
+        },
+        {
+          "path": "paper_b_v2.tex",
+          "start_line": 1176,
+          "end_line": 1188
+        }
+      ]
+    },
+    {
+      "reason": "Table 2 candidate young A-F proper-motion runaways (204988, 223800, 271782, 299597, 306820, 325244, 346142, 358858, 359942, 371614, 373715) are kinematically selected candidate runaways whose LMC membership still requires confirmation. All velocities are LMC-relative (runaway from R136/30 Dor), with no Milky-Way-unbound anchor.",
+      "evidence": [
+        {
+          "path": "paper_b_v2.tex",
+          "start_line": 671,
+          "end_line": 690
+        },
+        {
+          "path": "paper_b_v2.tex",
+          "start_line": 1196,
+          "end_line": 1212
+        }
+      ]
+    },
+    {
+      "reason": "Table 3 'Likely-escaped stars from R136' (204988, 259107, 292849, 294979, 299597, 325244, 346142, 349614, 358858, 373715) are escapees from the massive star cluster R136 in the LMC, with tangential velocities 50-130 km/s relative to the LMC. Unboundness from the cluster is not Milky-Way unboundness; no Galactic-unbound anchor is stated.",
+      "evidence": [
+        {
+          "path": "paper_b_v2.tex",
+          "start_line": 692,
+          "end_line": 716
+        },
+        {
+          "path": "paper_b_v2.tex",
+          "start_line": 1221,
+          "end_line": 1240
+        },
+        {
+          "path": "paper_b_v2.tex",
+          "start_line": 927,
+          "end_line": 930
+        }
+      ]
+    },
+    {
+      "reason": "The ~34 fast-moving field stars (redder main-sequence, 0.43<V-I<0.75, down to V=22) are identified as foreground Milky Way halo stars at various distances from the Sun (bound Milky Way denizens), not as stars unbound from the Galaxy. Three isolated stars near V~21.7, V-I~0.43 have undefined population status and likewise lack a Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "paper_b_v2.tex",
+          "start_line": 789,
+          "end_line": 816
+        }
+      ]
+    },
+    {
+      "reason": "VFTS 680 is excluded from the WFC3/UVIS runaway discussion as an apparent G-type Milky Way foreground star with large proper motion (mu_X=+11.15, mu_Y=-1.17 mas/yr); it is presented as a bound Milky Way member, not as unbound from the Galaxy.",
+      "evidence": [
+        {
+          "path": "paper_b_v2.tex",
+          "start_line": 581,
+          "end_line": 584
+        }
+      ]
+    },
+    {
+      "reason": "Paper I candidate OB runaways IDs 1-5 (including Star 1 = #264049 and Star 3 = #278880) receive new proper-motion analysis here but are downgraded to normal background young massive stars; ID 6 = VFTS 285 is covered under Table 1. None had or retains a Milky-Way-unbound anchor, and their runaway claims are LMC-relative.",
+      "evidence": [
+        {
+          "path": "paper_b_v2.tex",
+          "start_line": 513,
+          "end_line": 532
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

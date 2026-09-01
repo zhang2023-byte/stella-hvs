@@ -31,7 +31,7 @@ from stella.lit.extraction.ecsv import (
     resolve_paper_ecsv_path,
 )
 from stella.lit.extraction.prepare import render_ecsv_block
-from stella.lit.extraction.tex_graph import resolve_frozen_tex_graph
+from stella.lit.extraction.tex_graph import resolve_frozen_manuscript
 from stella.lit.extraction.quantity_prompts import (
     build_quantity_prompts,
 )
@@ -157,8 +157,8 @@ class _QuantityStage:
             )
         )
         self.prepared = prepared
-        graph = resolve_frozen_tex_graph(
-            self.workspace / "literature" / self.arxiv_id / "arxiv_source",
+        graph = resolve_frozen_manuscript(
+            self.workspace / "literature" / self.arxiv_id,
             prepared["manuscript"],
         )
         tex_paths = list(graph.included)

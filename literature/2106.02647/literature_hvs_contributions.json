@@ -1,0 +1,100 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:46:34+00:00",
+  "paper": {
+    "arxiv_id": "2106.02647"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2106.02647",
+    "paper_context_sha256": "28b65eb6f1df47266d2ca471141f96cd83f652bfa0ec62a901ce5f51a3f9ffc4"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "High-V_GSR (~200 km s^-1) peak stars in the (l,b)=(+/-5.5,0) and negative-longitude APOGEE/AAT fields: the paper analyzes their velocity distributions (GMM/k-means), StarHorse distances, and Gaia EDR3/VIRAC proper motions in depth, but never reports a Galactic-unbound anchor. All interpretations considered (bar-supporting orbits, x2-orbit nuclear disk/ring, propellor orbits) are bound orbits, and the paper concludes no single model explains the observations; no escape-velocity or unbound claim is made.",
+      "evidence": [
+        {
+          "path": "ms_accepted.tex",
+          "start_line": 509,
+          "end_line": 598
+        },
+        {
+          "path": "ms_accepted.tex",
+          "start_line": 636,
+          "end_line": 747
+        },
+        {
+          "path": "ms_accepted.tex",
+          "start_line": 824,
+          "end_line": 842
+        }
+      ]
+    },
+    {
+      "reason": "Globular cluster member stars of 2MASS-GC02, Terzan 4, Palomar 6, Terzan 2, and Liller 1 (Table 2, 23 stars): the paper identifies them and presents the first APOGEE chemical abundances for 2MASS-GC02 and Terzan 4, but they are members of bound globular clusters and no Milky-Way-unbound claim is made for any of them.",
+      "evidence": [
+        {
+          "path": "ms_accepted.tex",
+          "start_line": 280,
+          "end_line": 320
+        },
+        {
+          "path": "ms_accepted.tex",
+          "start_line": 327,
+          "end_line": 359
+        },
+        {
+          "path": "ms_accepted.tex",
+          "start_line": 893,
+          "end_line": 931
+        }
+      ]
+    },
+    {
+      "reason": "Aluminum-enhanced APOGEE stars suggested by Fernandez-Trincado et al. (2020) to have been dynamically ejected from globular clusters into the bulge: the paper supports this speculation with its inner-bulge cluster observations, but escape from a star cluster is not Milky-Way unboundness and no separate MW-unbound anchor is given.",
+      "evidence": [
+        {
+          "path": "ms_accepted.tex",
+          "start_line": 463,
+          "end_line": 468
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

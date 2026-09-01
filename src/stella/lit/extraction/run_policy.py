@@ -120,6 +120,44 @@ def reserve_benchmark_contribution_run_dir(
     return target
 
 
+def workflow_contribution_run_dir(
+    workspace: Path,
+    workflow_id: str,
+    outer_run_id: str,
+    contribution_run_id: str,
+) -> Path:
+    """Resolve an extraction attempt inside one unified workflow run."""
+
+    safe_workflow = validate_contribution_run_id(workflow_id)
+    safe_outer = validate_contribution_run_id(outer_run_id)
+    safe_attempt = validate_contribution_run_id(contribution_run_id)
+    root = (
+        Path(workspace).resolve()
+        / "runs"
+        / safe_workflow
+        / safe_outer
+        / "extraction_attempts"
+    ).resolve()
+    target = (root / safe_attempt).resolve()
+    if target.parent != root:
+        raise ValueError("workflow contribution attempt escaped its run root")
+    return target
+
+
+def reserve_workflow_contribution_run_dir(
+    workspace: Path,
+    workflow_id: str,
+    outer_run_id: str,
+    contribution_run_id: str,
+) -> Path:
+    target = workflow_contribution_run_dir(
+        workspace, workflow_id, outer_run_id, contribution_run_id
+    )
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.mkdir(exist_ok=False)
+    return target
+
+
 def assert_contribution_run_dir(
     workspace: Path, run_id: str, run_dir: Path | None
 ) -> Path:
@@ -136,10 +174,11 @@ def assert_contribution_run_dir(
         return actual
     outer_run_id = os.environ.get("STELLA_WORKER_RUN_ID", "")
     if outer_run_id:
-        benchmark_expected = benchmark_contribution_run_dir(
-            workspace, outer_run_id, run_id
+        workflow_id = os.environ.get("STELLA_WORKER_WORKFLOW_ID", "benchmark")
+        workflow_expected = workflow_contribution_run_dir(
+            workspace, workflow_id, outer_run_id, run_id
         )
-        if actual == benchmark_expected:
+        if actual == workflow_expected:
             return actual
     raise ValueError(
         f"contribution run_dir must be {expected} or a declared benchmark "

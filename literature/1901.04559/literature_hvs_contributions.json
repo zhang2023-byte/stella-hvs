@@ -1,0 +1,395 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:46:53+00:00",
+  "paper": {
+    "arxiv_id": "1901.04559"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1901.04559",
+    "paper_context_sha256": "95ec6a6dc814eb2a5d604b053f24a48bac0ed602b0a768c8dd58b1baff7a46af"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "Sgr stream candidates: the kinematic control sample (58 kinematically selected candidates, 21 passing S/N and stellar-parameter cuts) and the 35 confirmed 'Sgr Stream' stars (including the six APOGEE IDs printed in Table 1, e.g., 2M00151324-1430281) were analyzed in detail with orbit integrations and assigned stream membership, but the paper treats them as bound tidal debris in the Milky Way potential (eccentricities 0.4-0.85, apocenters 25-140 kpc) with no Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 197,
+          "end_line": 216
+        },
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 293,
+          "end_line": 293
+        },
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 311,
+          "end_line": 317
+        },
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 338,
+          "end_line": 344
+        }
+      ]
+    },
+    {
+      "reason": "The 20 'accreted halo' stars were analyzed (highly eccentric orbits, median r_apo = 20.2 kpc, e ~ 0.9) as debris from a past merger deposited into the Milky Way halo; the paper gives no Galactic-unbound anchor for them.",
+      "evidence": [
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 294,
+          "end_line": 294
+        },
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 356,
+          "end_line": 360
+        },
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 475,
+          "end_line": 475
+        }
+      ]
+    },
+    {
+      "reason": "The 4 bulge chemical candidates were analyzed (bulge-like bound orbits, small apocenters, distinct chemistry) and are concluded to be unlikely stream members; no Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 295,
+          "end_line": 295
+        },
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 363,
+          "end_line": 367
+        },
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 500,
+          "end_line": 500
+        }
+      ]
+    },
+    {
+      "reason": "The 2 'others' stars were classified but not considered further by the paper; no Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 297,
+          "end_line": 297
+        }
+      ]
+    },
+    {
+      "reason": "The LMg cluster stars listed in Table 2 (e.g., 2M00095633+6739200, 2M00110806+8047243, 2M00175311+6816598, 2M01051470+4958078, 2M02354988-0910320) were analyzed for chemistry and orbital parameters (r_apo 10-28 kpc) as the more metal-poor accreted-halo population, but all are on bound orbits; no Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 420,
+          "end_line": 429
+        },
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 439,
+          "end_line": 457
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "HVS",
+          "evidence": [
+            {
+              "path": "trace_sgr_stream_resub.tex",
+              "start_line": 291,
+              "end_line": 298
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "This star entered the paper's sample through its reproducible k-means clustering workflow in six-dimensional chemical abundance space (one of 68 Sgr stream chemical candidates; its APOGEE ID appears only in the online version of Table 1) and was then analyzed with Gaia DR2 proper motions plus APOGEE radial velocity and distance via orbit integration in MWPotential2014 and the Law & Majewski (2010) potential. At a Galactocentric distance of ~54 kpc with total space velocity ~577(+209/-129) km/s, it has no measured apocenter (~760 kpc from the Galactic center at the last integration step), its closest approach will occur in ~20 Myr at r_peri ~53 kpc, and the paper concludes it is completely unbound from the Milky Way; even orbits integrated for min/max space velocities were never bound. The paper discusses possible origins (excluding Galactic-center, LMC, or M31 ejection) and notes that a systematic proper-motion error could affect the measurement.",
+      "contribution_evidence": [
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 291,
+          "end_line": 298
+        },
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 388,
+          "end_line": 402
+        },
+        {
+          "path": "trace_sgr_stream_resub.tex",
+          "start_line": 500,
+          "end_line": 500
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "trace_sgr_stream_resub.tex",
+            "start_line": 296,
+            "end_line": 296
+          },
+          {
+            "path": "trace_sgr_stream_resub.tex",
+            "start_line": 390,
+            "end_line": 390
+          },
+          {
+            "path": "trace_sgr_stream_resub.tex",
+            "start_line": 402,
+            "end_line": 402
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-1.91",
+              "error": "0.62",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, mu_alpha*cos(delta) convention",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "trace_sgr_stream_resub.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "-1.91"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "trace_sgr_stream_resub.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "0.62"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "trace_sgr_stream_resub.tex",
+                  "start_line": 402,
+                  "end_line": 402
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.10",
+              "error": "0.44",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "trace_sgr_stream_resub.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "-0.10"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "trace_sgr_stream_resub.tex",
+                    "start_line": 402,
+                    "end_line": 402,
+                    "raw_value": "0.44"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "trace_sgr_stream_resub.tex",
+                  "start_line": 402,
+                  "end_line": 402
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "54",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current position",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "trace_sgr_stream_resub.tex",
+                    "start_line": 390,
+                    "end_line": 390,
+                    "raw_value": "54"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "trace_sgr_stream_resub.tex",
+                  "start_line": 390,
+                  "end_line": 390
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "577",
+              "error": null,
+              "lower_error": "129",
+              "upper_error": "209",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "total Galactocentric space velocity at current position",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "trace_sgr_stream_resub.tex",
+                    "start_line": 390,
+                    "end_line": 390,
+                    "raw_value": "577"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "trace_sgr_stream_resub.tex",
+                    "start_line": 390,
+                    "end_line": 390,
+                    "raw_value": "129"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "trace_sgr_stream_resub.tex",
+                    "start_line": 390,
+                    "end_line": 390,
+                    "raw_value": "209"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "trace_sgr_stream_resub.tex",
+                  "start_line": 390,
+                  "end_line": 390
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

@@ -1,0 +1,1037 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:51:33+00:00",
+  "paper": {
+    "arxiv_id": "2604.21646"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2604.21646",
+    "paper_context_sha256": "d2072d3c0271ed4622d10aafd346f4d45493838633cfabd0614636f8797197cb"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "S5-HVS1 is mentioned only as context in the introduction (restating the prior Koposov2020 result of 1755 km/s and GC-origin claim) and used in a comparison/IMF-scaling argument; the current paper performs no substantive object-level work on it and applies no explicit Galactic-unbound anchor of its own.",
+      "evidence": [
+        {
+          "path": "deng25b.tex",
+          "start_line": 83,
+          "end_line": 83
+        },
+        {
+          "path": "deng25b.tex",
+          "start_line": 364,
+          "end_line": 364
+        }
+      ]
+    },
+    {
+      "reason": "DESI-312 is explicitly described by the paper as a bound high-velocity low-mass star potentially associated with the GC; it lacks a Galactic-unbound anchor and is used only in a comparison/IMF-scaling argument, not analyzed.",
+      "evidence": [
+        {
+          "path": "deng25b.tex",
+          "start_line": 364,
+          "end_line": 364
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "DESI-HVS1",
+          "evidence": [
+            {
+              "path": "deng25b.tex",
+              "start_line": 22,
+              "end_line": 22
+            },
+            {
+              "path": "deng25b.tex",
+              "start_line": 67,
+              "end_line": 67
+            },
+            {
+              "path": "deng25b.tex",
+              "start_line": 92,
+              "end_line": 92
+            },
+            {
+              "path": "deng25b.tex",
+              "start_line": 98,
+              "end_line": 98
+            }
+          ]
+        },
+        {
+          "value": "1323614710521141120",
+          "evidence": [
+            {
+              "path": "deng25b.tex",
+              "start_line": 104,
+              "end_line": 104
+            }
+          ]
+        },
+        {
+          "value": "39632956725136475",
+          "evidence": [
+            {
+              "path": "deng25b.tex",
+              "start_line": 118,
+              "end_line": 118
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "The paper reports the discovery and detailed analysis of DESI-HVS1, an old, low-mass, metal-poor F-type HVS candidate identified from DESI DR1 spectroscopy and Gaia DR3 astrometry. It derives stellar parameters (Teff = 6198 K, log g = 4.77, [Fe/H] = −1.64, [α/Fe] = 0.51, v_los = −145.44 km/s), a Bayesian improved distance of 3.77 kpc, age 14.1 Gyr, and mass 0.76 Msun, and computes a Galactocentric total velocity V_GSR = 523 km/s that marginally exceeds the local escape speed (unbound probability ~50% under the adopted galpy MWPotential2014, ~30–40% under other potentials/distance cases). Backward orbit integrations show a closest approach to the Galactic center of 0.40 kpc with velocity 682 km/s about 12.89 Myr ago and a single midplane crossing (P_cross > 0.95) under all three potentials, supporting a Hills-mechanism GC origin while alternative scenarios are not fully excluded.",
+      "contribution_evidence": [
+        {
+          "path": "deng25b.tex",
+          "start_line": 67,
+          "end_line": 70
+        },
+        {
+          "path": "deng25b.tex",
+          "start_line": 92,
+          "end_line": 93
+        },
+        {
+          "path": "deng25b.tex",
+          "start_line": 147,
+          "end_line": 148
+        },
+        {
+          "path": "deng25b.tex",
+          "start_line": 210,
+          "end_line": 211
+        },
+        {
+          "path": "deng25b.tex",
+          "start_line": 225,
+          "end_line": 241
+        },
+        {
+          "path": "deng25b.tex",
+          "start_line": 285,
+          "end_line": 287
+        },
+        {
+          "path": "deng25b.tex",
+          "start_line": 322,
+          "end_line": 332
+        },
+        {
+          "path": "deng25b.tex",
+          "start_line": 357,
+          "end_line": 357
+        },
+        {
+          "path": "deng25b.tex",
+          "start_line": 465,
+          "end_line": 467
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "deng25b.tex",
+            "start_line": 67,
+            "end_line": 67
+          },
+          {
+            "path": "deng25b.tex",
+            "start_line": 240,
+            "end_line": 241
+          },
+          {
+            "path": "deng25b.tex",
+            "start_line": 465,
+            "end_line": 465
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "16:07:59.05",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "hourangle",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "J2000, Gaia DR3 astrometry",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 102,
+                    "end_line": 102,
+                    "raw_value": "16:07:59.05"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 102,
+                  "end_line": 102
+                }
+              ],
+              "source_note": "Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "+33:50:35.27",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "J2000, Gaia DR3 astrometry",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 103,
+                    "end_line": 103,
+                    "raw_value": "$+$33:50:35.27"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 103,
+                  "end_line": 103
+                }
+              ],
+              "source_note": "Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.272",
+              "error": "0.051",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 astrometry",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 107,
+                    "end_line": 107,
+                    "raw_value": "0.272"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 107,
+                    "end_line": 107,
+                    "raw_value": "0.051"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 107,
+                  "end_line": 107
+                }
+              ],
+              "source_note": "Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-18.545",
+              "error": "0.046",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3, mu_alpha* = mu_alpha cos(delta) convention",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 105,
+                    "end_line": 105,
+                    "raw_value": "-18.545"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 105,
+                    "end_line": 105,
+                    "raw_value": "0.046"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 105,
+                  "end_line": 105
+                }
+              ],
+              "source_note": "Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "20.904",
+              "error": "0.056",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 106,
+                    "end_line": 106,
+                    "raw_value": "20.904"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 106,
+                    "end_line": 106,
+                    "raw_value": "0.056"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 106,
+                  "end_line": 106
+                }
+              ],
+              "source_note": "Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-145.44",
+              "error": "0.81",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "DESI DR1 line-of-sight (heliocentric) velocity",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 120,
+                    "end_line": 120,
+                    "raw_value": "-145.44"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 120,
+                    "end_line": 120,
+                    "raw_value": "0.81"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 147,
+                  "end_line": 147
+                }
+              ],
+              "source_note": "DESI DR1 spectroscopy"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "3.77",
+              "error": null,
+              "lower_error": "0.39",
+              "upper_error": "0.36",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian isochrone fitting refined (improved) heliocentric distance",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 112,
+                    "end_line": 112,
+                    "raw_value": "3.77"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 112,
+                    "end_line": 112,
+                    "raw_value": "0.39"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 112,
+                    "end_line": 112,
+                    "raw_value": "0.36"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 286,
+                  "end_line": 286
+                }
+              ]
+            },
+            {
+              "value": "3.84",
+              "error": null,
+              "lower_error": "0.96",
+              "upper_error": "0.65",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian parallax-based heliocentric distance, halo-like power-law prior slope alpha=3.39",
+              "paper_preferred": false,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 111,
+                    "end_line": 111,
+                    "raw_value": "3.84"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 111,
+                    "end_line": 111,
+                    "raw_value": "0.96"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 111,
+                    "end_line": 111,
+                    "raw_value": "0.65"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 210,
+                  "end_line": 210
+                }
+              ]
+            },
+            {
+              "value": "3.45",
+              "error": null,
+              "lower_error": "0.93",
+              "upper_error": "0.57",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bailer-Jones et al. 2021 geometric distance, adopted comparison",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 211,
+                    "end_line": 211,
+                    "raw_value": "3.45"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 211,
+                    "end_line": 211,
+                    "raw_value": "0.93"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 211,
+                    "end_line": 211,
+                    "raw_value": "0.57"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 211,
+                  "end_line": 211
+                }
+              ],
+              "source_note": "Bailer-Jones et al. 2021"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "7.63",
+              "error": "0.03",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "present-day Galactocentric distance using improved distance",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 125,
+                    "end_line": 125,
+                    "raw_value": "7.63"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 125,
+                    "end_line": 125,
+                    "raw_value": "0.03"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 240,
+                  "end_line": 240
+                }
+              ]
+            },
+            {
+              "value": "7.65",
+              "error": "0.06",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "present-day Galactocentric distance using parallax-based distance",
+              "paper_preferred": false,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 176,
+                    "end_line": 176,
+                    "raw_value": "7.65"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 176,
+                    "end_line": 176,
+                    "raw_value": "0.06"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 176,
+                  "end_line": 176
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "523.41",
+              "error": null,
+              "lower_error": "46.17",
+              "upper_error": "46.79",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric total velocity V_GSR using improved distance, adopted solar-motion constants",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 126,
+                    "end_line": 126,
+                    "raw_value": "523.41"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 126,
+                    "end_line": 126,
+                    "raw_value": "46.17"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 126,
+                    "end_line": 126,
+                    "raw_value": "46.79"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 235,
+                  "end_line": 237
+                }
+              ]
+            },
+            {
+              "value": "529.96",
+              "error": null,
+              "lower_error": "99.61",
+              "upper_error": "96.13",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric total velocity V_GSR using parallax-based distance",
+              "paper_preferred": false,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 235,
+                    "end_line": 235,
+                    "raw_value": "529.96"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 235,
+                    "end_line": 235,
+                    "raw_value": "99.61"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 235,
+                    "end_line": 235,
+                    "raw_value": "96.13"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 226,
+                  "end_line": 232
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_x",
+          "values": [
+            {
+              "value": "-6.79",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "present-day Galactocentric Cartesian position using improved distance",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 238,
+                    "end_line": 238,
+                    "raw_value": "-6.79"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 238,
+                  "end_line": 238
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_y",
+          "values": [
+            {
+              "value": "2.08",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "present-day Galactocentric Cartesian position using improved distance",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 238,
+                    "end_line": 238,
+                    "raw_value": "2.08"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 238,
+                  "end_line": 238
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_z",
+          "values": [
+            {
+              "value": "2.81",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "present-day Galactocentric Cartesian position using improved distance",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 238,
+                    "end_line": 238,
+                    "raw_value": "2.81"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 238,
+                  "end_line": 238
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "50",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "%",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "adopted galpy MWPotential2014 potential (improved distance)",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 67,
+                    "end_line": 67,
+                    "raw_value": "50\\%"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 241,
+                  "end_line": 241
+                }
+              ]
+            },
+            {
+              "value": null,
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "%",
+              "limit_kind": "range",
+              "range_lower": "30",
+              "range_upper": "40",
+              "condition": "alternative Galactic potential models (Ca20, Wu25) and parallax-based observational case",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "range_lower",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 241,
+                    "end_line": 241,
+                    "raw_value": "30"
+                  }
+                },
+                {
+                  "part": "range_upper",
+                  "source": {
+                    "kind": "text",
+                    "path": "deng25b.tex",
+                    "start_line": 241,
+                    "end_line": 241,
+                    "raw_value": "40"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "deng25b.tex",
+                  "start_line": 241,
+                  "end_line": 241
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

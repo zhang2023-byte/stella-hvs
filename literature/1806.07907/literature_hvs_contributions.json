@@ -1,0 +1,3076 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:48:57+00:00",
+  "paper": {
+    "arxiv_id": "1806.07907"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1806.07907",
+    "paper_context_sha256": "71be250bb05083468e7bd8e9caeab6d83d191855ea176f90ecac29bcd3ff32d2"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The remaining members of the Marchetti et al. (2018) sample of 28 extreme-velocity stars with >50% estimated probability of being unbound, beyond the nine stars individually identified in this paper (Tables 1 and 2), are neither named nor analyzed here; they have a qualifying prior Galactic-unbound anchor but are not individually identifiable in the supplied paper and received no object-level work, so they cannot be rostered.",
+      "evidence": [
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 234,
+          "end_line": 234
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 501,
+          "end_line": 501
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "1508756353921427328",
+          "evidence": [
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 245,
+              "end_line": 245
+            },
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 355,
+              "end_line": 355
+            },
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 548,
+              "end_line": 557
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "High-resolution ARCES/APO spectroscopic follow-up of this Marchetti et al. (2018) candidate (P_ub=0.58): confirmed the Gaia DR2 radial velocity (APO 122.68±0.30 km/s vs Gaia 128.22±1.3 km/s, the ~6 km/s offset being flagged as possible variability/binarity), derived Teff=4699±85 K, log g=0.90±0.43 cgs, [Fe/H]=-1.93±0.09 and 22-species chemical abundances with BACCHUS; classified as a metal-poor giant chemically indistinguishable from typical halo stars; the paper concludes it is a bound halo star at the high-velocity tail.",
+      "contribution_evidence": [
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 187,
+          "end_line": 187
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 229,
+          "end_line": 234
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 245,
+          "end_line": 245
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 279,
+          "end_line": 291
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 355,
+          "end_line": 393
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 397,
+          "end_line": 399
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 512,
+            "end_line": 517
+          },
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 527,
+            "end_line": 527
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "210.2049",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric coordinate",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 18,
+                    "column": "col_002",
+                    "component_raw_value": "210.2049"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 268
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "45.86615",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 astrometric coordinate",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 18,
+                    "column": "col_003",
+                    "component_raw_value": "45.86615"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 268
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "128.22",
+              "error": "1.3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 radial velocity",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 18,
+                    "column": "col_005",
+                    "component_raw_value": "128.22"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 18,
+                    "column": "col_005",
+                    "component_raw_value": "1.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 269,
+                  "end_line": 270
+                }
+              ]
+            },
+            {
+              "value": "122.68",
+              "error": "0.30",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "ARCES/APO, this work",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "Measured from APO ARCES high-resolution spectrum",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 18,
+                    "column": "col_006",
+                    "component_raw_value": "122.68"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 18,
+                    "column": "col_006",
+                    "component_raw_value": "0.30"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 269,
+                  "end_line": 270
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 397,
+                  "end_line": 399
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "515",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. (2018), 3-d Galactic rest-frame total speed",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "V_tot from Marchetti et al. (2018) extreme-velocity sample",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 18,
+                    "column": "col_007",
+                    "component_raw_value": "515"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 271,
+                  "end_line": 271
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.58",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. (2018), adopted Galactic potential",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "P_ub, probability of being unbound from the Galaxy, from Marchetti et al. (2018)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 18,
+                    "column": "col_009",
+                    "component_raw_value": "0.58"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 272
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "1364548016594914560",
+          "evidence": [
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 246,
+              "end_line": 246
+            },
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 355,
+              "end_line": 355
+            },
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 558,
+              "end_line": 561
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "High-resolution ARCES/APO follow-up of this Marchetti et al. (2018) candidate (P_ub=0.74): RV confirmed (109.50±0.20 vs Gaia 110.36±44 km/s); Teff=4640±98 K, log g=1.37±0.49, [Fe/H]=-1.21±0.12 and 22-species abundances derived; metal-poor giant consistent with the halo (most metal-rich of the sample, possibly consistent with the metal-weak thick disc); the paper concludes it is a bound halo star.",
+      "contribution_evidence": [
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 187,
+          "end_line": 187
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 229,
+          "end_line": 234
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 246,
+          "end_line": 246
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 279,
+          "end_line": 291
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 355,
+          "end_line": 393
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 447,
+          "end_line": 447
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 512,
+            "end_line": 517
+          },
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 527,
+            "end_line": 527
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "268.7792",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue coordinate",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 19,
+                    "column": "col_002",
+                    "component_raw_value": "268.7792"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 272
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "50.57305",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue coordinate",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 19,
+                    "column": "col_003",
+                    "component_raw_value": "50.57305"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 272
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "110.36",
+              "error": "44",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 radial velocity",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 19,
+                    "column": "col_005",
+                    "component_raw_value": "110.36"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 19,
+                    "column": "col_005",
+                    "component_raw_value": "44"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 272
+                }
+              ]
+            },
+            {
+              "value": "109.50",
+              "error": "0.20",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "high-resolution ARCES/APO spectrum (this work)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "APO ARCES radial velocity measured in this study",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 19,
+                    "column": "col_006",
+                    "component_raw_value": "109.50"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 19,
+                    "column": "col_006",
+                    "component_raw_value": "0.20"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 272
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "531",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. (2018) derived 3-d Galactic rest-frame velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Total Galactic rest-frame 3-d speed from Marchetti et al. (2018)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 19,
+                    "column": "col_007",
+                    "component_raw_value": "531"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 272
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.74",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. (2018) probability of being unbound to the Galaxy",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Probability of being unbound from Marchetti et al. (2018)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 19,
+                    "column": "col_009",
+                    "component_raw_value": "0.74"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 272
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "4593398670455374592",
+          "evidence": [
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 247,
+              "end_line": 247
+            },
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 355,
+              "end_line": 355
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "High-resolution ARCES/APO follow-up of this Marchetti et al. (2018) candidate (P_ub=0.58): RV confirmed (-314.60±0.23 vs Gaia -312.96±1.15 km/s); Teff=4868±65 K, log g=1.47±0.28, [Fe/H]=-1.67±0.13 and 22-species abundances derived; metal-poor giant with a higher [Ba/Fe] noted but within halo scatter; the paper concludes it is a bound halo star.",
+      "contribution_evidence": [
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 187,
+          "end_line": 187
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 229,
+          "end_line": 234
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 247,
+          "end_line": 247
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 279,
+          "end_line": 291
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 355,
+          "end_line": 393
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 496,
+          "end_line": 496
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 512,
+            "end_line": 517
+          },
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 527,
+            "end_line": 527
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "274.8965",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 20,
+                    "column": "col_002",
+                    "component_raw_value": "274.8965"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 272
+                }
+              ],
+              "source_note": "Gaia DR2 coordinates"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "33.81894",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 20,
+                    "column": "col_003",
+                    "component_raw_value": "33.81894"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 272
+                }
+              ],
+              "source_note": "Gaia DR2 coordinates"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-312.96",
+              "error": "1.15",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 reported radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 20,
+                    "column": "col_005",
+                    "component_raw_value": "-312.96"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 20,
+                    "column": "col_005",
+                    "component_raw_value": "1.15"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 269,
+                  "end_line": 271
+                }
+              ],
+              "source_note": "Gaia DR2"
+            },
+            {
+              "value": "-314.60",
+              "error": "0.23",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "APO ARCES high-resolution spectrum",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 20,
+                    "column": "col_006",
+                    "component_raw_value": "-314.60"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 20,
+                    "column": "col_006",
+                    "component_raw_value": "0.23"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 269,
+                  "end_line": 271
+                }
+              ],
+              "source_note": "This work, APO ARCES RV measurement"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "545",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "total 3-D Galactic rest-frame velocity from Marchetti et al. (2018)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 20,
+                    "column": "col_007",
+                    "component_raw_value": "545"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 271
+                }
+              ],
+              "source_note": "3-D speed adopted from Marchetti et al. (2018)"
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.58",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "probability of being unbound to the Galaxy, from Marchetti et al. (2018)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 20,
+                    "column": "col_009",
+                    "component_raw_value": "0.58"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 271,
+                  "end_line": 272
+                }
+              ],
+              "source_note": "P_ub taken from Marchetti et al. (2018)"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-004",
+      "identifiers": [
+        {
+          "value": "4248140165233284352",
+          "evidence": [
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 248,
+              "end_line": 248
+            },
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 355,
+              "end_line": 355
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "High-resolution ARCES/APO follow-up of this Marchetti et al. (2018) candidate (P_ub=0.56): RV confirmed (-358.29±0.17 vs Gaia -358.10±2.28 km/s); Teff=4718±49 K, log g=1.41±0.36, [Fe/H]=-1.82±0.15 and 22-species abundances derived; metal-poor giant matching halo abundance patterns; the paper concludes it is a bound halo star.",
+      "contribution_evidence": [
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 187,
+          "end_line": 187
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 229,
+          "end_line": 234
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 248,
+          "end_line": 248
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 279,
+          "end_line": 291
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 355,
+          "end_line": 393
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 512,
+            "end_line": 517
+          },
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 527,
+            "end_line": 527
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "299.6680",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "Hawkins_HVS.tex",
+                    "start_line": 248,
+                    "end_line": 248,
+                    "raw_value": "299.6680"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 268
+                }
+              ],
+              "source_note": "Coordinates from Gaia DR2 as tabulated in Table 1."
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "04.51105",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "Hawkins_HVS.tex",
+                    "start_line": 248,
+                    "end_line": 248,
+                    "raw_value": "04.51105"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 268
+                }
+              ],
+              "source_note": "Coordinates from Gaia DR2 as tabulated in Table 1."
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-358.10",
+              "error": "2.28",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "Hawkins_HVS.tex",
+                    "start_line": 248,
+                    "end_line": 248,
+                    "raw_value": "-358.10$\\pm$2.28"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "Hawkins_HVS.tex",
+                    "start_line": 248,
+                    "end_line": 248,
+                    "raw_value": "-358.10$\\pm$2.28"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 269,
+                  "end_line": 270
+                }
+              ],
+              "source_note": "Radial velocity reported by Gaia DR2 (column 5 of Table 1)."
+            },
+            {
+              "value": "-358.29",
+              "error": "0.17",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "High-resolution ARCES/APO spectrum",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "Hawkins_HVS.tex",
+                    "start_line": 248,
+                    "end_line": 248,
+                    "raw_value": "-358.29$\\pm$0.17"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "Hawkins_HVS.tex",
+                    "start_line": 248,
+                    "end_line": 248,
+                    "raw_value": "-358.29$\\pm$0.17"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 269,
+                  "end_line": 270
+                }
+              ],
+              "source_note": "Radial velocity measured in this work with APO ARCES (column 6 of Table 1)."
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "567",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. (2018) 3-D Galactic rest-frame speed",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "Hawkins_HVS.tex",
+                    "start_line": 248,
+                    "end_line": 248,
+                    "raw_value": "567"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 271
+                }
+              ],
+              "source_note": "Total 3-D Galactic rest-frame speed V_tot (column 7 of Table 1), from the Marchetti et al. (2018) candidate sample."
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.56",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. (2018) model potential",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "Hawkins_HVS.tex",
+                    "start_line": 248,
+                    "end_line": 248,
+                    "raw_value": "0.56"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 272
+                }
+              ],
+              "source_note": "P_ub, the probability of being unbound to the Galaxy, taken from Marchetti et al. (2018) (column 9 of Table 1)."
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-005",
+      "identifiers": [
+        {
+          "value": "2233912206910720000",
+          "evidence": [
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 249,
+              "end_line": 249
+            },
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 355,
+              "end_line": 355
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "High-resolution ARCES/APO follow-up of this Marchetti et al. (2018) candidate (P_ub=0.76; Hattori et al. derive 0.84): RV confirmed (-344.19±0.50 vs Gaia -343.93±1.71 km/s); Teff=5070±7 K, log g=1.30±0.26, [Fe/H]=-1.72±0.16 and 22-species abundances derived; metal-poor giant matching halo abundance patterns; the paper concludes it is a bound halo star.",
+      "contribution_evidence": [
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 187,
+          "end_line": 187
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 229,
+          "end_line": 234
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 249,
+          "end_line": 249
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 279,
+          "end_line": 291
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 355,
+          "end_line": 393
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 512,
+            "end_line": 517
+          },
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 527,
+            "end_line": 527
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "299.2838",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 22,
+                    "column": "col_002",
+                    "component_raw_value": "299.2838"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 272
+                }
+              ],
+              "source_note": "Gaia DR2 equatorial coordinates"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "55.49696",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 22,
+                    "column": "col_003",
+                    "component_raw_value": "55.49696"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 272
+                }
+              ],
+              "source_note": "Gaia DR2 equatorial coordinates"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-344.19",
+              "error": "0.50",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "APO ARCES high-resolution follow-up",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 22,
+                    "column": "col_006",
+                    "component_raw_value": "-344.19"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 22,
+                    "column": "col_006",
+                    "component_raw_value": "0.50"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 269,
+                  "end_line": 272
+                }
+              ],
+              "source_note": "RV measured from APO ARCES spectra in this work"
+            },
+            {
+              "value": "-343.93",
+              "error": "1.71",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 22,
+                    "column": "col_005",
+                    "component_raw_value": "-343.93"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 22,
+                    "column": "col_005",
+                    "component_raw_value": "1.71"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 269,
+                  "end_line": 272
+                }
+              ],
+              "source_note": "Gaia DR2 radial velocity"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "540",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "3-d Galactic rest-frame speed from Marchetti et al. (2018)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 22,
+                    "column": "col_007",
+                    "component_raw_value": "540"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 272
+                }
+              ],
+              "source_note": "Total 3-d speed tabulated from Marchetti et al. (2018)"
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.76",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. (2018) Galactic potential",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obsprops.ecsv",
+                    "line": 22,
+                    "column": "col_009",
+                    "component_raw_value": "0.76"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 272
+                }
+              ],
+              "source_note": "P_ub from Marchetti et al. (2018)"
+            },
+            {
+              "value": "0.84",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Hattori et al. (2018) adopted potential",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "Hawkins_HVS.tex",
+                    "start_line": 272,
+                    "end_line": 272,
+                    "raw_value": "0.84"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 271,
+                  "end_line": 272
+                }
+              ],
+              "source_note": "Hattori et al. (2018) derive this unbound probability for this star"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-006",
+      "identifiers": [
+        {
+          "value": "1268023196461923712",
+          "evidence": [
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 321,
+              "end_line": 321
+            },
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 331,
+              "end_line": 331
+            }
+          ]
+        },
+        {
+          "value": "Gaia DR2 1268023196461923712",
+          "evidence": [
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 295,
+              "end_line": 296
+            },
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 422,
+              "end_line": 422
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Serendipitous APOGEE and LAMOST spectra of this Marchetti et al. (2018) candidate (P_ub=0.62): survey RVs confirm Gaia (APOGEE -275.49±0.03 km/s vs Gaia -276.84±1.64); the paper reports APOGEE (Teff=4924±100 K, log g=2.38±0.11, [Fe/H]=-1.62±0.07) and LAMOST (Teff=4893±10 K, log g=2.04±0.01, [Fe/H]=-1.58±0.01) parameters; metal-poor giant with halo-like alpha enhancement; the paper concludes it is a bound halo star.",
+      "contribution_evidence": [
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 294,
+          "end_line": 296
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 321,
+          "end_line": 321
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 331,
+          "end_line": 331
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 422,
+          "end_line": 422
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 512,
+            "end_line": 517
+          },
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 527,
+            "end_line": 527
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "225.7835",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 18,
+                    "column": "col_002",
+                    "component_raw_value": "225.7835"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 315,
+                  "end_line": 317
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 321,
+                  "end_line": 321
+                }
+              ],
+              "source_note": "Gaia DR2 catalogue coordinates reported in Table 2",
+              "coordinate_format": "decimal_degrees"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "26.24632",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 18,
+                    "column": "col_003",
+                    "component_raw_value": "26.24632"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 315,
+                  "end_line": 317
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 321,
+                  "end_line": 321
+                }
+              ],
+              "source_note": "Gaia DR2 catalogue coordinates reported in Table 2",
+              "coordinate_format": "decimal_degrees"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-276.84",
+              "error": "1.64",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 18,
+                    "column": "col_005",
+                    "component_raw_value": "-276.84"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 18,
+                    "column": "col_005",
+                    "component_raw_value": "1.64"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 321,
+                  "end_line": 321
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 331,
+                  "end_line": 331
+                }
+              ],
+              "source_note": "Gaia DR2 catalogue radial velocity"
+            },
+            {
+              "value": "-275.49",
+              "error": "0.03",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "APOGEE DR14 survey radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 18,
+                    "column": "col_006",
+                    "component_raw_value": "-275.49"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 18,
+                    "column": "col_006",
+                    "component_raw_value": "0.03"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 321,
+                  "end_line": 321
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 331,
+                  "end_line": 331
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 422,
+                  "end_line": 422
+                }
+              ],
+              "source_note": "APOGEE survey RV (footnote a: RV comes from APOGEE survey)"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "551",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "total 3-d Galactic rest-frame velocity from Marchetti et al. (2018)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 18,
+                    "column": "col_007",
+                    "component_raw_value": "551"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 321,
+                  "end_line": 321
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 331,
+                  "end_line": 331
+                }
+              ],
+              "source_note": "V_tot taken from Marchetti et al. (2018)"
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.62",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "probability of being unbound to the Galaxy, from Marchetti et al. (2018)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 18,
+                    "column": "col_009",
+                    "component_raw_value": "0.62"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 321,
+                  "end_line": 321
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 331,
+                  "end_line": 331
+                }
+              ],
+              "source_note": "P_ub probability taken from Marchetti et al. (2018)"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-007",
+      "identifiers": [
+        {
+          "value": "6639557580310606976",
+          "evidence": [
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 322,
+              "end_line": 322
+            }
+          ]
+        },
+        {
+          "value": "Gaia DR2 6639557580310606976",
+          "evidence": [
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 295,
+              "end_line": 295
+            },
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 424,
+              "end_line": 425
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Serendipitous RAVE spectra of this Marchetti et al. (2018) candidate (P_ub=0.62): RV confirmed (-255.59±0.75 vs Gaia -257.08±1.19 km/s); RAVE stellar parameters give [Fe/H]=-1.49±0.17; metal-poor giant; the paper concludes it is a bound halo star.",
+      "contribution_evidence": [
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 294,
+          "end_line": 296
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 322,
+          "end_line": 322
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 422,
+          "end_line": 425
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 512,
+            "end_line": 517
+          },
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 527,
+            "end_line": 527
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "287.9278",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 19,
+                    "column": "col_002",
+                    "component_raw_value": "287.9278"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 268
+                }
+              ],
+              "source_note": "Gaia DR2 equatorial coordinate"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-57.80599",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 19,
+                    "column": "col_003",
+                    "component_raw_value": "-57.80599"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 268
+                }
+              ],
+              "source_note": "Gaia DR2 equatorial coordinate"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-257.08",
+              "error": "1.19",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 19,
+                    "column": "col_005",
+                    "component_raw_value": "-257.08"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 19,
+                    "column": "col_005",
+                    "component_raw_value": "1.19"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 269,
+                  "end_line": 270
+                }
+              ],
+              "source_note": "Gaia DR2 reported radial velocity"
+            },
+            {
+              "value": "-255.59",
+              "error": "0.75",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "RAVE DR5",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 19,
+                    "column": "col_006",
+                    "component_raw_value": "-255.59"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 19,
+                    "column": "col_006",
+                    "component_raw_value": "0.75"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 269,
+                  "end_line": 270
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 422,
+                  "end_line": 424
+                }
+              ],
+              "source_note": "RAVE DR5 survey radial velocity, consistent with Gaia to within a few km/s"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "581",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. 2018, full covariance proper-motion space",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 19,
+                    "column": "col_007",
+                    "component_raw_value": "581"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 234,
+                  "end_line": 234
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 270
+                }
+              ],
+              "source_note": "Total 3-d Galactic rest-frame velocity from Marchetti et al. 2018"
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.62",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Marchetti et al. 2018 adopted Galactic potential",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 19,
+                    "column": "col_009",
+                    "component_raw_value": "0.62"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 272
+                }
+              ],
+              "source_note": "Probability of being unbound from Marchetti et al. 2018"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-008",
+      "identifiers": [
+        {
+          "value": "5212817273334550016",
+          "evidence": [
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 323,
+              "end_line": 323
+            }
+          ]
+        },
+        {
+          "value": "Gaia DR2 5212817273334550016",
+          "evidence": [
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 295,
+              "end_line": 295
+            },
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 424,
+              "end_line": 425
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Serendipitous RAVE spectra of this Marchetti et al. (2018) candidate (P_ub=0.79): RV confirmed (157.97±0.44 vs Gaia 159.87±0.29 km/s); RAVE stellar parameters give [Fe/H]=-1.80±0.14; metal-poor giant; the paper concludes it is a bound halo star.",
+      "contribution_evidence": [
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 294,
+          "end_line": 296
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 323,
+          "end_line": 323
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 422,
+          "end_line": 425
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 512,
+            "end_line": 517
+          },
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 527,
+            "end_line": 527
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "107.1991",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 20,
+                    "column": "col_002",
+                    "component_raw_value": "107.1991"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 313,
+                  "end_line": 316
+                }
+              ],
+              "source_note": "Gaia DR2 coordinates"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-76.21933",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 20,
+                    "column": "col_003",
+                    "component_raw_value": "-76.21933"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 313,
+                  "end_line": 316
+                }
+              ],
+              "source_note": "Gaia DR2 coordinates"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "159.87",
+              "error": "0.29",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 20,
+                    "column": "col_005",
+                    "component_raw_value": "159.87 +/- 0.29"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 20,
+                    "column": "col_005",
+                    "component_raw_value": "159.87 +/- 0.29"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 315,
+                  "end_line": 316
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 331,
+                  "end_line": 331
+                }
+              ],
+              "source_note": "Gaia DR2 RV reported by the paper"
+            },
+            {
+              "value": "157.97",
+              "error": "0.44",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "RAVE survey radial velocity",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 20,
+                    "column": "col_006",
+                    "component_raw_value": "157.97 +/- 0.44"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 20,
+                    "column": "col_006",
+                    "component_raw_value": "157.97 +/- 0.44"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 315,
+                  "end_line": 316
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 331,
+                  "end_line": 331
+                }
+              ],
+              "source_note": "RAVE DR5 RV reported by the paper"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "568",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Total 3-d Galactic rest-frame velocity from Marchetti et al. (2018)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 20,
+                    "column": "col_007",
+                    "component_raw_value": "568"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 272
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 331,
+                  "end_line": 331
+                }
+              ],
+              "source_note": "3-d speed from Marchetti et al. (2018)"
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.79",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of being unbound from the Galaxy from Marchetti et al. (2018)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 20,
+                    "column": "col_009",
+                    "component_raw_value": "0.79"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 272
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 331,
+                  "end_line": 331
+                }
+              ],
+              "source_note": "P_ub from Marchetti et al. (2018)"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-009",
+      "identifiers": [
+        {
+          "value": "4916199478888664320",
+          "evidence": [
+            {
+              "path": "Hawkins_HVS.tex",
+              "start_line": 324,
+              "end_line": 324
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Serendipitous RAVE spectra of this Marchetti et al. (2018) candidate (P_ub=0.67): RV confirmed (86.36±2.15 vs Gaia 86.87±1.33 km/s); no published stellar parameters available; included in the paper's conclusion that the candidates are bound metal-poor giant halo stars.",
+      "contribution_evidence": [
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 294,
+          "end_line": 296
+        },
+        {
+          "path": "Hawkins_HVS.tex",
+          "start_line": 324,
+          "end_line": 324
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 512,
+            "end_line": 517
+          },
+          {
+            "path": "Hawkins_HVS.tex",
+            "start_line": 527,
+            "end_line": 527
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "23.38253",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 source catalogue",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Coordinates from Gaia DR2 as tabulated",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 21,
+                    "column": "col_002",
+                    "component_raw_value": "23.38253"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 272
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-51.92318",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 source catalogue",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Coordinates from Gaia DR2 as tabulated",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 21,
+                    "column": "col_003",
+                    "component_raw_value": "-51.92318"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 267,
+                  "end_line": 272
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "86.87",
+              "error": "1.33",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Radial velocity reported by Gaia DR2",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 21,
+                    "column": "col_005",
+                    "component_raw_value": "86.87"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 21,
+                    "column": "col_005",
+                    "component_raw_value": "1.33"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 269,
+                  "end_line": 271
+                }
+              ]
+            },
+            {
+              "value": "86.36",
+              "error": "2.15",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "RAVE DR5 survey",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Radial velocity reported by the RAVE DR5 survey",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 21,
+                    "column": "col_006",
+                    "component_raw_value": "86.36"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 21,
+                    "column": "col_006",
+                    "component_raw_value": "2.15"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 269,
+                  "end_line": 271
+                },
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 422,
+                  "end_line": 425
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "538",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Total 3-d Galactic rest-frame speed from Marchetti et al. (2018)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "V_tot adopted from Marchetti et al. (2018)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 21,
+                    "column": "col_007",
+                    "component_raw_value": "538"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 272
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.67",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Probability of being unbound to the Galaxy, from Marchetti et al. (2018)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "P_ub taken from Marchetti et al. (2018)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obspropsothers.ecsv",
+                    "line": 21,
+                    "column": "col_009",
+                    "component_raw_value": "0.67"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "Hawkins_HVS.tex",
+                  "start_line": 270,
+                  "end_line": 272
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

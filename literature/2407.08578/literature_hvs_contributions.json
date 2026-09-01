@@ -1,0 +1,181 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:51:11+00:00",
+  "paper": {
+    "arxiv_id": "2407.08578"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2407.08578",
+    "paper_context_sha256": "1af4c00020bc046ab12405741c5bb32a2d73d4a3d4684ec82b274a5ee5ac08b9"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "partial",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "ULAS J231949.36+044559.5 is mentioned only as a 'promising hypervelocity candidate' based on its estimated tangential velocity (513+50-46 km/s) with no reported RV; the paper does not apply a defined Milky-Way-unbound classification to it and performs no object-level work on it, so it lacks a qualifying Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "speedl.tex",
+          "start_line": 612,
+          "end_line": 613
+        }
+      ]
+    },
+    {
+      "reason": "The roughly 4,000 low-mass stars ejected at >=100 km/s (six with V > 500 km/s) in the CMC Cluster Catalog simulations are simulated N-body products, not real identifiable sources; their simulated hypervelocity status is not a Milky-Way-unbound anchor for actual objects and they are not individually identifiable.",
+      "evidence": [
+        {
+          "path": "speedl.tex",
+          "start_line": 564,
+          "end_line": 569
+        }
+      ]
+    },
+    {
+      "reason": "The near-infrared spectral standards 2MASSW J2130446-084520, 2MASS J17561080+2815238, and WISE J043535.80+211509.2 are used only as comparison templates in the spectral classification analysis; the paper claims no Galactic-unbound status for them.",
+      "evidence": [
+        {
+          "path": "speedl.tex",
+          "start_line": 368,
+          "end_line": 372
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "CWISE~J124909.08+362116.0",
+          "evidence": [
+            {
+              "path": "speedl.tex",
+              "start_line": 158,
+              "end_line": 160
+            },
+            {
+              "path": "speedl.tex",
+              "start_line": 240,
+              "end_line": 241
+            }
+          ]
+        },
+        {
+          "value": "CWISE~J1249+3621",
+          "evidence": [
+            {
+              "path": "speedl.tex",
+              "start_line": 169,
+              "end_line": 170
+            }
+          ]
+        },
+        {
+          "value": "J1249+3621",
+          "evidence": [
+            {
+              "path": "speedl.tex",
+              "start_line": 240,
+              "end_line": 241
+            },
+            {
+              "path": "speedl.tex",
+              "start_line": 264,
+              "end_line": 264
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "The paper reports the discovery and characterization of the high-velocity, metal-poor sdL1 L subdwarf CWISE J1249+3621, found through the Backyard Worlds: Planet 9 citizen-science workflow and followed up with Keck/NIRES spectroscopy (RV = -103+/-10 km/s). Combining proper motion (884+/-5 mas/yr) with a spectrophotometric distance (125+/-8 pc) yields a Galactic rest frame speed of 456+/-27 km/s, and the paper concludes the object has a significant probability of being unbound to the Milky Way; galpy orbit integrations show a median bound ~3 Gyr highly eccentric orbit with 17% of simulated orbits unbound over 10 Gyr, and possible origins (Galactic center ejection, surviving Type Ia supernova companion, globular cluster ejection, satellite accretion) are explored.",
+      "contribution_evidence": [
+        {
+          "path": "speedl.tex",
+          "start_line": 157,
+          "end_line": 172
+        },
+        {
+          "path": "speedl.tex",
+          "start_line": 252,
+          "end_line": 260
+        },
+        {
+          "path": "speedl.tex",
+          "start_line": 442,
+          "end_line": 447
+        },
+        {
+          "path": "speedl.tex",
+          "start_line": 483,
+          "end_line": 485
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "speedl.tex",
+            "start_line": 158,
+            "end_line": 160
+          },
+          {
+            "path": "speedl.tex",
+            "start_line": 240,
+            "end_line": 241
+          },
+          {
+            "path": "speedl.tex",
+            "start_line": 442,
+            "end_line": 447
+          },
+          {
+            "path": "speedl.tex",
+            "start_line": 483,
+            "end_line": 485
+          }
+        ]
+      },
+      "quantity_extraction_status": "failed",
+      "quantities": [],
+      "failure": {
+        "code": "evidence_validation_failure",
+        "detail": "no trustworthy quantity result was delivered"
+      }
+    }
+  ]
+}

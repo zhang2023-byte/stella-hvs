@@ -231,6 +231,9 @@ class LiteraturePipelineExecutionTest(unittest.TestCase):
             self.assertTrue(
                 artifact.is_file(), f"workflow did not build {artifact}"
             )
+        frozen = self.root / "runs" / "literature_pipeline" / "e2e-full"
+        self.assertTrue((frozen / "method_config.json").is_file())
+        self.assertTrue((frozen / "input_manifest.json").is_file())
         review = json.loads(
             (paper / "catalog_review.json").read_text(encoding="utf-8")
         )

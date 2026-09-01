@@ -150,6 +150,39 @@ class WorkflowRequest(ContractModel):
     authorities: Authorities = Field(default_factory=Authorities)
 
 
+class TokenDanceExecutionPolicy(ContractModel):
+    """Frozen TokenDance paper/candidate concurrency and rolling RPM policy."""
+
+    paper_workers: Literal[10] = 10
+    quantity_workers_per_paper: Literal[50] = 50
+    provider_rate_limit_rpm: Literal[500] = 500
+    target_request_rpm: Literal[400] = 400
+    rate_limit_window_seconds: Literal[60] = 60
+
+
+class DeepSeekOfficialExecutionPolicy(ContractModel):
+    """Frozen first-party DeepSeek paper and account-concurrency policy."""
+
+    paper_workers: Literal[50] = 50
+    quantity_workers_per_paper: Literal[50] = 50
+    flash_provider_concurrency_limit: Literal[2500] = 2500
+    flash_target_concurrency: Literal[2400] = 2400
+    pro_provider_concurrency_limit: Literal[500] = 500
+    pro_target_concurrency: Literal[450] = 450
+    lease_seconds: Literal[3600] = 3600
+
+
+class BenchmarkExecutionPolicy(ContractModel):
+    """Provider-specific execution contracts shared by extraction workflows."""
+
+    tokendance: TokenDanceExecutionPolicy = Field(
+        default_factory=TokenDanceExecutionPolicy
+    )
+    deepseek_official: DeepSeekOfficialExecutionPolicy = Field(
+        default_factory=DeepSeekOfficialExecutionPolicy
+    )
+
+
 class LiteraturePipelineRequest(WorkflowRequest):
     """One-paper or many-paper literature pipeline request.
 
@@ -159,6 +192,22 @@ class LiteraturePipelineRequest(WorkflowRequest):
     papers: list[str] = Field(min_length=1)
     phases: list[str] | None = None
     fetch_months: list[str] | None = None
+    run_id: str | None = None
+    method: dict[str, Any] | None = None
+    execution_policy: BenchmarkExecutionPolicy = Field(
+        default_factory=BenchmarkExecutionPolicy
+    )
+
+    @field_validator("run_id")
+    @classmethod
+    def _safe_run_id(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", value):
+            raise ValueError(
+                "run_id must contain only letters, digits, '.', '_' or '-'"
+            )
+        return value
 
 
 class GoldAnnotationRequest(WorkflowRequest):
@@ -210,39 +259,6 @@ GOLD_ACTION_PHASES: dict[str, list[str]] = {
     "save": ["save"],
     "selection": ["selection"],
 }
-
-
-class TokenDanceExecutionPolicy(ContractModel):
-    """Frozen TokenDance paper/candidate concurrency and rolling RPM policy."""
-
-    paper_workers: Literal[10] = 10
-    quantity_workers_per_paper: Literal[50] = 50
-    provider_rate_limit_rpm: Literal[500] = 500
-    target_request_rpm: Literal[400] = 400
-    rate_limit_window_seconds: Literal[60] = 60
-
-
-class DeepSeekOfficialExecutionPolicy(ContractModel):
-    """Frozen first-party DeepSeek paper and account-concurrency policy."""
-
-    paper_workers: Literal[50] = 50
-    quantity_workers_per_paper: Literal[50] = 50
-    flash_provider_concurrency_limit: Literal[2500] = 2500
-    flash_target_concurrency: Literal[2400] = 2400
-    pro_provider_concurrency_limit: Literal[500] = 500
-    pro_target_concurrency: Literal[450] = 450
-    lease_seconds: Literal[3600] = 3600
-
-
-class BenchmarkExecutionPolicy(ContractModel):
-    """Provider-specific benchmark execution contracts, frozen into each run."""
-
-    tokendance: TokenDanceExecutionPolicy = Field(
-        default_factory=TokenDanceExecutionPolicy
-    )
-    deepseek_official: DeepSeekOfficialExecutionPolicy = Field(
-        default_factory=DeepSeekOfficialExecutionPolicy
-    )
 
 
 class BenchmarkRequest(WorkflowRequest):

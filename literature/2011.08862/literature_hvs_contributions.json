@@ -1,0 +1,949 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:48:19+00:00",
+  "paper": {
+    "arxiv_id": "2011.08862"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2011.08862",
+    "paper_context_sha256": "ce3ac86141be0be3e649789965a69722eedc1dc4d4bb41bebf0a2d8301f2f66e"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The other 11 MS runaway candidates (0037-6154, 0205-5938, 0259-1705, 1900-7033, 1939-1640, 2034-1108, 2034-5307, 2054-2526, 2207-2645, 2259-4931, 2307-3157) received full orbit analysis but all have P_esc = 0.0; the paper explicitly concludes that all but 2207-4329 are bound to the Milky Way, so they lack a qualifying Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 543,
+          "end_line": 554
+        },
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 571,
+          "end_line": 571
+        }
+      ]
+    },
+    {
+      "reason": "The 27 BHB candidates, the two post-EHB stars (1621-8350 and 1944-4628) and the seven unclassified stars were spectroscopically and photometrically analyzed, but the paper makes no Galactic-unbound claim for them; BHB kinematics are described as halo-like (retrograde) without an unboundness assessment.",
+      "evidence": [
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 365,
+          "end_line": 369
+        },
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 641,
+          "end_line": 641
+        }
+      ]
+    },
+    {
+      "reason": "HE 0437-5439 (HVS 3) is mentioned in the introduction as an extra-galactic visitor seemingly ejected from the Large Magellanic Cloud; escaping the LMC is not a Milky-Way-unbound anchor and the paper performs no object-level work on it.",
+      "evidence": [
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 93,
+          "end_line": 94
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "6568272908586299136",
+          "evidence": [
+            {
+              "path": "runaways_raddi.tex",
+              "start_line": 209,
+              "end_line": 209
+            }
+          ]
+        },
+        {
+          "value": "2207$-$4329",
+          "evidence": [
+            {
+              "path": "runaways_raddi.tex",
+              "start_line": 209,
+              "end_line": 209
+            },
+            {
+              "path": "runaways_raddi.tex",
+              "start_line": 552,
+              "end_line": 552
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected through the paper's Gaia DR2 query (color, absolute-magnitude, parallax-quality and tangential-velocity cuts), followed up spectroscopically, and classified via SED/spectroscopic fitting and distance comparison as one of the 12 MS runaway candidates (Teff ≈ 9700 K, M ≈ 2.97 Msun). The galpy orbit simulation gave it the sample's highest rest-frame velocity (638 km/s) and ejection velocity (802^{+129}_{-115} km/s), an escape probability P_esc = 0.4, and the most distant Galactic plane crossing (R(Z=0) = 16.5^{+5.9}_{-5.4} kpc); e, R_peri, R_apo, and Z_max were left unconstrained because of its non-zero escape probability. The paper flags it as the only possibly unbound candidate, noting a real chance to escape the Milky Way if its MS nature is confirmed by future astrometry and higher-resolution spectroscopy.",
+      "contribution_evidence": [
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 209,
+          "end_line": 209
+        },
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 421,
+          "end_line": 421
+        },
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 465,
+          "end_line": 465
+        },
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 552,
+          "end_line": 552
+        },
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 571,
+          "end_line": 571
+        },
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 583,
+          "end_line": 583
+        },
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 608,
+          "end_line": 608
+        },
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 634,
+          "end_line": 635
+        },
+        {
+          "path": "runaways_raddi.tex",
+          "start_line": 643,
+          "end_line": 643
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "runaways_raddi.tex",
+            "start_line": 571,
+            "end_line": 571
+          },
+          {
+            "path": "runaways_raddi.tex",
+            "start_line": 583,
+            "end_line": 583
+          },
+          {
+            "path": "runaways_raddi.tex",
+            "start_line": 608,
+            "end_line": 608
+          },
+          {
+            "path": "runaways_raddi.tex",
+            "start_line": 643,
+            "end_line": 643
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "22:07:29.23",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "hourangle",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 209,
+                    "end_line": 209,
+                    "raw_value": "22:07:29.23"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 172,
+                  "end_line": 173
+                }
+              ],
+              "source_note": "Gaia DR2 catalogue coordinate"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-43:29:30.49",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 209,
+                    "end_line": 209,
+                    "raw_value": "$-$43:29:30.49"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 172,
+                  "end_line": 173
+                }
+              ],
+              "source_note": "Gaia DR2 catalogue coordinate"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.21",
+              "error": "0.04",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 209,
+                    "end_line": 209,
+                    "raw_value": "0.21"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 209,
+                    "end_line": 209,
+                    "raw_value": "0.04"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 172,
+                  "end_line": 173
+                }
+              ],
+              "source_note": "Gaia DR2 catalogue"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "17.90",
+              "error": "0.04",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "mu*_alpha = mu_alpha cos(delta), Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 209,
+                    "end_line": 209,
+                    "raw_value": "17.90"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 209,
+                    "end_line": 209,
+                    "raw_value": "0.04"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 172,
+                  "end_line": 173
+                }
+              ],
+              "source_note": "Gaia DR2 catalogue"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-25.14",
+              "error": "0.05",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 209,
+                    "end_line": 209,
+                    "raw_value": "-25.14"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 209,
+                    "end_line": 209,
+                    "raw_value": "0.05"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 172,
+                  "end_line": 173
+                }
+              ],
+              "source_note": "Gaia DR2 catalogue"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-170",
+              "error": "26",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "barycentric",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 421,
+                    "end_line": 421,
+                    "raw_value": "-170"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 421,
+                    "end_line": 421,
+                    "raw_value": "26"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 311,
+                  "end_line": 311
+                }
+              ],
+              "source_note": "measured from low-resolution spectra, corrected for barycentric motion"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "5.71",
+              "error": null,
+              "lower_error": "0.81",
+              "upper_error": "1.21",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "spectrophotometric distance D(SpT) under MS-star assumption",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 465,
+                    "end_line": 465,
+                    "raw_value": "5.71"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 465,
+                    "end_line": 465,
+                    "raw_value": "0.81"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 465,
+                    "end_line": 465,
+                    "raw_value": "1.21"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 361,
+                  "end_line": 361
+                },
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 376,
+                  "end_line": 376
+                }
+              ],
+              "source_note": "used as input for the orbit simulation"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_x",
+          "values": [
+            {
+              "value": "5.00",
+              "error": null,
+              "lower_error": "0.60",
+              "upper_error": "0.60",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current state; left-handed Galactocentric frame (x toward Sun); Model I (irrgang2013) potential via galpy",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "5.00"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "0.60"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "0.60"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 529,
+                  "end_line": 529
+                },
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 540,
+                  "end_line": 541
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_y",
+          "values": [
+            {
+              "value": "-0.26",
+              "error": null,
+              "lower_error": "0.05",
+              "upper_error": "0.05",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current state; left-handed Galactocentric frame (y along Galactic rotation); Model I (irrgang2013) potential via galpy",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "-0.26"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "0.05"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "0.05"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 529,
+                  "end_line": 529
+                },
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 540,
+                  "end_line": 541
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_z",
+          "values": [
+            {
+              "value": "-4.57",
+              "error": null,
+              "lower_error": "0.81",
+              "upper_error": "0.81",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current state; left-handed Galactocentric frame; Model I (irrgang2013) potential via galpy",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "-4.57"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "0.81"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "0.81"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 529,
+                  "end_line": 529
+                },
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 540,
+                  "end_line": 541
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vz",
+          "values": [
+            {
+              "value": "-50",
+              "error": null,
+              "lower_error": "40",
+              "upper_error": "41",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current state; vertical component of Galactocentric rest-frame velocity; Model I (irrgang2013) potential via galpy",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "-50"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "40"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "41"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 529,
+                  "end_line": 529
+                },
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 540,
+                  "end_line": 541
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.tangential_velocity",
+          "values": [
+            {
+              "value": "450",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "lower_limit",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "heliocentric sky-plane speed; among the three MS candidates with the largest tangential velocities",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 573,
+                    "end_line": 573,
+                    "raw_value": "450"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 134,
+                  "end_line": 137
+                }
+              ],
+              "source_note": "paper states v_tan approx >= 450 km/s for the three named stars 2034-5307, 2207-4329, 2259-4931"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "638",
+              "error": null,
+              "lower_error": "138",
+              "upper_error": "140",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current state; Galactocentric rest-frame velocity magnitude; Model I (irrgang2013) potential via galpy",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "638"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "138"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "140"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 529,
+                  "end_line": 529
+                },
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 540,
+                  "end_line": 541
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "0.4",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactic escape probability P_esc = fraction of simulated trajectories with v_rest > v_esc (10^4 initial conditions); Model I (irrgang2013) potential",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "runaways_raddi.tex",
+                    "start_line": 552,
+                    "end_line": 552,
+                    "raw_value": "0.4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 527,
+                  "end_line": 527
+                },
+                {
+                  "kind": "text",
+                  "path": "runaways_raddi.tex",
+                  "start_line": 571,
+                  "end_line": 571
+                }
+              ],
+              "source_note": "only candidate with non-negligible escape probability; the paper notes a real chance to escape if MS nature confirmed"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

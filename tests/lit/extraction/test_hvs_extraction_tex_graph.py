@@ -15,6 +15,7 @@ from stella.lit.extraction.tex_graph import (
     UNDECODABLE,
     UNSUPPORTED_DIRECTIVE,
     TexGraphError,
+    resolve_frozen_manuscript,
     resolve_frozen_tex_graph,
     resolve_tex_graph,
 )
@@ -172,6 +173,51 @@ class TexGraphResolutionTest(unittest.TestCase):
             self.assertEqual(graph.included, ["main.tex"])
             self.assertEqual(graph.non_tex_includes, [("main.tex", "main.bbl")])
 
+    def test_decimal_suffix_include_resolves_tex_file(self) -> None:
+        main = ROOT_TEX.replace("body\n", "\\input{tab_candidates_0.5}\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            graph = resolve_tex_graph(
+                make_source(
+                    tmp,
+                    {
+                        "main.tex": main,
+                        "tab_candidates_0.5.tex": "table body\n",
+                    },
+                )
+            )
+            self.assertEqual(
+                graph.included, ["main.tex", "tab_candidates_0.5.tex"]
+            )
+
+    def test_missing_preamble_input_is_diagnostic_not_content_failure(self) -> None:
+        main = ROOT_TEX.replace(
+            "\\begin{document}\n",
+            "\\input{journaldefs}\n\\begin{document}\n",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            graph = resolve_tex_graph(make_source(tmp, {"main.tex": main}))
+            self.assertEqual(graph.included, ["main.tex"])
+            self.assertTrue(
+                any("missing preamble include" in item for item in graph.diagnostics)
+            )
+
+    def test_input_if_file_exists_bbl_is_non_tex_include(self) -> None:
+        main = ROOT_TEX.replace(
+            "body\n", "\\InputIfFileExists{main.bbl}{}{}\nbody\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            graph = resolve_tex_graph(
+                make_source(
+                    tmp,
+                    {
+                        "main.tex": main,
+                        "main.bbl": "\\begin{thebibliography}{1}\n",
+                    },
+                )
+            )
+            self.assertEqual(graph.included, ["main.tex"])
+            self.assertEqual(graph.non_tex_includes, [("main.tex", "main.bbl")])
+
 
 class FrozenTexGraphTest(unittest.TestCase):
     """The immutable-context re-resolution must honor the frozen root."""
@@ -257,6 +303,24 @@ class FrozenTexGraphTest(unittest.TestCase):
                 ValueError, "prepared root 'other.tex' resolved as 'main.tex'"
             ):
                 resolve_frozen_tex_graph(source, manuscript)
+
+    def test_frozen_text_manuscript_detects_mutation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            paper_dir = Path(tmp)
+            text_path = paper_dir / "arxiv_text.txt"
+            text_path.write_text("first line\nsecond line\n", encoding="utf-8")
+            digest = __import__("hashlib").sha256(text_path.read_bytes()).hexdigest()
+            manuscript = {
+                "source_kind": "text",
+                "root": "arxiv_text.txt",
+                "included": ["arxiv_text.txt"],
+                "files": {"arxiv_text.txt": {"sha256": digest}},
+            }
+            graph = resolve_frozen_manuscript(paper_dir, manuscript)
+            self.assertEqual(graph.included, ["arxiv_text.txt"])
+            text_path.write_text("mutated\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "changed after preparation"):
+                resolve_frozen_manuscript(paper_dir, manuscript)
 
 
 if __name__ == "__main__":

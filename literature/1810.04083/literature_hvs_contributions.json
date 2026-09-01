@@ -1,0 +1,1009 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:48:10+00:00",
+  "paper": {
+    "arxiv_id": "1810.04083"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1810.04083",
+    "paper_context_sha256": "5ae9875cd99e40d2860e77581df20fbea7af44e0ca90a307c2dce01d4053c4b7"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The population of high-velocity late-type B stars in the halo (HVS B stars) is described as traveling so fast that they are unbound (a paper-stated unbound definition), which could be mistaken for a qualifying Galactic-unbound anchor; however, the paper names no individual members, provides no identifiable or deterministically enumerable objects, and performs no object-level analysis on them, citing them only as context for the MBH ejection mechanism for J01020100-7122208.",
+      "evidence": [
+        {
+          "path": "GiantV2.tex",
+          "start_line": 161,
+          "end_line": 161
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "J01020100-7122208",
+          "evidence": [
+            {
+              "path": "GiantV2.tex",
+              "start_line": 46,
+              "end_line": 46
+            },
+            {
+              "path": "GiantV2.tex",
+              "start_line": 55,
+              "end_line": 55
+            }
+          ]
+        },
+        {
+          "value": "UCAC2 1342515",
+          "evidence": [
+            {
+              "path": "GiantV2.tex",
+              "start_line": 55,
+              "end_line": 55
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "The paper reanalyzes Gaia DR2 astrometry together with prior spectroscopy and photometry of this star, relocating it from the Small Magellanic Cloud to the Milky Way inner halo (distance ~8.9 kpc, ~6.4 kpc below the plane) and deriving Teff = 4800±100 K, [Fe/H] ≈ −0.5, log L/L⊙ = 2.70±0.20, a 3–4 M⊙ G5-8 II bright giant with age ~180 Myr. From the Gaia proper motion and the previously measured radial velocity it obtains a total Galactocentric space velocity of ~296 km s−1 and integrates the orbit backward under four Galactic potentials: in three models the star is bound with apogalacticon ~23 kpc and disk passage 22–27 Myr ago, while in the Keplerian point-mass model the star is unbound. The paper concludes the star was most likely ejected from the disk by the Milky Way's central massive black hole, with a Type Ia supernova ejection as the next most viable option.",
+      "contribution_evidence": [
+        {
+          "path": "GiantV2.tex",
+          "start_line": 57,
+          "end_line": 57
+        },
+        {
+          "path": "GiantV2.tex",
+          "start_line": 99,
+          "end_line": 106
+        },
+        {
+          "path": "GiantV2.tex",
+          "start_line": 108,
+          "end_line": 136
+        },
+        {
+          "path": "GiantV2.tex",
+          "start_line": 152,
+          "end_line": 167
+        }
+      ],
+      "paper_boundness": {
+        "status": "no_overall_conclusion",
+        "evidence": [
+          {
+            "path": "GiantV2.tex",
+            "start_line": 124,
+            "end_line": 136
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "01:02:01.00",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "hourangle",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "Equatorial coordinates, epoch 2000",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Catalog coordinates listed in the kinematics table",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 8,
+                    "column": "col_002",
+                    "component_raw_value": "01:02:01.00"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 397,
+                  "end_line": 397
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-71:22:20.8",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "Equatorial coordinates, epoch 2000",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Catalog coordinates listed in the kinematics table",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 8,
+                    "column": "col_002",
+                    "component_raw_value": "-71:22:20.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 397,
+                  "end_line": 397
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "8.9",
+              "error": null,
+              "lower_error": "1.8",
+              "upper_error": "2.8",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Adopted baseline heliocentric distance from Gaia DR2 parallax with -0.03 mas zero-point offset and exponentially decreasing space density prior",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 13,
+                    "column": "col_002",
+                    "component_raw_value": "8.9"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 13,
+                    "column": "col_002",
+                    "component_raw_value": "1.8"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 13,
+                    "column": "col_002",
+                    "component_raw_value": "2.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 57,
+                  "end_line": 57
+                },
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 402,
+                  "end_line": 402
+                }
+              ]
+            },
+            {
+              "value": "8.3",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Assumed distance for alternate orbit run compared to baseline 8.9 kpc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "GiantV2.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "8.3~kpc"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 163,
+                  "end_line": 165
+                }
+              ]
+            },
+            {
+              "value": "9.5",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Assumed distance for alternate orbit run compared to baseline 8.9 kpc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "GiantV2.tex",
+                    "start_line": 163,
+                    "end_line": 163,
+                    "raw_value": "9.5~kpc"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 163,
+                  "end_line": 165
+                }
+              ]
+            },
+            {
+              "value": "13.8",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Naive inversion of the Gaia DR2 parallax; explicitly rejected as not an accurate distance conversion",
+              "paper_preferred": false,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "GiantV2.tex",
+                    "start_line": 57,
+                    "end_line": 57,
+                    "raw_value": "13.8~kpc"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 57,
+                  "end_line": 57
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.0728",
+              "error": "0.0190",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2 parallax",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "GiantV2.tex",
+                    "start_line": 57,
+                    "end_line": 57,
+                    "raw_value": "0.0728"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "GiantV2.tex",
+                    "start_line": 57,
+                    "end_line": 57,
+                    "raw_value": "0.0190"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 57,
+                  "end_line": 57
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "8.647",
+              "error": "0.036",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, mu_alpha cos(delta)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "GiantV2.tex",
+                    "start_line": 57,
+                    "end_line": 57,
+                    "raw_value": "8.647"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "GiantV2.tex",
+                    "start_line": 57,
+                    "end_line": 57,
+                    "raw_value": "0.036"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 99,
+                  "end_line": 99
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-0.906",
+              "error": "0.027",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, mu_delta",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "GiantV2.tex",
+                    "start_line": 57,
+                    "end_line": 57,
+                    "raw_value": "-0.906"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "GiantV2.tex",
+                    "start_line": 57,
+                    "end_line": 57,
+                    "raw_value": "0.027"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 99,
+                  "end_line": 99
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "301",
+              "error": "2.4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric radial velocity from prior spectroscopy",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "YSGRunaway prior measurement",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "GiantV2.tex",
+                    "start_line": 99,
+                    "end_line": 99,
+                    "raw_value": "301"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "GiantV2.tex",
+                    "start_line": 99,
+                    "end_line": 99,
+                    "raw_value": "2.4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 99,
+                  "end_line": 99
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_x",
+          "values": [
+            {
+              "value": "-5.23",
+              "error": "0.73",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Current Galactocentric Cartesian position; right-handed x from Sun (x=-8.5 kpc) to Galactic center (x=0), adopted R_sun=8.5 kpc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 14,
+                    "column": "col_002",
+                    "component_raw_value": "-5.23"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 14,
+                    "column": "col_002",
+                    "component_raw_value": "0.73"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 101,
+                  "end_line": 102
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_y",
+          "values": [
+            {
+              "value": "-5.28",
+              "error": "1.19",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Current Galactocentric Cartesian position; right-handed system, z out of plane, adopted R_sun=8.5 kpc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 14,
+                    "column": "col_002",
+                    "component_raw_value": "-5.28"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 14,
+                    "column": "col_002",
+                    "component_raw_value": "1.19"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 101,
+                  "end_line": 102
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_z",
+          "values": [
+            {
+              "value": "-6.37",
+              "error": "1.43",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Current Galactocentric Cartesian position; z component out of the plane of the Milky Way, adopted R_sun=8.5 kpc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 14,
+                    "column": "col_002",
+                    "component_raw_value": "-6.37"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 14,
+                    "column": "col_002",
+                    "component_raw_value": "1.43"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 101,
+                  "end_line": 102
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "9.8",
+              "error": "1.2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Current three-dimensional spherical galactocentric radial distance",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 17,
+                    "column": "col_002",
+                    "component_raw_value": "9.8"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 17,
+                    "column": "col_002",
+                    "component_raw_value": "1.2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 106,
+                  "end_line": 106
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vx",
+          "values": [
+            {
+              "value": "-165.0",
+              "error": "1.6",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Current Cartesian velocity w.r.t. Galactic Center (X component); LSR circular motion of 220 km/s removed",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 16,
+                    "column": "col_002",
+                    "component_raw_value": "-165.0"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 16,
+                    "column": "col_002",
+                    "component_raw_value": "1.6"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 102,
+                  "end_line": 102
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vy",
+          "values": [
+            {
+              "value": "-180.1",
+              "error": "1.8",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Current Cartesian velocity w.r.t. Galactic Center (Y component); LSR circular motion of 220 km/s removed",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 16,
+                    "column": "col_002",
+                    "component_raw_value": "-180.1"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 16,
+                    "column": "col_002",
+                    "component_raw_value": "1.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 102,
+                  "end_line": 102
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vz",
+          "values": [
+            {
+              "value": "-166.7",
+              "error": "1.9",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Current Cartesian velocity w.r.t. Galactic Center (Z component); LSR circular motion of 220 km/s removed",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 16,
+                    "column": "col_002",
+                    "component_raw_value": "-166.7"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 16,
+                    "column": "col_002",
+                    "component_raw_value": "1.9"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 102,
+                  "end_line": 102
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.tangential_velocity",
+          "values": [
+            {
+              "value": "367",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric transverse (sky-plane) velocity at the adopted distance of 8.9 kpc",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "GiantV2.tex",
+                    "start_line": 99,
+                    "end_line": 99,
+                    "raw_value": "367"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 99,
+                  "end_line": 99
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "295.7",
+              "error": "3.1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Total space motion w.r.t. Galactic Center (Galactocentric rest frame)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 20,
+                    "column": "col_002",
+                    "component_raw_value": "295.7"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-kinematics.ecsv",
+                    "line": 20,
+                    "column": "col_002",
+                    "component_raw_value": "3.1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 106,
+                  "end_line": 106
+                },
+                {
+                  "kind": "text",
+                  "path": "GiantV2.tex",
+                  "start_line": 46,
+                  "end_line": 46
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

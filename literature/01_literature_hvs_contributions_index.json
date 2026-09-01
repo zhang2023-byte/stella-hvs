@@ -1,0 +1,2263 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions.index",
+    "version": 1
+  },
+  "generated_at": "2026-08-31T18:05:21+00:00",
+  "summary": {
+    "paper_count": 211,
+    "status_counts": {
+      "complete": 197,
+      "partial": 14,
+      "failed": 0
+    },
+    "roster_counts": {
+      "contributions_found": 56,
+      "no_contributions": 155,
+      "null": 0
+    },
+    "quantity_extraction_counts": {
+      "complete": 846,
+      "failed": 34
+    },
+    "total_contributions": 880,
+    "total_reviewed_exclusions": 546,
+    "skipped_count": 0
+  },
+  "papers": [
+    {
+      "arxiv_id": "1801.03949",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1801.03949/literature_hvs_contributions.json",
+      "contributions_sha256": "ab6a6294dce504be587cdcfe2df4ffbfed0a2372d53d496ed5cdb5ce818c8179"
+    },
+    {
+      "arxiv_id": "1801.07671",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1801.07671/literature_hvs_contributions.json",
+      "contributions_sha256": "0c69be00dec628d0d8097662b828ed5ad2baae77ce48e6a82dd3f628db8ddd7a"
+    },
+    {
+      "arxiv_id": "1802.07494",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1802.07494/literature_hvs_contributions.json",
+      "contributions_sha256": "c1dc09b5b95231147603ccd55e39e210a899622e59ac41c830ca2456f8c8e86b"
+    },
+    {
+      "arxiv_id": "1803.02794",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1803.02794/literature_hvs_contributions.json",
+      "contributions_sha256": "d53fcb5fb9c5f07a64981df5a65f7c1cc272a525decd22b87ce382da5ed62b12"
+    },
+    {
+      "arxiv_id": "1803.02859",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "1803.02859/literature_hvs_contributions.json",
+      "contributions_sha256": "12447b61cf3a42254d607bd915695ff6519c24a68c9e0c120581a632700c7814"
+    },
+    {
+      "arxiv_id": "1804.05849",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1804.05849/literature_hvs_contributions.json",
+      "contributions_sha256": "3eb15f3ca0c2e38cbaca1b005df66d1d68329d3adfd291584c5cc30d4f1cd26e"
+    },
+    {
+      "arxiv_id": "1804.06915",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1804.06915/literature_hvs_contributions.json",
+      "contributions_sha256": "24d5daa966369610ac69389698bbe65a9140326cc6e95271a1872bd165f2f47b"
+    },
+    {
+      "arxiv_id": "1804.08678",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 6,
+      "contributions_json_path": "1804.08678/literature_hvs_contributions.json",
+      "contributions_sha256": "628b0a009f3526e6f895bec753f6195db180ccf27f8392d220b4de76a7551fdf"
+    },
+    {
+      "arxiv_id": "1804.09677",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "candidates_found": 1
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1804.09677/literature_hvs_contributions.json",
+      "contributions_sha256": "f8333be6647d9e5d023b4090c183f0eff31bdb0e55eb2b9646979342fd3df4c1"
+    },
+    {
+      "arxiv_id": "1804.10179",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 30,
+      "contribution_types": {
+        "follow_up": 30
+      },
+      "reviewed_exclusion_count": 7,
+      "contributions_json_path": "1804.10179/literature_hvs_contributions.json",
+      "contributions_sha256": "834e0f5162c65d681c4833ab54a033c53fe5b749275312f41759889c2691f7e8"
+    },
+    {
+      "arxiv_id": "1804.10197",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 26,
+      "contribution_types": {
+        "follow_up": 26
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1804.10197/literature_hvs_contributions.json",
+      "contributions_sha256": "655a5826a169ab2b2edd32dec1030f58ddf7ec2636276ef9402142f4c23747a9"
+    },
+    {
+      "arxiv_id": "1804.10607",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 125,
+      "contribution_types": {
+        "candidates_found": 125
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1804.10607/literature_hvs_contributions.json",
+      "contributions_sha256": "15f9839acc57067e987848633ce52501d98a1aeda1a7f735d2a889568d2b99ee"
+    },
+    {
+      "arxiv_id": "1805.03194",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 30,
+      "contribution_types": {
+        "candidates_found": 30
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1805.03194/literature_hvs_contributions.json",
+      "contributions_sha256": "e1866af992d1cdb523256746a425011d9176849bb4aff4555e180de92f22c8ea"
+    },
+    {
+      "arxiv_id": "1805.04184",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 19,
+      "contribution_types": {
+        "candidates_found": 19
+      },
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "1805.04184/literature_hvs_contributions.json",
+      "contributions_sha256": "9c2bf86a34144fb6f69dd66dd09ad4a0095050c1ca31db239847eb8a57e59c9e"
+    },
+    {
+      "arxiv_id": "1805.06423",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1805.06423/literature_hvs_contributions.json",
+      "contributions_sha256": "7f2d14123e79a5db64287550361808453a810cee75feddb75aed5d4522c43a68"
+    },
+    {
+      "arxiv_id": "1805.08277",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "1805.08277/literature_hvs_contributions.json",
+      "contributions_sha256": "86686518a66543ff79a778e84dbda18a4b654bcb6e9a4d319774299f87985421"
+    },
+    {
+      "arxiv_id": "1806.07907",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 9,
+      "contribution_types": {
+        "follow_up": 9
+      },
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1806.07907/literature_hvs_contributions.json",
+      "contributions_sha256": "8f15077b4c0865dd3d76db8a17107e0f9e3513d4797f4a0291aae9e7309bbfa0"
+    },
+    {
+      "arxiv_id": "1806.08630",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1806.08630/literature_hvs_contributions.json",
+      "contributions_sha256": "e86e26bacc397097da1962652beff1cac70b9311501538d8e95155966b18834a"
+    },
+    {
+      "arxiv_id": "1807.00427",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 3,
+      "contribution_types": {
+        "candidates_found": 3
+      },
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1807.00427/literature_hvs_contributions.json",
+      "contributions_sha256": "9cd9b9705d60f3517bd4e058b3429fb2deeb63b38e1367fc25bb1b0c53336bc5"
+    },
+    {
+      "arxiv_id": "1807.02028",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1807.02028/literature_hvs_contributions.json",
+      "contributions_sha256": "d9f32410216c1f119470623093ea4847df3f5efc196dd6647941472f4ed3b196"
+    },
+    {
+      "arxiv_id": "1807.05909",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 11,
+      "contribution_types": {
+        "candidates_found": 10,
+        "follow_up": 1
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1807.05909/literature_hvs_contributions.json",
+      "contributions_sha256": "5d524bfe8d628144f463b8150d0be88c524d6bd189143bec35ba1cfd19e6eeff"
+    },
+    {
+      "arxiv_id": "1807.06486",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1807.06486/literature_hvs_contributions.json",
+      "contributions_sha256": "ff769a6a7c58dcaa38b183a158fc7d04e1098856fc5e771480ed0d3a01b3e30e"
+    },
+    {
+      "arxiv_id": "1808.02620",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 49,
+      "contribution_types": {
+        "candidates_found": 49
+      },
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "1808.02620/literature_hvs_contributions.json",
+      "contributions_sha256": "ef8628b29fec264a5f9c03a355bbe82962135e3d4651b4354ed016ded8ff3ffe"
+    },
+    {
+      "arxiv_id": "1810.02029",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "candidates_found": 1
+      },
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "1810.02029/literature_hvs_contributions.json",
+      "contributions_sha256": "8a9312c3bd679be6a362ee7c890ae018f3c13db000fd2f3dc401d985e6b47951"
+    },
+    {
+      "arxiv_id": "1810.04083",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "candidates_found": 1
+      },
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1810.04083/literature_hvs_contributions.json",
+      "contributions_sha256": "bafdb8312d27825e831930d2b5abcd87c55580df0bbd6fe6b5b59b02eb60bf1b"
+    },
+    {
+      "arxiv_id": "1810.05650",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1810.05650/literature_hvs_contributions.json",
+      "contributions_sha256": "fabb6aef54882eebf619283b21e43ece279e8e7aade71d9c162b7a4e2cbe62d7"
+    },
+    {
+      "arxiv_id": "1810.06596",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "1810.06596/literature_hvs_contributions.json",
+      "contributions_sha256": "a2999ccfcf7c96e550f20c1ad84f5a5d57bc6cdc1df0bee06314bd0c3e0738b8"
+    },
+    {
+      "arxiv_id": "1810.09501",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1810.09501/literature_hvs_contributions.json",
+      "contributions_sha256": "7c345f3e311c42dcb6f0cd444037cb802bd91aeeff8ebdf8a6dfd188a4a72c9e"
+    },
+    {
+      "arxiv_id": "1810.10953",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1810.10953/literature_hvs_contributions.json",
+      "contributions_sha256": "30b5fbe0d93b063da45bf37c87ebf1418cd777eef01ad36adc35077f34f7f3f9"
+    },
+    {
+      "arxiv_id": "1810.12916",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1810.12916/literature_hvs_contributions.json",
+      "contributions_sha256": "fd4eed91701f5aba303b6999abf6c76485509bd6d4701e4367accc1d76c44fbc"
+    },
+    {
+      "arxiv_id": "1811.04302",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 6,
+      "contribution_types": {
+        "candidates_found": 6
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1811.04302/literature_hvs_contributions.json",
+      "contributions_sha256": "debac9456e4844e24a6d864f70a4a049f3586fcaf1429591641d58ca7b07bf81"
+    },
+    {
+      "arxiv_id": "1811.07899",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1811.07899/literature_hvs_contributions.json",
+      "contributions_sha256": "2c35180f01991e2ded67f68d0af6d97331d21fc0525672ee10c0a90bb325e4cd"
+    },
+    {
+      "arxiv_id": "1811.11130",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1811.11130/literature_hvs_contributions.json",
+      "contributions_sha256": "37bf46821cd4a1cbc9fdc15e0b4458cdcca75a40a3b1ba634a37cd61f74ab449"
+    },
+    {
+      "arxiv_id": "1812.00198",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1812.00198/literature_hvs_contributions.json",
+      "contributions_sha256": "7b0bd34866d41bd04a4c20616aaf46af53880ae85fca069c1609b218e46f20c2"
+    },
+    {
+      "arxiv_id": "1812.00559",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 6,
+      "contribution_types": {
+        "candidates_found": 6
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1812.00559/literature_hvs_contributions.json",
+      "contributions_sha256": "6285cdc6a9139976332a4b60d77d832fbb92be416eac3da5749228b6428b57a4"
+    },
+    {
+      "arxiv_id": "1812.04134",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1812.04134/literature_hvs_contributions.json",
+      "contributions_sha256": "edac9324172cb38b2777a964df94b63fdb35e74780bd3dffc97f5909fc89c397"
+    },
+    {
+      "arxiv_id": "1812.08221",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1812.08221/literature_hvs_contributions.json",
+      "contributions_sha256": "395d1cb6551989e3dbf1ead61994c651158932920e37377933232af7e11bc5c6"
+    },
+    {
+      "arxiv_id": "1901.04559",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "candidates_found": 1
+      },
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "1901.04559/literature_hvs_contributions.json",
+      "contributions_sha256": "5d24fc224bd4dbeb48073dc25267d3d7713b0220543234e555e445cb874a9e49"
+    },
+    {
+      "arxiv_id": "1901.08995",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1901.08995/literature_hvs_contributions.json",
+      "contributions_sha256": "3527aa6dbf649e3b1e9b366b348944ad74c4cd687be64a9b1bdfc225ca0878ad"
+    },
+    {
+      "arxiv_id": "1901.10460",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 3,
+      "contribution_types": {
+        "follow_up": 3
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1901.10460/literature_hvs_contributions.json",
+      "contributions_sha256": "a5f98fd3c0cb10c83905a77f7208495463e1a255fa3e3718e6edd4dfd6cb3327"
+    },
+    {
+      "arxiv_id": "1902.05061",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 3,
+      "contribution_types": {
+        "follow_up": 1,
+        "candidates_found": 2
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1902.05061/literature_hvs_contributions.json",
+      "contributions_sha256": "e5f5b645e34637a7099a280aae76e86aa5587e1ad9cba984e20635cfffcbc513"
+    },
+    {
+      "arxiv_id": "1902.08312",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1902.08312/literature_hvs_contributions.json",
+      "contributions_sha256": "4b67d432773d464d67fdb8fd5aa66a0669a35472a70c0640570d41906e8bd8fc"
+    },
+    {
+      "arxiv_id": "1904.01021",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1904.01021/literature_hvs_contributions.json",
+      "contributions_sha256": "5a8c95d7e215b0e38d32619e5acca29fbb72a271dcfbee813fc1b35f98ab2abb"
+    },
+    {
+      "arxiv_id": "1904.02126",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1904.02126/literature_hvs_contributions.json",
+      "contributions_sha256": "61347ad926b2857f8d57d2269a8e8ec75b072a85526856a12a256de12d12a928"
+    },
+    {
+      "arxiv_id": "1905.07879",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 6,
+      "contribution_types": {
+        "follow_up": 6
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1905.07879/literature_hvs_contributions.json",
+      "contributions_sha256": "19b5529f32d74d0c189a6be20fbf114b998338aed9ddb9589e1698e0f1afd910"
+    },
+    {
+      "arxiv_id": "1905.10251",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1905.10251/literature_hvs_contributions.json",
+      "contributions_sha256": "631da54b842e364859fdd78e2dd02243d36fab089bba989d0c66e14cdc03921f"
+    },
+    {
+      "arxiv_id": "1906.05227",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 30,
+      "contribution_types": {
+        "candidates_found": 30
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1906.05227/literature_hvs_contributions.json",
+      "contributions_sha256": "cc3ae851ea5b88d2abde7c68790fa9efaa8a53b7fe4a6ead3c4b26a246228e6b"
+    },
+    {
+      "arxiv_id": "1907.06348",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 56,
+      "contribution_types": {
+        "candidates_found": 56
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1907.06348/literature_hvs_contributions.json",
+      "contributions_sha256": "55bd8665f4fb051ffcb03ccde7c3c1f4c153dcdca8a1715f6b9ea86403a74385"
+    },
+    {
+      "arxiv_id": "1907.06375",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "follow_up": 1
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1907.06375/literature_hvs_contributions.json",
+      "contributions_sha256": "e7796fa062b7cfd04c262f9e0dfa15f4742dfff594528a860e48c69166732595"
+    },
+    {
+      "arxiv_id": "1907.09298",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 5,
+      "contribution_types": {
+        "follow_up": 5
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1907.09298/literature_hvs_contributions.json",
+      "contributions_sha256": "1e7265fb06e508f60f509ef2800be395756f0bd16da475e96bcc33c8a95ffcc4"
+    },
+    {
+      "arxiv_id": "1907.11725",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "candidates_found": 1
+      },
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1907.11725/literature_hvs_contributions.json",
+      "contributions_sha256": "149ff3cd26699fecbb66bde36678ddf9db55230932f8d002750ddac867980d2d"
+    },
+    {
+      "arxiv_id": "1908.00810",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1908.00810/literature_hvs_contributions.json",
+      "contributions_sha256": "72550266acdeda3ad64947e0c8d931c952cb8b50b53b91a4bdf38f85e593ffdd"
+    },
+    {
+      "arxiv_id": "1908.07550",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1908.07550/literature_hvs_contributions.json",
+      "contributions_sha256": "ce77a34b3812112f8ff6e04b04b908d7f14b55fe70d367ee5bd5022d18168ee0"
+    },
+    {
+      "arxiv_id": "1909.12359",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1909.12359/literature_hvs_contributions.json",
+      "contributions_sha256": "c63dd76cdde872f3c8000123573aa28ab0fa1e45e2c72154369061ef624687fa"
+    },
+    {
+      "arxiv_id": "1910.06340",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 3,
+      "contribution_types": {
+        "candidates_found": 3
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1910.06340/literature_hvs_contributions.json",
+      "contributions_sha256": "e391532cfa9cba5409ea4c799d1679f551fbe053fdfeb571fb602344645ccd30"
+    },
+    {
+      "arxiv_id": "1911.12636",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "1911.12636/literature_hvs_contributions.json",
+      "contributions_sha256": "60ca94a4e6da2c69ceaf3dc1df8334ec55b402be64f81ba8a98bc2cbd0d3c26c"
+    },
+    {
+      "arxiv_id": "1912.02129",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 7,
+      "contribution_types": {
+        "candidates_found": 7
+      },
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1912.02129/literature_hvs_contributions.json",
+      "contributions_sha256": "37c84abbce5a1c89604b34eecb6a7fec4eb3f0b77dc3d2f7e8c5e18444978e7d"
+    },
+    {
+      "arxiv_id": "1912.10125",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "1912.10125/literature_hvs_contributions.json",
+      "contributions_sha256": "b659e7898a8c31ba90bbe3a37471d764812ccdea76e1d9c97215e853275cfd30"
+    },
+    {
+      "arxiv_id": "1912.12679",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "1912.12679/literature_hvs_contributions.json",
+      "contributions_sha256": "b4622fbc19a761e8b2b17df6f79bbc620fef6d72876cc30649023e384240b01e"
+    },
+    {
+      "arxiv_id": "2001.00899",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2001.00899/literature_hvs_contributions.json",
+      "contributions_sha256": "4bbed17ad36409e2a333b941ed7dfa3997cbc1440952d9589c78701d09cb50f9"
+    },
+    {
+      "arxiv_id": "2002.02894",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2002.02894/literature_hvs_contributions.json",
+      "contributions_sha256": "4669e28f66020d818e508ae2edca5dfe2a3b1a0748542915ce2330a26db4a61d"
+    },
+    {
+      "arxiv_id": "2003.03539",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2003.03539/literature_hvs_contributions.json",
+      "contributions_sha256": "91df792e5deedbbc3fda5a451291542cffce246e21fc4c2196f24bcbcf08f96d"
+    },
+    {
+      "arxiv_id": "2003.12766",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 14,
+      "contribution_types": {
+        "candidates_found": 14
+      },
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2003.12766/literature_hvs_contributions.json",
+      "contributions_sha256": "ea3282bd1abf7ab91b26d1fcb14056585883f50c6d8c6f3362486ba92506640c"
+    },
+    {
+      "arxiv_id": "2004.12622",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2004.12622/literature_hvs_contributions.json",
+      "contributions_sha256": "3c911876eb8a47596be17e9768d9c7a2f530d9f339006ed68ece7aa264d72e2f"
+    },
+    {
+      "arxiv_id": "2004.13730",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 8,
+      "contributions_json_path": "2004.13730/literature_hvs_contributions.json",
+      "contributions_sha256": "0ac9ce62f6dd7aa1be0f80a7f8925b502197f1d443e57e000c3f70cd1a99cf06"
+    },
+    {
+      "arxiv_id": "2004.14472",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2004.14472/literature_hvs_contributions.json",
+      "contributions_sha256": "1f170be2c5e88e3422f3892d6bb1e8bcda0391b61b1b7b0a86e009be791dc9ef"
+    },
+    {
+      "arxiv_id": "2005.04762",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2005.04762/literature_hvs_contributions.json",
+      "contributions_sha256": "1e9ff8f0eb2632c861b124b57511047807732df27e292e7a9d9ed261ba755799"
+    },
+    {
+      "arxiv_id": "2005.12358",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2005.12358/literature_hvs_contributions.json",
+      "contributions_sha256": "23c913380c128d63f15904635d9d87f0b5d337507a2db98e2b65d90e77725eb3"
+    },
+    {
+      "arxiv_id": "2007.03350",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "follow_up": 1
+      },
+      "reviewed_exclusion_count": 0,
+      "contributions_json_path": "2007.03350/literature_hvs_contributions.json",
+      "contributions_sha256": "7ab2d4dbfc9678db883350e780392cf77da370c43e877320569661be10e2b120"
+    },
+    {
+      "arxiv_id": "2007.08514",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2007.08514/literature_hvs_contributions.json",
+      "contributions_sha256": "efbd5e812e0f7da7deeb3d23ea171b925f798f7720ff028c3282346c84d56232"
+    },
+    {
+      "arxiv_id": "2008.13299",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2008.13299/literature_hvs_contributions.json",
+      "contributions_sha256": "667c6872613783c0647bd49288d47ad67819f8ca885a1704ce98bcab8862a825"
+    },
+    {
+      "arxiv_id": "2009.02123",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2009.02123/literature_hvs_contributions.json",
+      "contributions_sha256": "123f6cbab878a24dfd3b66180df1d39afb9bf6561588e41518129a71fe59378e"
+    },
+    {
+      "arxiv_id": "2009.03571",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2009.03571/literature_hvs_contributions.json",
+      "contributions_sha256": "605f406b25a01a1e006e59634fbdd703f96b1ba3a16a941780ecc4d6d3d01f9a"
+    },
+    {
+      "arxiv_id": "2009.05773",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2009.05773/literature_hvs_contributions.json",
+      "contributions_sha256": "377a602f7bf757a736b9a15d8956d4afbf440818ed04bae4b48462d53fd6d5d9"
+    },
+    {
+      "arxiv_id": "2010.01452",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2010.01452/literature_hvs_contributions.json",
+      "contributions_sha256": "870ee55978101269742584a1bbb012a0d67c90210e6b30e4ffc4811eaba9cb21"
+    },
+    {
+      "arxiv_id": "2010.06708",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2010.06708/literature_hvs_contributions.json",
+      "contributions_sha256": "61cbed3f9a9e6b18dd1a7b6de101731fec65c458542ef35318f5a5636827650e"
+    },
+    {
+      "arxiv_id": "2010.10964",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2010.10964/literature_hvs_contributions.json",
+      "contributions_sha256": "2701f141d4152dff3bddd8f74525b6166e81331bd2ed514df8735f43672b5fea"
+    },
+    {
+      "arxiv_id": "2010.14279",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2010.14279/literature_hvs_contributions.json",
+      "contributions_sha256": "a6503d88c9eba028c65429f6b60573db1e00058e4da05fe8986ee91cbe1a5d50"
+    },
+    {
+      "arxiv_id": "2011.08862",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "candidates_found": 1
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2011.08862/literature_hvs_contributions.json",
+      "contributions_sha256": "6766e331f558dc5d3cc88dc77d049128992fa93592df94b3022062df6bf6b48c"
+    },
+    {
+      "arxiv_id": "2011.10206",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 20,
+      "contribution_types": {
+        "candidates_found": 20
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2011.10206/literature_hvs_contributions.json",
+      "contributions_sha256": "c6bc0bdc4f8a030fd01663c37e1982b0ab5cd92a8e3813788327a0e3a1570711"
+    },
+    {
+      "arxiv_id": "2012.02123",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 35,
+      "contribution_types": {
+        "candidates_found": 25,
+        "follow_up": 10
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2012.02123/literature_hvs_contributions.json",
+      "contributions_sha256": "6d9821323f390fab1a0abdeccedbd102935d675bb87cb1bdceb1a24fbe467156"
+    },
+    {
+      "arxiv_id": "2012.05074",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2012.05074/literature_hvs_contributions.json",
+      "contributions_sha256": "52932f34bd8054f6e27bbf5d066d00f99e250d0d51a58eeef98c0d9853cad3cf"
+    },
+    {
+      "arxiv_id": "2012.09338",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "candidates_found": 1
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2012.09338/literature_hvs_contributions.json",
+      "contributions_sha256": "c65ba58a7a43db3216ff16a889d57c346d8aad12f78de01a63fccca8b8cc8a76"
+    },
+    {
+      "arxiv_id": "2012.09879",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2012.09879/literature_hvs_contributions.json",
+      "contributions_sha256": "3356f5a409d2dbcd3bc0470649b240f0fe53f3963865d2c2b03195c18eda35c8"
+    },
+    {
+      "arxiv_id": "2101.01694",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2101.01694/literature_hvs_contributions.json",
+      "contributions_sha256": "f5355cfd52804dbbd7681f844acbbe94dee9fff5ac84f85b0798de420a18c8ac"
+    },
+    {
+      "arxiv_id": "2101.05771",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2101.05771/literature_hvs_contributions.json",
+      "contributions_sha256": "a58e217ce7312e8963df00625039aedc84dca9e9fc35ea637206412e0f8f7b4a"
+    },
+    {
+      "arxiv_id": "2101.10878",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 12,
+      "contribution_types": {
+        "candidates_found": 9,
+        "follow_up": 3
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2101.10878/literature_hvs_contributions.json",
+      "contributions_sha256": "a55c0619aa547d8d32690d939ff6ce2079d494883d706ae2309925ab1b87e972"
+    },
+    {
+      "arxiv_id": "2102.10210",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2102.10210/literature_hvs_contributions.json",
+      "contributions_sha256": "e8019059d304047be2978f067e41cc38cb9b381da8872468b880b7456ed25f85"
+    },
+    {
+      "arxiv_id": "2104.08684",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2104.08684/literature_hvs_contributions.json",
+      "contributions_sha256": "d937b3138f3c832feee3c165f1aef6fb107225eb07a966bede054f70002d1b8a"
+    },
+    {
+      "arxiv_id": "2104.12819",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2104.12819/literature_hvs_contributions.json",
+      "contributions_sha256": "76bf9868ed316b17e499b1410aee68e2fe6747bcaeef986e8b01cc95e2b46593"
+    },
+    {
+      "arxiv_id": "2105.06480",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "follow_up": 1
+      },
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2105.06480/literature_hvs_contributions.json",
+      "contributions_sha256": "5a40d1a13bebb3d7260be894f6a3ccf353fdf8035a1ae72d1f52d91fc43bca10"
+    },
+    {
+      "arxiv_id": "2105.12600",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 6,
+      "contributions_json_path": "2105.12600/literature_hvs_contributions.json",
+      "contributions_sha256": "cfa2705fee40518c44d2355187e540aaec2d74fc5e793622d22ccf9b7c911e66"
+    },
+    {
+      "arxiv_id": "2106.00702",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2106.00702/literature_hvs_contributions.json",
+      "contributions_sha256": "d197b102d067574a79f17dbe805e63afda227bc1a0083192e10fc42347b41e0b"
+    },
+    {
+      "arxiv_id": "2106.02647",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2106.02647/literature_hvs_contributions.json",
+      "contributions_sha256": "2b4d3a393e42d55911ae179aefe1f8d0664029d2a8b9c4d43b56fde398a40055"
+    },
+    {
+      "arxiv_id": "2107.13559",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2107.13559/literature_hvs_contributions.json",
+      "contributions_sha256": "f2576001fafe5a8e97f67891c970f59edeb75e05b068ccb1c4d86bfa4de534a7"
+    },
+    {
+      "arxiv_id": "2108.06234",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2108.06234/literature_hvs_contributions.json",
+      "contributions_sha256": "590f675bcf7f5bec789678e18e1a3caae32e01755b3a527a2c0ccd840a97be5c"
+    },
+    {
+      "arxiv_id": "2108.11393",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2108.11393/literature_hvs_contributions.json",
+      "contributions_sha256": "617afac52639ea35286b9d7f3ebfb1fa1f618d10441e0ff6ca5923d90a6d92c8"
+    },
+    {
+      "arxiv_id": "2108.12918",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2108.12918/literature_hvs_contributions.json",
+      "contributions_sha256": "99ebdde1f2acc7d3ac4f580d7616d02cf1787d62ced9d65474604f08affd4766"
+    },
+    {
+      "arxiv_id": "2109.01511",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2109.01511/literature_hvs_contributions.json",
+      "contributions_sha256": "53cc642704fe80eba50dad635a52cdaaa01d4f234cc3225b549c9f6ebff648c4"
+    },
+    {
+      "arxiv_id": "2110.02081",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2110.02081/literature_hvs_contributions.json",
+      "contributions_sha256": "33a066f248e7e3734d5b83cb2c59564d839a986b11e6ac171f6f5c7b66b9708f"
+    },
+    {
+      "arxiv_id": "2110.11267",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2110.11267/literature_hvs_contributions.json",
+      "contributions_sha256": "962cfde1080bbfa53163787a232ba6ab7f540d7afc2ead56d6850c461996f21b"
+    },
+    {
+      "arxiv_id": "2111.14892",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2111.14892/literature_hvs_contributions.json",
+      "contributions_sha256": "05eac18f30481b33a42fd66ccb5d806a12a9fa103ce6439c4071802d0ad1a6e2"
+    },
+    {
+      "arxiv_id": "2112.07419",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2112.07419/literature_hvs_contributions.json",
+      "contributions_sha256": "5c41c5ad973615f892c47b6d421a01e2cd42efa6fe5beb84098383e57d5b6dcd"
+    },
+    {
+      "arxiv_id": "2112.08235",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2112.08235/literature_hvs_contributions.json",
+      "contributions_sha256": "be5d42585b4eece33229eec7380c0eecb927136cca00cbb727805515c38a06d7"
+    },
+    {
+      "arxiv_id": "2203.16364",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2203.16364/literature_hvs_contributions.json",
+      "contributions_sha256": "ff6eeb6f5731f6c23433eb65782baba8c288b3aca9b4a946195aa24f8a655ed6"
+    },
+    {
+      "arxiv_id": "2204.01594",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2204.01594/literature_hvs_contributions.json",
+      "contributions_sha256": "885380bca9b435d54e41a9c2e7135250bf253ab3029aea90903c9e358a7f5317"
+    },
+    {
+      "arxiv_id": "2204.11913",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2204.11913/literature_hvs_contributions.json",
+      "contributions_sha256": "15637a1af03694b685162d72b006cf5d13213d5a14a8fcdf7bafb6d95eadfa71"
+    },
+    {
+      "arxiv_id": "2206.00417",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 7,
+      "contribution_types": {
+        "candidates_found": 7
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2206.00417/literature_hvs_contributions.json",
+      "contributions_sha256": "b82a0840f4d82b77691d5bdd8f51b914a849cf64072d42909fdf5b90411591c6"
+    },
+    {
+      "arxiv_id": "2206.13002",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2206.13002/literature_hvs_contributions.json",
+      "contributions_sha256": "f8f90d647570576c4964df21f29a2b1cb4e5639a98fa01040fa0d78f50bc3dad"
+    },
+    {
+      "arxiv_id": "2207.04406",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 53,
+      "contribution_types": {
+        "candidates_found": 52,
+        "follow_up": 1
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2207.04406/literature_hvs_contributions.json",
+      "contributions_sha256": "28ce47e42e92397b13cdca158af4369e8e91159c38113cc1025b0ebddbac5809"
+    },
+    {
+      "arxiv_id": "2209.03560",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2209.03560/literature_hvs_contributions.json",
+      "contributions_sha256": "f6d04b706994d8a2db63160639605c090757a9bab6f201a5b8ef830b74f5db52"
+    },
+    {
+      "arxiv_id": "2211.13476",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2211.13476/literature_hvs_contributions.json",
+      "contributions_sha256": "c29bfcbc8f8b8015cc2afa06eb23a55dfbdf15995551bd2f02e340ad6b1f09fb"
+    },
+    {
+      "arxiv_id": "2301.01813",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2301.01813/literature_hvs_contributions.json",
+      "contributions_sha256": "6de3fe20a9bcfad0986c9a783417f3e4b909e000e021cd8cd96cc560aae66ee5"
+    },
+    {
+      "arxiv_id": "2301.02251",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2301.02251/literature_hvs_contributions.json",
+      "contributions_sha256": "dfbdb4716eb16774ae7205d93fcbe84698d1082fdd37118b3a3736b978300dc5"
+    },
+    {
+      "arxiv_id": "2301.03311",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2301.03311/literature_hvs_contributions.json",
+      "contributions_sha256": "70eddc1ae588d5f40a7363a5ccf548202e67c8e3173d5f440882c41d4ab0ff6c"
+    },
+    {
+      "arxiv_id": "2301.04031",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2301.04031/literature_hvs_contributions.json",
+      "contributions_sha256": "b46a5efff6964f3ac1e6014499ff86dc266bdcabfb74783d2eb2dbf2506f87dc"
+    },
+    {
+      "arxiv_id": "2301.11444",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2301.11444/literature_hvs_contributions.json",
+      "contributions_sha256": "aad6740999d1b7b56b781a1ab64c2dab1a16be6c07720236c655b55fd72975a7"
+    },
+    {
+      "arxiv_id": "2302.01349",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2302.01349/literature_hvs_contributions.json",
+      "contributions_sha256": "e41c3a985598256e8caef5f0c86d3bf4ad6cf22cf8414fc651457569ab3139b7"
+    },
+    {
+      "arxiv_id": "2304.02969",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "follow_up": 1
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2304.02969/literature_hvs_contributions.json",
+      "contributions_sha256": "38f69a545fdc4b8ca1a3bc31cdfd706b30783b5e30433e1b42502510cbec2fac"
+    },
+    {
+      "arxiv_id": "2304.11269",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2304.11269/literature_hvs_contributions.json",
+      "contributions_sha256": "f1d1bcfc3bf7361771125b7a7feae74d8d0e5d36447ac919403e8d90c3eca7d2"
+    },
+    {
+      "arxiv_id": "2304.14759",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2304.14759/literature_hvs_contributions.json",
+      "contributions_sha256": "119d01f8ef78a210a9d5dcfd6132766bbdbab091642c72459939db6ca32468b8"
+    },
+    {
+      "arxiv_id": "2305.00025",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2305.00025/literature_hvs_contributions.json",
+      "contributions_sha256": "96bf57843db9438f6c7d1d21b0aadca87c7d20bbf3f22770e761cdd166188558"
+    },
+    {
+      "arxiv_id": "2305.04025",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2305.04025/literature_hvs_contributions.json",
+      "contributions_sha256": "3e25387d7805bff7a6595d4ef65488d785842ac4ac0af7e235ac6b511203171a"
+    },
+    {
+      "arxiv_id": "2305.11612",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2305.11612/literature_hvs_contributions.json",
+      "contributions_sha256": "91dd65d85b2c52a5ba66f65937300b5494d8c34e6018c5b3e822dfa158a0ccb3"
+    },
+    {
+      "arxiv_id": "2306.03914",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 11,
+      "contribution_types": {
+        "candidates_found": 4,
+        "follow_up": 7
+      },
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2306.03914/literature_hvs_contributions.json",
+      "contributions_sha256": "1621bf63bdcfd68f484367b46e9cf1a40f6d837a8ed8af1ae3dbe12065ea4498"
+    },
+    {
+      "arxiv_id": "2306.11663",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2306.11663/literature_hvs_contributions.json",
+      "contributions_sha256": "bdba49e013c8cd978011234789dd8ad1784f0b56865ab34dba154a2f92638b90"
+    },
+    {
+      "arxiv_id": "2306.15771",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2306.15771/literature_hvs_contributions.json",
+      "contributions_sha256": "b065cfe69ed0d2b5dd4c16141294cf054552253ab4e9e00b2f125ab05ee2d2c7"
+    },
+    {
+      "arxiv_id": "2310.02441",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2310.02441/literature_hvs_contributions.json",
+      "contributions_sha256": "57a8c957c78e51e3643bd810cff244f1a0a8565997beb25552537a55eaec4d23"
+    },
+    {
+      "arxiv_id": "2310.03204",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2310.03204/literature_hvs_contributions.json",
+      "contributions_sha256": "925dc8b5332f776cbbdb20e996fb50cda71d38bd417c3cec79156378f0737d76"
+    },
+    {
+      "arxiv_id": "2310.18669",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2310.18669/literature_hvs_contributions.json",
+      "contributions_sha256": "380ad9a02d58894eedd72dd4456c01eaaeec5bd229f2f1f121c1cca28a42891d"
+    },
+    {
+      "arxiv_id": "2310.19709",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2310.19709/literature_hvs_contributions.json",
+      "contributions_sha256": "384b09e7f1995f7717d476338297b5cc332bacd744bcefea74c08635058c4830"
+    },
+    {
+      "arxiv_id": "2311.01827",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2311.01827/literature_hvs_contributions.json",
+      "contributions_sha256": "415334ac007d857215e9bb3888ff36e1820031f9dda789ddd9276147920fbcdb"
+    },
+    {
+      "arxiv_id": "2311.04174",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2311.04174/literature_hvs_contributions.json",
+      "contributions_sha256": "623f081c696ddad16f10f48caa51b9a13d3c216f181a2575a75eb4606f910a36"
+    },
+    {
+      "arxiv_id": "2311.11940",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 2,
+      "contribution_types": {
+        "candidates_found": 2
+      },
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2311.11940/literature_hvs_contributions.json",
+      "contributions_sha256": "677f28f6bd6c340b93f71881a9f0ab74b9e1449166089c3200ec964eedb98adc"
+    },
+    {
+      "arxiv_id": "2311.13388",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2311.13388/literature_hvs_contributions.json",
+      "contributions_sha256": "9733d0f0c1b79e13e8bb28d7afff328e7d6f089c56d67a05beaaf349be609707"
+    },
+    {
+      "arxiv_id": "2401.02017",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 10,
+      "contribution_types": {
+        "candidates_found": 9,
+        "follow_up": 1
+      },
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2401.02017/literature_hvs_contributions.json",
+      "contributions_sha256": "873767ad873e8d03122b545a62967331ba3c1efbdcccd67b45825e2bcfe4f3b8"
+    },
+    {
+      "arxiv_id": "2401.05630",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 69,
+      "contribution_types": {
+        "candidates_found": 69
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2401.05630/literature_hvs_contributions.json",
+      "contributions_sha256": "0659d0e71a5acac0ed070fed36984378574c628cf0ee7478913ae84cdf1b2528"
+    },
+    {
+      "arxiv_id": "2401.10635",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2401.10635/literature_hvs_contributions.json",
+      "contributions_sha256": "9494b0df31db9aba71fc0339a02d9ac5fb9b6185cb77e000ac7fd62538bd72c2"
+    },
+    {
+      "arxiv_id": "2402.01133",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2402.01133/literature_hvs_contributions.json",
+      "contributions_sha256": "e51c1210f19fc4b8c7a87ba1eefb6822e252a44bdd4674481b8cbb267922c247"
+    },
+    {
+      "arxiv_id": "2402.02876",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 6,
+      "contribution_types": {
+        "candidates_found": 1,
+        "follow_up": 5
+      },
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2402.02876/literature_hvs_contributions.json",
+      "contributions_sha256": "58eedac7123302704e93b93641d7ac986d1424c7f76d82a40df413c9433de334"
+    },
+    {
+      "arxiv_id": "2402.02878",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2402.02878/literature_hvs_contributions.json",
+      "contributions_sha256": "e652e57ce660063a6e92654d078e49e85d71c65d518f720d74ca1366ecc0bbd2"
+    },
+    {
+      "arxiv_id": "2402.10714",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 86,
+      "contribution_types": {
+        "candidates_found": 86
+      },
+      "reviewed_exclusion_count": 6,
+      "contributions_json_path": "2402.10714/literature_hvs_contributions.json",
+      "contributions_sha256": "5226a53e0d7ed5c76971fa0a66519780220c029e0793374a4e7f03c1d8b67995"
+    },
+    {
+      "arxiv_id": "2402.12258",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2402.12258/literature_hvs_contributions.json",
+      "contributions_sha256": "47e1e1b5e29f18d5da14e23ed802c6dba0370b42e507f8f92724e542e1d74cb6"
+    },
+    {
+      "arxiv_id": "2403.03311",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 30,
+      "contribution_types": {
+        "follow_up": 30
+      },
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2403.03311/literature_hvs_contributions.json",
+      "contributions_sha256": "02280415e53dd523ed8fe5b2142d56a60622aabda9ea2b8e079578df8a9f59af"
+    },
+    {
+      "arxiv_id": "2403.13993",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2403.13993/literature_hvs_contributions.json",
+      "contributions_sha256": "c0805b852b1675574fcb4f3891ac7acb5707efa43f794c96c8b858109118d0a9"
+    },
+    {
+      "arxiv_id": "2403.17198",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2403.17198/literature_hvs_contributions.json",
+      "contributions_sha256": "e09acf1fd764c7d1a5fd4a2df3314e0da54da9e55ac149c451a41ca4ff8e8536"
+    },
+    {
+      "arxiv_id": "2404.07731",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "follow_up": 1
+      },
+      "reviewed_exclusion_count": 0,
+      "contributions_json_path": "2404.07731/literature_hvs_contributions.json",
+      "contributions_sha256": "9f761ff76e90288e736b25a94ebc4d3e89d9fceb48eba82b60f5aee7aa57bac8"
+    },
+    {
+      "arxiv_id": "2404.12523",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2404.12523/literature_hvs_contributions.json",
+      "contributions_sha256": "d0e1297760293086b3c0797f79e309ad80e94d54f83207c1679875190197ec6e"
+    },
+    {
+      "arxiv_id": "2405.04750",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2405.04750/literature_hvs_contributions.json",
+      "contributions_sha256": "609219bca9a57d6a57f7fc31ba0fa202bf1e5cee85cd9281fee8f7e0f09f45f5"
+    },
+    {
+      "arxiv_id": "2405.06015",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2405.06015/literature_hvs_contributions.json",
+      "contributions_sha256": "a25a9ad66d82a31f9231e87b1cc90a123147e7176c138d651c779d7a1abf544c"
+    },
+    {
+      "arxiv_id": "2406.00923",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2406.00923/literature_hvs_contributions.json",
+      "contributions_sha256": "3b90469387e2db426691895cb1b91707b5e5f81a7d11c458d56cf89ef5236fdf"
+    },
+    {
+      "arxiv_id": "2406.01420",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2406.01420/literature_hvs_contributions.json",
+      "contributions_sha256": "d3c03c6de8aabdd691830e8bd317d68143edfc09c2eaa26c2dd8044d432678bc"
+    },
+    {
+      "arxiv_id": "2406.14134",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "candidates_found": 1
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2406.14134/literature_hvs_contributions.json",
+      "contributions_sha256": "b64c5475e6fbc5ec490886772df31eb831a180b23defff7f344375cb41221f07"
+    },
+    {
+      "arxiv_id": "2406.17776",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2406.17776/literature_hvs_contributions.json",
+      "contributions_sha256": "61fb70f219d745e95cdfeec0456888767951603094a324f48164c7feba2ef05c"
+    },
+    {
+      "arxiv_id": "2407.00380",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2407.00380/literature_hvs_contributions.json",
+      "contributions_sha256": "2e390d2e9f7174f265a95106e83a9ae94b5f686a7034e7c884f887bae9f6255a"
+    },
+    {
+      "arxiv_id": "2407.01037",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2407.01037/literature_hvs_contributions.json",
+      "contributions_sha256": "925bcabd3360a11699991045dda28f06d04891f207e4d7d8450ee54312b885c9"
+    },
+    {
+      "arxiv_id": "2407.02593",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 3,
+      "contribution_types": {
+        "follow_up": 1,
+        "candidates_found": 2
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2407.02593/literature_hvs_contributions.json",
+      "contributions_sha256": "34c387c9c68b57bd5266716592b43f249e7c9562ee619f29ad94695024dfaf9b"
+    },
+    {
+      "arxiv_id": "2407.04479",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2407.04479/literature_hvs_contributions.json",
+      "contributions_sha256": "b829ea1768c445a23ea69dd0024dd042326819733dc2ebcd735723a125f3a703"
+    },
+    {
+      "arxiv_id": "2407.08578",
+      "extraction_status": "partial",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "candidates_found": 1
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2407.08578/literature_hvs_contributions.json",
+      "contributions_sha256": "6ec09aceb516ab6f31688bac3690d757331a111695ca7d0b1d2c4469849cdc27"
+    },
+    {
+      "arxiv_id": "2407.09934",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2407.09934/literature_hvs_contributions.json",
+      "contributions_sha256": "aaa05e7b87f06cb5395bddeb1dfa6927af0a2068ac6e73ca02cfb6ffef566fc6"
+    },
+    {
+      "arxiv_id": "2408.08397",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2408.08397/literature_hvs_contributions.json",
+      "contributions_sha256": "405abada25543db28a6ff91c6c95daee5eca59454360490934e6447f600e4b3d"
+    },
+    {
+      "arxiv_id": "2410.06255",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2410.06255/literature_hvs_contributions.json",
+      "contributions_sha256": "ebb4eea7ba651d428f3ffb54c46833f9bf059ae4e97edbd82f961b33ece26833"
+    },
+    {
+      "arxiv_id": "2410.06448",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2410.06448/literature_hvs_contributions.json",
+      "contributions_sha256": "236731ab22806f0b430ffacc388796be27f18fc85ff5c117eab314dec4049350"
+    },
+    {
+      "arxiv_id": "2412.06982",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2412.06982/literature_hvs_contributions.json",
+      "contributions_sha256": "beb02ffbb0d8356a8c658cd0f21cc953522c9be76f8597f8361437b7e73ba073"
+    },
+    {
+      "arxiv_id": "2412.07738",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2412.07738/literature_hvs_contributions.json",
+      "contributions_sha256": "0de7aa41f43ba2dd5fd5a4fd02ecea74017afc4f2c717fe04b3858507c2b2def"
+    },
+    {
+      "arxiv_id": "2412.12727",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2412.12727/literature_hvs_contributions.json",
+      "contributions_sha256": "f324c8fd230b29d87bba1e7b3649bd79bfe0e198a9263d56729f83c466fa55e1"
+    },
+    {
+      "arxiv_id": "2501.12478",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2501.12478/literature_hvs_contributions.json",
+      "contributions_sha256": "3a710b2c782c5ec6b4d235134f09fd8bc931dd3c8f9d0e9fbedaa721cce749bf"
+    },
+    {
+      "arxiv_id": "2501.17225",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2501.17225/literature_hvs_contributions.json",
+      "contributions_sha256": "ac915e889195fa09b9b0c3c94c900bd49b4f8f179f4aa2611462c93de49d862d"
+    },
+    {
+      "arxiv_id": "2502.00102",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 22,
+      "contribution_types": {
+        "follow_up": 22
+      },
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2502.00102/literature_hvs_contributions.json",
+      "contributions_sha256": "279f18d4487b2475f6d35592d29687b6e584fb6908a6980e5539a52bb902dbb8"
+    },
+    {
+      "arxiv_id": "2502.02658",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2502.02658/literature_hvs_contributions.json",
+      "contributions_sha256": "adc81bca827633f9a8c5446f7887f253b17b088321a464b1d0fbfb98e56cc8f9"
+    },
+    {
+      "arxiv_id": "2502.20266",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2502.20266/literature_hvs_contributions.json",
+      "contributions_sha256": "ecb581d3480aaab86c121f23fa70422d323decb4f47fb053798901efc83610a0"
+    },
+    {
+      "arxiv_id": "2503.13095",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2503.13095/literature_hvs_contributions.json",
+      "contributions_sha256": "ee62521af539cf804c2884acd1b14c8cc8e716f499f93b6e2071db0e3f96f3a0"
+    },
+    {
+      "arxiv_id": "2503.20856",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2503.20856/literature_hvs_contributions.json",
+      "contributions_sha256": "b9073b6d806bc26175d6b73bb4a831f17871f2b1fe62f37327f0bbc40a3870fd"
+    },
+    {
+      "arxiv_id": "2504.06252",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2504.06252/literature_hvs_contributions.json",
+      "contributions_sha256": "02d026ec0b9353c44ace222cf7663df806aef55579b368fa2f3a9de265d94823"
+    },
+    {
+      "arxiv_id": "2504.14836",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 14,
+      "contribution_types": {
+        "candidates_found": 14
+      },
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2504.14836/literature_hvs_contributions.json",
+      "contributions_sha256": "a7e2aad18558804c3479490d29fc2864264907ee2ef01be0d368e498c004b644"
+    },
+    {
+      "arxiv_id": "2506.07904",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2506.07904/literature_hvs_contributions.json",
+      "contributions_sha256": "c572754d0862eeff51457efe467493a48875c97edd9323ba63961760cdf6a0e9"
+    },
+    {
+      "arxiv_id": "2506.08081",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2506.08081/literature_hvs_contributions.json",
+      "contributions_sha256": "93bd00426664362cbf20275807cbbc431be1e44fc1a11a4d7cf48c0b854c03f5"
+    },
+    {
+      "arxiv_id": "2506.09927",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2506.09927/literature_hvs_contributions.json",
+      "contributions_sha256": "dcbd981569dacffabc79fe6c7ffb06a88cdd72ad2bf19bbff09339f065c8b517"
+    },
+    {
+      "arxiv_id": "2506.13004",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2506.13004/literature_hvs_contributions.json",
+      "contributions_sha256": "c357a27dfc7338b4009be11889f56a231b9e4a0c8effb1f827220037ccaff852"
+    },
+    {
+      "arxiv_id": "2506.23588",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2506.23588/literature_hvs_contributions.json",
+      "contributions_sha256": "84ceb020072312524405bf905ed516c55ab5cf40c091fb6e0a3ed39c12e6f356"
+    },
+    {
+      "arxiv_id": "2507.00150",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 17,
+      "contribution_types": {
+        "follow_up": 3,
+        "candidates_found": 14
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2507.00150/literature_hvs_contributions.json",
+      "contributions_sha256": "4003d1bafc2588b6289d34659f129c14e131fb4d9b24fcc6fbbdbab7e4c88763"
+    },
+    {
+      "arxiv_id": "2507.07558",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2507.07558/literature_hvs_contributions.json",
+      "contributions_sha256": "d8e81cf79ebee3aaeec59be2b9390a87d2bba9cc30c639a72d8f0f3d4ed28925"
+    },
+    {
+      "arxiv_id": "2507.11795",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2507.11795/literature_hvs_contributions.json",
+      "contributions_sha256": "6119df9fc5d2d45bb00f1abe33ffdb7150e9631f8cd5d34168e5e543eb600020"
+    },
+    {
+      "arxiv_id": "2507.13069",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2507.13069/literature_hvs_contributions.json",
+      "contributions_sha256": "ad55187bdd3938f6e5f8633e3d059b9e85708e13581b57ec9d616f5058c4e140"
+    },
+    {
+      "arxiv_id": "2507.17101",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "follow_up": 1
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2507.17101/literature_hvs_contributions.json",
+      "contributions_sha256": "b54ff4180f95897425ca56e88411d9fd10f8b2338eb6fe6b92351ce6a2c0c49b"
+    },
+    {
+      "arxiv_id": "2507.22569",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2507.22569/literature_hvs_contributions.json",
+      "contributions_sha256": "e610574d9c98cf8fea50795d1543d5ddc66404f0a134100cbdb633e2e4da373c"
+    },
+    {
+      "arxiv_id": "2508.12585",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2508.12585/literature_hvs_contributions.json",
+      "contributions_sha256": "a04dc63dba60e8bcc1e003b29ef06ed267687d89406450f923f4bdd157ce77a9"
+    },
+    {
+      "arxiv_id": "2509.20227",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2509.20227/literature_hvs_contributions.json",
+      "contributions_sha256": "b3781d9a1e3c237b00668de0b545e6ce2f82018f5a1947eb8f159516b69846fa"
+    },
+    {
+      "arxiv_id": "2509.22605",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2509.22605/literature_hvs_contributions.json",
+      "contributions_sha256": "a7d10c8192c4d3846b236d0ec03dd9023c08739f56a2a8523b614e47138edf81"
+    },
+    {
+      "arxiv_id": "2509.24010",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 18,
+      "contribution_types": {
+        "candidates_found": 15,
+        "follow_up": 3
+      },
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2509.24010/literature_hvs_contributions.json",
+      "contributions_sha256": "98b77d0ecb0b06efc8716f0b25a74e253373954231b5bdb69d452c4981886d88"
+    },
+    {
+      "arxiv_id": "2510.03393",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 3,
+      "contribution_types": {
+        "follow_up": 3
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2510.03393/literature_hvs_contributions.json",
+      "contributions_sha256": "5acaf11eeb2bce05d4b87011199c8c55b46dcca54b12b006d8297370b1c23360"
+    },
+    {
+      "arxiv_id": "2510.18227",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2510.18227/literature_hvs_contributions.json",
+      "contributions_sha256": "17aca7a397e1ff4ea9c813e2b3d0bbf4250c2a9a9f9556fa362dbb8f5cd14d32"
+    },
+    {
+      "arxiv_id": "2510.21577",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2510.21577/literature_hvs_contributions.json",
+      "contributions_sha256": "c2120aeb14458164e5d75e773dd16012a95de9b40f7c745ffe3fd63da3e1e85a"
+    },
+    {
+      "arxiv_id": "2510.23470",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2510.23470/literature_hvs_contributions.json",
+      "contributions_sha256": "ea101963bcce02f5c9153f4e24ce1413e38e94cb82f5716a1c0bc7ef717002a7"
+    },
+    {
+      "arxiv_id": "2511.14686",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2511.14686/literature_hvs_contributions.json",
+      "contributions_sha256": "ad86ce6dfab654358d2c4f494b92b042151945561dcd61e8649ccaad7f401a65"
+    },
+    {
+      "arxiv_id": "2511.20566",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 1,
+      "contributions_json_path": "2511.20566/literature_hvs_contributions.json",
+      "contributions_sha256": "52c1b1a01bc11ef1d84864cb943fea73ba00461c80a28021ef01a80c32a4d565"
+    },
+    {
+      "arxiv_id": "2511.23368",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2511.23368/literature_hvs_contributions.json",
+      "contributions_sha256": "3fbff17f5fac83115b6029a7d8e4c0e87a4153dbf3b2373952c027f8222b85c6"
+    },
+    {
+      "arxiv_id": "2512.17698",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2512.17698/literature_hvs_contributions.json",
+      "contributions_sha256": "bc3bedde699fb08b93fa46d1223291513a79625a454794c1ba33cb42a08c8729"
+    },
+    {
+      "arxiv_id": "2601.12789",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2601.12789/literature_hvs_contributions.json",
+      "contributions_sha256": "7af5fc3bdd267504c507b7f44dd4c4d4ca64ae8d37a22dd39d6848cc799c4be8"
+    },
+    {
+      "arxiv_id": "2601.19866",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 5,
+      "contributions_json_path": "2601.19866/literature_hvs_contributions.json",
+      "contributions_sha256": "55050e29fb64dafdc93dbaf71b7f014da055dafb15c46f60202996409dfd840d"
+    },
+    {
+      "arxiv_id": "2602.02666",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2602.02666/literature_hvs_contributions.json",
+      "contributions_sha256": "ed0085cd90d599ebf798ad086ecfeed3365e732802d46b79198c6da2386480ef"
+    },
+    {
+      "arxiv_id": "2602.06465",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 6,
+      "contributions_json_path": "2602.06465/literature_hvs_contributions.json",
+      "contributions_sha256": "70206a30567070fbf1ea0b212ccc1c86c4989097a9ed3de2306a49b32fbc9b65"
+    },
+    {
+      "arxiv_id": "2602.16925",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 3,
+      "contributions_json_path": "2602.16925/literature_hvs_contributions.json",
+      "contributions_sha256": "165d9ec1b64bd5506c0f47acd60aa4c4c3dd6cbd27061855a7c36366bd982ed8"
+    },
+    {
+      "arxiv_id": "2602.23900",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "candidates_found": 1
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2602.23900/literature_hvs_contributions.json",
+      "contributions_sha256": "33f8a9295c556a2adf38eb8acfaba0ef87fd4c9b7fad820358bb7a7700ad90e5"
+    },
+    {
+      "arxiv_id": "2603.02850",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 4,
+      "contribution_types": {
+        "candidates_found": 4
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2603.02850/literature_hvs_contributions.json",
+      "contributions_sha256": "05afdfe4e754f8ab7524fc1ea5ffe52e1e83e41a532b60fa2faeccaeb5ad35e0"
+    },
+    {
+      "arxiv_id": "2603.10607",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 4,
+      "contributions_json_path": "2603.10607/literature_hvs_contributions.json",
+      "contributions_sha256": "20387b198a31881f9d471c6246ab15ea7972fcf89a631cf298a16e7180a028d0"
+    },
+    {
+      "arxiv_id": "2603.10826",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2603.10826/literature_hvs_contributions.json",
+      "contributions_sha256": "1be37ff8164858a65e75fe41d55bd4ebd7a50876bba306d95e1a832bdd88fdbf"
+    },
+    {
+      "arxiv_id": "2603.11215",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2603.11215/literature_hvs_contributions.json",
+      "contributions_sha256": "164cb23f42534588c1883d6b20faada855f24ac99b6d7faf964b604d17c7834f"
+    },
+    {
+      "arxiv_id": "2603.14678",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 6,
+      "contributions_json_path": "2603.14678/literature_hvs_contributions.json",
+      "contributions_sha256": "d625b06a6837de5736048b398f7e737d9ecd74e31f534bcab837c00df7965eed"
+    },
+    {
+      "arxiv_id": "2604.11988",
+      "extraction_status": "complete",
+      "roster_status": "no_contributions",
+      "contribution_count": 0,
+      "contribution_types": {},
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2604.11988/literature_hvs_contributions.json",
+      "contributions_sha256": "79cac8fefd03e9e74a1cd3d2e50d4be7ca67098110711faa3e39def0b44baee6"
+    },
+    {
+      "arxiv_id": "2604.21646",
+      "extraction_status": "complete",
+      "roster_status": "contributions_found",
+      "contribution_count": 1,
+      "contribution_types": {
+        "candidates_found": 1
+      },
+      "reviewed_exclusion_count": 2,
+      "contributions_json_path": "2604.21646/literature_hvs_contributions.json",
+      "contributions_sha256": "2ef6977f40c50c31cc2b42da8721f5aec8ff8dbaa0c352744a7e6888fea889e4"
+    }
+  ],
+  "skipped": []
+}

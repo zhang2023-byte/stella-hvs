@@ -1,0 +1,1657 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:48:59+00:00",
+  "paper": {
+    "arxiv_id": "1902.05061"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1902.05061",
+    "paper_context_sha256": "1ba2fc895b739c91cbdec0f6cec8744960e23ac0f973ef74b98144184f12006a"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "J1825-3757 (Gaia DR2 6727110900983876096) was selected by the same Gaia DR2 high-velocity search and extensively analyzed (X-shooter spectroscopy, time-series photometry, ONe model-atmosphere fit, orbital integration), but the paper's kinematic analysis explicitly concludes it is gravitationally bound to the Milky Way (v_rf = 408 km/s vs v_esc ~ 560 km/s, escape probability <10%), so its early selection does not retain a qualifying Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "lp40stars.tex",
+          "start_line": 244,
+          "end_line": 245
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 326,
+          "end_line": 347
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 516,
+          "end_line": 543
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 759,
+          "end_line": 763
+        }
+      ]
+    },
+    {
+      "reason": "J1637+3631 (SDSS J163712.21+363155.9, Gaia DR2 1327920737357113088) matched the LP-star templates in the SDSS search and was followed up, but the paper concludes it is more likely a second DOx white dwarf than an LP 40-365 star and reports no Galactic-unbound anchor for it.",
+      "evidence": [
+        {
+          "path": "lp40stars.tex",
+          "start_line": 383,
+          "end_line": 383
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 439,
+          "end_line": 448
+        }
+      ]
+    },
+    {
+      "reason": "SDSS J124043.00+671034.6 (J1240+6710) was one of the three convincing template matches in the SDSS search and was visually inspected, but it is the previously known O-dominated (DOx) white dwarf used for comparison; the paper assigns it no Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "lp40stars.tex",
+          "start_line": 383,
+          "end_line": 383
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 996,
+          "end_line": 996
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "LP 40-365",
+          "evidence": [
+            {
+              "path": "lp40stars.tex",
+              "start_line": 57,
+              "end_line": 57
+            },
+            {
+              "path": "lp40stars.tex",
+              "start_line": 155,
+              "end_line": 157
+            },
+            {
+              "path": "lp40stars.tex",
+              "start_line": 349,
+              "end_line": 349
+            }
+          ]
+        },
+        {
+          "value": "GD\\,492",
+          "evidence": [
+            {
+              "path": "lp40stars.tex",
+              "start_line": 155,
+              "end_line": 155
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Re-observed the prototype with new HST/STIS NUV spectroscopy and re-analyzed its combined NUV+optical spectrum, establishing an ONe-dominated atmosphere (Teff ~ 9800 K, log g = 5.5 +/- 0.3), abundances for 14 elements plus upper limits, and revised physical parameters (R = 0.16 +/- 0.01 Rsun, M = 0.28 Msun); re-derived its Galactic orbit (v_rf ~ 852 km/s, escape probability 100%) and birth-place constraints, reaffirming that it is unbound from the Milky Way.",
+      "contribution_evidence": [
+        {
+          "path": "lp40stars.tex",
+          "start_line": 349,
+          "end_line": 362
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 631,
+          "end_line": 668
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 702,
+          "end_line": 753
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 923,
+          "end_line": 928
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "lp40stars.tex",
+            "start_line": 155,
+            "end_line": 157
+          },
+          {
+            "path": "lp40stars.tex",
+            "start_line": 739,
+            "end_line": 742
+          },
+          {
+            "path": "lp40stars.tex",
+            "start_line": 923,
+            "end_line": 924
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "499",
+              "error": "6",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Lorentzian/spectral-line fit to combined NUV+optical spectrum",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-fits_new.ecsv",
+                    "line": 12,
+                    "column": "col_002",
+                    "component_raw_value": "499"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-fits_new.ecsv",
+                    "line": 12,
+                    "column": "col_002",
+                    "component_raw_value": "6"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 631,
+                  "end_line": 668
+                }
+              ]
+            },
+            {
+              "value": "500",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "radial-velocity shift adopted to correct the combined spectrum to the rest frame",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 637,
+                    "end_line": 637,
+                    "raw_value": "500"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 631,
+                  "end_line": 645
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "0.63",
+              "error": "0.01",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Monte-Carlo orbit sampling using Gaia DR2 astrometry",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 11,
+                    "column": "col_003",
+                    "component_raw_value": "0.63"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 11,
+                    "column": "col_003",
+                    "component_raw_value": "0.01"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 686,
+                  "end_line": 688
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "8.48",
+              "error": null,
+              "lower_error": "0.28",
+              "upper_error": "0.30",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "current-state Galactocentric radius from Monte-Carlo orbit integration (MWPotential2014)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 12,
+                    "column": "col_003",
+                    "component_raw_value": "8.48"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 12,
+                    "column": "col_003",
+                    "component_raw_value": "0.28"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 12,
+                    "column": "col_003",
+                    "component_raw_value": "0.30"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 686,
+                  "end_line": 688
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "852",
+              "error": "11",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactic rest-frame velocity from Monte-Carlo orbit integration (MWPotential2014)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 14,
+                    "column": "col_003",
+                    "component_raw_value": "852"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 14,
+                    "column": "col_003",
+                    "component_raw_value": "11"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 686,
+                  "end_line": 700
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "100",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "%",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "escape probability from orbit integration (fraction of orbits reaching R_G = 100 kpc)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 21,
+                    "column": "col_003",
+                    "component_raw_value": "100"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 759,
+                  "end_line": 763
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "J1603-6613",
+          "evidence": [
+            {
+              "path": "lp40stars.tex",
+              "start_line": 58,
+              "end_line": 58
+            },
+            {
+              "path": "lp40stars.tex",
+              "start_line": 285,
+              "end_line": 285
+            }
+          ]
+        },
+        {
+          "value": "Gaia DR2 5822236741381879040",
+          "evidence": [
+            {
+              "path": "lp40stars.tex",
+              "start_line": 194,
+              "end_line": 195
+            },
+            {
+              "path": "lp40stars.tex",
+              "start_line": 244,
+              "end_line": 244
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Selected as a high-velocity candidate by the paper's Gaia DR2 search (v_t >~ 300 km/s, subluminous colours, varpi/sigma > 5) and confirmed as a new LP 40-365 star through SOAR/Goodman and VLT/X-shooter spectroscopy, radial-velocity measurement (v_rad = -485 +/- 4 km/s), and time-series photometry; detailed ONe model-atmosphere analysis gives Teff = 10,590 +/- 370 K and R = 0.16 +/- 0.03 Rsun with abundances for ~22 elements; galpy orbit integration confirms an unbound Milky Way trajectory (v_rf = 805 km/s exceeding v_esc = 550 km/s, escape probability 100%).",
+      "contribution_evidence": [
+        {
+          "path": "lp40stars.tex",
+          "start_line": 234,
+          "end_line": 246
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 285,
+          "end_line": 324
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 456,
+          "end_line": 502
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 697,
+          "end_line": 700
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 702,
+          "end_line": 753
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "lp40stars.tex",
+            "start_line": 700,
+            "end_line": 700
+          },
+          {
+            "path": "lp40stars.tex",
+            "start_line": 739,
+            "end_line": 742
+          },
+          {
+            "path": "lp40stars.tex",
+            "start_line": 923,
+            "end_line": 924
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "16:03:04.06",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "hourangle",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-gaia.ecsv",
+                    "line": 11,
+                    "column": "col_003",
+                    "component_raw_value": "16:03:04.06"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 196,
+                  "end_line": 198
+                }
+              ],
+              "source_note": "Gaia DR2 astrometry"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-66:13:26.9",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-gaia.ecsv",
+                    "line": 12,
+                    "column": "col_003",
+                    "component_raw_value": "- 66:13:26.9"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 199,
+                  "end_line": 201
+                }
+              ],
+              "source_note": "Gaia DR2 astrometry"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.57",
+              "error": "0.10",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-gaia.ecsv",
+                    "line": 15,
+                    "column": "col_003",
+                    "component_raw_value": "0.57"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-gaia.ecsv",
+                    "line": 15,
+                    "column": "col_003",
+                    "component_raw_value": "0.10"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 208,
+                  "end_line": 210
+                }
+              ],
+              "source_note": "Gaia DR2 astrometry"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "+39.8",
+              "error": "0.1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, mu_alpha cos(delta)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-gaia.ecsv",
+                    "line": 16,
+                    "column": "col_003",
+                    "component_raw_value": "+39.8"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-gaia.ecsv",
+                    "line": 16,
+                    "column": "col_003",
+                    "component_raw_value": "0.1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 211,
+                  "end_line": 213
+                }
+              ],
+              "source_note": "Gaia DR2 astrometry"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-7.1",
+              "error": "0.2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-gaia.ecsv",
+                    "line": 17,
+                    "column": "col_003",
+                    "component_raw_value": "-7.1"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-gaia.ecsv",
+                    "line": 17,
+                    "column": "col_003",
+                    "component_raw_value": "0.2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 214,
+                  "end_line": 215
+                }
+              ],
+              "source_note": "Gaia DR2 astrometry"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-485",
+              "error": "4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Lorentzian fits to O I and Mg I lines",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 473,
+                    "end_line": 473,
+                    "raw_value": "v_{\\rm rad} = -485 \\pm 4"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 473,
+                    "end_line": 473,
+                    "raw_value": "\\pm 4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 473,
+                  "end_line": 473
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-485",
+              "error": "5",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Spectral fit, Table tab:fits_new",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-fits_new.ecsv",
+                    "line": 12,
+                    "column": "col_003",
+                    "component_raw_value": "-485"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-fits_new.ecsv",
+                    "line": 12,
+                    "column": "col_003",
+                    "component_raw_value": "5"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 584,
+                  "end_line": 591
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "-480",
+              "error": "10",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Cross-correlation with LP 40-365 model",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 294,
+                    "end_line": 294,
+                    "raw_value": "v_{\\rm rad} = -480"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 295,
+                    "end_line": 295,
+                    "raw_value": "10"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 292,
+                  "end_line": 295
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "1.77",
+              "error": null,
+              "lower_error": "0.27",
+              "upper_error": "0.40",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014 orbit, current state",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 11,
+                    "column": "col_004",
+                    "component_raw_value": "1.77"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 11,
+                    "column": "col_004",
+                    "component_raw_value": "0.27"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 11,
+                    "column": "col_004",
+                    "component_raw_value": "0.40"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 708,
+                  "end_line": 710
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "7.00",
+              "error": null,
+              "lower_error": "0.38",
+              "upper_error": "0.35",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014, current state",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 12,
+                    "column": "col_004",
+                    "component_raw_value": "7.00"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 12,
+                    "column": "col_004",
+                    "component_raw_value": "0.38"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 12,
+                    "column": "col_004",
+                    "component_raw_value": "0.35"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 711,
+                  "end_line": 713
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_z",
+          "values": [
+            {
+              "value": "-0.29",
+              "error": null,
+              "lower_error": "0.07",
+              "upper_error": "0.05",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014, current state (Elevation Z)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 13,
+                    "column": "col_004",
+                    "component_raw_value": "-0.29"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 13,
+                    "column": "col_004",
+                    "component_raw_value": "0.07"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 13,
+                    "column": "col_004",
+                    "component_raw_value": "0.05"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 714,
+                  "end_line": 716
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "804",
+              "error": null,
+              "lower_error": "32",
+              "upper_error": "49",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 14,
+                    "column": "col_004",
+                    "component_raw_value": "804"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 14,
+                    "column": "col_004",
+                    "component_raw_value": "32"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 14,
+                    "column": "col_004",
+                    "component_raw_value": "49"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 717,
+                  "end_line": 719
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "805",
+              "error": null,
+              "lower_error": "32",
+              "upper_error": "49",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014, rest frame velocity v_rf",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 700,
+                    "end_line": 700,
+                    "raw_value": "v_{\\rm rf} = 805^{+49}_{-32}"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 700,
+                    "end_line": 700,
+                    "raw_value": "_{-32}"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 700,
+                    "end_line": 700,
+                    "raw_value": "^{+49}"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 697,
+                  "end_line": 700
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.unbound_probability",
+          "values": [
+            {
+              "value": "100",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "%",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "MWPotential2014, escape probability (fraction of orbits reaching R_G=100 kpc)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-t-kin.ecsv",
+                    "line": 21,
+                    "column": "col_004",
+                    "component_raw_value": "100"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 739,
+                  "end_line": 742
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "J0905+2510",
+          "evidence": [
+            {
+              "path": "lp40stars.tex",
+              "start_line": 60,
+              "end_line": 60
+            }
+          ]
+        },
+        {
+          "value": "\\sdss{090535.55}{+}{251011.3}",
+          "evidence": [
+            {
+              "path": "lp40stars.tex",
+              "start_line": 383,
+              "end_line": 383
+            }
+          ]
+        },
+        {
+          "value": "Gaia DR2 688380457507044864",
+          "evidence": [
+            {
+              "path": "lp40stars.tex",
+              "start_line": 398,
+              "end_line": 398
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Identified through the paper's SDSS template-search (349 visually inspected spectra below the chi2-S/N cut) as a probable LP 40-365 star; line identification (O I, Na I, Mg I/II, Si II) matched by a Teff = 10,000 K template with RV +300 km/s, photometric Teff = 9840-10,050 K, and an implied distance of ~4 kpc with transverse velocity ~500 km/s; no detailed orbit was computed, but the paper derives v_rf ~ 730 km/s, making it likely unbound from the Milky Way and awaiting Gaia parallax.",
+      "contribution_evidence": [
+        {
+          "path": "lp40stars.tex",
+          "start_line": 366,
+          "end_line": 383
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 431,
+          "end_line": 437
+        },
+        {
+          "path": "lp40stars.tex",
+          "start_line": 690,
+          "end_line": 695
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "lp40stars.tex",
+            "start_line": 695,
+            "end_line": 695
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "09:05:35.55",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "hourangle",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "Gaia DR2 astrometry",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 399,
+                    "end_line": 399,
+                    "raw_value": "09:05:35.55"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 396,
+                  "end_line": 399
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "25:10:11.3",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "Gaia DR2 astrometry",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 400,
+                    "end_line": 400,
+                    "raw_value": "25:10:11.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 396,
+                  "end_line": 400
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "4",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Assuming absolute G magnitude of 6.5 mag, similar to LP 40-365 and J1603-6613",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 434,
+                    "end_line": 434,
+                    "raw_value": "4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 434,
+                  "end_line": 434
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "3.1",
+              "error": "3.4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "mu_alpha cos delta; Pan-STARRS-SDSS cross-match",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-sdss.ecsv",
+                    "line": 20,
+                    "column": "col_003",
+                    "component_raw_value": "3.1"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-sdss.ecsv",
+                    "line": 20,
+                    "column": "col_003",
+                    "component_raw_value": "3.4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 426,
+                  "end_line": 426
+                },
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 434,
+                  "end_line": 434
+                }
+              ],
+              "source_note": "Proper motions taken from the Pan-STARRS-SDSS cross-match (Tian et al. 2017)"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "24.7",
+              "error": "3.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "mu_delta; Pan-STARRS-SDSS cross-match",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-sdss.ecsv",
+                    "line": 21,
+                    "column": "col_003",
+                    "component_raw_value": "24.7"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-sdss.ecsv",
+                    "line": 21,
+                    "column": "col_003",
+                    "component_raw_value": "3.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 426,
+                  "end_line": 426
+                },
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 434,
+                  "end_line": 434
+                }
+              ],
+              "source_note": "Proper motions taken from the Pan-STARRS-SDSS cross-match (Tian et al. 2017)"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "300",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "From LP 40-365 template match (radial-velocity offset)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 434,
+                    "end_line": 434,
+                    "raw_value": "300"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 434,
+                  "end_line": 434
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.tangential_velocity",
+          "values": [
+            {
+              "value": "500",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Implied transverse velocity from proper motion and assumed 4 kpc distance",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 434,
+                    "end_line": 434,
+                    "raw_value": "500"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 434,
+                  "end_line": 434
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "730",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Estimated from radial and transverse velocities; no detailed orbit computed",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "lp40stars.tex",
+                    "start_line": 695,
+                    "end_line": 695,
+                    "raw_value": "730"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "lp40stars.tex",
+                  "start_line": 695,
+                  "end_line": 695
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

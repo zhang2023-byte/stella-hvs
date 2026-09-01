@@ -1,0 +1,462 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:51:40+00:00",
+  "paper": {
+    "arxiv_id": "2603.02850"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2603.02850",
+    "paper_context_sha256": "861a93d090d0b629bffb0a70b567b6e93a8a326b45fe602011cdbd0518a1bcd6"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The 30 targets whose Gaia DR3 radial velocities were refuted by the ground-based measurements (e.g., Gaia_44, Gaia_1137, Gaia_820, and Gaia_4984): they were selected as HRV candidates (|RV|>500 km/s in Gaia DR3) but the paper's object-level analysis shows those Gaia values were spurious, so no Galactic-unbound anchor remains; the HRV selection label is not an unbound definition.",
+      "evidence": [
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 190,
+          "end_line": 190
+        },
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 232,
+          "end_line": 232
+        },
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 335,
+          "end_line": 335
+        }
+      ]
+    },
+    {
+      "reason": "The HRV stars analyzed by the paper other than the four positive-energy stars (the 134 SOPHIE/UVES targets, the 47 ground-based-survey GBS stars, and in particular the ~157 members of the 161-star clean sample with negative energies): the paper explicitly concludes they 'remain gravitationally bound to the Milky Way, as indicated by their negative energies', so they lack a qualifying Galactic-unbound anchor; the HRV definition (|RV|>500 km/s) is not a Galactic-unbound criterion. This includes e.g. Gaia_432 (Antaeus member) and the stars flagged as possible binaries.",
+      "evidence": [
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 310,
+          "end_line": 310
+        },
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 314,
+          "end_line": 314
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "1061822400696509696",
+          "evidence": [
+            {
+              "path": "aa56602-25.tex",
+              "start_line": 318,
+              "end_line": 318
+            }
+          ]
+        },
+        {
+          "value": "1061...9696",
+          "evidence": [
+            {
+              "path": "aa56602-25.tex",
+              "start_line": 318,
+              "end_line": 318
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Entered through the paper's clean-sample workflow (Gaia DR3 HRV with |RV|>500 km/s, S/N>10, RUWE<1.4, parallax_over_error>5; one of the 53 stars lacking ground-based RV confirmation), its orbit was integrated in the axisymmetric Pouliasis2017 Galactic potential. The paper reports positive total energy (for the three stars outside the E-L_Z figure boundaries, E in 1.3e5-2e5 km^2/s^2, L_Z 4.6e3-6.6e3 kpc km/s), eccentricity >0.98, total velocity 742-895 km/s, and a prograde orbit (azimuthal velocity 570-885 km/s). Its positive total energy is said to suggest it is gravitationally unbound from the Milky Way and its Galactocentric velocity classifies it as an HVS, with caveats of possible template-mismatch RV bias (3400 K template) and the need for ground-based follow-up to confirm or refute its HVS status.",
+      "contribution_evidence": [
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 310,
+          "end_line": 310
+        },
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 318,
+          "end_line": 318
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "aa56602-25.tex",
+            "start_line": 318,
+            "end_line": 318
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": null,
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "range",
+              "range_lower": "742",
+              "range_upper": "895",
+              "condition": "Total Galactocentric velocity from orbit integration in the axisymmetric Pouliasis2017 Galactic potential; reported as a range spanning the three named positive-energy stars Gaia DR3 1061...9696, 2020...7776, and 5943...4320 (all with eccentricities >0.98)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "range_lower",
+                  "source": {
+                    "kind": "text",
+                    "path": "aa56602-25.tex",
+                    "start_line": 318,
+                    "end_line": 318,
+                    "raw_value": "742"
+                  }
+                },
+                {
+                  "part": "range_upper",
+                  "source": {
+                    "kind": "text",
+                    "path": "aa56602-25.tex",
+                    "start_line": 318,
+                    "end_line": 318,
+                    "raw_value": "895"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aa56602-25.tex",
+                  "start_line": 318,
+                  "end_line": 318
+                },
+                {
+                  "kind": "text",
+                  "path": "aa56602-25.tex",
+                  "start_line": 310,
+                  "end_line": 310
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "2020578982307467776",
+          "evidence": [
+            {
+              "path": "aa56602-25.tex",
+              "start_line": 318,
+              "end_line": 318
+            }
+          ]
+        },
+        {
+          "value": "2020...7776",
+          "evidence": [
+            {
+              "path": "aa56602-25.tex",
+              "start_line": 318,
+              "end_line": 318
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Entered through the paper's clean-sample workflow (Gaia DR3 HRV with |RV|>500 km/s, S/N>10, RUWE<1.4, parallax_over_error>5; one of the 53 stars lacking ground-based RV confirmation), its orbit was integrated in the axisymmetric Pouliasis2017 Galactic potential. The paper reports positive total energy, eccentricity >0.98, total velocity 742-895 km/s, and a prograde orbit (azimuthal velocity 570-885 km/s); its positive total energy is said to suggest it is gravitationally unbound from the Milky Way and its Galactocentric velocity classifies it as an HVS. The paper notes satisfactory astrometric quality but a possible RV bias because the Gaia pipeline used a default template, and calls for ground-based follow-up to confirm or refute its HVS status.",
+      "contribution_evidence": [
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 310,
+          "end_line": 310
+        },
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 318,
+          "end_line": 318
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "aa56602-25.tex",
+            "start_line": 318,
+            "end_line": 318
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": null,
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "range",
+              "range_lower": "742",
+              "range_upper": "895",
+              "condition": "Total Galactocentric velocity from orbit integration in the axisymmetric Pouliasis2017 Galactic potential (Gaia EDR3 astrometry and photogeometric distances); stated for the three positive-energy stars lacking ground-based RV confirmation, including this object",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "range_lower",
+                  "source": {
+                    "kind": "text",
+                    "path": "aa56602-25.tex",
+                    "start_line": 318,
+                    "end_line": 318,
+                    "raw_value": "742"
+                  }
+                },
+                {
+                  "part": "range_upper",
+                  "source": {
+                    "kind": "text",
+                    "path": "aa56602-25.tex",
+                    "start_line": 318,
+                    "end_line": 318,
+                    "raw_value": "895"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aa56602-25.tex",
+                  "start_line": 318,
+                  "end_line": 318
+                },
+                {
+                  "kind": "text",
+                  "path": "aa56602-25.tex",
+                  "start_line": 310,
+                  "end_line": 310
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "3017364441287016320",
+          "evidence": [
+            {
+              "path": "aa56602-25.tex",
+              "start_line": 318,
+              "end_line": 318
+            }
+          ]
+        },
+        {
+          "value": "3017...6320",
+          "evidence": [
+            {
+              "path": "aa56602-25.tex",
+              "start_line": 318,
+              "end_line": 318
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Entered through the paper's clean-sample workflow (Gaia DR3 HRV with |RV|>500 km/s, S/N>10, RUWE<1.4, parallax_over_error>5; one of the 53 stars lacking ground-based RV confirmation); the paper's orbit integration in the axisymmetric Pouliasis2017 Galactic potential reports positive total energy among four stars. However, the paper flags astrometric_gof_al of -7.38, only five valid RVS transits, and a SIMBAD Orion Variable classification, and states these elements suggest the derived velocity and orbital parameters may be unreliable; no overall boundness conclusion is drawn for this star.",
+      "contribution_evidence": [
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 310,
+          "end_line": 310
+        },
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 318,
+          "end_line": 318
+        }
+      ],
+      "paper_boundness": {
+        "status": "no_overall_conclusion",
+        "evidence": [
+          {
+            "path": "aa56602-25.tex",
+            "start_line": 318,
+            "end_line": 318
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [],
+      "failure": null
+    },
+    {
+      "record_id": "obj-004",
+      "identifiers": [
+        {
+          "value": "5943642753740584320",
+          "evidence": [
+            {
+              "path": "aa56602-25.tex",
+              "start_line": 318,
+              "end_line": 318
+            }
+          ]
+        },
+        {
+          "value": "5943...4320",
+          "evidence": [
+            {
+              "path": "aa56602-25.tex",
+              "start_line": 318,
+              "end_line": 318
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Entered through the paper's clean-sample workflow (Gaia DR3 HRV with |RV|>500 km/s, S/N>10, RUWE<1.4, parallax_over_error>5; one of the 53 stars lacking ground-based RV confirmation), its orbit was integrated in the axisymmetric Pouliasis2017 Galactic potential. The paper reports positive total energy (it is the star visible in the E-L_Z diagram among the four positive-energy stars), eccentricity >0.98, total velocity 742-895 km/s, and a prograde orbit (azimuthal velocity 570-885 km/s); its positive total energy is said to suggest it is gravitationally unbound from the Milky Way and its Galactocentric velocity classifies it as an HVS. The paper notes satisfactory astrometric quality but a possible RV bias because the Gaia pipeline used a default template, and calls for ground-based follow-up to confirm or refute its HVS status.",
+      "contribution_evidence": [
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 310,
+          "end_line": 310
+        },
+        {
+          "path": "aa56602-25.tex",
+          "start_line": 318,
+          "end_line": 318
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "aa56602-25.tex",
+            "start_line": 318,
+            "end_line": 318
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": null,
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "range",
+              "range_lower": "742",
+              "range_upper": "895",
+              "condition": "Galactocentric rest frame, current state; axisymmetric Pouliasis2017 Galactic potential 'PII' orbit integration (clean HRV sample); positive-energy star among the three with satisfactory astrometric quality",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "range_lower",
+                  "source": {
+                    "kind": "text",
+                    "path": "aa56602-25.tex",
+                    "start_line": 318,
+                    "end_line": 318,
+                    "raw_value": "742 to 895"
+                  }
+                },
+                {
+                  "part": "range_upper",
+                  "source": {
+                    "kind": "text",
+                    "path": "aa56602-25.tex",
+                    "start_line": 318,
+                    "end_line": 318,
+                    "raw_value": "742 to 895"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aa56602-25.tex",
+                  "start_line": 318,
+                  "end_line": 318
+                },
+                {
+                  "kind": "text",
+                  "path": "aa56602-25.tex",
+                  "start_line": 310,
+                  "end_line": 310
+                }
+              ],
+              "source_note": "Group-level range reported for the three positive-energy HRV stars with satisfactory astrometric quality (1061...9696, 2020...7776, 5943...4320), of which the assigned object is a member; total Galactocentric velocity in the eccentricity-total velocity diagram"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

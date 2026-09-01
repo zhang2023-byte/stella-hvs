@@ -21,9 +21,18 @@ from stella.lit.extraction.cleaning import (
     render_manuscript_view,
     strip_tex_comments,
 )
-from stella.lit.extraction.ecsv import SelectedEcsv, select_ecsv_tables
+from stella.lit.extraction.ecsv import (
+    STATUS_UNAVAILABLE as ECSV_UNAVAILABLE,
+    EcsvSelection,
+    SelectedEcsv,
+    select_ecsv_tables,
+)
 from stella.lit.extraction.method_config import HvsContextBudget
-from stella.lit.extraction.tex_graph import TexGraphError, resolve_tex_graph
+from stella.lit.extraction.tex_graph import (
+    TexGraphError,
+    resolve_tex_graph,
+    resolve_text_manuscript,
+)
 from stella.lit.arxiv_ids import validate_unversioned_arxiv_id
 from stella.schema_registry import ACTIVE_BENCHMARK_CAMPAIGN, schema_ref
 
@@ -107,20 +116,35 @@ def build_prepared_input(
                 reviewed_root = reviewed_path.relative_to(source_dir.resolve()).as_posix()
         except (OSError, json.JSONDecodeError, ValueError):
             reviewed_root = None
+    source_kind = "tex"
     try:
         graph = resolve_tex_graph(source_dir, reviewed_root=reviewed_root)
     except TexGraphError as exc:
-        return base | {
-            "status": STATUS_INPUT_PREPARATION_FAILURE,
-            "failure": {"code": exc.code, "detail": exc.detail},
-        }
+        try:
+            graph = resolve_text_manuscript(paper_dir)
+            source_kind = "text"
+            graph.diagnostics.append(
+                f"TeX preparation failed ({exc.code}); selected explicit text fallback"
+            )
+        except TexGraphError:
+            return base | {
+                "status": STATUS_INPUT_PREPARATION_FAILURE,
+                "failure": {"code": exc.code, "detail": exc.detail},
+            }
 
     cleaned_blocks = [
         (name, strip_tex_comments(graph.texts[name])) for name in graph.included
     ]
     manuscript_view = render_manuscript_view(cleaned_blocks)
 
-    selection = select_ecsv_tables(workspace, paper_dir, graph)
+    selection = (
+        select_ecsv_tables(workspace, paper_dir, graph)
+        if source_kind == "tex"
+        else EcsvSelection(
+            status=ECSV_UNAVAILABLE,
+            diagnostics=["ECSV mappings are unavailable for a plain-text fallback"],
+        )
+    )
     ecsv_blocks: list[str] = []
     selected_records: list[dict[str, Any]] = []
     for selected in selection.selected:
@@ -143,7 +167,9 @@ def build_prepared_input(
 
     bibliography = [
         {"kind": item.kind, "path": item.path, "start_line": item.start_line, "end_line": item.end_line}
-        for item in discover_bibliography(graph, source_dir)
+        for item in (
+            discover_bibliography(graph, source_dir) if source_kind == "tex" else []
+        )
     ]
 
     full_surface = manuscript_view + ("\n" + "\n\n".join(ecsv_blocks) + "\n" if ecsv_blocks else "")
@@ -171,6 +197,7 @@ def build_prepared_input(
             ),
         },
         "manuscript": {
+            "source_kind": source_kind,
             "root": graph.root,
             "included": graph.included,
             "excluded": graph.excluded,

@@ -1,0 +1,1004 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:48:01+00:00",
+  "paper": {
+    "arxiv_id": "2012.09338"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2012.09338",
+    "paper_context_sha256": "f73e620f678cff2eb51d42df5cabaeb7182e0baa835f7aa7acdadee9c762b177"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The Sgr dSph receives extensive object-level analysis (backward orbit integration, closest-encounter geometry at 37.8 Myr ago, chemical comparison), but the paper never claims it is unbound from or escaping the Milky Way; it is treated as a bound, tidally disrupting satellite undergoing pericentric passages, so it lacks a qualifying Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "HVS_apjl.tex",
+          "start_line": 238,
+          "end_line": 244
+        },
+        {
+          "path": "HVS_apjl.tex",
+          "start_line": 268,
+          "end_line": 271
+        }
+      ]
+    },
+    {
+      "reason": "Tucana II and Ursa Major II appear among the top three systems from the backward orbital analysis of J1443+1453 (Table 2) with computed d_min/r_h values, but no Galactic-unbound anchor is claimed for them and they are not treated as HVS candidates; the 150 globular clusters and 39 dwarf galaxies integrated are likewise not individually identified in the paper.",
+      "evidence": [
+        {
+          "path": "HVS_apjl.tex",
+          "start_line": 172,
+          "end_line": 191
+        },
+        {
+          "path": "HVS_apjl.tex",
+          "start_line": 234,
+          "end_line": 237
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "J1443+1453",
+          "evidence": [
+            {
+              "path": "HVS_apjl.tex",
+              "start_line": 38,
+              "end_line": 40
+            },
+            {
+              "path": "HVS_apjl.tex",
+              "start_line": 58,
+              "end_line": 58
+            }
+          ]
+        },
+        {
+          "value": "1186023710910901760",
+          "evidence": [
+            {
+              "path": "HVS_apjl.tex",
+              "start_line": 66,
+              "end_line": 66
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Discovery and full characterization of this candidate hypervelocity star: SEGUE spectroscopy (HRV 194.25 km/s, T_eff 6405 K, [Fe/H] −2.23, [alpha/Fe] 0.14), Gaia DR2 astrometry with Bayesian distance 2.90 kpc, total Galactic rest-frame velocity 559.01 km/s at r_GC = 7.3 kpc found to be larger than the escape speed at its position, Bayesian age/mass (14.0 Gyr, 0.75 Msun), backward orbital integration showing a close encounter with the Sgr dSph 37.8 Myr ago at d_min = 2.42 kpc near the latter's pericentre, and chemical abundances consistent with Sgr dSph member stars/globular cluster Terzan 7; interpreted as an HVS probably tidally stripped from or slingshot-ejected by the Sgr dSph.",
+      "contribution_evidence": [
+        {
+          "path": "HVS_apjl.tex",
+          "start_line": 37,
+          "end_line": 45
+        },
+        {
+          "path": "HVS_apjl.tex",
+          "start_line": 57,
+          "end_line": 87
+        },
+        {
+          "path": "HVS_apjl.tex",
+          "start_line": 168,
+          "end_line": 169
+        },
+        {
+          "path": "HVS_apjl.tex",
+          "start_line": 222,
+          "end_line": 252
+        },
+        {
+          "path": "HVS_apjl.tex",
+          "start_line": 277,
+          "end_line": 282
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "HVS_apjl.tex",
+            "start_line": 39,
+            "end_line": 40
+          },
+          {
+            "path": "HVS_apjl.tex",
+            "start_line": 168,
+            "end_line": 169
+          },
+          {
+            "path": "HVS_apjl.tex",
+            "start_line": 277,
+            "end_line": 282
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "14:43:25.76",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "hourangle",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "J2000",
+              "paper_preferred": null,
+              "source": "unclear",
+              "source_note": "Reported coordinate of J1443+1453 in Table 1.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 64,
+                    "end_line": 64,
+                    "raw_value": "14:43:25.76"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 58,
+                  "end_line": 58
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "+14:53:36.3",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "sexagesimal_colon",
+              "condition": "J2000",
+              "paper_preferred": null,
+              "source": "unclear",
+              "source_note": "Reported coordinate of J1443+1453 in Table 1.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 65,
+                    "end_line": 65,
+                    "raw_value": "$+$14:53:36.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 58,
+                  "end_line": 58
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_ra",
+          "values": [
+            {
+              "value": "-46.914",
+              "error": "0.121",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2, mu_alpha*cos(delta)",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue proper motion adopted by the paper.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 67,
+                    "end_line": 67,
+                    "raw_value": "-46.914"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 67,
+                    "end_line": 67,
+                    "raw_value": "0.121"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 146,
+                  "end_line": 146
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.proper_motion_dec",
+          "values": [
+            {
+              "value": "-1.465",
+              "error": "0.096",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas/yr",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue proper motion adopted by the paper.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 68,
+                    "end_line": 68,
+                    "raw_value": "-1.465"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 68,
+                    "end_line": 68,
+                    "raw_value": "0.096"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 146,
+                  "end_line": 146
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.348",
+              "error": "0.065",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 catalogue parallax adopted by the paper.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 69,
+                    "end_line": 69,
+                    "raw_value": "0.348"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 69,
+                    "end_line": 69,
+                    "raw_value": "0.065"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 146,
+                  "end_line": 146
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "2.90",
+              "error": null,
+              "lower_error": "0.48",
+              "upper_error": "0.72",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian estimate from Gaia DR2 parallax with zero-point correction (-0.048 mas) and r_GC^-3.39 density prior",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "Heliocentric distance deduced by this paper from the Gaia parallax.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 72,
+                    "end_line": 72,
+                    "raw_value": "2.90"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 72,
+                    "end_line": 72,
+                    "raw_value": "0.48"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 72,
+                    "end_line": 72,
+                    "raw_value": "0.72"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 147,
+                  "end_line": 157
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "194.25",
+              "error": "1.97",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric radial velocity, final weighted mean of two SEGUE spectra via SSPP",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "HRV measured from SEGUE spectra.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 76,
+                    "end_line": 76,
+                    "raw_value": "194.25"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 76,
+                    "end_line": 76,
+                    "raw_value": "1.97"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 138,
+                  "end_line": 141
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_radius",
+          "values": [
+            {
+              "value": "7.30",
+              "error": null,
+              "lower_error": "0.34",
+              "upper_error": "0.31",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric distance at current epoch",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "3D Galactocentric distance of J1443+1453.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 81,
+                    "end_line": 81,
+                    "raw_value": "7.30"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 81,
+                    "end_line": 81,
+                    "raw_value": "0.34"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 81,
+                    "end_line": 81,
+                    "raw_value": "0.31"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 168,
+                  "end_line": 168
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "559.01",
+              "error": null,
+              "lower_error": "87.40",
+              "upper_error": "135.07",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Total velocity in the Galactic rest frame",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "V_GSR total velocity of J1443+1453.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 82,
+                    "end_line": 82,
+                    "raw_value": "559.01"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 82,
+                    "end_line": 82,
+                    "raw_value": "87.40"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 82,
+                    "end_line": 82,
+                    "raw_value": "135.07"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 168,
+                  "end_line": 169
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_x",
+          "values": [
+            {
+              "value": "-6.82",
+              "error": null,
+              "lower_error": "0.22",
+              "upper_error": "0.32",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Right-handed Galactocentric Cartesian position, X through the Sun toward the Galactic centre, current epoch",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "-6.82"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "0.22"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "0.32"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 166,
+                  "end_line": 166
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_y",
+          "values": [
+            {
+              "value": "0.32",
+              "error": null,
+              "lower_error": "0.05",
+              "upper_error": "0.08",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Right-handed Galactocentric Cartesian position, Y in the direction of Galactic rotation, current epoch",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "0.32"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "0.05"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "0.08"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 166,
+                  "end_line": 166
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_z",
+          "values": [
+            {
+              "value": "2.57",
+              "error": null,
+              "lower_error": "0.42",
+              "upper_error": "0.60",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Right-handed Galactocentric Cartesian position, Z toward the north Galactic pole, current epoch",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "2.57"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "0.42"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "0.60"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 166,
+                  "end_line": 166
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vx",
+          "values": [
+            {
+              "value": "-292.29",
+              "error": null,
+              "lower_error": "98.74",
+              "upper_error": "60.34",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric Cartesian velocity component, current epoch",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "-292.29"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "98.74"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "60.34"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 166,
+                  "end_line": 166
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vy",
+          "values": [
+            {
+              "value": "-183.39",
+              "error": null,
+              "lower_error": "111.42",
+              "upper_error": "74.27",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric Cartesian velocity component, current epoch",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "-183.39"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "111.42"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "74.27"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 166,
+                  "end_line": 166
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactocentric_vz",
+          "values": [
+            {
+              "value": "439.80",
+              "error": null,
+              "lower_error": "41.21",
+              "upper_error": "67.45",
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Galactocentric Cartesian velocity component, current epoch",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "439.80"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "41.21"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 164,
+                    "end_line": 164,
+                    "raw_value": "67.45"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 166,
+                  "end_line": 166
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "bound_assessment.bound_probability",
+          "values": [
+            {
+              "value": "43",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "%",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Possibility to be a bound star considering the measured total velocity uncertainty, adopting the escape velocity curve from Williams et al. (2017)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "Reported in footnote as a 43% bound probability.",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "HVS_apjl.tex",
+                    "start_line": 169,
+                    "end_line": 169,
+                    "raw_value": "43"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "HVS_apjl.tex",
+                  "start_line": 168,
+                  "end_line": 169
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

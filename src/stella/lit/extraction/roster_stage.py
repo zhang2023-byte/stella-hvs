@@ -48,7 +48,7 @@ from stella.lit.extraction.submission_schema import (
     build_contribution_roster_submission_schema,
 )
 from stella.lit.extraction.cleaning import strip_tex_comments
-from stella.lit.extraction.tex_graph import resolve_frozen_tex_graph
+from stella.lit.extraction.tex_graph import resolve_frozen_manuscript
 from stella.lit.extraction.structured_output import (
     apply_structured_output_request,
     resolve_structured_output_contract,
@@ -193,9 +193,7 @@ class _ContributionRosterStage:
         """Re-resolve the manuscript graph and fail on any mutation."""
 
         paper_dir = self.workspace / "literature" / self.arxiv_id
-        return resolve_frozen_tex_graph(
-            paper_dir / "arxiv_source", prepared["manuscript"]
-        )
+        return resolve_frozen_manuscript(paper_dir, prepared["manuscript"])
 
     def request_oversize(self, prompts: dict[str, str], role: str) -> dict[str, Any] | None:
         estimate = estimate_tokens(prompts["system"] + prompts["user"])

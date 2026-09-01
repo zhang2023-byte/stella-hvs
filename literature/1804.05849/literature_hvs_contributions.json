@@ -1,0 +1,85 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:46:03+00:00",
+  "paper": {
+    "arxiv_id": "1804.05849"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1804.05849",
+    "paper_context_sha256": "e1427174676a8edbe6ccfbe0415a607d12e232b3b1b3a6c9242a301b8389a106"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The 40 stars listed in Table 1 (tab:runaway: CD-30 850, W Del, HD 20340, HD 30677, HD 195407, HD 127617, HD 137387, HD 57682, Menkib, HD 216044, HD 194057, V2123 Cyg, HD 107348, HD 205618, HD 181409, V716 Cen, HD 81753, HD 150288, TYC 3146-824-1, HD 210129, BD+22 3833, HD 50658, BD-1 3834, TYC 3327-2315-1, HD 305560, 7 Vul, BD+23 3183, CD-42 11983, HD 175511, HD 152505, RY Sct, GW Vel, CD-29 5159, Z Her, HD 37657, BD-20 6251, PZ Gem, V442 And, BD+52 2280, TYC 870-115-1) are the paper's central 'high-probability runaway' output from its Bayesian mixture model, so they could be mistaken for contributions. However, the paper defines a runaway as a star ejected from a binary by the supernova of its companion (distinct from the observational >40 km/s peculiar-velocity definition), and its model runaway velocity distribution has a median of only ~19.6 km/s. The paper never states that this paper or prior work treated any of these stars as unbound from or escaping the Milky Way, and no escape-velocity test or unbound flag is applied to them; the 'runaway' label therefore provides no qualifying Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "bestars.tex",
+          "start_line": 1497,
+          "end_line": 1556
+        },
+        {
+          "path": "bestars.tex",
+          "start_line": 296,
+          "end_line": 296
+        },
+        {
+          "path": "bestars.tex",
+          "start_line": 967,
+          "end_line": 990
+        },
+        {
+          "path": "bestars.tex",
+          "start_line": 1437,
+          "end_line": 1443
+        }
+      ]
+    },
+    {
+      "reason": "CPD-32 2038, HD 152979 and HD 165783 carry the largest radial velocities in the assembled catalogue (912, -588 and -507 km/s, all from RAVE) and so could be mistaken for Galactic-unbound stars, but the paper explicitly judges these measurements 'very likely to be spurious' and removes all three from the sample before any kinematic analysis. No Galactic-unbound anchor is retained for them.",
+      "evidence": [
+        {
+          "path": "bestars.tex",
+          "start_line": 412,
+          "end_line": 424
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

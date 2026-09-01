@@ -1,0 +1,1396 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:50:12+00:00",
+  "paper": {
+    "arxiv_id": "2007.03350"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2007.03350",
+    "paper_context_sha256": "1e732c869b56be79f78530bd296da59f10b26ec7c5e01290ac456abcb50ce97c"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "SDSS\\,J160429.12$+$100002.2",
+          "evidence": [
+            {
+              "path": "paper.tex",
+              "start_line": 80,
+              "end_line": 80
+            },
+            {
+              "path": "paper.tex",
+              "start_line": 96,
+              "end_line": 96
+            }
+          ]
+        },
+        {
+          "value": "J1604$+$1000",
+          "evidence": [
+            {
+              "path": "paper.tex",
+              "start_line": 96,
+              "end_line": 96
+            },
+            {
+              "path": "paper.tex",
+              "start_line": 104,
+              "end_line": 104
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Comprehensive follow-up study of this candidate hypervelocity star (previously claimed, under a BHB-star assumption, to be gravitationally unbound to the Galaxy with v_Grf = 740±140 km/s from Gaia EDR3): the paper performs multi-instrument spectroscopy, SED analysis, CSS light-curve analysis, radial-velocity-curve modeling, Bayesian stellar-parameter inference, and a kinematic analysis, and concludes that J1604+1000 is a ~3.4 h single-lined spectroscopic binary composed of a visible B-type proto-helium white dwarf (Teff = 15,840±160 K, log g = 4.86±0.04, M1 ≲ 0.52 Msun) and an unseen substellar companion (M2 ≲ 0.08 Msun, most likely a brown dwarf) on a highly retrograde, halo-like orbit. The paper rejects the earlier unbound/hypervelocity interpretation, showing that the lower luminosity and distance render its Galactic orbit bound.",
+      "contribution_evidence": [
+        {
+          "path": "paper.tex",
+          "start_line": 80,
+          "end_line": 80
+        },
+        {
+          "path": "paper.tex",
+          "start_line": 96,
+          "end_line": 104
+        },
+        {
+          "path": "paper.tex",
+          "start_line": 383,
+          "end_line": 391
+        },
+        {
+          "path": "paper.tex",
+          "start_line": 435,
+          "end_line": 439
+        }
+      ],
+      "paper_boundness": {
+        "status": "bound",
+        "evidence": [
+          {
+            "path": "paper.tex",
+            "start_line": 80,
+            "end_line": 80
+          },
+          {
+            "path": "paper.tex",
+            "start_line": 391,
+            "end_line": 391
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.parallax",
+          "values": [
+            {
+              "value": "0.117",
+              "error": "0.073",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "mas",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3 parallax expressed as 0.117-Z with adopted parallax zero point Z=-0.017 mas",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 290,
+                    "end_line": 290,
+                    "raw_value": "0.117"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 290,
+                    "end_line": 290,
+                    "raw_value": "0.073"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 290,
+                  "end_line": 291
+                }
+              ],
+              "source_note": "Gaia EDR3 parallax; the paper adopted Z = -0.017 mas correction"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "6.0",
+              "error": "0.9",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "preliminary spectrophotometric distance assuming a typical BHB mass of 0.5 M_sun",
+              "paper_preferred": false,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 102,
+                    "end_line": 102,
+                    "raw_value": "6.0\\pm0.9"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 102,
+                    "end_line": 102,
+                    "raw_value": "6.0\\pm0.9"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 102,
+                  "end_line": 102
+                }
+              ],
+              "source_note": "superseded preliminary value under the BHB-star assumption"
+            },
+            {
+              "value": "5.0",
+              "error": null,
+              "lower_error": "1.0",
+              "upper_error": "0.4",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian inference with RL filling factor x=1.0",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 326,
+                    "end_line": 326,
+                    "raw_value": "5.0^{+0.4}_{-1.0}"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 326,
+                    "end_line": 326,
+                    "raw_value": "5.0^{+0.4}_{-1.0}"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 326,
+                    "end_line": 326,
+                    "raw_value": "5.0^{+0.4}_{-1.0}"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 334,
+                  "end_line": 334
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "5.0",
+              "error": null,
+              "lower_error": "1.0",
+              "upper_error": "0.4",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian inference with RL filling factor x=0.9",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 327,
+                    "end_line": 327,
+                    "raw_value": "5.0^{+0.4}_{-1.0}"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 327,
+                    "end_line": 327,
+                    "raw_value": "5.0^{+0.4}_{-1.0}"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 327,
+                    "end_line": 327,
+                    "raw_value": "5.0^{+0.4}_{-1.0}"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 334,
+                  "end_line": 334
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "4.4",
+              "error": null,
+              "lower_error": "0.7",
+              "upper_error": "0.9",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian inference with RL filling factor x=0.8",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 328,
+                    "end_line": 328,
+                    "raw_value": "4.4^{+0.9}_{-0.7}"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 328,
+                    "end_line": 328,
+                    "raw_value": "4.4^{+0.9}_{-0.7}"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 328,
+                    "end_line": 328,
+                    "raw_value": "4.4^{+0.9}_{-0.7}"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 334,
+                  "end_line": 334
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "3.9",
+              "error": null,
+              "lower_error": "0.7",
+              "upper_error": "0.8",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian inference with RL filling factor x=0.7",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 329,
+                    "end_line": 329,
+                    "raw_value": "3.9^{+0.8}_{-0.7}"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 329,
+                    "end_line": 329,
+                    "raw_value": "3.9^{+0.8}_{-0.7}"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 329,
+                    "end_line": 329,
+                    "raw_value": "3.9^{+0.8}_{-0.7}"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 334,
+                  "end_line": 334
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "3.4",
+              "error": null,
+              "lower_error": "0.6",
+              "upper_error": "0.8",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian inference with RL filling factor x=0.6",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 330,
+                    "end_line": 330,
+                    "raw_value": "3.4^{+0.8}_{-0.6}"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 330,
+                    "end_line": 330,
+                    "raw_value": "3.4^{+0.8}_{-0.6}"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 330,
+                    "end_line": 330,
+                    "raw_value": "3.4^{+0.8}_{-0.6}"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 334,
+                  "end_line": 334
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "3.2",
+              "error": null,
+              "lower_error": "0.7",
+              "upper_error": "0.8",
+              "unit": "kpc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bayesian inference with RL filling factor x=0.5",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 331,
+                    "end_line": 331,
+                    "raw_value": "3.2^{+0.8}_{-0.7}"
+                  }
+                },
+                {
+                  "part": "lower_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 331,
+                    "end_line": 331,
+                    "raw_value": "3.2^{+0.8}_{-0.7}"
+                  }
+                },
+                {
+                  "part": "upper_error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 331,
+                    "end_line": 331,
+                    "raw_value": "3.2^{+0.8}_{-0.7}"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 334,
+                  "end_line": 334
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-345",
+              "error": "3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "high negative radial velocity reported by Geier et al. 2017",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 98,
+                    "end_line": 98,
+                    "raw_value": "-345\\pm3"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 98,
+                    "end_line": 98,
+                    "raw_value": "-345\\pm3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 98,
+                  "end_line": 98
+                }
+              ],
+              "source_note": "Geier et al. 2017 (2017A&A...600A..50G)"
+            },
+            {
+              "value": "-348.3",
+              "error": "1.4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "systemic velocity from the radial-velocity-curve fit, not corrected for gravitational redshift",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 248,
+                    "end_line": 248,
+                    "raw_value": "-348.3\\pm1.4"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 248,
+                    "end_line": 248,
+                    "raw_value": "-348.3\\pm1.4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 248,
+                  "end_line": 248
+                }
+              ],
+              "source_note": "Table 3 (orbital parameters), systemic velocity gamma"
+            },
+            {
+              "value": "-320.6",
+              "error": "4.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "BOSS observation on HJD 2455706.8079, not used for radial-velocity-curve analysis",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 122,
+                    "end_line": 122,
+                    "raw_value": "-320.6\\pm4.0"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 122,
+                    "end_line": 122,
+                    "raw_value": "-320.6\\pm4.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1, first observation row"
+            },
+            {
+              "value": "-383.8",
+              "error": "3.3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "ESI observation on HJD 2457579.8213",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 123,
+                    "end_line": 123,
+                    "raw_value": "-383.8\\pm3.3"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 123,
+                    "end_line": 123,
+                    "raw_value": "-383.8\\pm3.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-370.5",
+              "error": "4.4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "ESI observation on HJD 2457579.8427",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 124,
+                    "end_line": 124,
+                    "raw_value": "-370.5\\pm4.4"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 124,
+                    "end_line": 124,
+                    "raw_value": "-370.5\\pm4.4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-343.3",
+              "error": "3.2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "ESI observation on HJD 2457579.8654",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 125,
+                    "end_line": 125,
+                    "raw_value": "-343.3\\pm3.2"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 125,
+                    "end_line": 125,
+                    "raw_value": "-343.3\\pm3.2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-315.2",
+              "error": "11.6",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "blue-arm ISIS observation on HJD 2457959.3798, with added generic instrument-flexure uncertainty",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 126,
+                    "end_line": 126,
+                    "raw_value": "-315.2\\pm11.6"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 126,
+                    "end_line": 126,
+                    "raw_value": "-315.2\\pm11.6"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-308.0",
+              "error": "11.5",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "blue-arm ISIS observation on HJD 2457959.3908, with added generic instrument-flexure uncertainty",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 127,
+                    "end_line": 127,
+                    "raw_value": "-308.0\\pm11.5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 127,
+                    "end_line": 127,
+                    "raw_value": "-308.0\\pm11.5"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-378.6",
+              "error": "11.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "blue-arm ISIS observation on HJD 2457961.4907, with added generic instrument-flexure uncertainty",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 128,
+                    "end_line": 128,
+                    "raw_value": "-378.6\\pm11.0"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 128,
+                    "end_line": 128,
+                    "raw_value": "-378.6\\pm11.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-323.5",
+              "error": "11.2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "blue-arm ISIS observation on HJD 2457961.5132, with added generic instrument-flexure uncertainty",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 129,
+                    "end_line": 129,
+                    "raw_value": "-323.5\\pm11.2"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 129,
+                    "end_line": 129,
+                    "raw_value": "-323.5\\pm11.2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-343.5",
+              "error": "6.8",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "ESI observation on HJD 2458255.0640, uncertainty increased for wavelength-calibration offset",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 130,
+                    "end_line": 130,
+                    "raw_value": "-343.5\\pm6.8"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 130,
+                    "end_line": 130,
+                    "raw_value": "-343.5\\pm6.8"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-369.0",
+              "error": "5.3",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "ESI observation on HJD 2458255.0821, uncertainty increased for wavelength-calibration offset",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "-369.0\\pm5.3"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 131,
+                    "end_line": 131,
+                    "raw_value": "-369.0\\pm5.3"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-323.4",
+              "error": "4.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "X-shooter observation on HJD 2458564.7278",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 132,
+                    "end_line": 132,
+                    "raw_value": "-323.4\\pm4.0"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 132,
+                    "end_line": 132,
+                    "raw_value": "-323.4\\pm4.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-337.9",
+              "error": "3.2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "X-shooter observation on HJD 2458565.7407",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 133,
+                    "end_line": 133,
+                    "raw_value": "-337.9\\pm3.2"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 133,
+                    "end_line": 133,
+                    "raw_value": "-337.9\\pm3.2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-375.8",
+              "error": "3.2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "X-shooter observation on HJD 2458565.7668",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 134,
+                    "end_line": 134,
+                    "raw_value": "-375.8\\pm3.2"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 134,
+                    "end_line": 134,
+                    "raw_value": "-375.8\\pm3.2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-359.3",
+              "error": "4.4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "X-shooter observation on HJD 2458565.8164",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 135,
+                    "end_line": 135,
+                    "raw_value": "-359.3\\pm4.4"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 135,
+                    "end_line": 135,
+                    "raw_value": "-359.3\\pm4.4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-317.4",
+              "error": "3.4",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "X-shooter observation on HJD 2458565.8427",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "-317.4\\pm3.4"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 136,
+                    "end_line": 136,
+                    "raw_value": "-317.4\\pm3.4"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            },
+            {
+              "value": "-318.5",
+              "error": "4.0",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "X-shooter observation on HJD 2458565.8693",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 137,
+                    "end_line": 137,
+                    "raw_value": "-318.5\\pm4.0"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 137,
+                    "end_line": 137,
+                    "raw_value": "-318.5\\pm4.0"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 140,
+                  "end_line": 140
+                }
+              ],
+              "source_note": "Table 1"
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.galactic_rest_frame_velocity",
+          "values": [
+            {
+              "value": "740",
+              "error": "140",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia EDR3 proper motions combined with the preliminary BHB-star assumption, making the object appear hypervelocity/unbound",
+              "paper_preferred": false,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 102,
+                    "end_line": 102,
+                    "raw_value": "740\\pm140"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "paper.tex",
+                    "start_line": 102,
+                    "end_line": 102,
+                    "raw_value": "740\\pm140"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "paper.tex",
+                  "start_line": 102,
+                  "end_line": 102
+                }
+              ],
+              "source_note": "superseded preliminary Galactic rest-frame velocity under the BHB-star assumption"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

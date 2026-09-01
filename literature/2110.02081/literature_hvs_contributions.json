@@ -1,0 +1,120 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:37:34+00:00",
+  "paper": {
+    "arxiv_id": "2110.02081"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-canary-20260901-2110.02081",
+    "paper_context_sha256": "19637112e21fb6ce683d6cb4494468a212b084dbbcdf82e104fb9fff30aeb29e"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "no_contributions"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The five most extreme relative proper-motion objects in Table 2 (#1-04845, #1-04364, #1-03794, #1-00543, #2-15427) are analyzed in detail, with relative tangential velocities up to ~377 km/s, which could be mistaken for a Galactic-unbound (HVS-type) contribution. However, the paper presents them only as runaway/ejection candidates relative to the far Carina Arm frame (potential ejections from Westerlund 2) and never reports them as unbound from or escaping the Milky Way; no Galactic escape-velocity or unboundness criterion is defined or applied.",
+      "evidence": [
+        {
+          "path": "carina_arm.tex",
+          "start_line": 359,
+          "end_line": 396
+        }
+      ]
+    },
+    {
+      "reason": "Candidate OB-star ejections from NGC 3603 (15 candidates plus 3 near misses) and Westerlund 2 (13 candidates plus 3 near misses) listed in Table 4 (tab:n3603_wd2) receive substantive object-level work (impact parameter p, time of flight Delta t, relative proper motion, distances), and several were flagged as previously identified runaways by D18/D19. They are, however, described as runaways ejected from star clusters; escaping a star cluster is not Milky-Way unboundness, and the paper makes no claim that any of them is unbound from the Galaxy.",
+      "evidence": [
+        {
+          "path": "carina_arm.tex",
+          "start_line": 560,
+          "end_line": 641
+        },
+        {
+          "path": "carina_arm.tex",
+          "start_line": 665,
+          "end_line": 667
+        }
+      ]
+    },
+    {
+      "reason": "Runaway-candidate searches around the older WRA 751 cluster and the LSS 2063 association returned 8 and 4 candidates respectively (p < 1 arcmin, Delta t up to 8 Myr), which the paper deems comparable to expected false-positive rates and inconclusive. These are cluster-ejection runaway candidates with no Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "carina_arm.tex",
+          "start_line": 643,
+          "end_line": 649
+        }
+      ]
+    },
+    {
+      "reason": "The moving group of 58 selected OB stars behind the far arm at l ~ 286 deg, b ~ -1.4 deg (including the individually named brightest member #1-03612) is analyzed in detail (median proper motion, D_2.0 = 7.36 kpc, 7-9 kpc distance range), but it is characterized only as a distant common-proper-motion group/moving group whose spatial relation to the far arm is unclear; the paper never claims the group or its members are unbound from the Milky Way.",
+      "evidence": [
+        {
+          "path": "carina_arm.tex",
+          "start_line": 235,
+          "end_line": 243
+        },
+        {
+          "path": "carina_arm.tex",
+          "start_line": 661,
+          "end_line": 661
+        }
+      ]
+    },
+    {
+      "reason": "The statistical runaway selections (288 relative-proper-motion outliers from the ellipse cut in Fig. 7, and the v_t,rel > 20/25/30 km/s subsets from the distance-trimmed 3549-star sample) are produced by reproducible selection workflows and are close in character to candidate identifications, but they are explicitly framed as high relative-motion/runaway-candidate statistics within the arm; no Galactic-unbound criterion is defined or applied, members are not individually enumerated, and the paper draws no Milky-Way-unbound conclusion.",
+      "evidence": [
+        {
+          "path": "carina_arm.tex",
+          "start_line": 283,
+          "end_line": 291
+        },
+        {
+          "path": "carina_arm.tex",
+          "start_line": 307,
+          "end_line": 317
+        },
+        {
+          "path": "carina_arm.tex",
+          "start_line": 319,
+          "end_line": 356
+        }
+      ]
+    }
+  ],
+  "object_contributions": []
+}

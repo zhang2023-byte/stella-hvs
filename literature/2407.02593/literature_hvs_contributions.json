@@ -1,0 +1,913 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:49:39+00:00",
+  "paper": {
+    "arxiv_id": "2407.02593"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2407.02593",
+    "paper_context_sha256": "faf429010e370a899e98b35d128ff21a011fd63f49c9f666cedf7981c68af754"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The 13 remaining program stars (star 1, star 2, star 3, star 4, star 6, star 9, star 10, star 11, star 12, star 13, star 14, star 15, star 16; Gaia DR3 ids listed in Table 1) were analyzed with the same spectroscopic, abundance, and kinematic workflow, but the paper explicitly concludes they are high-velocity yet bound to the Galaxy ('the remainder appear high velocity ... but bound'; abstract: 'the remainder are bound to the Galaxy'), so they lack a qualifying Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 91,
+          "end_line": 91
+        },
+        {
+          "path": "main.tex",
+          "start_line": 157,
+          "end_line": 185
+        },
+        {
+          "path": "main.tex",
+          "start_line": 382,
+          "end_line": 382
+        },
+        {
+          "path": "main.tex",
+          "start_line": 609,
+          "end_line": 609
+        }
+      ]
+    },
+    {
+      "reason": "The contaminant Gaia DR3 source id 4150939038071816320 was processed in the same manner as the science sample but the paper concludes it is not an extreme velocity star (Vr ~ -21.6 +/- 1 km/s, total velocity similar to the Sun, agreeing with Gaia DR3) and omits it from the data tables; no Galactic-unbound anchor.",
+      "evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 148,
+          "end_line": 148
+        }
+      ]
+    },
+    {
+      "reason": "Data from stars in the Hawkins_2018 and Henrique_2022 samples (and Gaia benchmark / Bensby_2014 standard stars) were reanalyzed to assess methodological differences, but these objects are not individually identified in the manuscript and no Galactic-unbound anchor is reported for them here.",
+      "evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 137,
+          "end_line": 137
+        },
+        {
+          "path": "main.tex",
+          "start_line": 144,
+          "end_line": 144
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "star 7",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 173,
+              "end_line": 173
+            },
+            {
+              "path": "main.tex",
+              "start_line": 384,
+              "end_line": 384
+            },
+            {
+              "path": "main.tex",
+              "start_line": 595,
+              "end_line": 595
+            }
+          ]
+        },
+        {
+          "value": "1383279090527227264",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 173,
+              "end_line": 173
+            },
+            {
+              "path": "main.tex",
+              "start_line": 609,
+              "end_line": 609
+            }
+          ]
+        }
+      ],
+      "contribution_type": "follow_up",
+      "contribution_summary": "Star 7 (previously found likely unbound in Bromley_2018 and Du_2018) was preselected from Bromley_2018 and given substantive object-level work: high-resolution ARCES/Tull spectroscopy, radial velocity measurement, atmospheric parameters, up to 22 chemical abundances, and kinematic analysis with the Williams_2017 escape-velocity model and galpy orbit integration. The paper confirms it as unbound from the Galaxy (abstract: one candidate is unbound; caption: 'Only star 7 is definitively unbound'; summary: 'very likely unbound'), searches for globular-cluster/dwarf-galaxy progenitors, finds none, and concludes an in-situ stellar halo origin consistent with its chemistry ([alpha/Fe]~0.4), calling it one of the first late-type HVSs with high-resolution spectra and detailed abundances.",
+      "contribution_evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 91,
+          "end_line": 91
+        },
+        {
+          "path": "main.tex",
+          "start_line": 173,
+          "end_line": 173
+        },
+        {
+          "path": "main.tex",
+          "start_line": 382,
+          "end_line": 386
+        },
+        {
+          "path": "main.tex",
+          "start_line": 394,
+          "end_line": 394
+        },
+        {
+          "path": "main.tex",
+          "start_line": 595,
+          "end_line": 595
+        },
+        {
+          "path": "main.tex",
+          "start_line": 609,
+          "end_line": 609
+        },
+        {
+          "path": "main.tex",
+          "start_line": 622,
+          "end_line": 622
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "main.tex",
+            "start_line": 91,
+            "end_line": 91
+          },
+          {
+            "path": "main.tex",
+            "start_line": 394,
+            "end_line": 394
+          },
+          {
+            "path": "main.tex",
+            "start_line": 609,
+            "end_line": 609
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "240.3373",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 astrometry used for the analysis",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 24,
+                    "column": "col_004",
+                    "component_raw_value": "240.3373"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 158,
+                  "end_line": 185
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "41.1668",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 astrometry used for the analysis",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 24,
+                    "column": "col_005",
+                    "component_raw_value": "41.1668"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 158,
+                  "end_line": 185
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "6311",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "source_note": "Photo-geometric distance from Bailer-Jones 2021, adopted by the paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 24,
+                    "column": "col_006",
+                    "component_raw_value": "6311"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 158,
+                  "end_line": 185
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-184.4",
+              "error": "0.2",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "Radial velocity derived from ground-based follow-up observations",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 24,
+                    "column": "col_008",
+                    "component_raw_value": "-184.4"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 24,
+                    "column": "col_009",
+                    "component_raw_value": "0.2"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 158,
+                  "end_line": 185
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "star 5",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 171,
+              "end_line": 171
+            },
+            {
+              "path": "main.tex",
+              "start_line": 384,
+              "end_line": 384
+            }
+          ]
+        },
+        {
+          "value": "1396963577886583296",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 171,
+              "end_line": 171
+            },
+            {
+              "path": "main.tex",
+              "start_line": 609,
+              "end_line": 609
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Star 5 entered the sample as an HVS candidate from Marchetti_2019b and was analyzed through the paper's full workflow (high-resolution spectroscopy, atmospheric parameters, chemical abundances, kinematic analysis using the Williams_2017 escape-velocity model with Monte Carlo uncertainty propagation). The paper's own analysis finds it marginally unbound at the 1-sigma level (marginally bound; 'might be marginally bound' depending on the exact local escape-speed model). Orbit integration found no clear progenitor (closest approach Draco II at 3.5 kpc), and its chemistry is consistent with the stellar halo.",
+      "contribution_evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 91,
+          "end_line": 91
+        },
+        {
+          "path": "main.tex",
+          "start_line": 171,
+          "end_line": 171
+        },
+        {
+          "path": "main.tex",
+          "start_line": 382,
+          "end_line": 386
+        },
+        {
+          "path": "main.tex",
+          "start_line": 394,
+          "end_line": 394
+        },
+        {
+          "path": "main.tex",
+          "start_line": 609,
+          "end_line": 609
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "main.tex",
+            "start_line": 382,
+            "end_line": 382
+          },
+          {
+            "path": "main.tex",
+            "start_line": 394,
+            "end_line": 394
+          },
+          {
+            "path": "main.tex",
+            "start_line": 609,
+            "end_line": 609
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "237.7316",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 astrometry",
+              "coordinate_format": "decimal_degrees",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 22,
+                    "column": "col_004",
+                    "component_raw_value": "237.7316"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 157,
+                  "end_line": 185
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "44.4357",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR3 astrometry",
+              "coordinate_format": "decimal_degrees",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR3 astrometry",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 22,
+                    "column": "col_005",
+                    "component_raw_value": "44.4357"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 157,
+                  "end_line": 185
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "19923",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Bailer-Jones 2021 photo-geometric distance",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "source_note": "Bailer-Jones 2021 (CDS I/352); adopted in lieu of parallax inversion",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 22,
+                    "column": "col_006",
+                    "component_raw_value": "19923"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 157,
+                  "end_line": 185
+                },
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 190,
+                  "end_line": 190
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-417.5",
+              "error": "0.1",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "ground-based follow-up radial velocity",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "measured from ARCES/TS follow-up spectra",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 22,
+                    "column": "col_008",
+                    "component_raw_value": "-417.5"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 22,
+                    "column": "col_009",
+                    "component_raw_value": "0.1"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                },
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 157,
+                  "end_line": 185
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "star 8",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 174,
+              "end_line": 174
+            },
+            {
+              "path": "main.tex",
+              "start_line": 384,
+              "end_line": 384
+            }
+          ]
+        },
+        {
+          "value": "1478837543019912064",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 174,
+              "end_line": 174
+            },
+            {
+              "path": "main.tex",
+              "start_line": 609,
+              "end_line": 609
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Star 8 entered the sample as an HVS candidate from Bromley_2018 and was analyzed through the paper's full workflow (high-resolution spectroscopy, atmospheric parameters, chemical abundances, kinematic analysis with the Williams_2017 escape-velocity model). The paper's analysis finds it could be unbound / marginally unbound at the 1-sigma level based on overlap of its total-velocity and escape-velocity uncertainties. Orbit integration finds no definitive progenitor; with a modified heavier-halo potential the closest-approach system becomes NGC 5897 (~280 pc), whose metallicity (~-2.04) and [alpha/Fe] (~0.34) match star 8's measurements (~-1.97, ~0.33), though this possible origin remains uncertain and the chemistry is otherwise consistent with the stellar halo.",
+      "contribution_evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 91,
+          "end_line": 91
+        },
+        {
+          "path": "main.tex",
+          "start_line": 174,
+          "end_line": 174
+        },
+        {
+          "path": "main.tex",
+          "start_line": 382,
+          "end_line": 386
+        },
+        {
+          "path": "main.tex",
+          "start_line": 394,
+          "end_line": 394
+        },
+        {
+          "path": "main.tex",
+          "start_line": 567,
+          "end_line": 567
+        },
+        {
+          "path": "main.tex",
+          "start_line": 609,
+          "end_line": 609
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "main.tex",
+            "start_line": 382,
+            "end_line": 382
+          },
+          {
+            "path": "main.tex",
+            "start_line": 394,
+            "end_line": 394
+          },
+          {
+            "path": "main.tex",
+            "start_line": 609,
+            "end_line": 609
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "212.4777",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3 astrometry",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 25,
+                    "column": "col_004",
+                    "component_raw_value": "212.4777"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 157,
+                  "end_line": 158
+                }
+              ],
+              "source_note": "Gaia DR3 astrometry tabulated in Table tab:obs"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "33.7129",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR3 astrometry",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 25,
+                    "column": "col_005",
+                    "component_raw_value": "33.7129"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 157,
+                  "end_line": 158
+                }
+              ],
+              "source_note": "Gaia DR3 astrometry tabulated in Table tab:obs"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "5805",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "photo-geometric distance estimate from Bailer-Jones_2021",
+              "paper_preferred": true,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 25,
+                    "column": "col_006",
+                    "component_raw_value": "5805"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 157,
+                  "end_line": 158
+                },
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 190,
+                  "end_line": 190
+                }
+              ],
+              "source_note": "Adopted in lieu of parallax inversion from Gaia DR3"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "-246.1",
+              "error": "0.6",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "ground-based follow-up measurement (Bromley_2018 candidate)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 25,
+                    "column": "col_008",
+                    "component_raw_value": "-246.1"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-obs.ecsv",
+                    "line": 25,
+                    "column": "col_009",
+                    "component_raw_value": "0.6"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 144,
+                  "end_line": 144
+                },
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 157,
+                  "end_line": 158
+                }
+              ],
+              "source_note": "Radial velocity from the paper's ground-based follow-up observations"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

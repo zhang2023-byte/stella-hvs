@@ -1,0 +1,1957 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:47:35+00:00",
+  "paper": {
+    "arxiv_id": "1912.02129"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-1912.02129",
+    "paper_context_sha256": "6dbca7223d860f128326e535ea36e0dee45c0db687e8cad542c66bab88c1d22f"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The other 27 bulge RC stars of the final 34-star volume-limited sample (IDs 1-9, 11-14, 16, 18, 21, 24-34) were fully analyzed by the paper (photometry, Wesenheit magnitudes, distances, tangential velocities) but carry no Galactic-unbound anchor: the paper proposes only the seven stars whose VVV proper motions radiate from the Galactic centre (IDs 10, 15, 17, 19, 20, 22, 23) as HVS candidates.",
+      "evidence": [
+        {
+          "path": "aastex62.tex",
+          "start_line": 235,
+          "end_line": 235
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 260,
+          "end_line": 260
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 285,
+          "end_line": 318
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 347,
+          "end_line": 380
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 429,
+          "end_line": 429
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "10",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 294,
+              "end_line": 294
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 429,
+              "end_line": 429
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 483,
+              "end_line": 483
+            }
+          ]
+        },
+        {
+          "value": "4056475218139133568",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 294,
+              "end_line": 294
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 483,
+              "end_line": 483
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Found by the paper's combined VVV+Gaia DR2 search of 34 bulge RC stars as one of seven candidate hypervelocity RC stars: its VVV-derived proper motion radiates from the Galactic centre while its Gaia DR2 astrometric solution has significant excess noise, so the VVV PM is adopted. Table 2 lists V_T = 7317.575 km/s and T_eject = 24554.129 yr from VVV PMs; the star is proposed as an HVS candidate for radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "aastex62.tex",
+          "start_line": 429,
+          "end_line": 433
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 483,
+          "end_line": 483
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 504,
+          "end_line": 506
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "aastex62.tex",
+            "start_line": 443,
+            "end_line": 444
+          },
+          {
+            "path": "aastex62.tex",
+            "start_line": 504,
+            "end_line": 506
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "267.952",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia/VVV matched equatorial position as tabulated in Table 1",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 36,
+                    "column": "col_003",
+                    "component_raw_value": "267.952"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 262,
+                  "end_line": 284
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-29.386",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia/VVV matched equatorial position as tabulated in Table 1",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 36,
+                    "column": "col_004",
+                    "component_raw_value": "-29.386"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 262,
+                  "end_line": 284
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "7394.923",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Computed from Ks Wesenheit magnitude using the Ruiz-Dern et al. (2018) calibration; adopted for the tangential-velocity and Table 2 values",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 40,
+                    "column": "col_007",
+                    "component_raw_value": "7394.923"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 326,
+                  "end_line": 346
+                },
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 392,
+                  "end_line": 395
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "7391.518",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Computed from G_DR1 Wesenheit magnitude using the Ruiz-Dern et al. (2018) calibration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 40,
+                    "column": "col_008",
+                    "component_raw_value": "7391.518"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 326,
+                  "end_line": 346
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.tangential_velocity",
+          "values": [
+            {
+              "value": "7317.575",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Computed from VVV-derived proper motion and the Ks distance estimation",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table2.ecsv",
+                    "line": 21,
+                    "column": "col_005",
+                    "component_raw_value": "7317.575"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 458,
+                  "end_line": 474
+                },
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 392,
+                  "end_line": 395
+                }
+              ],
+              "source_note": ""
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-002",
+      "identifiers": [
+        {
+          "value": "15",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 299,
+              "end_line": 299
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 429,
+              "end_line": 429
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 484,
+              "end_line": 484
+            }
+          ]
+        },
+        {
+          "value": "4060422022558245248",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 299,
+              "end_line": 299
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 484,
+              "end_line": 484
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Found by the paper's combined VVV+Gaia DR2 search of 34 bulge RC stars as one of seven candidate hypervelocity RC stars: its VVV-derived proper motion radiates from the Galactic centre while its Gaia DR2 astrometric solution has significant excess noise, so the VVV PM is adopted. Table 2 lists V_T = 9469.333 km/s and T_eject = 25766.906 yr from VVV PMs; the star is proposed as an HVS candidate for radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "aastex62.tex",
+          "start_line": 429,
+          "end_line": 433
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 484,
+          "end_line": 484
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 504,
+          "end_line": 506
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "aastex62.tex",
+            "start_line": 443,
+            "end_line": 444
+          },
+          {
+            "path": "aastex62.tex",
+            "start_line": 504,
+            "end_line": 506
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "264.260",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 equatorial coordinate reported in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 41,
+                    "column": "col_003",
+                    "component_raw_value": "264.260"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 262,
+                  "end_line": 285
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-28.505",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 equatorial coordinate reported in Table 1",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 41,
+                    "column": "col_004",
+                    "component_raw_value": "-28.505"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 262,
+                  "end_line": 285
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "7409.066",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "estimated from W_KS magnitude using the Ruiz-Dern et al. calibration; distance adopted in Table 2 and used to compute tangential velocity",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table2.ecsv",
+                    "line": 22,
+                    "column": "col_003",
+                    "component_raw_value": "7409.066"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 385,
+                  "end_line": 398
+                }
+              ]
+            },
+            {
+              "value": "7405.655",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "estimated from W_G_DR1 magnitude using the Ruiz-Dern et al. calibration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 45,
+                    "column": "col_008",
+                    "component_raw_value": "7405.655"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 385,
+                  "end_line": 398
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.tangential_velocity",
+          "values": [
+            {
+              "value": "9469.333",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "computed from VVV-derived proper motion and KS distance",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table2.ecsv",
+                    "line": 22,
+                    "column": "col_005",
+                    "component_raw_value": "9469.333"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 392,
+                  "end_line": 398
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-003",
+      "identifiers": [
+        {
+          "value": "17",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 301,
+              "end_line": 301
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 429,
+              "end_line": 429
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 485,
+              "end_line": 485
+            }
+          ]
+        },
+        {
+          "value": "4060841348825794432",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 301,
+              "end_line": 301
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 485,
+              "end_line": 485
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Found by the paper's combined VVV+Gaia DR2 search of 34 bulge RC stars as one of seven candidate hypervelocity RC stars: its VVV-derived proper motion radiates from the Galactic centre while its Gaia DR2 astrometric solution has significant excess noise, so the VVV PM is adopted. Table 2 lists V_T = 5903.893 km/s and T_eject = 33755.978 yr from VVV PMs; the star is proposed as an HVS candidate for radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "aastex62.tex",
+          "start_line": 429,
+          "end_line": 433
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 485,
+          "end_line": 485
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 504,
+          "end_line": 506
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "aastex62.tex",
+            "start_line": 443,
+            "end_line": 444
+          },
+          {
+            "path": "aastex62.tex",
+            "start_line": 504,
+            "end_line": 506
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "265.091",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2/VVV matched equatorial position (ICRS)",
+              "coordinate_format": "decimal_degrees",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 43,
+                    "column": "col_003",
+                    "component_raw_value": "265.091"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 262,
+                  "end_line": 284
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-27.820",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2/VVV matched equatorial position (ICRS)",
+              "coordinate_format": "decimal_degrees",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 43,
+                    "column": "col_004",
+                    "component_raw_value": "-27.820"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 262,
+                  "end_line": 284
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "7267.601",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Distance from W_K_S (Ruiz-Dern calibration)",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "d_K_S for ID 17; the K_S distance is used to compute tangential velocities",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 47,
+                    "column": "col_007",
+                    "component_raw_value": "7267.601"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 392,
+                  "end_line": 397
+                }
+              ]
+            },
+            {
+              "value": "7264.255",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Distance from W_G_DR1 (Ruiz-Dern calibration)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "d_G_DR1 for ID 17",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 47,
+                    "column": "col_008",
+                    "component_raw_value": "7264.255"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 237,
+                  "end_line": 258
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.tangential_velocity",
+          "values": [
+            {
+              "value": "5903.893",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Computed from VVV proper motion and K_S distance (ID 17)",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "Table 2 V_T for candidate HVS 17",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table2.ecsv",
+                    "line": 23,
+                    "column": "col_005",
+                    "component_raw_value": "5903.893"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 392,
+                  "end_line": 397
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-004",
+      "identifiers": [
+        {
+          "value": "19",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 303,
+              "end_line": 303
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 429,
+              "end_line": 429
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 486,
+              "end_line": 486
+            }
+          ]
+        },
+        {
+          "value": "4060875566737607936",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 303,
+              "end_line": 303
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 486,
+              "end_line": 486
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Found by the paper's combined VVV+Gaia DR2 search of 34 bulge RC stars as one of seven candidate hypervelocity RC stars: its VVV-derived proper motion radiates from the Galactic centre while its Gaia DR2 astrometric solution has significant excess noise, so the VVV PM is adopted. Table 2 lists V_T = 6442.689 km/s and T_eject = 31913.086 yr from VVV PMs; the star is proposed as an HVS candidate for radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "aastex62.tex",
+          "start_line": 429,
+          "end_line": 433
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 486,
+          "end_line": 486
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 504,
+          "end_line": 506
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "aastex62.tex",
+            "start_line": 443,
+            "end_line": 444
+          },
+          {
+            "path": "aastex62.tex",
+            "start_line": 504,
+            "end_line": 506
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "265.435",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Equatorial coordinates (RA) reported for the selected bulge RC sample",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 45,
+                    "column": "col_003",
+                    "component_raw_value": "265.435"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 267,
+                  "end_line": 284
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-27.529",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Equatorial coordinates (DEC) reported for the selected bulge RC sample",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 45,
+                    "column": "col_004",
+                    "component_raw_value": "-27.529"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 267,
+                  "end_line": 284
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "7317.010",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance from W_K_S magnitude using Ruiz-Dern et al. calibration; value used in Table 2 and for tangential velocity computation",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 49,
+                    "column": "col_007",
+                    "component_raw_value": "7317.010"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 252,
+                  "end_line": 260
+                },
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 392,
+                  "end_line": 395
+                }
+              ]
+            },
+            {
+              "value": "7313.641",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance from W_G_DR1 magnitude using Ruiz-Dern et al. calibration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 49,
+                    "column": "col_008",
+                    "component_raw_value": "7313.641"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 252,
+                  "end_line": 260
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.tangential_velocity",
+          "values": [
+            {
+              "value": "6442.689",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Tangential velocity computed from VVV-derived PM and K_S distance",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table2.ecsv",
+                    "line": 24,
+                    "column": "col_005",
+                    "component_raw_value": "6442.689"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 392,
+                  "end_line": 397
+                },
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 429,
+                  "end_line": 433
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-005",
+      "identifiers": [
+        {
+          "value": "20",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 304,
+              "end_line": 304
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 429,
+              "end_line": 429
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 487,
+              "end_line": 487
+            }
+          ]
+        },
+        {
+          "value": "4061174432075039488",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 304,
+              "end_line": 304
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 487,
+              "end_line": 487
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Found by the paper's combined VVV+Gaia DR2 search of 34 bulge RC stars as one of seven candidate hypervelocity RC stars: its VVV-derived proper motion radiates from the Galactic centre while its Gaia DR2 astrometric solution has significant excess noise, so the VVV PM is adopted. Table 2 lists V_T = 17918.229 km/s and T_eject = 21476.753 yr from VVV PMs; the star is proposed as an HVS candidate for radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "aastex62.tex",
+          "start_line": 429,
+          "end_line": 433
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 487,
+          "end_line": 487
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 504,
+          "end_line": 506
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "aastex62.tex",
+            "start_line": 443,
+            "end_line": 444
+          },
+          {
+            "path": "aastex62.tex",
+            "start_line": 504,
+            "end_line": 506
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "263.213",
+              "coordinate_format": "decimal_degrees",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2/VVV matched equatorial coordinates",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Catalog equatorial coordinate listed for candidate 20 (Gaia DR2 source 4061174432075039488)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 46,
+                    "column": "col_003",
+                    "component_raw_value": "263.213"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 263,
+                  "end_line": 283
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-28.048",
+              "coordinate_format": "decimal_degrees",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Gaia DR2/VVV matched equatorial coordinates",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Catalog equatorial coordinate listed for candidate 20 (Gaia DR2 source 4061174432075039488)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 46,
+                    "column": "col_004",
+                    "component_raw_value": "-28.048"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 263,
+                  "end_line": 283
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "7663.788",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Distance from W_{K_S} calibration (Ruiz-Dern et al. 2018)",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "Adopted for tangential-velocity computation; also listed as Distance in Table 2",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 50,
+                    "column": "col_007",
+                    "component_raw_value": "7663.788"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 395,
+                  "end_line": 398
+                }
+              ]
+            },
+            {
+              "value": "7660.260",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Distance from W_{G,DR1} calibration (Ruiz-Dern et al. 2018)",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "Alternative distance estimate reported in Table (tab:dist)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 50,
+                    "column": "col_008",
+                    "component_raw_value": "7660.260"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 237,
+                  "end_line": 260
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.tangential_velocity",
+          "values": [
+            {
+              "value": "17918.229",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km/s",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Tangential velocity computed from VVV-derived proper motion and K_S distance",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "V_T listed for candidate 20 in Table 2",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table2.ecsv",
+                    "line": 25,
+                    "column": "col_005",
+                    "component_raw_value": "17918.229"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 392,
+                  "end_line": 398
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-006",
+      "identifiers": [
+        {
+          "value": "22",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 306,
+              "end_line": 306
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 429,
+              "end_line": 429
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 488,
+              "end_line": 488
+            }
+          ]
+        },
+        {
+          "value": "4061839842728015360",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 306,
+              "end_line": 306
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 488,
+              "end_line": 488
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Found by the paper's combined VVV+Gaia DR2 search of 34 bulge RC stars as one of seven candidate hypervelocity RC stars: its VVV-derived proper motion radiates from the Galactic centre while its Gaia DR2 astrometric solution has significant excess noise, so the VVV PM is adopted. Table 2 lists V_T = 7944.791 km/s and T_eject = 67448.368 yr from VVV PMs; the star is proposed as an HVS candidate for radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "aastex62.tex",
+          "start_line": 429,
+          "end_line": 433
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 488,
+          "end_line": 488
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 504,
+          "end_line": 506
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "aastex62.tex",
+            "start_line": 443,
+            "end_line": 444
+          },
+          {
+            "path": "aastex62.tex",
+            "start_line": 504,
+            "end_line": 506
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "265.130",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 equatorial coordinates (ICRS), Table 1",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 position tabulated by the paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 48,
+                    "column": "col_003",
+                    "component_raw_value": "265.130"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 263,
+                  "end_line": 284
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-26.232",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "Gaia DR2 equatorial coordinates (ICRS), Table 1",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "source_note": "Gaia DR2 position tabulated by the paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 48,
+                    "column": "col_004",
+                    "component_raw_value": "-26.232"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 263,
+                  "end_line": 284
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "10712.555",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance derived from W_K_S (Ruiz-Dern calibration), Table dist",
+              "paper_preferred": true,
+              "source": "this_paper",
+              "source_note": "Adopted for the tangential-velocity computation (Table 2 Distance column)",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 52,
+                    "column": "col_007",
+                    "component_raw_value": "10712.555"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 392,
+                  "end_line": 398
+                }
+              ]
+            },
+            {
+              "value": "10707.623",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Heliocentric distance derived from W_G_DR1 (Ruiz-Dern calibration), Table dist",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "Alternative distance estimate from the Gaia G_DR1 Wesenheit magnitude",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 52,
+                    "column": "col_008",
+                    "component_raw_value": "10707.623"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 252,
+                  "end_line": 258
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "quantity": "derived_kinematics.tangential_velocity",
+          "values": [
+            {
+              "value": "7944.791",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Computed from VVV-derived PM and K_S distance, Table 2",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "source_note": "V_T = 4.74 x D(pc) x PM(arcsec/yr) with the K_S distance",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table2.ecsv",
+                    "line": 26,
+                    "column": "col_005",
+                    "component_raw_value": "7944.791"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 392,
+                  "end_line": 398
+                },
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 458,
+                  "end_line": 474
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "failure": null
+    },
+    {
+      "record_id": "obj-007",
+      "identifiers": [
+        {
+          "value": "23",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 307,
+              "end_line": 307
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 429,
+              "end_line": 429
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 489,
+              "end_line": 489
+            }
+          ]
+        },
+        {
+          "value": "4062483636849326080",
+          "evidence": [
+            {
+              "path": "aastex62.tex",
+              "start_line": 307,
+              "end_line": 307
+            },
+            {
+              "path": "aastex62.tex",
+              "start_line": 489,
+              "end_line": 489
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "Found by the paper's combined VVV+Gaia DR2 search of 34 bulge RC stars as one of seven candidate hypervelocity RC stars: its VVV-derived proper motion radiates from the Galactic centre while its Gaia DR2 astrometric solution has significant excess noise, so the VVV PM is adopted. Table 2 lists V_T = 5948.829 km/s and T_eject = 95509.047 yr from VVV PMs; the star is proposed as an HVS candidate for radial-velocity follow-up.",
+      "contribution_evidence": [
+        {
+          "path": "aastex62.tex",
+          "start_line": 429,
+          "end_line": 433
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 489,
+          "end_line": 489
+        },
+        {
+          "path": "aastex62.tex",
+          "start_line": 504,
+          "end_line": 506
+        }
+      ],
+      "paper_boundness": {
+        "status": "possibly_unbound",
+        "evidence": [
+          {
+            "path": "aastex62.tex",
+            "start_line": 443,
+            "end_line": 444
+          },
+          {
+            "path": "aastex62.tex",
+            "start_line": 504,
+            "end_line": 506
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.ra",
+          "values": [
+            {
+              "value": "270.111",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 49,
+                    "column": "col_003",
+                    "component_raw_value": "270.111"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 262,
+                  "end_line": 283
+                }
+              ],
+              "source_note": "Gaia DR2/VVV matched coordinates"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.dec",
+          "values": [
+            {
+              "value": "-28.542",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "deg",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "coordinate_format": "decimal_degrees",
+              "condition": "",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-table1.ecsv",
+                    "line": 49,
+                    "column": "col_004",
+                    "component_raw_value": "-28.542"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 262,
+                  "end_line": 283
+                }
+              ],
+              "source_note": "Gaia DR2/VVV matched coordinates"
+            }
+          ]
+        },
+        {
+          "quantity": "observed_phase_space.distance",
+          "values": [
+            {
+              "value": "10171.570",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Estimated from W_K_S magnitudes using the Ruiz-Dern et al. (2018) calibration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 53,
+                    "column": "col_007",
+                    "component_raw_value": "10171.570"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 237,
+                  "end_line": 260
+                }
+              ],
+              "source_note": "d_K_S; also tabulated as Table 2 Distance"
+            },
+            {
+              "value": "10166.887",
+              "error": null,
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "pc",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Estimated from W_G_DR1 magnitudes using the Ruiz-Dern et al. (2018) calibration",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "ecsv_cell",
+                    "path": "catalog_tables/table-tab-dist.ecsv",
+                    "line": 53,
+                    "column": "col_008",
+                    "component_raw_value": "10166.887"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "aastex62.tex",
+                  "start_line": 237,
+                  "end_line": 260
+                }
+              ],
+              "source_note": "d_G_DR1"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

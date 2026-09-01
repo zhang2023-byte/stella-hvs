@@ -87,6 +87,7 @@ def _freeze_runtime_components() -> dict[str, str]:
     files = (
         "benchmark/run.py",
         "benchmark/rate_limit.py",
+        "lit/extraction/provider_rate_limit.py",
         "lit/extraction/paper_runner.py",
         "lit/extraction/run_policy.py",
         "workflow_runtime.py",
@@ -450,9 +451,9 @@ def execute(payload: dict, *, root: Path, paper_id: str | None = None) -> dict:
                 raise ValueError(
                     "benchmark production transport requires one provider for both roles"
                 )
-            state_dir = (
-                Path(root) / "runs" / "benchmark" / "_provider_rate_limits"
-            )
+            # Account-level state is shared with production literature runs;
+            # provider concurrency is not scoped to one workflow.
+            state_dir = Path(root) / "runs" / "_provider_rate_limits"
             if provider == "deepseek_official":
                 route_policy = dict(policy["deepseek_official"])
                 target_by_model = {

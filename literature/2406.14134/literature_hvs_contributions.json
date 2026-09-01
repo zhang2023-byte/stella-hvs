@@ -1,0 +1,318 @@
+{
+  "schema": {
+    "name": "literature_hvs_contributions",
+    "version": 2
+  },
+  "generated_at": "2026-08-31T17:50:35+00:00",
+  "paper": {
+    "arxiv_id": "2406.14134"
+  },
+  "inputs": {
+    "source_run_id": "production-literature-prod-dsv4flash-maxlow-backfill-20260901-2406.14134",
+    "paper_context_sha256": "1e244569a304fb479e3379d8154c1dfb505f1e889b9dc66b9ec79023b80bdbc1"
+  },
+  "production": {
+    "producer": "hvs_contribution_extraction",
+    "method_fingerprint": "443c81d18bc96fd4d1692682a2be774c45c02fd4419fa8ed317093302f4051be",
+    "component_hashes": {
+      "rule_profile_sha256": {
+        "hvs_contribution_v1": "8b1c1f44f80ab92656571c33f0c258fcc4f4d9bd46452add152cf52e98a41641"
+      },
+      "prompt_template_sha256": {
+        "contribution_quantity_model": "340b597ad1f8f2503f338b8c51eb1cff15e420a3e35a336b142f99a258b94c4b",
+        "contribution_roster_model": "22fc63d80da9095dcf14186d62595338a0ba30f145ef1b70533780c6e09457d1"
+      },
+      "submission_schema_sha256": {
+        "submit_contribution_roster": "950ef6ffca4dbf446672c111907a5cff16b54f804818ab38e989e8c0050b7ba9",
+        "submit_object_quantities": "79d9c7413be7a9b8196427d695ef7470025e019a4b4ae57cdb267d7f241bfbc0"
+      },
+      "semantic_implementation_sha256": {
+        "bounded_call.py": "42d0fff4aaf78eb231ab152f3dbd0d0ed1c263f10e23e12569d11dfa7a2bb54d",
+        "field_validate.py": "a5fce603674fa02d2295fd5063970d6221c5da4667292e31c41e57634727d3bf",
+        "quantity_stage.py": "324166ace3649f9a7a03d5f0a7cf55376727766ff27c2c9d85aa35cfe0fe2c79",
+        "quantity_validate.py": "aed7f963377bd0c52dc94a1588055edd9b1f41da9e4d79a4ce5866a1a55b8833",
+        "range_expand.py": "af5fe309c39cf2f661b710803e6e1f2b72e65eee6ce1ea6d4adec08a6f622a68",
+        "roster_stage.py": "5b59509b4137265f4de064a58f0a6a5eaaa05292df66584468599acf55b5de19",
+        "roster_validate.py": "b62343bf06c398baaa3e3e8f6f82f8fd62afb85a494ecced6064f402f372b653",
+        "schema_check.py": "d718194809bb8d02b0bab03371f9ecf468274342b57710800e9ce89c37ca5969",
+        "structured_output.py": "56c99bb680adbfd2b398401cd0e010e27be43531425855f1feaa986808fdb517",
+        "transport.py": "3b6e43572387d64f36c2ea724f2fcea564d41bf4443140068a8dbbb10a26d950"
+      }
+    }
+  },
+  "extraction": {
+    "status": "complete",
+    "roster_status": "contributions_found"
+  },
+  "reviewed_exclusions": [
+    {
+      "reason": "The paper's newly identified HVS candidates (the 600-candidate catalogue; e.g., the first five source_ids 16647293239608960, 57537894455885184, 292010016092347648, 307220183209400448, 331500110074917120 in Table 1; the observed stars in Table 2; and the SDSS/LAMOST stars 2494761131458383872, 2700705779669486848, 3792400463887610368, 4430178054799074688, 4459380675615776640 in Table 3) pass the paper's selection rule V_I in [800,3500] km/s, for which the paper states the lower limit ensures all such stars would be unbound (excluding the inner GC), so they could be mistaken for candidates_found. However, the paper's later object-level analysis rejects them as HVSs: none of the observed sources except S5-HVS1 satisfies the V_r,I - V_r < 300 km/s criterion, and the paper concludes all newly identified candidates were rejected, so no qualifying Galactic-unbound anchor is retained.",
+      "evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 204,
+          "end_line": 204
+        },
+        {
+          "path": "main.tex",
+          "start_line": 229,
+          "end_line": 229
+        },
+        {
+          "path": "main.tex",
+          "start_line": 260,
+          "end_line": 264
+        },
+        {
+          "path": "main.tex",
+          "start_line": 349,
+          "end_line": 353
+        },
+        {
+          "path": "main.tex",
+          "start_line": 367,
+          "end_line": 367
+        },
+        {
+          "path": "main.tex",
+          "start_line": 420,
+          "end_line": 420
+        },
+        {
+          "path": "main.tex",
+          "start_line": 576,
+          "end_line": 576
+        },
+        {
+          "path": "main.tex",
+          "start_line": 640,
+          "end_line": 644
+        }
+      ]
+    },
+    {
+      "reason": "The previously identified 'unbound HVS candidates reported to have a probable origin in the GC' from Brown 2014/2018 (seven stars in Brown 2018) are evaluated by the paper at population level: the paper predicts 0.3-2.8 HVSs (68% CI) in the MMT survey footprint, reports a >2sigma tension with the number of GC-origin HVSs found by Brown 2018, and compares ejection-rate constraints, while describing their flight times as 50-150 Myr. No individual star is identifiable in the supplied paper and no object-level work is performed on any single candidate, so they cannot be roster entries.",
+      "evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 554,
+          "end_line": 554
+        },
+        {
+          "path": "main.tex",
+          "start_line": 561,
+          "end_line": 561
+        },
+        {
+          "path": "main.tex",
+          "start_line": 563,
+          "end_line": 563
+        },
+        {
+          "path": "main.tex",
+          "start_line": 578,
+          "end_line": 578
+        }
+      ]
+    }
+  ],
+  "object_contributions": [
+    {
+      "record_id": "obj-001",
+      "identifiers": [
+        {
+          "value": "S5-HVS1",
+          "evidence": [
+            {
+              "path": "main.tex",
+              "start_line": 97,
+              "end_line": 97
+            },
+            {
+              "path": "main.tex",
+              "start_line": 229,
+              "end_line": 229
+            },
+            {
+              "path": "main.tex",
+              "start_line": 364,
+              "end_line": 367
+            },
+            {
+              "path": "main.tex",
+              "start_line": 420,
+              "end_line": 420
+            },
+            {
+              "path": "main.tex",
+              "start_line": 542,
+              "end_line": 546
+            }
+          ]
+        }
+      ],
+      "contribution_type": "candidates_found",
+      "contribution_summary": "S5-HVS1 was recovered by the paper's novel Gaia DR3 selection workflow as one of the top candidates among the 600 HVS candidates (the only previously discovered HVS in the sample) and was the only observed source consistent with the radial-trajectory assumption, making it the paper's single confirmed HVS. The paper measured its radial velocity (995±12 km/s over 3850-5240 Å), found it consistent with the earlier 1017±2.7 km/s with no indication of binarity, and treated it as an unbound HVS within the predicted unbound-HVS population of Gaia, consistent with the paper's improved ejection-rate constraints.",
+      "contribution_evidence": [
+        {
+          "path": "main.tex",
+          "start_line": 97,
+          "end_line": 97
+        },
+        {
+          "path": "main.tex",
+          "start_line": 229,
+          "end_line": 229
+        },
+        {
+          "path": "main.tex",
+          "start_line": 364,
+          "end_line": 367
+        },
+        {
+          "path": "main.tex",
+          "start_line": 420,
+          "end_line": 420
+        },
+        {
+          "path": "main.tex",
+          "start_line": 546,
+          "end_line": 546
+        }
+      ],
+      "paper_boundness": {
+        "status": "unbound",
+        "evidence": [
+          {
+            "path": "main.tex",
+            "start_line": 97,
+            "end_line": 97
+          },
+          {
+            "path": "main.tex",
+            "start_line": 204,
+            "end_line": 204
+          },
+          {
+            "path": "main.tex",
+            "start_line": 430,
+            "end_line": 430
+          },
+          {
+            "path": "main.tex",
+            "start_line": 436,
+            "end_line": 436
+          },
+          {
+            "path": "main.tex",
+            "start_line": 542,
+            "end_line": 546
+          }
+        ]
+      },
+      "quantity_extraction_status": "complete",
+      "quantities": [
+        {
+          "quantity": "observed_phase_space.radial_velocity",
+          "values": [
+            {
+              "value": "995",
+              "error": "12",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Measured in this work over wavelength range 3850-5240 Å; barycentric frame",
+              "paper_preferred": null,
+              "source": "this_paper",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 546,
+                    "end_line": 546,
+                    "raw_value": "995"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 546,
+                    "end_line": 546,
+                    "raw_value": "12"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 546,
+                  "end_line": 546
+                },
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 327,
+                  "end_line": 327
+                }
+              ],
+              "source_note": ""
+            },
+            {
+              "value": "1017",
+              "error": "2.7",
+              "lower_error": null,
+              "upper_error": null,
+              "unit": "km s^-1",
+              "limit_kind": "none",
+              "range_lower": null,
+              "range_upper": null,
+              "condition": "Earlier measurement reported for comparison; found consistent with the paper's measurement",
+              "paper_preferred": null,
+              "source": "prior_work",
+              "direct_evidence": [
+                {
+                  "part": "value",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 546,
+                    "end_line": 546,
+                    "raw_value": "1017"
+                  }
+                },
+                {
+                  "part": "error",
+                  "source": {
+                    "kind": "text",
+                    "path": "main.tex",
+                    "start_line": 546,
+                    "end_line": 546,
+                    "raw_value": "2.7"
+                  }
+                }
+              ],
+              "context_evidence": [
+                {
+                  "kind": "text",
+                  "path": "main.tex",
+                  "start_line": 546,
+                  "end_line": 546
+                }
+              ],
+              "source_note": "Earlier found value from Koposov_2020"
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

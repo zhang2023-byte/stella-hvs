@@ -24,9 +24,10 @@ from pathlib import Path
 from stella.lit.extraction.cleaning import strip_tex_comments
 
 SUPPORTED_INCLUDE_RE = re.compile(r"\\(?:input|include)\s*\{([^}]+)\}")
+CONDITIONAL_INCLUDE_RE = re.compile(r"\\InputIfFileExists\s*\{([^}]+)\}")
 UNSUPPORTED_INCLUDE_RE = re.compile(
     r"\\(?:subfile|subfileinclude|import|subimport|includefrom"
-    r"|subincludefrom|InputIfFileExists)\b"
+    r"|subincludefrom)\b"
 )
 DOCUMENTCLASS_RE = re.compile(r"\\documentclass(?:\[[^\]]*\])?\s*\{")
 BEGIN_DOCUMENT_RE = re.compile(r"\\begin\{document\}")
@@ -38,6 +39,7 @@ CYCLIC_INCLUDE = "cyclic_tex_include"
 INCLUDE_OUTSIDE = "include_path_outside_paper_directory"
 UNDECODABLE = "undecodable_tex_source"
 UNSUPPORTED_DIRECTIVE = "unsupported_include_directive"
+TEXT_FALLBACK_FILENAMES = ("paper_text.txt", "arxiv_text.txt")
 
 
 class TexGraphError(ValueError):
@@ -91,8 +93,11 @@ def _resolve_include_target(
         return None
     base = (referring.parent / target).resolve()
     candidates = [base]
-    if base.suffix == "":
-        candidates.append(base.with_suffix(".tex"))
+    # ``Path.suffix`` treats names such as ``tab_candidates_0.5`` as having
+    # suffix ``.5``. TeX still resolves that token to ``...0.5.tex`` when the
+    # literal path is absent, so always try an appended .tex candidate.
+    if not base.name.lower().endswith(".tex"):
+        candidates.append(base.with_name(base.name + ".tex"))
     for candidate in candidates:
         if candidate.is_file():
             return candidate
@@ -168,12 +173,18 @@ def resolve_tex_graph(source_dir: Path, *, reviewed_root: str | None = None) -> 
         visiting.append(path)
         visited.add(path)
         included.append(path)
+        begin_document = BEGIN_DOCUMENT_RE.search(stripped[path])
         for match in SUPPORTED_INCLUDE_RE.finditer(stripped[path]):
             raw_target = match.group(1).strip()
             if not raw_target:
                 continue
             resolved = _resolve_include_target(source_dir, path, raw_target)
             if resolved is None:
+                if begin_document is not None and match.start() < begin_document.start():
+                    diagnostics.append(
+                        f"{display[path]}: missing preamble include {raw_target!r} ignored"
+                    )
+                    continue
                 raise TexGraphError(
                     MISSING_INCLUDED,
                     f"{display[path]}: include target not found: {raw_target!r}",
@@ -208,6 +219,30 @@ def resolve_tex_graph(source_dir: Path, *, reviewed_root: str | None = None) -> 
                 stripped[resolved] = strip_tex_comments(text)
                 display[resolved] = target_display
             visit(resolved)
+        for match in CONDITIONAL_INCLUDE_RE.finditer(stripped[path]):
+            raw_target = match.group(1).strip()
+            resolved = _resolve_include_target(source_dir, path, raw_target)
+            if resolved is None:
+                diagnostics.append(
+                    f"{display[path]}: conditional include {raw_target!r} absent"
+                )
+                continue
+            try:
+                resolved.relative_to(source_dir)
+            except ValueError:
+                raise TexGraphError(
+                    INCLUDE_OUTSIDE,
+                    f"{display[path]}: conditional include target escapes the paper "
+                    f"source directory: {raw_target!r}",
+                ) from None
+            target_display = resolved.relative_to(source_dir).as_posix()
+            if resolved.suffix.lower() == ".tex":
+                raise TexGraphError(
+                    UNSUPPORTED_DIRECTIVE,
+                    f"{display[path]}: conditional TeX inclusion is ambiguous: "
+                    f"{raw_target!r}",
+                )
+            non_tex_includes.append((display[path], target_display))
         visiting.pop()
 
     visit(root)
@@ -286,4 +321,65 @@ def resolve_frozen_tex_graph(
             or recorded.get("sha256") != current.sha256
         ):
             raise ValueError(f"context_mutation: {name} changed after preparation")
+    return graph
+
+
+def resolve_text_manuscript(paper_dir: Path) -> TexManuscriptGraph:
+    """Resolve one deterministic local plain-text fallback manuscript."""
+
+    paper_dir = Path(paper_dir).resolve()
+    available = [
+        name for name in TEXT_FALLBACK_FILENAMES if (paper_dir / name).is_file()
+    ]
+    if not available:
+        raise TexGraphError(
+            MISSING_ROOT,
+            "no TeX manuscript or supported text fallback "
+            f"({', '.join(TEXT_FALLBACK_FILENAMES)})",
+        )
+    name = available[0]
+    diagnostics: list[str] = [f"using frozen plain-text fallback: {name}"]
+    text, encoding = _decode_source(paper_dir / name, name, diagnostics)
+    source = TexSourceFile(
+        path=name,
+        sha256=hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        line_count=len(text.split("\n")) - (1 if text.endswith("\n") else 0),
+        encoding=encoding,
+    )
+    return TexManuscriptGraph(
+        root=name,
+        included=[name],
+        excluded=[item for item in available[1:]],
+        edges={},
+        files={name: source},
+        texts={name: text},
+        diagnostics=diagnostics,
+    )
+
+
+def resolve_frozen_manuscript(
+    paper_dir: Path, manuscript: dict[str, object]
+) -> TexManuscriptGraph:
+    """Resolve either a frozen TeX graph or a frozen text fallback."""
+
+    if manuscript.get("source_kind", "tex") != "text":
+        return resolve_frozen_tex_graph(Path(paper_dir) / "arxiv_source", manuscript)
+    root = manuscript.get("root")
+    included = manuscript.get("included")
+    files = manuscript.get("files")
+    if root not in TEXT_FALLBACK_FILENAMES:
+        raise ValueError("context_mutation: unsupported text fallback root")
+    if included != [root] or not isinstance(files, dict):
+        raise ValueError("context_mutation: prepared text manuscript shape is invalid")
+    graph = resolve_text_manuscript(Path(paper_dir))
+    if graph.root != root:
+        raise ValueError(
+            f"context_mutation: prepared text root {root!r} resolved as {graph.root!r}"
+        )
+    recorded = files.get(root)
+    if (
+        not isinstance(recorded, dict)
+        or recorded.get("sha256") != graph.files[root].sha256
+    ):
+        raise ValueError(f"context_mutation: {root} changed after preparation")
     return graph
