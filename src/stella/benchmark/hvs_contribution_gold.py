@@ -304,8 +304,102 @@ class HvsContributionGoldAnnotationV2(HvsContributionGoldAnnotation):
     contributions: list[GoldContributionV2] = Field(default_factory=list)
 
 
+class HvsContributionGoldSchemaV3(StrictModel):
+    name: Literal["benchmark.hvs_contribution_annotation"]
+    version: Literal[3]
+
+
+class GoldReportedValueV3(StrictModel):
+    value: str = ""
+    error: str = ""
+    lower_error: str = ""
+    upper_error: str = ""
+    unit: str = ""
+    limit_kind: Literal["none", "lower_limit", "upper_limit", "range"] = "none"
+    range_lower: str = ""
+    range_upper: str = ""
+    coordinate_format: (
+        Literal[
+            "decimal_degrees",
+            "sexagesimal_hms",
+            "sexagesimal_dms",
+            "sexagesimal_colon",
+        ]
+        | None
+    ) = None
+    condition: str = ""
+    source: Literal["this_paper", "prior_work", "unclear"]
+    evidence: list[GoldEvidence] = Field(min_length=1)
+    context_evidence: list[GoldEvidence] = Field(default_factory=list)
+    source_note: str = ""
+
+    @model_validator(mode="after")
+    def value_and_limit_shape(self) -> "GoldReportedValueV3":
+        if self.error.strip() and (self.lower_error.strip() or self.upper_error.strip()):
+            raise ValueError("symmetric and asymmetric uncertainties cannot be mixed")
+        if bool(self.lower_error.strip()) != bool(self.upper_error.strip()):
+            raise ValueError("asymmetric uncertainty requires both lower and upper errors")
+        if self.limit_kind == "range":
+            if self.value.strip():
+                raise ValueError("range values keep value empty")
+            if not (self.range_lower.strip() and self.range_upper.strip()):
+                raise ValueError("range values need both range bounds")
+        else:
+            if not self.value.strip():
+                raise ValueError("non-range values need a value")
+            if self.range_lower.strip() or self.range_upper.strip():
+                raise ValueError("range bounds require limit_kind 'range'")
+        return self
+
+
+class GoldQuantityGroupV3(GoldQuantityGroupV2):
+    values: list[GoldReportedValueV3] = Field(min_length=1)
+
+
+class GoldQuantityConflict(StrictModel):
+    quantity: Literal[HVS_CONTRIBUTION_QUANTITIES]
+    reason: str = Field(min_length=1)
+    evidence: list[GoldEvidence] = Field(min_length=2)
+
+    @model_validator(mode="after")
+    def reason_required(self) -> "GoldQuantityConflict":
+        if not self.reason.strip():
+            raise ValueError("quantity conflict reason is required")
+        locators = {
+            json.dumps(item.model_dump(mode="json"), sort_keys=True)
+            for item in self.evidence
+        }
+        if len(locators) < 2:
+            raise ValueError("quantity conflict requires two distinct evidence locators")
+        return self
+
+
+class GoldContributionV3(GoldContributionV2):
+    quantities: list[GoldQuantityGroupV3] = Field(default_factory=list)
+    quantity_conflicts: list[GoldQuantityConflict] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def deferred_results_are_not_values(self) -> "GoldContributionV3":
+        for conflict in self.quantity_conflicts:
+            deferred = {item.model_dump_json() for item in conflict.evidence}
+            if any(
+                evidence.model_dump_json() in deferred
+                for group in self.quantities if group.quantity == conflict.quantity
+                for value in group.values for evidence in value.evidence
+            ):
+                raise ValueError("a deferred conflict printing cannot also be a numeric result")
+        return self
+
+
+class HvsContributionGoldAnnotationV3(HvsContributionGoldAnnotation):
+    schema_: HvsContributionGoldSchemaV3 = Field(alias="schema")
+    contributions: list[GoldContributionV3] = Field(default_factory=list)
+
+
 ContributionGoldAnnotation = (
-    HvsContributionGoldAnnotation | HvsContributionGoldAnnotationV2
+    HvsContributionGoldAnnotation
+    | HvsContributionGoldAnnotationV2
+    | HvsContributionGoldAnnotationV3
 )
 
 
@@ -319,7 +413,11 @@ def validate_contribution_gold_annotation(
         "benchmark.hvs_contribution_annotation",
         require_current=require_current,
     )
-    model = HvsContributionGoldAnnotation if version == 1 else HvsContributionGoldAnnotationV2
+    model = {
+        1: HvsContributionGoldAnnotation,
+        2: HvsContributionGoldAnnotationV2,
+        3: HvsContributionGoldAnnotationV3,
+    }[version]
     return model.model_validate(payload)
 
 
@@ -417,3 +515,23 @@ def lint_contribution_annotation(
                 "conclusion was reported"
             )
     return warnings
+
+
+def migrate_contribution_annotation_to_v3(payload: dict) -> dict:
+    """Return a new v3 document in memory; never reads or writes private Gold.
+
+    This explicit metadata migration is not expert review or save authority.
+    The returned canary is recomputed; existing selections are never altered.
+    """
+    document = validate_contribution_gold_annotation(payload).model_dump(
+        mode="json", by_alias=True
+    )
+    for contribution in document["contributions"]:
+        for group in contribution["quantities"]:
+            for value in group["values"]:
+                value.pop("paper_preferred", None)
+    document["schema"]["version"] = 3
+    document["canary"] = ""
+    return contribution_gold_json_document(
+        validate_contribution_gold_annotation(document, require_current=True)
+    )

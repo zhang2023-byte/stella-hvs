@@ -6,7 +6,7 @@ Layers, reported separately with no composite and no pass/fail verdict:
 - L1: paper-object contribution identification precision/recall/F1.
 - L2: multivalue quantity completeness and agreement via deterministic,
   order-independent bipartite multiset matching.
-- Diagnostics: contribution type, paper-boundness claim, paper preference,
+- Diagnostics: contribution type, paper-boundness claim,
   source category, and required summary/evidence presence.
 
 Public scorecards carry aggregates, rates, and hashes only; item rows live
@@ -103,7 +103,10 @@ def _value_fingerprint(value: dict[str, Any]) -> str:
 def _value_tiebreak_fingerprint(value: dict[str, Any]) -> str:
     """Canonical full-record ordering only; never a scientific match key."""
 
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    ordering_record = {key: item for key, item in value.items() if key != "paper_preferred"}
+    return json.dumps(
+        ordering_record, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    )
 
 
 def _pair_outcome(quantity: str, gold_value: dict, ai_value: dict) -> dict[str, Any]:
@@ -124,11 +127,6 @@ def _pair_outcome(quantity: str, gold_value: dict, ai_value: dict) -> dict[str, 
             int(
                 bool(gold_value.get("source"))
                 and gold_value.get("source") == ai_value.get("source")
-            ),
-            int(
-                gold_value.get("paper_preferred") is not None
-                and gold_value.get("paper_preferred")
-                == ai_value.get("paper_preferred")
             ),
         ),
     }
@@ -229,7 +227,7 @@ def match_value_multisets(
         if state in memo:
             return memo[state]
         if gold_index >= gold_count:
-            return (0, 0, 0, 0, 0, 0, 0), (), ()
+            return (0, 0, 0, 0, 0, 0), (), ()
 
         candidates = [solve(gold_index + 1, ai_mask)]
         for ai_index, outcome in enumerate(outcomes[gold_index]):
@@ -246,7 +244,6 @@ def match_value_multisets(
                 rest_objective[3] + metadata[0],
                 rest_objective[4] + metadata[1],
                 rest_objective[5] + metadata[2],
-                rest_objective[6] + metadata[3],
             )
             pair_key = (outcome["gold_tiebreak"], outcome["ai_tiebreak"])
             candidates.append(
@@ -275,8 +272,6 @@ def match_value_multisets(
                 "gold_index": gold_index,
                 "ai_index": ai_index,
                 "status": outcome["status"],
-                "paper_preferred_gold": gold_values[gold_index].get("paper_preferred"),
-                "paper_preferred_ai": ai_values[ai_index].get("paper_preferred"),
                 "source_kind_gold": gold_values[gold_index].get("source"),
                 "source_kind_ai": ai_values[ai_index].get("source"),
             }
@@ -343,6 +338,7 @@ def score_contribution_paper(
             "ai_schema_valid": False,
             "object_quantity_delivery": {
                 "complete": 0,
+                "partial": 0,
                 "failed": 0,
             },
         },
@@ -359,7 +355,7 @@ def score_contribution_paper(
             details["l0"]["ai_schema_valid"] = False
         for contribution in ai_contributions:
             status = contribution.get("quantity_extraction_status")
-            key = "complete" if status == "complete" else "failed"
+            key = status if status in ("complete", "partial") else "failed"
             details["l0"]["object_quantity_delivery"][key] += 1
 
     gold_identities = [gold_contribution_identity(item) for item in gold_contributions]
@@ -372,8 +368,6 @@ def score_contribution_paper(
     type_pairs: list[tuple[str, str]] = []
     status_pairs: list[tuple[str, str]] = []
     value_rows: list[dict[str, Any]] = []
-    preferred_gold: list[Any] = []
-    preferred_ai: list[Any] = []
     source_gold: list[Any] = []
     source_ai: list[Any] = []
     summary_audit = {"required_summary_present": 0, "required_evidence_present": 0, "matched": 0}
@@ -432,16 +426,12 @@ def score_contribution_paper(
                     l2_counts["lenient_agreement"] += 1
                 else:
                     l2_counts["mismatch"] += 1
-                preferred_gold.append(pair["paper_preferred_gold"])
-                preferred_ai.append(pair["paper_preferred_ai"])
                 source_gold.append(pair["source_kind_gold"])
                 source_ai.append(pair["source_kind_ai"])
                 value_rows.append(
                     {
                         "quantity": quantity,
                         "status": pair["status"],
-                        "paper_preferred_gold": pair["paper_preferred_gold"],
-                        "paper_preferred_ai": pair["paper_preferred_ai"],
                         "source_kind_gold": pair["source_kind_gold"],
                         "source_kind_ai": pair["source_kind_ai"],
                     }
@@ -455,9 +445,6 @@ def score_contribution_paper(
             l2_counts["ai_values"] += len(values)
             l2_counts["ai_only"] += len(values)
 
-    preferred_agreement = sum(
-        1 for gold, ai in zip(preferred_gold, preferred_ai) if gold == ai
-    )
     source_agreement = sum(
         1 for gold, ai in zip(source_gold, source_ai) if gold == ai
     )
@@ -498,10 +485,6 @@ def score_contribution_paper(
                 status_pairs, (*BOUNDNESS_STATUSES, "gold_only")
             ),
         },
-        "paper_preferred": {
-            "compared": len(preferred_gold),
-            "agreement": preferred_agreement,
-        },
         "source_kind": {
             "compared": len(source_gold),
             "agreement": source_agreement,
@@ -511,7 +494,7 @@ def score_contribution_paper(
     details["value_rows"] = value_rows
 
     quantity_delivery = details["l0"]["object_quantity_delivery"]
-    quantity_total = quantity_delivery["complete"] + quantity_delivery["failed"]
+    quantity_total = sum(quantity_delivery.values())
     aggregate = {
         "l0": {
             "document_delivery_rate": 1.0 if ai_document is not None else 0.0,
@@ -558,11 +541,6 @@ def score_contribution_paper(
                     status_pairs, (*BOUNDNESS_STATUSES, "gold_only")
                 ),
             },
-            "paper_preferred": {
-                "compared": len(preferred_gold),
-                "agreement": preferred_agreement,
-                "agreement_rate": _rate(preferred_agreement, len(preferred_gold)),
-            },
             "source_kind": {
                 "compared": len(source_gold),
                 "agreement": source_agreement,
@@ -599,7 +577,7 @@ def score_contribution_suite(
             "documents_missing": 0,
             "schema_valid": 0,
             "schema_invalid": 0,
-            "object_quantity_delivery": {"complete": 0, "failed": 0},
+            "object_quantity_delivery": {"complete": 0, "partial": 0, "failed": 0},
         },
         "l1": {"matched": 0, "ai_only": 0, "gold_only": 0},
         "l2": dict.fromkeys(
@@ -627,7 +605,6 @@ def score_contribution_suite(
                 "correct": 0,
                 "confusion": _confusion([], (*BOUNDNESS_STATUSES, "gold_only")),
             },
-            "paper_preferred": {"compared": 0, "agreement": 0},
             "source_kind": {"compared": 0, "agreement": 0},
             "summary_evidence": {
                 "matched": 0,
@@ -655,7 +632,7 @@ def score_contribution_suite(
             totals["l0"][schema_key] += 1
         else:
             totals["l0"]["documents_missing"] += 1
-        for key in ("complete", "failed"):
+        for key in ("complete", "partial", "failed"):
             totals["l0"]["object_quantity_delivery"][key] += result["details"][
                 "l0"
             ]["object_quantity_delivery"][key]
@@ -686,9 +663,6 @@ def score_contribution_suite(
             totals["diagnostics"]["paper_boundness"]["confusion"][key] += count
         for key in ("compared", "agreement"):
             diagnostics = result["details"]["diagnostics"]
-            totals["diagnostics"]["paper_preferred"][key] += diagnostics[
-                "paper_preferred"
-            ][key]
             totals["diagnostics"]["source_kind"][key] += diagnostics[
                 "source_kind"
             ][key]
@@ -702,7 +676,7 @@ def score_contribution_suite(
             ]["summary_evidence"][key]
 
     quantity_delivery = totals["l0"]["object_quantity_delivery"]
-    quantity_total = quantity_delivery["complete"] + quantity_delivery["failed"]
+    quantity_total = sum(quantity_delivery.values())
     aggregate = {
         "l0": {
             "document_delivery_rate": _rate(
@@ -767,13 +741,6 @@ def score_contribution_suite(
                     totals["diagnostics"]["paper_boundness"]["confusion"]
                 ),
             },
-            "paper_preferred": dict(totals["diagnostics"]["paper_preferred"])
-            | {
-                "agreement_rate": _rate(
-                    totals["diagnostics"]["paper_preferred"]["agreement"],
-                    totals["diagnostics"]["paper_preferred"]["compared"],
-                )
-            },
             "source_kind": dict(totals["diagnostics"]["source_kind"])
             | {
                 "agreement_rate": _rate(
@@ -809,9 +776,9 @@ def build_public_scorecard(
     input_hashes: dict[str, Any],
     scoring_contract: dict[str, Any],
 ) -> dict[str, Any]:
-    """Build the only writable v2 public scorecard wire shape."""
+    """Build the current v3 public scorecard wire shape."""
 
-    from stella.benchmark.hvs_contribution_scorecard import validate_scorecard_v2
+    from stella.benchmark.hvs_contribution_scorecard import validate_scorecard_v3
     from stella.schema_registry import schema_ref
 
     l0_totals = suite_result["totals"]["l0"]
@@ -854,7 +821,7 @@ def build_public_scorecard(
         "scoring_contract": scoring_contract,
         "contract_note": "three quality layers and diagnostics; no fused score",
     }
-    return validate_scorecard_v2(scorecard)
+    return validate_scorecard_v3(scorecard)
 
 
 def build_private_details(
@@ -864,7 +831,7 @@ def build_private_details(
     scoring_contract: dict[str, Any],
 ) -> dict[str, Any]:
     from stella.benchmark.hvs_contribution_scorecard import (
-        HvsContributionScoringDetailsV2,
+        HvsContributionScoringDetailsV3,
     )
     from stella.schema_registry import schema_ref
 
@@ -874,7 +841,7 @@ def build_private_details(
         "scoring_contract": scoring_contract,
         "papers": suite_result["papers"],
     }
-    return HvsContributionScoringDetailsV2.model_validate(details).model_dump(
+    return HvsContributionScoringDetailsV3.model_validate(details).model_dump(
         mode="json", by_alias=True
     )
 

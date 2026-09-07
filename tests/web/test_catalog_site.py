@@ -39,8 +39,8 @@ def timeline_entry(arxiv_id: str, status: str, contribution_type: str) -> dict:
             {
                 "quantity": "observed_phase_space.distance",
                 "values": [
-                    ai_value("8.2", paper_preferred=True),
-                    ai_value("8.6", paper_preferred=None),
+                    ai_value("8.2"),
+                    ai_value("8.6"),
                 ],
             }
         ],
@@ -96,7 +96,7 @@ class ContributionCatalogSiteTest(unittest.TestCase):
         self.assertIn("8.6", page)
         self.assertIn("condition:", page)
         self.assertIn("source: this_paper", page)
-        self.assertIn("paper-preferred:", page)
+        self.assertNotIn("paper-preferred:", page)
         self.assertIn("Attributed by the paper to an earlier study.", page)
         self.assertIn("The paper did substantive work.", page)
 

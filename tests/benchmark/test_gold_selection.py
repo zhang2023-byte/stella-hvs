@@ -30,12 +30,12 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def _seed_gold(gold_dir: Path) -> None:
     save_expert_annotation(
-        fictional_annotation_payload(version=2), gold_dir, expert_approved=True
+        fictional_annotation_payload(version=3), gold_dir, expert_approved=True
     )
 
 
 def _seed_second_gold(gold_dir: Path, *, expert: str = EXPERT) -> None:
-    payload = fictional_annotation_payload(version=2)
+    payload = fictional_annotation_payload(version=3)
     payload["arxiv_id"] = PAPER_B
     payload["annotator"] = expert
     save_expert_annotation(payload, gold_dir, expert_approved=True)
@@ -185,7 +185,7 @@ class GoldSelectionJsonOnlyTest(unittest.TestCase):
 
 
 class PublishedContributionSelectionTest(unittest.TestCase):
-    def test_current_selections_are_split_exact_value_free_and_v2(self) -> None:
+    def test_historical_selections_remain_split_exact_value_free_and_v2(self) -> None:
         campaign = json.loads(
             (
                 ROOT

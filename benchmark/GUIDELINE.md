@@ -1,11 +1,11 @@
 # Contribution-First Gold Annotation Guideline
 
-Status: approved contribution protocol v2, aligned with the 2026-08-30 rule
-profile. Gold files live only in the external private repository selected by
+Status: approved contribution protocol v3, with an ordered scientific rule
+profile and no structured preference field. Gold files live only in the external private repository selected by
 `STELLA_GOLD_DIR`. Record the Git short hash of this file in each annotation's
 `guideline_version` field.
 
-This is the human protocol for `benchmark.hvs_contribution_annotation` v2. The
+This is the human protocol for `benchmark.hvs_contribution_annotation` v3. The
 paper PDF is the normative scientific evidence. Production extraction output,
 runs, scorecards, private scoring details, and external catalog knowledge are
 never Gold inputs. Final publication requires paper-level expert approval.
@@ -29,13 +29,20 @@ satisfies it. Do not choose a threshold, complementary probability, model, or
 Galactic potential yourself.
 
 Current-paper observing, measurement, processing, analysis, modelling, or
-material use of object-level data is substantive. Background mentions, simple
+material use of object-level data is substantive. This includes using existing
+object data in fitting, statistical tests, or physical analysis without producing
+a new per-object value or boundness assessment. Background mentions, simple
 restatements, comparison-only prose, and values with no role in the paper's
 analysis do not qualify.
 
 ## 2. Roster decisions
 
 For every qualifying object:
+
+Follow historical preselection before the current-search branch. For a current
+search, favoring a bound explanation does not exclude an object when the authors
+explicitly retain conditional unboundness in their final discussion. Exclude it
+when the authors withdraw that anchor or rule out the supporting conditions.
 
 - use `candidates_found` when it enters through the current paper's
   reproducible search, selection, or analysis workflow;
@@ -90,7 +97,7 @@ After an object is included, collect every explicitly object-attributed value
 that the paper reports or adopts in the structured vocabulary, including
 conditional, prior-work, comparison, alternative, and explicitly superseded
 values. Use one quantity group with an unordered `values` list; do not keep only
-the final or preferred value. Passing a selection, query, quality-control, or
+the final value. Passing a selection, query, quality-control, or
 sample-entry threshold does not make that threshold an object-attributed value;
 do not propagate it merely because the object passed the workflow. A threshold
 is eligible only when the paper separately reports or adopts it as a scientific
@@ -118,9 +125,20 @@ The eighteen allowed quantity paths are:
 
 Copy numeric representations without calculation, conversion, averaging, or
 complementing probabilities. Preserve coordinate format, uncertainty or limit
-shape, condition, explicit `paper_preferred`, `source`, and optional
+shape, condition, `source`, and optional
 `source_note`. Results outside the vocabulary belong in
 `contribution_summary`, not new structured fields.
+
+For conflicting printings of the same scientific result, first check an explicit
+author correction. If unresolved, omit that result from `values` and preserve
+the quantity, reason, and at least two PDF evidence locations in
+`quantity_conflicts`. Other supported results remain eligible. Do not count
+conflicting printings as independent results. Production marks such an object
+as partial; a conflict is not a successful empty result.
+
+Version 3 does not collect `paper_preferred`. Preserve any explicit adoption or
+replacement context in evidence and relevant conditions. Selecting inputs for
+a later analysis remains a separate decision.
 
 In Gold, PDF `evidence` collectively supports the printed numeric components of
 one value; `context_evidence` may establish meaning, unit, frame, condition, or
@@ -151,6 +169,8 @@ generated block by hand. Update its YAML owner and run
 
 <!-- BEGIN GENERATED RULE PROFILE: hvs_contribution_v1 -->
 
+## 1. Evidence policy
+
 ### `paper.claims.reported_not_truth` — Follow the paper's claims
 
 Base scientific claims only on the supplied paper materials. Report the
@@ -158,6 +178,54 @@ paper's claims rather than external truth or your own inference. Preserve
 each claim's subject, scope, attribution, uncertainty, and stated
 conditions; do not strengthen, weaken, combine, or replace the paper's
 conclusions.
+
+### `hvs.contrib.source_authority` — Use manuscript text for scientific meaning
+
+Use the author manuscript for scientific meaning, definitions, captions,
+headers, notes, and conditions. Use converted ECSV only for exact table
+addressing and interpret it through its mapped manuscript source. If ECSV
+materially conflicts with the manuscript, use a manuscript-supported value
+with text evidence; otherwise do not submit the unresolved value. Never let
+converted ECSV override the paper.
+
+## 2. Identity and scope
+
+### `hvs.contrib.paper_visible_identity` — Preserve paper-visible identity
+
+Create one contribution per scientific object. For directly named objects,
+copy every identifier that the supplied paper shows exactly as written and
+attach evidence that contains it. For a range-derived object, use only the
+identifier produced deterministically from the verbatim paper notation and
+attach that notation's evidence. Treat identifiers as an unordered set and
+merge them only when the paper shows that they refer to the same object. Do
+not add external aliases, normalize or complete identifiers, add an
+unprinted Gaia release or prefix, merge uncertain identities, or split one
+object across records.
+
+### `hvs.contrib.group_level_anchor` — Limit group-level anchors
+
+A group- or table-level statement may supply a Galactic-unbound anchor to
+all members only when the paper explicitly identifies the named group or
+table and states that all of its members satisfy a qualifying
+Galactic-unbound criterion. Each included object must also be individually
+identifiable in the supplied paper. Statements about only some members,
+name-only lists, and HVS-labelled headings or tables by themselves do not
+propagate an anchor. The same group-level evidence may support each
+covered object. A paper-local class definition may propagate only to the
+exact named or enumerated class to which the paper applies it; never carry
+that definition across a different label or object class.
+
+### `hvs.contrib.deterministic_range_groups` — Submit deterministic identifier ranges without expanding them
+
+When a verbatim compressed identifier notation unambiguously enumerates
+otherwise qualifying objects that share one contribution type, summary,
+evidence basis, and paper_boundness, submit it once as a range group and
+never enumerate its members yourself. Only the program may expand an
+accepted range under its strict deterministic grammar. It must preserve
+the original notation and evidence, reject ambiguous or unsupported
+syntax, and record any non-enumerable remainder as one reviewed exclusion.
+
+## 3. Galactic-unbound anchors
 
 ### `hvs.contrib.galactic_unbound_anchor` — Require a Galactic-unbound anchor
 
@@ -187,6 +255,29 @@ the LMC or a star cluster is not Milky-Way unboundness. A definition for
 one class or label does not transfer to a differently labelled object or
 group unless the paper explicitly makes that connection.
 
+## 4. Inclusion and contribution type
+
+### `hvs.contrib.substantive_object_work` — Define substantive object-level work
+
+Object-level work is substantive when the current paper observes,
+measures, processes, analyzes, or models the object, or materially uses
+its object-level data or results in the paper's own analysis. Fitting,
+statistical tests, and physical analysis using existing object data qualify
+without a new per-object value or Galactic-boundness assessment. Judge the
+actual analytical role, including in a comparison section: recalculation or
+material use qualifies; a background mention, unchanged restatement, or
+reference-only table or plot does not by itself qualify.
+
+### `hvs.contrib.follow_up` — Classify follow-up of prior unbound claims
+
+Use follow_up when the paper includes an object because of a qualifying
+historical Galactic-unbound anchor and performs substantive object-level
+work on it. Using new or reprocessed data does not make it
+candidates_found. The type remains follow_up whether the current paper
+retains, rejects, or does not reassess Galactic unboundness. Historical
+preselection takes precedence even when the current paper also remeasures,
+reprocesses, or reselects the object through its own workflow.
+
 ### `hvs.contrib.candidates_found` — Classify objects found by the current paper
 
 Use candidates_found when the paper applies a reproducible search,
@@ -202,26 +293,12 @@ qualify when later analysis in the same paper explicitly rejects its
 Galactic-unbound anchor. A warning that measurements or derived parameters
 may be unreliable is not by itself an explicit rejection; retain a
 conditional anchor unless the paper withdraws the unbound classification
-or otherwise makes it scientifically non-viable.
+or otherwise makes it scientifically non-viable. Favoring a bound
+explanation or adopting a bound model does not withdraw an alternative
+unbound possibility that the authors explicitly retain in their final
+discussion. The authors, not the extractor, must establish its viability.
 
-### `hvs.contrib.follow_up` — Classify follow-up of prior unbound claims
-
-Use follow_up when the paper includes an object because of a qualifying
-historical Galactic-unbound anchor and performs substantive object-level
-work on it. Using new or reprocessed data does not make it
-candidates_found. The type remains follow_up whether the current paper
-retains, rejects, or does not reassess Galactic unboundness. Historical
-preselection takes precedence even when the current paper also remeasures,
-reprocesses, or reselects the object through its own workflow.
-
-### `hvs.contrib.substantive_object_work` — Define substantive object-level work
-
-Object-level work is substantive when the current paper observes,
-measures, processes, analyzes, or models the object, or materially uses
-its object-level data or results in the paper's own analysis. A new
-Galactic-boundness assessment is not required. Background, introduction,
-or comparison-only mentions, simple restatements of prior results, and
-values listed without an analytical role do not by themselves qualify.
+## 5. Current-paper boundness
 
 ### `hvs.contrib.paper_boundness` — Record the current paper's boundness conclusion
 
@@ -253,74 +330,13 @@ derive a status from raw numbers or from a selection threshold, model, or
 Galactic potential that you choose. An HVS or similar class label is not
 itself a current-paper object-level boundness conclusion.
 
-### `hvs.contrib.group_level_anchor` — Limit group-level anchors
+## 6. Quantity eligibility and attribution
 
-A group- or table-level statement may supply a Galactic-unbound anchor to
-all members only when the paper explicitly identifies the named group or
-table and states that all of its members satisfy a qualifying
-Galactic-unbound criterion. Each included object must also be individually
-identifiable in the supplied paper. Statements about only some members,
-name-only lists, and HVS-labelled headings or tables by themselves do not
-propagate an anchor. The same group-level evidence may support each
-covered object. A paper-local class definition may propagate only to the
-exact named or enumerated class to which the paper applies it; never carry
-that definition across a different label or object class.
+### `hvs.contrib.structured_quantity_scope` — Use only the structured quantity vocabulary
 
-### `hvs.contrib.complete_identifiable_set` — Return the complete identifiable set
-
-Return every qualifying object identifiable in the supplied paper, either
-directly or through an accepted deterministic range group; do not sample,
-cap, or choose representatives. Exhaust every accessible table whose
-members have a valid anchor. If additional qualifying members appear only
-in unavailable external material, return the identifiable subset and
-record the unidentifiable remainder as one reviewed exclusion.
-
-### `hvs.contrib.deterministic_range_groups` — Submit deterministic identifier ranges without expanding them
-
-When a verbatim compressed identifier notation unambiguously enumerates
-otherwise qualifying objects that share one contribution type, summary,
-evidence basis, and paper_boundness, submit it once as a range group and
-never enumerate its members yourself. Only the program may expand an
-accepted range under its strict deterministic grammar. It must preserve
-the original notation and evidence, reject ambiguous or unsupported
-syntax, and record any non-enumerable remainder as one reviewed exclusion.
-
-### `hvs.contrib.paper_visible_identity` — Preserve paper-visible identity
-
-Create one contribution per scientific object. For directly named objects,
-copy every identifier that the supplied paper shows exactly as written and
-attach evidence that contains it. For a range-derived object, use only the
-identifier produced deterministically from the verbatim paper notation and
-attach that notation's evidence. Treat identifiers as an unordered set and
-merge them only when the paper shows that they refer to the same object. Do
-not add external aliases, normalize or complete identifiers, add an
-unprinted Gaia release or prefix, merge uncertain identities, or split one
-object across records.
-
-### `hvs.contrib.required_summary_evidence` — Require a contribution summary and evidence
-
-Every contribution requires a concise, non-empty contribution_summary
-stating what the current paper did, plus one or more current-paper
-contribution_evidence locators that directly support it. Use the summary
-to preserve important results not represented by the structured quantity
-vocabulary. For not_assessed, state that the paper did not assess Galactic
-boundness. Keep research modes in free text rather than creating fixed
-categories.
-
-### `hvs.contrib.reviewed_exclusions` — Record only meaningful near misses
-
-Use reviewed_exclusions only for scientifically meaningful near misses
-that could reasonably be mistaken for contributions and need explanation.
-Typical cases are objects or groups analyzed by the current paper but
-lacking a qualifying Galactic-unbound anchor, and otherwise qualifying
-members that are neither directly identifiable nor deterministically
-enumerable. Give each a concise reason and paper evidence. Group repeated
-cases by a paper-defined group or common reason. Do not inventory ordinary
-background objects, controls, generic mentions, unrelated table rows, or
-bibliography-only material. Meaningful exclusions include current-search
-selections whose later object-level analysis rejects the qualifying anchor,
-and objects described as escaping a non-Galactic system without a separate
-Milky-Way-unbound anchor.
+Use only quantity paths declared by the submission schema. Preserve
+scientifically material results outside that vocabulary concisely in
+contribution_summary, not as structured quantities.
 
 ### `hvs.contrib.all_values_after_l1` — Collect all reported or adopted values
 
@@ -329,8 +345,8 @@ value in the structured vocabulary that the current paper reports or adopts
 in its analysis or comparison. Include current-paper results,
 recomputations, adopted prior values, cited comparison values, alternative
 conditional values, and explicitly superseded historical values. Do not
-limit extraction to values produced by this paper or to the preferred,
-final, easiest, or most-unbound value. Do not collect values for other
+limit extraction to values produced by this paper or to the final, easiest,
+or most-unbound value. Do not collect values for other
 objects mentioned only in background. Passing a sample-selection or
 quality-control criterion does not make that criterion an
 object-attributed reported value. Retain separately reported posterior
@@ -339,11 +355,26 @@ explicit historical values adopted or compared by the paper. Before
 submission, scan every accessible table column for the assigned object's
 row and every object-specific prose result in the structured vocabulary.
 
-### `hvs.contrib.structured_quantity_scope` — Use only the structured quantity vocabulary
+### `hvs.contrib.group_level_values` — Limit group-level value propagation
 
-Use only quantity paths declared by the submission schema. Preserve
-scientifically material results outside that vocabulary concisely in
-contribution_summary, not as structured quantities.
+A value, limit, or condition stated for every member of a named group or
+table may apply to the assigned object only when the paper explicitly
+defines that scope and the object is individually identifiable as a member.
+The same group-level evidence may support each covered object. Do not
+propagate from statements about only some members, a bare heading or table,
+or membership alone.
+
+Selection, query, quality-control, or sample-entry thresholds are not
+object-attributed reported values merely because an object passed the
+workflow. Do not propagate such thresholds into structured quantities. A
+threshold remains eligible only when the paper separately reports or adopts
+it as a scientific object-level result, bound, or constraint for the object
+or explicitly defined group. Repeating an entry criterion is not a separate
+result. For example, selecting objects with probability below 1% does not
+supply a limit to each member; reporting that all objects in a named table
+have recalculated probabilities below 1% does.
+
+## 7. Physical meaning and numerical records
 
 ### `hvs.contrib.coordinate_and_frame_mapping` — Define frame and state boundaries
 
@@ -381,46 +412,6 @@ escape probability maps to unbound_probability. Do not substitute origin
 probabilities, classification confidence, escape velocity, ratios,
 margins, or other statistics.
 
-### `hvs.contrib.group_level_values` — Limit group-level value propagation
-
-A value, limit, or condition stated for every member of a named group or
-table may apply to the assigned object only when the paper explicitly
-defines that scope and the object is individually identifiable as a member.
-The same group-level evidence may support each covered object. Do not
-propagate from statements about only some members, a bare heading or table,
-or membership alone.
-
-Selection, query, quality-control, or sample-entry thresholds are not
-object-attributed reported values merely because an object passed the
-workflow. Do not propagate such thresholds into structured quantities. A
-threshold remains eligible only when the paper separately reports or adopts
-it as a scientific object-level result, bound, or constraint for the object
-or explicitly defined group.
-
-### `hvs.contrib.grouped_multivalue` — Group values per quantity as an unordered multiset
-
-Use one unordered values group per quantity. Collapse restatements of the same
-scientific result when source, method or model, condition, epoch, preference,
-and representation are the same, including duplicate TeX/ECSV views and
-prose/table or rounded restatements. When restatements differ only by rounding
-or approximation, retain the most precise complete printing without calculating
-a replacement. Preserve separate results when source, method or model, condition,
-epoch, preference, or representation differs. Retain alternatives only when each
-independently satisfies the quantity definition, and record their stated
-assumptions in condition; condition cannot make an otherwise ineligible value
-eligible.
-
-### `hvs.contrib.uncertainty_limits` — Preserve uncertainty and limit semantics
-
-Use error for a symmetric uncertainty and lower_error with upper_error for
-an asymmetric uncertainty; never mix the two forms. Represent a one-sided
-bound with the corresponding limit_kind. Represent a closed range with
-range_lower and range_upper and no central value. Do not reinterpret
-uncertainty bounds around a measurement as a reported range. An explicit
-object-level boundary adopted as an analysis prior or support constraint is
-eligible as the corresponding limit, but it is not a measurement, posterior,
-or preferred result unless the paper separately says so.
-
 ### `hvs.contrib.no_derivation` — Preserve reported numerical representations
 
 Preserve reported numeric content, precision, and unit; do not calculate, infer,
@@ -435,6 +426,50 @@ word such as "zero" is not a printed numeric zero, and an event count such as
 "609 realisations out of 1000" is not a probability value unless the paper also
 reports that probability numerically.
 
+### `hvs.contrib.uncertainty_limits` — Preserve uncertainty and limit semantics
+
+Use error for a symmetric uncertainty and lower_error with upper_error for
+an asymmetric uncertainty; never mix the two forms. Represent a one-sided
+bound with the corresponding limit_kind. Represent a closed range with
+range_lower and range_upper and no central value. Do not reinterpret
+uncertainty bounds around a measurement as a reported range. An explicit
+object-level boundary adopted as an analysis prior or support constraint is
+eligible as the corresponding limit; preserve its prior or support role in
+condition, without reinterpreting it as a measurement or posterior.
+
+### `hvs.contrib.grouped_multivalue` — Group values per quantity as an unordered multiset
+
+Use one unordered values group per quantity. Collapse restatements of the same
+scientific result when source, method or model, condition, epoch,
+and representation are the same, including duplicate TeX/ECSV views and
+prose/table or rounded restatements. When restatements differ only by rounding
+or approximation, retain the most precise complete printing without calculating
+a replacement. Preserve separate results when source, method or model, condition,
+epoch, or representation differs. Retain alternatives only when each
+independently satisfies the quantity definition, and record their stated
+assumptions in condition; condition cannot make an otherwise ineligible value
+eligible. If printings of the same result materially disagree in a value or
+uncertainty, check for an explicit author correction. If unresolved, omit
+that result from values and record its quantity, reason, and both evidence
+locations in quantity_conflicts. Do not choose prose or table by default,
+average the printings, or represent the discrepancy as independent results.
+Other supported results remain eligible. A rounding difference is a
+restatement; 100 +/- 5 versus 100 +/- 8 for the same measurement is a conflict.
+
+### `hvs.contrib.source_provenance` — Preserve value provenance without guessing
+
+Set source to this_paper, prior_work, or unclear only as supported by the
+current paper. A catalogue or literature value
+reproduced unchanged by the current paper remains prior_work even when the
+paper tabulates or adopts it; a value newly measured, fitted, or computed by
+the current paper from prior inputs is this_paper. Use source_note only for
+useful paper-visible source or citation detail; do not turn it into a
+matching key. Preserve explicit adoption, replacement, or rejection context
+in the relevant evidence and, when needed to explain use, condition; do not
+assign a structured preference label or choose a value for later analysis.
+
+## 8. Evidence and completeness checks
+
 ### `hvs.contrib.value_evidence` — Support every numeric component
 
 Give every populated numeric component exactly one direct evidence locator
@@ -447,38 +482,39 @@ component itself must agree with the cited raw component. For a table, anchor
 the locator to the assigned object's exact row and never take a value from an
 adjacent object's row.
 
-### `hvs.contrib.source_authority` — Use manuscript text for scientific meaning
+### `hvs.contrib.complete_identifiable_set` — Return the complete identifiable set
 
-Use the author manuscript for scientific meaning, definitions, captions,
-headers, notes, and conditions. Use converted ECSV only for exact table
-addressing and interpret it through its mapped manuscript source. If ECSV
-materially conflicts with the manuscript, use a manuscript-supported value
-with text evidence; otherwise do not submit the unresolved value. Never let
-converted ECSV override the paper.
+Return every qualifying object identifiable in the supplied paper, either
+directly or through an accepted deterministic range group; do not sample,
+cap, or choose representatives. Exhaust every accessible table whose
+members have a valid anchor. If additional qualifying members appear only
+in unavailable external material, return the identifiable subset and
+record the unidentifiable remainder as one reviewed exclusion.
 
-### `hvs.contrib.paper_preferred` — Record only the paper's explicit preference
+### `hvs.contrib.required_summary_evidence` — Require a contribution summary and evidence
 
-Set paper_preferred to true only when the paper explicitly marks a value as
-adopted, preferred, fiducial, final, recommended, current, or a replacement
-used in its analysis. Set it to false only when the paper explicitly marks
-the value as superseded, replaced, rejected, non-adopted, or alternative;
-otherwise use null. Never choose a preference yourself. Multiple true
-values are allowed when the paper explicitly prefers multiple conditional
-results. Before using null, check captions and methods text for an explicit
-group-level adoption or preference statement and propagate it only to the
-exact values and objects that statement covers; table membership alone is
-not preference.
+Every contribution requires a concise, non-empty contribution_summary
+stating what the current paper did, plus one or more current-paper
+contribution_evidence locators that directly support it. Use the summary
+to preserve important results not represented by the structured quantity
+vocabulary. For not_assessed, state that the paper did not assess Galactic
+boundness. Keep research modes in free text rather than creating fixed
+categories.
 
-### `hvs.contrib.source_provenance` — Preserve value provenance without guessing
+### `hvs.contrib.reviewed_exclusions` — Record only meaningful near misses
 
-Set source to this_paper, prior_work, or unclear only as supported by the
-current paper. Provenance is independent of preference, so an adopted
-prior-work value may be paper_preferred. A catalogue or literature value
-reproduced unchanged by the current paper remains prior_work even when the
-paper tabulates or adopts it; a value newly measured, fitted, or computed by
-the current paper from prior inputs is this_paper. Use source_note only for
-useful paper-visible source or citation detail; do not turn it into a
-matching key.
+Use reviewed_exclusions only for scientifically meaningful near misses
+that could reasonably be mistaken for contributions and need explanation.
+Typical cases are objects or groups analyzed by the current paper but
+lacking a qualifying Galactic-unbound anchor, and otherwise qualifying
+members that are neither directly identifiable nor deterministically
+enumerable. Give each a concise reason and paper evidence. Group repeated
+cases by a paper-defined group or common reason. Do not inventory ordinary
+background objects, controls, generic mentions, unrelated table rows, or
+bibliography-only material. Meaningful exclusions include current-search
+selections whose later object-level analysis rejects the qualifying anchor,
+and objects described as escaping a non-Galactic system without a separate
+Milky-Way-unbound anchor.
 
 <!-- END GENERATED RULE PROFILE: hvs_contribution_v1 -->
 
@@ -496,7 +532,7 @@ only:
 - `literature/<arxiv_id>/arxiv.pdf`;
 - this guideline;
 - `benchmark/templates/hvs_contribution_annotation_template.yaml`; and
-- `contracts/generated/benchmark.hvs_contribution_annotation.v2.schema.json`.
+- `contracts/generated/benchmark.hvs_contribution_annotation.v3.schema.json`.
 
 It must not read legacy Gold or notes, TeX/ECSV, production contribution output,
 run artifacts, scorecards, scoring details, or another paper. It produces a
@@ -637,7 +673,7 @@ Before approval, review the paper-level questions below:
 6. Are all eligible values in the eighteen-path vocabulary retained as unordered
    same-quantity lists, including conditional, prior-work, alternative, and
    explicitly superseded values?
-7. Are uncertainty, limit, coordinate, probability, `paper_preferred`,
+7. Are uncertainty, limit, coordinate, probability,
    `source`, `condition`, and `source_note` fields faithful to the PDF and free
    of reviewer calculation?
 8. Does every value have sufficient direct PDF `evidence`, with

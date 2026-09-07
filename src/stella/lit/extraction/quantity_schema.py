@@ -136,7 +136,6 @@ def _reported_value_schema(tex_paths: list[str], ecsv_paths: list[str]) -> dict:
         "range_lower",
         "range_upper",
         "condition",
-        "paper_preferred",
         "source",
         "direct_evidence",
         "context_evidence",
@@ -172,21 +171,11 @@ def _reported_value_schema(tex_paths: list[str], ecsv_paths: list[str]) -> dict:
                 "when the paper states no condition or distinction."
             ),
         },
-        "paper_preferred": {
-            "oneOf": [{"type": "boolean"}, {"type": "null"}],
-            "description": (
-                "true only when the paper explicitly calls the value adopted, "
-                "preferred, fiducial, final, recommended, current, or a replacement "
-                "used for its analysis; false only when explicitly superseded, "
-                "replaced, rejected, non-adopted, or an alternative; null when the "
-                "paper gives no explicit preference."
-            ),
-        },
         "source": {
             "enum": list(SOURCE_KINDS),
             "description": (
-                "Provenance of the value, orthogonal to preference: a "
-                "prior-work value may be this paper's preferred adopted input."
+                "Provenance of the value: this paper's new result, an unchanged "
+                "prior-work value, or unclear. Adoption does not change origin."
             ),
         },
         "direct_evidence": _direct_evidence_schema(tex_paths, ecsv_paths),
@@ -220,6 +209,23 @@ def build_quantity_submission_schema(
         "additionalProperties": False,
         "required": ["quantities"],
         "properties": {
+            "quantity_conflicts": {
+                "type": "array",
+                "description": "Unresolved conflicting printings of the same result. Omit those results from quantities; preserve other supported results.",
+                "items": {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "required": ["quantity", "reason", "evidence"],
+                    "properties": {
+                        "quantity": {"enum": list(HVS_CONTRIBUTION_QUANTITIES)},
+                        "reason": {"type": "string", "minLength": 1},
+                        "evidence": {
+                            "type": "array", "minItems": 2,
+                            "items": _text_locator_schema(tex_paths, with_raw_value=True),
+                        },
+                    },
+                },
+            },
             "quantities": {
                 "type": "array",
                 "items": {

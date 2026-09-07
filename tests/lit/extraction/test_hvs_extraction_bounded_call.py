@@ -18,6 +18,7 @@ from stella.lit.extraction.bounded_call import (
     ProviderRequestBudget,
     build_evidence_correction_message,
     drift_violations,
+    project_allowed_corrections,
     execute_with_evidence_correction,
     execute_with_format_correction,
 )
@@ -616,6 +617,93 @@ class EvidenceCorrectionTest(unittest.TestCase):
         self.assertEqual(result.status, EVIDENCE_VALIDATION_FAILURE)
         rendered = "\n".join(result.correction_errors)
         self.assertIn("missing required property 'candidates'", rendered)
+
+    def test_malformed_evidence_reply_recovers_with_shared_budget_and_usage(self) -> None:
+        previous = {"candidates": [{"identifiers": [{"value": "X"}], "note": "keep"}]}
+        corrected = {"candidates": [{"identifiers": [{"value": "Y"}], "note": "drift"}]}
+        state, transport = script_transport([
+            with_usage(fake_response("{broken"), 11),
+            with_usage(fake_response(corrected), 13),
+        ])
+        budget = ProviderRequestBudget(limit=4, transport_retry_limit=2, total_limit=12)
+        result = execute_with_evidence_correction(
+            transport=transport, transport_kwargs={"model": "fake"},
+            tool_name=TOOL, schema=SCHEMA, messages=MESSAGES,
+            previous_payload=previous, issues=self.ISSUES, validate_fn=lambda _: [],
+            request_budget=budget, sleep=lambda _: None,
+        )
+        self.assertEqual(result.status, OK)
+        self.assertEqual(state["calls"], 2)
+        self.assertEqual(result.payload["candidates"][0]["note"], "keep")
+        self.assertEqual([u["total_tokens"] for u in result.usages], [11, 13])
+        self.assertEqual([a["kind"] for a in result.attempts], ["evidence_correction", "format_correction"])
+        self.assertEqual(sum(h["physical_requests_consumed"] for h in result.repair_history), 2)
+
+    def test_evidence_format_recovery_cannot_exceed_existing_budget(self) -> None:
+        state, transport = script_transport([fake_response("{broken"), fake_response({"candidates": []})])
+        result = execute_with_evidence_correction(
+            transport=transport, transport_kwargs={}, tool_name=TOOL, schema=SCHEMA,
+            messages=MESSAGES, previous_payload={"candidates": []}, issues=self.ISSUES,
+            validate_fn=lambda _: [], sleep=lambda _: None,
+            request_budget=ProviderRequestBudget(limit=1, transport_retry_limit=2, total_limit=12),
+        )
+        self.assertEqual(result.status, REQUEST_BUDGET_EXHAUSTED)
+        self.assertEqual(state["calls"], 1)
+        self.assertIsNone(result.payload)
+
+    def test_format_recovery_without_initial_usage_does_not_double_count(self) -> None:
+        _, transport = script_transport([
+            fake_response("{broken"), with_usage(fake_response({"candidates": []}), 13),
+        ])
+        result = self.run_evidence(transport, {"candidates": []})
+        self.assertEqual(result.status, OK)
+        self.assertEqual(result.repair_history[0]["usage"], [])
+        self.assertEqual(result.repair_history[1]["usage"], [{"total_tokens": 13}])
+
+    def test_evidence_format_recovery_stops_at_configured_rounds(self) -> None:
+        state, transport = script_transport([fake_response("{broken")] * 4)
+        result = execute_with_evidence_correction(
+            transport=transport, transport_kwargs={}, tool_name=TOOL, schema=SCHEMA,
+            messages=MESSAGES, previous_payload={"candidates": []}, issues=self.ISSUES,
+            validate_fn=lambda _: [], sleep=lambda _: None, max_correction_rounds=2,
+            request_budget=ProviderRequestBudget(limit=4, transport_retry_limit=2, total_limit=12),
+        )
+        self.assertEqual(result.status, EVIDENCE_VALIDATION_FAILURE)
+        self.assertEqual(state["calls"], 3)
+        self.assertTrue(result.correction_errors)
+        self.assertIsNone(result.payload)
+
+    def test_format_recovered_payload_still_cannot_change_membership(self) -> None:
+        _, transport = script_transport([fake_response("{broken"), fake_response({"candidates": []})])
+        result = self.run_evidence(transport, {"candidates": [{"identifiers": [{"value": "X"}]}]})
+        self.assertEqual(result.status, CORRECTION_DRIFT)
+        self.assertIsNone(result.payload)
+
+    def test_projection_deletes_flagged_value_and_restores_sibling_bytes(self) -> None:
+        previous = {"quantities": [
+            {"quantity": "ra", "values": [{"value": "10.00"}, {"value": "-20"}]},
+            {"quantity": "dec", "values": [{"value": "-20.00", "condition": "original"}]},
+        ]}
+        corrected = json.loads(json.dumps(previous))
+        corrected["quantities"][0]["values"].pop()
+        corrected["quantities"][1]["values"][0]["value"] = "-21"
+        roots = {"$.quantities[0].values[1].value"}
+        projected = project_allowed_corrections(previous, corrected, roots)
+        self.assertIsNotNone(projected)
+        self.assertEqual(drift_violations(previous, projected, roots), [])
+        self.assertEqual(json.dumps(projected["quantities"][1]), json.dumps(previous["quantities"][1]))
+        self.assertEqual(projected["quantities"][0]["values"], [{"value": "10.00"}])
+        self.assertEqual(len(previous["quantities"][0]["values"]), 2)
+
+    def test_projection_rejects_ambiguous_or_unflagged_deletion(self) -> None:
+        previous = {"items": [{"value": "a"}, {"value": "b"}, {"value": "c"}]}
+        for corrected, roots in [
+            ({"items": [{"value": "a"}, {"value": "b"}]}, {"$.items[1]"}),
+            ({"items": [{"value": "x"}, {"value": "c"}]}, {"$.items[0]", "$.items[1]"}),
+            ({"items": [{"value": "c"}, {"value": "a"}]}, {"$.items[1]"}),
+        ]:
+            with self.subTest(corrected=corrected):
+                self.assertIsNone(project_allowed_corrections(previous, corrected, roots))
 
     def test_accepted_when_repair_stays_in_scope(self) -> None:
         previous = {"candidates": [{"identifiers": [{"value": "X"}], "qualification": {"reason": "r"}}]}

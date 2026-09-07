@@ -19,7 +19,7 @@ This page is generated from `src/stella/schema_registry.py`; do not edit its tab
 | `literature.catalog_assessment` | 1 | 1 | current |
 | `literature_hvs_candidates` | 3 | 1, 2, 3 | read_only |
 | `literature_hvs_candidates.index` | 1 | 1 | read_only |
-| `literature_hvs_contributions` | 2 | 1, 2 | current |
+| `literature_hvs_contributions` | 3 | 1, 2, 3 | current |
 | `literature_hvs_contributions.index` | 1 | 1 | current |
 | `hvs_contribution_catalog.object` | 1 | 1 | current |
 | `hvs_contribution_catalog.index` | 1 | 1 | current |
@@ -31,7 +31,7 @@ This page is generated from `src/stella/schema_registry.py`; do not edit its tab
 | `benchmark.campaign` | 1 | 1 | current |
 | `benchmark.legacy_campaign` | 1 | 1 | read_only |
 | `benchmark.gold_annotation` | 1 | 1 | current |
-| `benchmark.hvs_contribution_annotation` | 2 | 1, 2 | current |
+| `benchmark.hvs_contribution_annotation` | 3 | 1, 2, 3 | current |
 | `benchmark.hvs_contribution_gold_selection` | 1 | 1 | current |
 | `benchmark.hvs_contribution_form_draft` | 1 | 1 | transient |
 | `benchmark.gold_form_draft` | 1 | 1 | transient |
@@ -72,7 +72,7 @@ This page is generated from `src/stella/schema_registry.py`; do not edit its tab
 | `hvs_contribution_extraction.prepared_input` | 1 | 1 | transient |
 | `hvs_contribution_extraction.roster_proposal` | 1 | 1 | transient |
 | `hvs_contribution_extraction.roster_final` | 1 | 1 | transient |
-| `hvs_contribution_extraction.object_quantities` | 1 | 1 | transient |
+| `hvs_contribution_extraction.object_quantities` | 2 | 1, 2 | transient |
 | `hvs_contribution_extraction.paper_result` | 1 | 1 | transient |
 | `hvs_contribution_extraction.run_summary` | 1 | 1 | transient |
 | `full_fields_supplement` | 1 | 1 | current |
@@ -81,6 +81,6 @@ This page is generated from `src/stella/schema_registry.py`; do not edit its tab
 | `benchmark.test_release` | 1 | 1 | current |
 | `benchmark.scorecard` | 8 | 2, 3, 4, 5, 6, 7, 8 | current |
 | `benchmark.model_pricing_snapshot` | 1 | 1 | current |
-| `benchmark.hvs_contribution_scorecard` | 2 | 1, 2 | current |
-| `benchmark.hvs_contribution_scoring_details` | 2 | 1, 2 | current |
+| `benchmark.hvs_contribution_scorecard` | 3 | 1, 2, 3 | current |
+| `benchmark.hvs_contribution_scoring_details` | 3 | 1, 2, 3 | current |
 | `benchmark.scoring_details` | 5 | 2, 3, 4, 5 | current |

@@ -19,6 +19,7 @@ from stella.benchmark.hvs_contribution_scoring import (
 )
 from stella.benchmark.hvs_contribution_scorecard import (
     HvsContributionScorecardV2,
+    HvsContributionScorecardV3,
 )
 
 ARXIV = "2601.00001"
@@ -38,14 +39,14 @@ def scoring_contract() -> dict:
         "target": {
             "gold_schema": {
                 "name": "benchmark.hvs_contribution_annotation",
-                "version": 1,
+                "version": 3,
             },
             "ai_schema": {
                 "name": "literature_hvs_contributions",
-                "version": 1,
+                "version": 3,
             },
         },
-        "score_spec": {"version": "3.1.0", "sha256": "4" * 64},
+        "score_spec": {"version": "3.2.0", "sha256": "4" * 64},
         "scorer": {
             "implementation": "stella.benchmark.hvs_contribution_scoring",
             "sha256": "5" * 64,
@@ -87,7 +88,7 @@ def gold_identifier(value: str) -> dict:
 
 def gold_payload(contributions=None, **overrides) -> dict:
     payload = {
-        "schema": {"name": "benchmark.hvs_contribution_annotation", "version": 1},
+        "schema": {"name": "benchmark.hvs_contribution_annotation", "version": 3},
         "arxiv_id": ARXIV,
         "annotator": "expert-a",
         "annotated_at": "2026-08-22",
@@ -122,8 +123,8 @@ def gold_contribution(**overrides) -> dict:
             {
                 "quantity": "observed_phase_space.distance",
                 "values": [
-                    gold_value("8.2", paper_preferred=True),
-                    gold_value("7.9", paper_preferred=None, kind="prior_work"),
+                    gold_value("8.2"),
+                    gold_value("7.9", kind="prior_work"),
                 ],
             }
         ],
@@ -132,7 +133,7 @@ def gold_contribution(**overrides) -> dict:
     return contribution
 
 
-def gold_value(value, *, paper_preferred=None, kind="this_paper", error="") -> dict:
+def gold_value(value, *, kind="this_paper", error="") -> dict:
     return {
         "value": str(value),
         "error": error,
@@ -143,7 +144,6 @@ def gold_value(value, *, paper_preferred=None, kind="this_paper", error="") -> d
         "range_lower": "",
         "range_upper": "",
         "condition": "condition",
-        "paper_preferred": paper_preferred,
         "source": kind,
         "evidence": [{"location": "Table 2"}],
         "context_evidence": [],
@@ -153,7 +153,7 @@ def gold_value(value, *, paper_preferred=None, kind="this_paper", error="") -> d
 
 def ai_document(contributions=None) -> dict:
     return {
-        "schema": {"name": "literature_hvs_contributions", "version": 1},
+        "schema": {"name": "literature_hvs_contributions", "version": 3},
         "generated_at": "2026-08-22T00:00:00+00:00",
         "paper": {"arxiv_id": ARXIV},
         "inputs": {"source_run_id": "crun-x", "paper_context_sha256": "0" * 64},
@@ -188,8 +188,8 @@ def ai_contribution(**overrides) -> dict:
             {
                 "quantity": "observed_phase_space.distance",
                 "values": [
-                    ai_value("8.2", paper_preferred=True),
-                    ai_value("7.9", paper_preferred=None, kind="prior_work"),
+                    ai_value("8.2"),
+                    ai_value("7.9", kind="prior_work"),
                 ],
             }
         ],
@@ -199,7 +199,7 @@ def ai_contribution(**overrides) -> dict:
     return contribution
 
 
-def ai_value(value, *, paper_preferred=None, kind="this_paper", error=None) -> dict:
+def ai_value(value, *, kind="this_paper", error=None) -> dict:
     return {
         "value": str(value),
         "error": error,
@@ -211,7 +211,6 @@ def ai_value(value, *, paper_preferred=None, kind="this_paper", error=None) -> d
         "range_upper": None,
         "coordinate_format": None,
         "condition": "condition",
-        "paper_preferred": paper_preferred,
         "source": kind,
         "direct_evidence": [
             {
@@ -364,12 +363,12 @@ class MultisetMatchingTest(unittest.TestCase):
 
     def test_duplicate_numeric_values_have_order_independent_diagnostics(self) -> None:
         gold = [
-            gold_value("8.2", paper_preferred=True, kind="this_paper"),
-            gold_value("8.2", paper_preferred=False, kind="prior_work"),
+            gold_value("8.2", kind="this_paper"),
+            gold_value("8.2", kind="prior_work"),
         ]
         ai = [
-            ai_value("8.2", paper_preferred=True, kind="this_paper"),
-            ai_value("8.2", paper_preferred=False, kind="prior_work"),
+            ai_value("8.2", kind="this_paper"),
+            ai_value("8.2", kind="prior_work"),
         ]
         straight = match_value_multisets(
             "observed_phase_space.distance", gold, ai
@@ -381,8 +380,6 @@ class MultisetMatchingTest(unittest.TestCase):
         def diagnostics(result: dict) -> list[tuple]:
             return sorted(
                 (
-                    pair["paper_preferred_gold"],
-                    pair["paper_preferred_ai"],
                     pair["source_kind_gold"],
                     pair["source_kind_ai"],
                 )
@@ -407,6 +404,10 @@ class LayeredScoringTest(unittest.TestCase):
                 "values": [ai_value("500") | {"unit": "km/s"}],
             }])]
         )
+        gold["schema"]["version"] = 1
+        ai["schema"]["version"] = 1
+        for document, key in ((gold, "contributions"), (ai, "object_contributions")):
+            document[key][0]["quantities"][0]["values"][0]["paper_preferred"] = None
         legacy = score_contribution_paper(gold, ai)
         self.assertEqual(legacy["details"]["l2"]["paired"], 1)
 
@@ -545,7 +546,7 @@ class LayeredScoringTest(unittest.TestCase):
         result = score_contribution_paper(gold_payload([gold]), ai_document([ai]))
         self.assertEqual(result["details"]["l1"]["matched"], 0)
 
-    def test_wrong_preference_is_value_match_plus_diagnostic(self) -> None:
+    def test_current_values_have_no_preference_diagnostic(self) -> None:
         ai = ai_document(
             contributions=[
                 ai_contribution(
@@ -553,8 +554,8 @@ class LayeredScoringTest(unittest.TestCase):
                         {
                             "quantity": "observed_phase_space.distance",
                             "values": [
-                                ai_value("8.2", paper_preferred=False),
-                                ai_value("7.9", paper_preferred=True, kind="prior_work"),
+                                ai_value("8.2"),
+                                ai_value("7.9", kind="prior_work"),
                             ],
                         }
                     ]
@@ -564,8 +565,8 @@ class LayeredScoringTest(unittest.TestCase):
         result = score(ai=ai)
         self.assertEqual(result["details"]["l2"]["paired"], 2)
         self.assertEqual(result["details"]["l2"]["strict_agreement"], 2)
-        self.assertEqual(result["details"]["diagnostics"]["paper_preferred"]["compared"], 2)
-        self.assertEqual(result["details"]["diagnostics"]["paper_preferred"]["agreement"], 0)
+        self.assertNotIn("paper_preferred", result["details"]["diagnostics"])
+        self.assertNotIn("paper_preferred", json.dumps(result["details"]["value_rows"]))
 
     def test_wrong_source_kind_is_value_match_plus_diagnostic(self) -> None:
         ai = ai_document(
@@ -575,8 +576,8 @@ class LayeredScoringTest(unittest.TestCase):
                         {
                             "quantity": "observed_phase_space.distance",
                             "values": [
-                                ai_value("8.2", paper_preferred=True, kind="unclear"),
-                                ai_value("7.9", paper_preferred=None, kind="this_paper"),
+                                ai_value("8.2", kind="unclear"),
+                                ai_value("7.9", kind="this_paper"),
                             ],
                         }
                     ]
@@ -629,7 +630,7 @@ class LayeredScoringTest(unittest.TestCase):
     def test_no_composite_or_pass_fail_key(self) -> None:
         suite = score_contribution_suite([gold_payload()], {ARXIV: ai_document()})
         scorecard = public_scorecard(suite)
-        self.assertEqual(scorecard["schema"]["version"], 2)
+        self.assertEqual(scorecard["schema"]["version"], 3)
         self.assertEqual(
             {"l0", "l1", "l2", "diagnostics"},
             {key for key in scorecard if key in {"l0", "l1", "l2", "diagnostics"}},
@@ -689,45 +690,36 @@ class LayeredScoringTest(unittest.TestCase):
 
     def test_scorecard_model_rejects_empty_or_unknown_fields(self) -> None:
         with self.assertRaises(ValidationError):
-            HvsContributionScorecardV2.model_validate({})
+            HvsContributionScorecardV3.model_validate({})
         card = public_scorecard(
             score_contribution_suite([gold_payload()], {ARXIV: ai_document()})
         )
-        HvsContributionScorecardV2.model_validate(card)
+        HvsContributionScorecardV3.model_validate(card)
         with self.assertRaises(ValidationError):
-            HvsContributionScorecardV2.model_validate(card | {"overall": 1.0})
+            HvsContributionScorecardV3.model_validate(card | {"overall": 1.0})
         inconsistent = copy.deepcopy(card)
         inconsistent["l0"]["documents"]["delivery_rate"] = 0.5
         with self.assertRaises(ValidationError):
-            HvsContributionScorecardV2.model_validate(inconsistent)
+            HvsContributionScorecardV3.model_validate(inconsistent)
 
-    def test_scorecard_accepts_matched_v1_or_v2_targets_only(self) -> None:
+    def test_current_scorecard_requires_v3_but_historical_v2_remains_readable(self) -> None:
         suite = score_contribution_suite([gold_payload()], {ARXIV: ai_document()})
-        v1 = public_scorecard(suite)
-        HvsContributionScorecardV2.model_validate(v1)
-
-        v2_contract = copy.deepcopy(scoring_contract())
-        v2_contract["target"]["gold_schema"]["version"] = 2
-        v2_contract["target"]["ai_schema"]["version"] = 2
-        v2 = build_public_scorecard(
-            suite,
-            run_id="synthetic-run-v2",
-            paper_delivery={
-                "complete": 1,
-                "partial": 0,
-                "failed": 0,
-                "network_failed": 0,
-                "interrupted": 0,
-                "pending": 0,
-                "running": 0,
-                "skipped": 0,
-            },
-            input_hashes=input_hashes(),
-            scoring_contract=v2_contract,
-        )
-        HvsContributionScorecardV2.model_validate(v2)
-
-        mixed = copy.deepcopy(v2)
-        mixed["scoring_contract"]["target"]["ai_schema"]["version"] = 1
-        with self.assertRaises(ValidationError):
-            HvsContributionScorecardV2.model_validate(mixed)
+        current = public_scorecard(suite)
+        HvsContributionScorecardV3.model_validate(current)
+        for version in (1, 2):
+            old = copy.deepcopy(current)
+            old["schema"]["version"] = 2
+            old["scoring_contract"]["score_spec"]["version"] = "3.1.0"
+            old["scoring_contract"]["target"]["gold_schema"]["version"] = version
+            old["scoring_contract"]["target"]["ai_schema"]["version"] = version
+            old["l0"]["object_quantity_delivery"].pop("partial")
+            old["diagnostics"]["paper_preferred"] = {
+                "compared": 2, "agreement": 2, "agreement_rate": 1.0
+            }
+            HvsContributionScorecardV2.model_validate(old)
+            with self.assertRaises(ValidationError):
+                HvsContributionScorecardV3.model_validate(old)
+            mixed = copy.deepcopy(old)
+            mixed["scoring_contract"]["target"]["ai_schema"]["version"] = 3
+            with self.assertRaises(ValidationError):
+                HvsContributionScorecardV2.model_validate(mixed)

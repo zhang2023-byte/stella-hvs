@@ -256,7 +256,6 @@ def measurement_value(**overrides):
         "range_lower": None,
         "range_upper": None,
         "condition": "Fiducial model.",
-        "paper_preferred": True,
         "source": "this_paper",
         "direct_evidence": [
             _direct(M_LINE_FIDUCIAL, "value", "8.2"),
@@ -274,7 +273,6 @@ def alternative_value(**overrides):
         value="8.6",
         error="0.4",
         condition="Alternative potential.",
-        paper_preferred=None,
         direct_evidence=[
             _direct(M_LINE_ALTERNATIVE, "value", "8.6"),
             _direct(M_LINE_ALTERNATIVE, "error", "0.4"),
@@ -290,7 +288,6 @@ def prior_adopted_value(**overrides):
         value="7.9",
         error="0.4",
         condition="Literature value adopted for comparison.",
-        paper_preferred=None,
         source="prior_work",
         direct_evidence=[
             _direct(M_LINE_PRIOR, "value", "7.9"),
@@ -308,7 +305,6 @@ def superseded_value(**overrides):
         value="7.5",
         error="0.5",
         condition="Superseded historical value.",
-        paper_preferred=False,
         direct_evidence=[
             _direct(M_LINE_SUPERSEDED, "value", "7.5"),
             _direct(M_LINE_SUPERSEDED, "error", "0.5"),
@@ -325,7 +321,6 @@ def probability_value(**overrides):
         error=None,
         unit=None,
         condition="Escape analysis.",
-        paper_preferred=None,
         direct_evidence=[_direct(M_LINE_PROBABILITY, "value", "0.92")],
         context_evidence=[_m_ref(M_LINE_PROBABILITY)],
     )
@@ -340,7 +335,6 @@ def coordinate_value(**overrides):
         unit="h",
         coordinate_format="sexagesimal_hms",
         condition="Printed coordinate.",
-        paper_preferred=None,
         direct_evidence=[_direct(M_LINE_COORDINATES, "value", "09h05m35.55s")],
         context_evidence=[_m_ref(M_LINE_COORDINATES)],
     )

@@ -5,6 +5,11 @@ evaluate Stella's HVS extraction workflows. Private expert-approved gold,
 item-level comparisons, run archives, and rendered gold reports do not belong
 in this repository.
 
+Current v3 extraction and Gold values omit paper preference metadata and retain
+unresolved quantity conflicts separately. Existing Gold-v2 annotations and
+selections remain historical records; no v3 Gold review, selection publication,
+or formal scoring is implied by this code upgrade.
+
 ## Boundaries
 
 - The fixed benchmark has 50 papers: 10 exposed development papers and a
@@ -29,14 +34,14 @@ in this repository.
 - A separate public assignment profile reserves primary and optional parallel
   expert work before annotation. Drafts record actual work in progress and are
   not reservation markers.
-- The contribution-first contract is the current target. All 50 papers have
-  expert-approved contribution Gold v2. Formal scoring additionally requires
-  the matching write-once split selection; production extractor output is
-  forbidden Gold input.
+- The contribution-first v3 contract is the current target. The existing
+  50-paper annotations use Gold v2. New formal scoring requires expert-approved
+  Gold v3 and a matching write-once split selection; production extractor output
+  is forbidden Gold input.
 - `dev10` is the exposed development split, `test40` is the held-out split, and
   separately authorized `full50` is a complete-cohort regression profile, not
   an unseen-generalization claim.
-- Their current Gold-v2 selections are `contribution-dev-primary-v3`,
+- Their historical Gold-v2 selections are `contribution-dev-primary-v3`,
   `contribution-test-primary-v1`, and `contribution-full-primary-v1`.
 
 ## Provider routes

@@ -6,6 +6,16 @@ results. Git preserves the complete implementation history.
 
 ## 0.11.4
 
+- Contribution and Gold v3 remove structured paper preference while preserving
+  source, conditions and evidence; v1/v2 remain readable. Scorecard/details v3
+  use scoring specification 3.2.0 and count partial quantity delivery explicitly.
+- Contribution rules now follow eight shared decision steps with 26 stable
+  rule IDs, clarifying conditional unboundness, substantive comparison work,
+  result constraints, and unresolved conflicting printings.
+- Conflicting printings are retained as evidence with partial delivery while
+  supported sibling values remain available. Evidence repair reuses bounded
+  format recovery, permitted deletions support safe projection, and ECSV values
+  require positive row identity or explicit manuscript mapping.
 - Contribution quantity resume now retries only genuine provider-transport
   failures. Evidence-validation, correction-drift, and submission-format
   failures remain terminal partial delivery instead of being mislabeled as

@@ -7,6 +7,11 @@ evidence, open risks, and the next gate. Scoring semantics belong in
 `src/stella/schema_registry.py`, and executable procedures in the workflow and
 operation catalogs.
 
+Current v3 extraction and Gold values omit paper preference metadata and retain
+unresolved quantity conflicts separately. Existing Gold-v2 annotations and
+selections remain historical records; no v3 Gold review, selection publication,
+or formal scoring is implied by this code upgrade.
+
 ## Current state
 
 Stella 0.11.3 exposes the contribution-first benchmark through the unified
@@ -31,8 +36,8 @@ for `deepseek-v4-flash` and 450 for `deepseek-v4-pro`. Quantity failures are
 isolated and resume at candidate granularity; deterministic roster order and
 successful candidate bytes are preserved.
 
-The current contribution contract is `literature_hvs_contributions` v2 with
-grouped multivalue quantities; v1 remains readable history. The approved rule
+The current contribution contract is `literature_hvs_contributions` v3 with
+grouped multivalue quantities; v1/v2 remain readable history. The approved rule
 profile now requires an explicit
 Galactic-unbound anchor, classifies contributions from the current paper's
 sample-entry path, preserves paper-local identifiers, and uses concise
@@ -42,8 +47,8 @@ expands into ordinary one-object contributions; neither canonical production
 nor Gold persists the group.
 
 All 50 original-V6 papers now have expert-approved contribution Gold v2 in the
-private repository, committed as `35d8377`. The current write-once selections
-bind those active hashes as `contribution-dev-primary-v3`,
+private repository, committed as `35d8377`. The historical write-once v2 selections
+bind those hashes as `contribution-dev-primary-v3`,
 `contribution-test-primary-v1`, and `contribution-full-primary-v1`.
 There is no trusted current contribution performance result yet.
 
@@ -53,7 +58,7 @@ performed the cohort audit and created one selective private commit.
 
 ## Decision-relevant evidence
 
-- The current quantity-v2 rules, schemas, compatibility readers, and scoring
+- The historical quantity-v2 rules, schemas, compatibility readers, and scoring
   target checks are preserved in Git commit `191d1ac`.
 - At that boundary, the complete offline suite passed 833 tests, generated
   schema/rule views had zero drift, and both v1 schemas remained unchanged.
@@ -81,9 +86,9 @@ performed the cohort audit and created one selective private commit.
 - Rule changes can improve apparent alignment by changing both extractor and
   Gold. Paper-level expert review must therefore remain independent and
   PDF-grounded.
-- A formal score is meaningful only when the run freezes the quantity-v2 rules
+- A formal score is meaningful only when the run freezes the current v3 rules
   and extraction schema, reaches one-way finalization, and binds a new
-  same-split Gold-v2 selection in exact campaign order.
+  same-split Gold-v3 selection in exact campaign order.
 - Contribution selections are active-only. Any future Gold revision requires a
   new named selection before scoring; older selections are not runtime
   fallbacks.

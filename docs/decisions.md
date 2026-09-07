@@ -271,7 +271,7 @@ Extraction keeps every distinct scientific result, not every print location.
 Exact scientific duplicates from TeX and converted ECSV may collapse
 deterministically, but rounding-level restatements require the paper-semantic
 rule and never use a numeric-closeness heuristic. Distinct source, method or
-model, condition, epoch, preference, or representation remains distinct. A
+model, condition, epoch, or representation remains distinct. A
 local evidence correction may be projected onto its allowed subtree when the
 rest of the original valid payload can be restored without changing keys,
 list membership, or scientific object order.
@@ -285,3 +285,50 @@ must remain visible under their real failure class and must not be relabeled as
 network failures merely to permit another request. When a model repeats
 unparseable JSON during bounded correction, the final allowed round requests a
 fresh schema-grounded submission without replaying the malformed arguments.
+
+## D15. Ordered contribution decisions and preference-free v3 values
+
+The contribution profile retains 26 stable rule IDs, with eight ordered
+sections declared in `contracts/hvs-contributions/rules/profiles.yaml`:
+evidence policy, identity/scope, Galactic-unbound anchors, inclusion/type,
+current-paper boundness, quantity eligibility, numerical records, and final
+evidence/completeness checks. The same renderer serves the guideline and
+stage-filtered prompts; both section order and text enter the rule fingerprint.
+`hvs.contrib.paper_preferred` is retired without reassigning its ID. Its removal
+is the only rule-ID deletion; the four approved boundary clarifications remain
+under `candidates_found`, `substantive_object_work`, `group_level_values`, and
+`grouped_multivalue`.
+
+A current-search object remains eligible when the authors explicitly retain
+conditional Galactic unboundness in their final discussion despite favoring a
+bound explanation. Historical preselection and substantive work still define
+follow-up independently of the new boundness conclusion. Actual fitting,
+statistical tests, or physical analysis using existing object data qualifies as
+substantive work without a new per-object value. Selection membership alone
+does not propagate an entry threshold; a separately reported scientific
+object/group result or constraint may be retained.
+
+Canonical contribution and Gold v3 values retain conditions, provenance and
+evidence, and reject `paper_preferred`, including null. Source attribution and
+explicit analysis input selection remain separate responsibilities. Current
+scoring uses scorecard/details v3 and specification 3.2.0, without preference
+diagnostics or preference-based pairing. Historical schemas and artifacts stay
+readable under their original versions; migration is an explicit validated
+in-memory transformation, never a historical rewrite or scientific Gold review.
+New formal scoring requires an approved v3 Gold selection.
+
+Unresolved conflicting printings of one scientific result go into
+`quantity_conflicts` with a reason and at least two evidence locations. The
+conflicted result is withheld from numerical values; supported sibling results
+remain deliverable. Such an object and its paper are partial, not complete or
+a successful empty result. L0 counts partial objects separately; L2 uses only
+delivered numerical values. Ordinary rounding restatements and independently
+reported conditional results keep their existing distinct treatment.
+
+Bounded evidence repair shares the format-recovery request budget and retains
+the drift guard. A unique order-preserving alignment may project allowed
+deletions while restoring unrelated drift. Failed requests retain validated
+subtrees only as internal audit diagnostics. Positive row binding is enforced
+for ECSV through exact identity or explicit manuscript mapping; general prose
+binding remains deferred until object and legitimate group scopes can be
+represented reliably.

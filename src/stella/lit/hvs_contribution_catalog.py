@@ -164,6 +164,7 @@ def _timeline_entry(arxiv_id: str, contribution: dict[str, Any]) -> dict[str, An
         "paper_boundness": contribution.get("paper_boundness"),
         "quantity_extraction_status": contribution.get("quantity_extraction_status"),
         "quantities": contribution.get("quantities") or [],
+        "quantity_conflicts": contribution.get("quantity_conflicts") or [],
         "failure": contribution.get("failure"),
     }
 

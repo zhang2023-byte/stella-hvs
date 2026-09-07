@@ -7,7 +7,7 @@
 
 schema:
   name: benchmark.hvs_contribution_annotation
-  version: 2
+  version: 3
 arxiv_id: ""              # must match the directory name
 annotator: ""             # your short handle, stable across the project
 annotated_at: ""          # date you finished this paper
@@ -46,6 +46,8 @@ contributions:
       evidence:            # at least one locator unless status is not_assessed
         - location: ""
           quote: ""
+    quantity_conflicts: [] # unresolved same-result conflicts: quantity, reason,
+                           # evidence with at least two PDF locators; defer those values
     quantities:            # grouped multivalue; omit for no structured values
       - quantity: ""       # one of the 18 structured quantities, e.g.
                             # observed_phase_space.distance
@@ -62,7 +64,6 @@ contributions:
                                    # sexagesimal_hms | sexagesimal_dms |
                                    # sexagesimal_colon
             condition: ""   # potential/prior/method/epoch/release/frame
-            paper_preferred: null  # true | false | null (explicit only)
             source: this_paper  # this_paper | prior_work | unclear
             evidence:        # direct PDF evidence for this value
               - location: ""

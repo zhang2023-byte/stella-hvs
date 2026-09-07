@@ -16,7 +16,7 @@ from stella.lit.extraction.submission_schema import (
 )
 from stella.lit.extraction_rules import (
     CONTRIBUTION_PROFILE_ID,
-    load_contribution_rule_catalog,
+    render_rule_profile,
 )
 
 EXTRACTOR_SYSTEM_TEMPLATE = """You are identifying object contributions involving Galactic-unbound claims reported by one scientific paper.
@@ -106,15 +106,10 @@ def render_contribution_roster_rules(workspace: Path) -> str:
     to the quantity prompts and never enter the roster prompt.
     """
 
-    catalog = load_contribution_rule_catalog(workspace)
-    rules = [
-        rule
-        for rule in catalog.profile_rules(CONTRIBUTION_PROFILE_ID)
-        if rule.module_id != "hvs_contribution_quantities"
-    ]
-    if not rules:
-        raise ValueError("contribution profile has no roster-stage rules")
-    return "\n\n".join(f"[{rule.id}] {rule.title}\n{rule.text}" for rule in rules) + "\n"
+    return render_rule_profile(
+        workspace, CONTRIBUTION_PROFILE_ID,
+        exclude_modules=frozenset({"hvs_contribution_quantities"}),
+    )
 
 
 def build_contribution_roster_prompts(

@@ -27,7 +27,7 @@ from stella import workflow_runtime
 from stella.benchmark.scoring import emit_scorecard, score
 from stella.benchmark.gold_selection import contribution_selection_path
 from stella.benchmark.hvs_contribution_gold import (
-    HvsContributionGoldAnnotationV2,
+    HvsContributionGoldAnnotationV3,
     contribution_gold_json_document,
 )
 from stella.schema_registry import schema_ref
@@ -405,7 +405,7 @@ class BenchmarkWorkflowTest(unittest.TestCase):
         self.assertNotEqual(summary["status"], "complete")
 
     def _seed_gold(self, arxiv_id: str) -> None:
-        payload = fictional_annotation_payload(version=2)
+        payload = fictional_annotation_payload(version=3)
         payload["arxiv_id"] = arxiv_id
         document = json.loads(json.dumps(payload))
         target = self.gold_dir / arxiv_id
@@ -489,7 +489,7 @@ class BenchmarkWorkflowTest(unittest.TestCase):
         public_card = self.root / "benchmark" / "scorecards" / f"{RUN_ID}.json"
         self.assertTrue(public_card.is_file())
         card = json.loads(public_card.read_text(encoding="utf-8"))
-        self.assertEqual(card["schema"]["version"], 2)
+        self.assertEqual(card["schema"]["version"], 3)
         self.assertEqual(
             {"l0", "l1", "l2", "diagnostics"},
             {key for key in card if key in {"l0", "l1", "l2", "diagnostics"}},
@@ -504,7 +504,7 @@ class BenchmarkWorkflowTest(unittest.TestCase):
             len(card["input_hashes"]["gold_annotations"]), 1
         )
         self.assertEqual(len(card["input_hashes"]["ai_documents"]), 1)
-        self.assertEqual(card["scoring_contract"]["score_spec"]["version"], "3.1.0")
+        self.assertEqual(card["scoring_contract"]["score_spec"]["version"], "3.2.0")
         self.assertEqual(
             card["scoring_contract"]["target"]["ai_schema"],
             schema_ref("literature_hvs_contributions"),
@@ -603,10 +603,10 @@ class BenchmarkWorkflowTest(unittest.TestCase):
         history.parent.mkdir(parents=True)
         history.write_bytes(selected_bytes)
 
-        replacement = fictional_annotation_payload(version=2)
+        replacement = fictional_annotation_payload(version=3)
         replacement["guideline_version"] = "revised-after-selection"
         replacement_document = contribution_gold_json_document(
-            HvsContributionGoldAnnotationV2.model_validate(replacement)
+            HvsContributionGoldAnnotationV3.model_validate(replacement)
         )
         annotation.write_text(
             json.dumps(replacement_document, ensure_ascii=False, indent=2) + "\n",

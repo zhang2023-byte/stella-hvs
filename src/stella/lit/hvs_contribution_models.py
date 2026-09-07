@@ -517,6 +517,169 @@ class LiteratureHvsContributionsRecordV2(LiteratureHvsContributionsRecord):
     object_contributions: list[ObjectContributionV2] = Field(default_factory=list)
 
 
+class HvsContributionsSchemaV3(StrictModel):
+    name: Literal["literature_hvs_contributions"]
+    version: Literal[3]
+
+
+class ReportedValueV3(StrictModel):
+    """One attributed numeric result with condition, provenance and evidence."""
+
+    value: str | None = None
+    error: str | None = None
+    lower_error: str | None = None
+    upper_error: str | None = None
+    unit: str | None = None
+    limit_kind: Literal["none", "lower_limit", "upper_limit", "range"] = "none"
+    range_lower: str | None = None
+    range_upper: str | None = None
+    coordinate_format: CoordinateFormat | None = None
+    condition: str
+    source: Literal["this_paper", "prior_work", "unclear"]
+    direct_evidence: list[QuantityDirectEvidence] = Field(default_factory=list)
+    context_evidence: list[TextEvidence] = Field(default_factory=list)
+    source_note: str = ""
+
+    @model_validator(mode="after")
+    def value_and_limit_shape(self) -> "ReportedValueV3":
+        if self.error is not None and self.error.strip() and (
+            (self.lower_error is not None and self.lower_error.strip())
+            or (self.upper_error is not None and self.upper_error.strip())
+        ):
+            raise ValueError("symmetric and asymmetric uncertainties cannot be mixed")
+        has_lower = self.lower_error is not None and bool(self.lower_error.strip())
+        has_upper = self.upper_error is not None and bool(self.upper_error.strip())
+        if has_lower != has_upper:
+            raise ValueError("asymmetric uncertainty requires both lower and upper errors")
+        if self.limit_kind == "range":
+            if self.value is not None and self.value.strip():
+                raise ValueError("range values keep value empty")
+            if (
+                self.range_lower is None
+                or not self.range_lower.strip()
+                or self.range_upper is None
+                or not self.range_upper.strip()
+            ):
+                raise ValueError("range values need both range bounds")
+        else:
+            if self.value is None or not self.value.strip():
+                raise ValueError("non-range values need a value")
+            if (self.range_lower is not None and self.range_lower.strip()) or (
+                self.range_upper is not None and self.range_upper.strip()
+            ):
+                raise ValueError("range bounds require limit_kind 'range'")
+        numeric_parts = (
+            "value",
+            "error",
+            "lower_error",
+            "upper_error",
+            "range_lower",
+            "range_upper",
+        )
+        for part in numeric_parts:
+            text = getattr(self, part)
+            if text is None or not text.strip():
+                continue
+            if part == "value" and self.coordinate_format not in (
+                None,
+                "decimal_degrees",
+            ):
+                if not _valid_sexagesimal(text):
+                    raise ValueError(f"{part} is not valid sexagesimal numeric text")
+            elif not _PLAIN_NUMBER_RE.fullmatch(_normalize_number(text)):
+                raise ValueError(f"{part} must be a plain numeric string")
+
+        populated = {
+            part
+            for part in numeric_parts
+            if (getattr(self, part) is not None and getattr(self, part).strip())
+        }
+        evidence_parts = [item.part for item in self.direct_evidence]
+        if len(evidence_parts) != len(set(evidence_parts)):
+            raise ValueError("each numeric component has at most one direct evidence item")
+        if set(evidence_parts) != populated:
+            missing = sorted(populated - set(evidence_parts))
+            unexpected = sorted(set(evidence_parts) - populated)
+            raise ValueError(
+                "direct evidence must cover exactly the populated numeric components; "
+                f"missing={missing}, unexpected={unexpected}"
+            )
+        return self
+
+
+class QuantityGroupV3(QuantityGroupV2):
+    """Current quantity group without paper preference metadata."""
+
+    values: list[ReportedValueV3] = Field(min_length=1)
+
+
+class QuantityConflict(StrictModel):
+    """Unresolved competing evidence for one result, deferred from quantities."""
+
+    quantity: Literal[HVS_CONTRIBUTION_QUANTITIES]
+    reason: str = Field(min_length=1)
+    evidence: list[ContributionEvidenceRef] = Field(min_length=2)
+
+    @model_validator(mode="after")
+    def reason_required(self) -> "QuantityConflict":
+        if not self.reason.strip():
+            raise ValueError("quantity conflict reason is required")
+        locators = {
+            json.dumps(item.model_dump(mode="json"), sort_keys=True)
+            for item in self.evidence
+        }
+        if len(locators) < 2:
+            raise ValueError("quantity conflict requires two distinct evidence locators")
+        return self
+
+
+class ObjectContributionV3(ObjectContributionV2):
+    quantities: list[QuantityGroupV3] = Field(default_factory=list)
+    quantity_conflicts: list[QuantityConflict] = Field(default_factory=list)
+    quantity_extraction_status: Literal["complete", "partial", "failed"]
+
+    @model_validator(mode="after")
+    def check_contribution(self) -> "ObjectContributionV3":
+        # Reuse historical identity checks without changing historical semantics.
+        status = self.quantity_extraction_status
+        if status == "partial":
+            self.quantity_extraction_status = "complete"
+        try:
+            super().check_contribution()
+        finally:
+            self.quantity_extraction_status = status
+        if status == "partial":
+            if not self.quantity_conflicts:
+                raise ValueError("partial quantity extraction requires quantity_conflicts")
+        elif self.quantity_conflicts:
+            raise ValueError("quantity_conflicts require partial quantity extraction")
+        for conflict in self.quantity_conflicts:
+            deferred = {item.model_dump_json() for item in conflict.evidence}
+            if any(
+                evidence.source.model_dump_json() in deferred
+                for group in self.quantities if group.quantity == conflict.quantity
+                for value in group.values for evidence in value.direct_evidence
+            ):
+                raise ValueError("a deferred conflict printing cannot also be a numeric result")
+        return self
+
+
+class LiteratureHvsContributionsRecordV3(LiteratureHvsContributionsRecord):
+    """Canonical contribution artifact v3; v1/v2 remain read-only history."""
+
+    schema_: HvsContributionsSchemaV3 = Field(alias="schema")
+    object_contributions: list[ObjectContributionV3] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def quantity_delivery_matches_paper_status(self) -> "LiteratureHvsContributionsRecordV3":
+        if self.extraction.status == "complete" and any(
+            item.quantity_extraction_status != "complete"
+            for item in self.object_contributions
+        ):
+            raise ValueError("complete paper extraction requires complete object quantities")
+        return self
+
+
 def validate_literature_hvs_contributions_document(
     payload: Any, *, require_current: bool = False
 ) -> StrictModel:
@@ -527,9 +690,28 @@ def validate_literature_hvs_contributions_document(
         "literature_hvs_contributions",
         require_current=require_current,
     )
-    model = (
-        LiteratureHvsContributionsRecord
-        if version == 1
-        else LiteratureHvsContributionsRecordV2
-    )
+    model = {
+        1: LiteratureHvsContributionsRecord,
+        2: LiteratureHvsContributionsRecordV2,
+        3: LiteratureHvsContributionsRecordV3,
+    }[version]
     return model.model_validate(payload)
+
+
+def migrate_contribution_document_to_v3(payload: dict) -> dict:
+    """Explicit pure migration; never overwrites or silently adapts old records.
+
+    Validation of obsolete vocabulary may require new scientific extraction.
+    This helper carries no publication or replacement authority.
+    """
+    document = validate_literature_hvs_contributions_document(payload).model_dump(
+        mode="json", by_alias=True
+    )
+    for contribution in document["object_contributions"]:
+        for group in contribution["quantities"]:
+            for value in group["values"]:
+                value.pop("paper_preferred", None)
+    document["schema"]["version"] = 3
+    return validate_literature_hvs_contributions_document(
+        document, require_current=True
+    ).model_dump(mode="json", by_alias=True)

@@ -19,7 +19,7 @@ from stella.benchmark.contribution_gold_revision import (
 )
 from stella.benchmark.gold_selection import prepare_selection
 from stella.benchmark.hvs_contribution_gold import (
-    HvsContributionGoldAnnotation,
+    HvsContributionGoldAnnotationV2,
     contribution_gold_json_document,
 )
 from stella.benchmark.hvs_contribution_gold_form import (
@@ -61,12 +61,12 @@ class ContributionGoldRevisionTest(unittest.TestCase):
         )
         self.assertEqual(_git(self.private_repo, "init", "-q").returncode, 0)
 
-        old = fictional_annotation_payload()
+        old = fictional_annotation_payload(version=2)
         old["guideline_version"] = "old-guideline"
         self.active = annotation_json_path(self.gold_dir, PAPER, EXPERT)
         self.active.parent.mkdir(parents=True)
         old_document = contribution_gold_json_document(
-            HvsContributionGoldAnnotation.model_validate(old)
+            HvsContributionGoldAnnotationV2.model_validate(old)
         )
         self.active.write_text(
             json.dumps(old_document, ensure_ascii=False, indent=2) + "\n",
@@ -75,7 +75,7 @@ class ContributionGoldRevisionTest(unittest.TestCase):
         self.old_bytes = self.active.read_bytes()
         self.old_sha = sha256_file(self.active)
 
-        draft = fictional_annotation_payload(version=2)
+        draft = fictional_annotation_payload(version=3)
         draft["guideline_version"] = "new-guideline"
         save_draft(draft, self.work_dir)
 
@@ -210,10 +210,10 @@ class ContributionGoldRevisionTest(unittest.TestCase):
         self.assertEqual(self.active.read_bytes(), self.old_bytes)
 
     def test_revision_requires_the_active_gold_to_match_private_head(self) -> None:
-        uncommitted = fictional_annotation_payload()
+        uncommitted = fictional_annotation_payload(version=2)
         uncommitted["guideline_version"] = "uncommitted-guideline"
         document = contribution_gold_json_document(
-            HvsContributionGoldAnnotation.model_validate(uncommitted)
+            HvsContributionGoldAnnotationV2.model_validate(uncommitted)
         )
         self.active.write_text(
             json.dumps(document, ensure_ascii=False, indent=2) + "\n",
@@ -249,9 +249,12 @@ class ContributionGoldRevisionTest(unittest.TestCase):
 
         self.assertEqual(result["status"], "complete", result)
         self.assertNotEqual(self.active.read_bytes(), self.old_bytes)
+        self.assertEqual(json.loads(self.old_bytes)["schema"]["version"], 2)
+        self.assertIn("paper_preferred", self.old_bytes.decode())
+        self.assertNotIn("paper_preferred", self.active.read_text(encoding="utf-8"))
         self.assertEqual(
             json.loads(self.active.read_text(encoding="utf-8"))["schema"]["version"],
-            2,
+            3,
         )
         self.assertEqual(self._legacy_archive_snapshot(), self.legacy_before)
         self.assertFalse((self.private_repo / "contribution-history").exists())
@@ -295,7 +298,7 @@ class ContributionGoldRevisionTest(unittest.TestCase):
         unignored = self.private_repo / "unignored-work"
         unignored.mkdir()
         os.environ["STELLA_GOLD_WORK_DIR"] = str(unignored)
-        save_draft(fictional_annotation_payload(version=2), unignored)
+        save_draft(fictional_annotation_payload(version=3), unignored)
 
         result = save_annotation(
             self._request(), root=self.workspace, paper_id=PAPER

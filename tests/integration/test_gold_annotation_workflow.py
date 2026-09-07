@@ -150,10 +150,10 @@ class GoldAnnotationWorkflowTest(unittest.TestCase):
         )
 
     def test_selection_action_publishes_a_mixed_expert_manifest(self) -> None:
-        first = fictional_annotation_payload(version=2)
+        first = fictional_annotation_payload(version=3)
         first["arxiv_id"] = PAPER
         first["annotator"] = EXPERT
-        second = fictional_annotation_payload(version=2)
+        second = fictional_annotation_payload(version=3)
         second["arxiv_id"] = PAPER_B
         second["annotator"] = EXPERT_B
         save_expert_annotation(first, self.gold_dir, expert_approved=True)

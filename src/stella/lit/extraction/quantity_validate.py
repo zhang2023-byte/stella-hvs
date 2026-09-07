@@ -22,6 +22,7 @@ from stella.lit.coordinates import (
     UNICODE_SIGN_TRANSLATION,
     _coordinate_value_degrees,
 )
+from stella.lit.extraction.ecsv_cells import EcsvRowParseError, parse_ecsv_row
 from stella.lit.extraction.field_validate import (
     COORDINATE_FORMAT_INCONSISTENT,
     DEGREE_UNITS,
@@ -42,12 +43,12 @@ __all__ = [
     "DIRECT_EVIDENCE_MISSING",
     "DIRECT_EVIDENCE_COMPONENT_MISMATCH",
     "DIRECT_EVIDENCE_WRONG_OBJECT",
+    "DIRECT_EVIDENCE_OBJECT_UNBOUND",
     "QUANTITY_NOT_IN_VOCABULARY",
     "QUANTITY_DUPLICATE_GROUP",
     "VALUES_EMPTY",
     "VALUE_DUPLICATE",
     "CONDITION_REQUIRED",
-    "PAPER_PREFERRED_REQUIRED",
     "SOURCE_REQUIRED",
     "SOURCE_KIND_INVALID",
     "COORDINATE_FORMAT_REQUIRED",
@@ -66,7 +67,8 @@ from stella.lit.extraction.quantity_schema import (
 )
 from stella.lit.schema_specs import HVS_CONTRIBUTION_QUANTITIES
 from stella.lit.hvs_contribution_models import (
-    ReportedValue,
+    ReportedValueV3,
+    QuantityConflict,
     validate_contribution_probability_representation,
 )
 
@@ -76,7 +78,6 @@ QUANTITY_DUPLICATE_GROUP = "quantity_duplicate_group"
 VALUES_EMPTY = "values_empty"
 VALUE_DUPLICATE = "value_duplicate"
 CONDITION_REQUIRED = "condition_required"
-PAPER_PREFERRED_REQUIRED = "paper_preferred_required"
 SOURCE_REQUIRED = "source_required"
 SOURCE_KIND_INVALID = "source_kind_invalid"
 COORDINATE_FORMAT_REQUIRED = "coordinate_format_required"
@@ -86,6 +87,7 @@ QUANTITY_UNIT_INCOMPATIBLE = "quantity_unit_incompatible"
 REPORTED_VALUE_INVALID = "reported_value_invalid"
 DIRECT_EVIDENCE_COMPONENT_MISMATCH = "direct_evidence_component_mismatch"
 DIRECT_EVIDENCE_WRONG_OBJECT = "direct_evidence_wrong_object"
+DIRECT_EVIDENCE_OBJECT_UNBOUND = "direct_evidence_object_unbound"
 
 _LENGTH_QUANTITIES = {
     "observed_phase_space.distance",
@@ -195,6 +197,66 @@ def _locator_source_text(source: dict[str, Any], ctx: FieldValidationContext) ->
         if isinstance(line, int) and 1 <= line <= len(lines):
             return lines[line - 1]
     return ""
+
+
+_IDENTITY_COLUMNS = {
+    "id", "identifier", "name", "object", "objectid", "objectname",
+    "star", "starid", "source", "sourceid", "designation", "gaiaid",
+}
+
+
+def _has_positive_ecsv_binding(
+    source: dict[str, Any],
+    context_refs: list[dict[str, Any]],
+    ctx: FieldValidationContext,
+    assigned: tuple[str, ...],
+) -> bool:
+    """Bind a row by an exact identity cell or a cited, explicit alias mapping.
+
+    This deliberately does not impose a natural-language ownership rule on
+    text evidence: paper-defined object/group scopes need a separate design.
+    """
+    structure = ctx.ecsv_structures.get(source.get("path"))
+    if structure is None or source.get("line") not in structure.data_row_lines:
+        return False
+    try:
+        cells = parse_ecsv_row(_locator_source_text(source, ctx))
+    except EcsvRowParseError:
+        return False
+    if len(cells) != len(structure.columns):
+        return False
+    identities = [
+        cell for column, cell in zip(structure.columns, cells)
+        if _normalized_identifier(column) in _IDENTITY_COLUMNS and cell.strip()
+    ]
+    if any(
+        cell.strip().casefold() == name.strip().casefold()
+        for cell in identities for name in assigned
+    ):
+        return True
+    # Identity grammar is required. Bare "is 42" or "corresponds to 42"
+    # may describe a measurement and cannot establish an alias.
+    relation = (
+        r"\s+(?:"
+        r"(?:is\s+)?(?:identified as|also (?:named|known as))\s+(?:(?:source|object|star|id)\s+)?"
+        r"|(?:corresponds to|is)\s+(?:source|object|star|id)\s+"
+        r"|has\s+(?:(?:source|object|star)\s+)?(?:id|identifier)\s+"
+        r")"
+    )
+    for ref in context_refs:
+        if _validate_text_locator("$", ref, ctx, require_raw_value=False):
+            continue
+        scope = _locator_source_text({**ref, "kind": "text"}, ctx)
+        for sentence in re.split(r"[.;\n]", scope):
+            for name in assigned:
+                for cell in identities:
+                    pattern = (
+                        r"(?<![\w])" + re.escape(name) + relation
+                        + re.escape(cell.strip()) + r"(?![\w])"
+                    )
+                    if re.search(pattern, sentence, re.I):
+                        return True
+    return False
 
 
 def _decimal_component(value: Any) -> Decimal | None:
@@ -399,6 +461,26 @@ def validate_quantity_submission(
     """Run every deterministic structural, locator, and multiset check."""
 
     issues: list[FieldIssue] = []
+    for ci, conflict in enumerate(payload.get("quantity_conflicts") or []):
+        path = f"$.quantity_conflicts[{ci}]"
+        try:
+            QuantityConflict.model_validate(conflict)
+        except ValidationError as exc:
+            issues.append(FieldIssue(path, "quantity_conflict_invalid", str(exc)))
+            continue
+        refs = conflict["evidence"]
+        if len({json.dumps(ref, sort_keys=True) for ref in refs}) < 2:
+            issues.append(FieldIssue(path, "quantity_conflict_invalid", "cite at least two distinct conflicting print locations"))
+        for ri, ref in enumerate(refs):
+            issues.extend(_validate_text_locator(
+                f"{path}.evidence[{ri}]", ref, ctx, require_raw_value=True,
+            ))
+        for group in payload.get("quantities") or []:
+            if group.get("quantity") != conflict["quantity"]:
+                continue
+            if any(item.get("source") in refs for value in group.get("values") or []
+                   for item in value.get("direct_evidence") or []):
+                issues.append(FieldIssue(path, "quantity_conflict_value_included", "a deferred conflict printing is also submitted as a numerical result"))
     seen_quantities: dict[str, int] = {}
     for gi, group in enumerate(payload.get("quantities") or []):
         base = f"$.quantities[{gi}]"
@@ -458,7 +540,7 @@ def validate_quantity_submission(
                 )
 
             try:
-                ReportedValue.model_validate(value)
+                ReportedValueV3.model_validate(value)
             except ValidationError as exc:
                 details = "; ".join(
                     str(error.get("msg") or "invalid reported value")
@@ -475,10 +557,6 @@ def validate_quantity_submission(
             if "condition" not in value:
                 issues.append(
                     FieldIssue(f"{value_path}.condition", CONDITION_REQUIRED, "condition is required on every value")
-                )
-            if "paper_preferred" not in value:
-                issues.append(
-                    FieldIssue(f"{value_path}.paper_preferred", PAPER_PREFERRED_REQUIRED, "paper_preferred is required on every value (true, false, or null)")
                 )
             source = value.get("source")
             if source is None:
@@ -571,6 +649,21 @@ def validate_quantity_submission(
                             "direct evidence names a different roster object but not the assigned object",
                         )
                     )
+                if (
+                    source_ref.get("kind") == "ecsv_cell"
+                    and assigned_identifiers
+                    and not _has_positive_ecsv_binding(
+                        source_ref, value.get("context_evidence") or [], ctx, assigned_identifiers
+                    )
+                ):
+                    issues.append(
+                        FieldIssue(
+                            source_path,
+                            DIRECT_EVIDENCE_OBJECT_UNBOUND,
+                            "ECSV direct evidence lacks positive assigned-object identity: "
+                            "cite an exact identity cell or an explicit manuscript alias mapping",
+                        )
+                    )
                 if source_ref.get("kind") == "text":
                     issues.extend(_validate_text_locator(source_path, source_ref, ctx, require_raw_value=True))
                 elif source_ref.get("kind") == "ecsv_cell":
@@ -617,6 +710,10 @@ def hydrate_quantity_submission(
         }
 
     return {
+        "quantity_conflicts": [
+            {**conflict, "evidence": [hydrate_text(ref) for ref in conflict["evidence"]]}
+            for conflict in payload.get("quantity_conflicts") or []
+        ],
         "quantities": [
             {
                 "quantity": group["quantity"],
@@ -638,7 +735,9 @@ def quantity_allowed_roots(issues: list[Any]) -> set[str]:
     roots: set[str] = set()
     for issue in issues:
         path = issue.path
-        if issue.code in {
+        if path.startswith("$.quantity_conflicts["):
+            roots.add(path.split("]", 1)[0] + "]")
+        elif issue.code in {
             COORDINATE_FORMAT_REQUIRED,
             COORDINATE_FORMAT_FORBIDDEN,
             COORDINATE_FORMAT_INCONSISTENT,

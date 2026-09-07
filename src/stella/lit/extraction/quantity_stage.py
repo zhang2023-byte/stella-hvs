@@ -56,6 +56,7 @@ from stella.schema_registry import schema_ref
 from stella.lit.extraction.run_policy import assert_contribution_run_dir
 
 QUANTITY_EXTRACTION_COMPLETE = "complete"
+QUANTITY_EXTRACTION_PARTIAL = "partial"
 QUANTITY_EXTRACTION_FAILED = "failed"
 NO_TRUSTED_ROSTER = "no_trusted_roster"
 
@@ -243,10 +244,12 @@ class _QuantityStage:
                     record_id = contribution["record_id"]
                     results[record_id] = futures[record_id].result()
         status = "complete"
-        if any(value != QUANTITY_EXTRACTION_COMPLETE for value in results.values()):
+        if QUANTITY_EXTRACTION_PARTIAL in results.values():
+            status = "partial"
+        if QUANTITY_EXTRACTION_FAILED in results.values():
             status = "complete_with_failures"
         if roster["object_contributions"] and all(
-            value != QUANTITY_EXTRACTION_COMPLETE for value in results.values()
+            value == QUANTITY_EXTRACTION_FAILED for value in results.values()
         ):
             status = "all_objects_failed"
         return {"status": status, "paper": {"arxiv_id": self.arxiv_id}, "objects": results}
@@ -403,6 +406,7 @@ class _QuantityStage:
                 allowed_roots_fn=quantity_allowed_roots,
                 mode=mode,
                 request_budget=request_budget,
+                max_correction_rounds=request_policy.max_format_correction_rounds,
                 input_token_budget=budget,
                 progress=self.progress,
                 progress_context={
@@ -431,6 +435,7 @@ class _QuantityStage:
                         "attempts": attempts,
                         "transport_error": second.transport_error,
                         "detail": second.other_error,
+                        "validation_diagnostics": self.validation_diagnostics(payload, issues, validate),
                     },
                     provenance=provenance,
                     attempts=attempts,
@@ -443,14 +448,39 @@ class _QuantityStage:
         )
         return self.write_artifact(
             contribution,
-            status=QUANTITY_EXTRACTION_COMPLETE,
+            status=(QUANTITY_EXTRACTION_PARTIAL if hydrated["quantity_conflicts"]
+                    else QUANTITY_EXTRACTION_COMPLETE),
             quantities=hydrated["quantities"],
+            quantity_conflicts=hydrated["quantity_conflicts"],
             failure=None,
             provenance=provenance,
             attempts=attempts,
             usages=usages,
             repair_history=repair_history,
         )
+
+    @staticmethod
+    def validation_diagnostics(payload, issues, validate) -> dict[str, Any]:
+        """Retain checked subtrees for audit only; never deliver partial values."""
+        roots = quantity_allowed_roots(issues)
+        verified = []
+        for gi, group in enumerate(payload.get("quantities") or []):
+            for vi, value in enumerate(group.get("values") or []):
+                path = f"$.quantities[{gi}].values[{vi}]"
+                if any(path == root or path.startswith(root + ".")
+                       or path.startswith(root + "[") or root.startswith(path + ".")
+                       or root.startswith(path + "[") for root in roots):
+                    continue
+                isolated = {"quantities": [{"quantity": group["quantity"], "values": [value]}]}
+                if not validate(isolated):
+                    verified.append({"path": path, "quantity": group["quantity"], "value": value})
+        return {
+            "purpose": "audit_only_not_delivered",
+            "submission": payload,
+            "issues": [{"path": issue.path, "code": issue.code, "message": issue.message}
+                       for issue in issues],
+            "validated_values": verified,
+        }
 
     def write_artifact(
         self,
@@ -463,6 +493,7 @@ class _QuantityStage:
         attempts: list[dict[str, Any]] | None = None,
         usages: list[dict[str, Any]] | None = None,
         repair_history: list[dict[str, Any]] | None = None,
+        quantity_conflicts: list[dict[str, Any]] | None = None,
     ) -> str:
         artifact = {
             "schema": schema_ref("hvs_contribution_extraction.object_quantities"),
@@ -473,6 +504,7 @@ class _QuantityStage:
             "contribution_type": contribution["contribution_type"],
             "status": status,
             "quantities": quantities,
+            "quantity_conflicts": quantity_conflicts or [],
             "failure": failure,
             "provenance": provenance,
             "attempts": attempts or [],

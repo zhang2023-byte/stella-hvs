@@ -70,13 +70,6 @@ def _value_line(value: dict[str, Any]) -> str:
     limit = value.get("limit_kind")
     if limit and limit != "none":
         parts.append(f"[{_escape(limit)}]")
-    preferred = value.get("paper_preferred")
-    if preferred is True:
-        parts.append("paper-preferred: yes (explicit)")
-    elif preferred is False:
-        parts.append("paper-preferred: no (explicit)")
-    else:
-        parts.append("paper-preferred: not stated")
     parts.append(f"source: {_escape(value.get('source') or '?')}")
     condition = value.get("condition")
     parts.append(f"condition: {_escape(condition) if condition else '(none stated)'}")
@@ -116,10 +109,21 @@ def _timeline_html(entry: dict[str, Any]) -> str:
                 rows.append(f"<li>{_value_line(value)}</li>")
             rows.append("</ul></li>")
         rows.append("</ul></details>")
+    elif entry.get("quantity_conflicts"):
+        rows.append(
+            "<p class='deferred-values'>no resolved structured values; "
+            "reported conflicting results are deferred below</p>"
+        )
     else:
         rows.append(
             "<p class='empty-values'>no structured values reported for this "
             "contribution</p>"
+        )
+    for conflict in entry.get("quantity_conflicts") or []:
+        rows.append(
+            f"<p class='quantity-conflict'>Deferred quantity: {_escape(conflict.get('quantity'))}; "
+            f"{_escape(conflict.get('reason'))}; conflicting evidence locators: "
+            f"{len(conflict.get('evidence') or [])}</p>"
         )
     rows.append("</article>")
     return "\n".join(rows)

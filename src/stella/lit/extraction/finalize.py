@@ -26,6 +26,7 @@ PAPER_PARTIAL = "partial"
 PAPER_FAILED = "failed"
 
 QUANTITY_EXTRACTION_COMPLETE = "complete"
+QUANTITY_EXTRACTION_PARTIAL = "partial"
 QUANTITY_EXTRACTION_FAILED = "failed"
 
 
@@ -93,6 +94,7 @@ def assemble_contribution_paper_result(
                     "record_id": record_id,
                     "status": record["status"],
                     "quantities": record.get("quantities") or [],
+                    "quantity_conflicts": record.get("quantity_conflicts") or [],
                     "failure": record.get("failure"),
                     "attempts": record.get("attempts") or [],
                     "usages": record.get("usages") or [],

@@ -312,6 +312,7 @@ class _ContributionRosterStage:
                 sleep=self.sleep,
                 mode=mode,
                 request_budget=request_budget,
+                max_correction_rounds=request_policy.max_format_correction_rounds,
                 input_token_budget=self.config.roster_context_budget.input_budget(),
                 progress=self.progress,
                 progress_context={

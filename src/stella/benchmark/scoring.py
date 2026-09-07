@@ -93,7 +93,7 @@ def delivery_counts(delivery: dict[str, str]) -> dict[str, int]:
     }
 
 LEGACY_CANDIDATE_SCORE_SPEC_VERSION = "candidate-era scoring contract v2.0.0"
-CONTRIBUTION_SCORE_SPEC_VERSION = "3.1.0"
+CONTRIBUTION_SCORE_SPEC_VERSION = "3.2.0"
 L0_DEFINITION_VERSION = "1.0.0"
 DEFAULT_BOOTSTRAP_ITERATIONS = 2000
 DEFAULT_BOOTSTRAP_SEED = 20260706
@@ -1689,6 +1689,7 @@ def score(payload: dict, *, root: Path, paper_id: str | None = None) -> dict:
         _name, target_version = require_schema(
             {"schema": gold_target_schema},
             "benchmark.hvs_contribution_annotation",
+            require_current=True,
         )
     except ValueError as error:
         return operation_failed(
@@ -1992,10 +1993,10 @@ def emit_scorecard(payload: dict, *, root: Path, paper_id: str | None = None) ->
         return operation_failed(
             f"invalid scored-run record: {error}", kind="validation"
         )
-    from stella.benchmark.hvs_contribution_scorecard import validate_scorecard_v2
+    from stella.benchmark.hvs_contribution_scorecard import validate_scorecard_v3
 
     try:
-        scorecard = validate_scorecard_v2(scored_run)
+        scorecard = validate_scorecard_v3(scored_run)
     except Exception as error:
         return operation_failed(
             f"scored-run record violates the scorecard contract: {error}",
@@ -2028,7 +2029,7 @@ def validate_scorecard(payload: dict, result: dict, *, root: Path) -> list[str]:
 
     if result.get("status") != "complete":
         return []
-    from stella.benchmark.hvs_contribution_scorecard import validate_scorecard_v2
+    from stella.benchmark.hvs_contribution_scorecard import validate_scorecard_v3
 
     errors: list[str] = []
     artifacts = result.get("artifacts") or []
@@ -2041,7 +2042,7 @@ def validate_scorecard(payload: dict, result: dict, *, root: Path) -> list[str]:
             continue
         try:
             document = json.loads(path.read_text(encoding="utf-8"))
-            validate_scorecard_v2(document)
+            validate_scorecard_v3(document)
         except (OSError, ValueError) as error:
             errors.append(
                 f"scorecard {reported} violates the current contract: {error}"

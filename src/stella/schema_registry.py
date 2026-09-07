@@ -104,7 +104,7 @@ SCHEMAS: tuple[SchemaEntry, ...] = (
         model_key="hvs_candidates",
     ),
     _entry("literature_hvs_candidates.index", 1, lifecycle="read_only", aliases=("stella.literature_hvs_candidates.index.v0.1",)),
-    _entry("literature_hvs_contributions", 2, readable=(1, 2), model_key="hvs_contributions"),
+    _entry("literature_hvs_contributions", 3, readable=(1, 2, 3), model_key="hvs_contributions"),
     _entry("literature_hvs_contributions.index", 1),
     _entry("hvs_contribution_catalog.object", 1),
     _entry("hvs_contribution_catalog.index", 1),
@@ -116,7 +116,7 @@ SCHEMAS: tuple[SchemaEntry, ...] = (
     _entry("benchmark.campaign", 1, aliases=("stella.benchmark_campaign.v0.1",)),
     _entry("benchmark.legacy_campaign", 1, lifecycle="read_only"),
     _entry("benchmark.gold_annotation", 1, aliases=("stella.benchmark_gold_annotation.v0.1",), model_key="gold_annotation"),
-    _entry("benchmark.hvs_contribution_annotation", 2, readable=(1, 2), model_key="hvs_contribution_gold"),
+    _entry("benchmark.hvs_contribution_annotation", 3, readable=(1, 2, 3), model_key="hvs_contribution_gold"),
     _entry("benchmark.hvs_contribution_gold_selection", 1),
     _entry("benchmark.hvs_contribution_form_draft", 1, lifecycle="transient"),
     _entry("benchmark.gold_form_draft", 1, lifecycle="transient", aliases=("stella.benchmark_gold_form_draft.v0.1",)),
@@ -178,7 +178,7 @@ SCHEMAS: tuple[SchemaEntry, ...] = (
     _entry("hvs_contribution_extraction.prepared_input", 1, lifecycle="transient"),
     _entry("hvs_contribution_extraction.roster_proposal", 1, lifecycle="transient"),
     _entry("hvs_contribution_extraction.roster_final", 1, lifecycle="transient"),
-    _entry("hvs_contribution_extraction.object_quantities", 1, lifecycle="transient"),
+    _entry("hvs_contribution_extraction.object_quantities", 2, readable=(1, 2), lifecycle="transient"),
     _entry("hvs_contribution_extraction.paper_result", 1, lifecycle="transient"),
     _entry("hvs_contribution_extraction.run_summary", 1, lifecycle="transient"),
     _entry("full_fields_supplement", 1),
@@ -202,8 +202,8 @@ SCHEMAS: tuple[SchemaEntry, ...] = (
         ),
     ),
     _entry("benchmark.model_pricing_snapshot", 1),
-    _entry("benchmark.hvs_contribution_scorecard", 2, readable=(1, 2)),
-    _entry("benchmark.hvs_contribution_scoring_details", 2, readable=(1, 2)),
+    _entry("benchmark.hvs_contribution_scorecard", 3, readable=(1, 2, 3)),
+    _entry("benchmark.hvs_contribution_scoring_details", 3, readable=(1, 2, 3)),
     _entry(
         "benchmark.scoring_details",
         5,
@@ -315,40 +315,44 @@ def model_for(name: str, version: int) -> type[Any]:
         from stella.lit.hvs_contribution_models import (
             LiteratureHvsContributionsRecord,
             LiteratureHvsContributionsRecordV2,
+            LiteratureHvsContributionsRecordV3,
         )
-        return (
-            LiteratureHvsContributionsRecord
-            if version == 1
-            else LiteratureHvsContributionsRecordV2
-        )
+        return {
+            1: LiteratureHvsContributionsRecord,
+            2: LiteratureHvsContributionsRecordV2,
+            3: LiteratureHvsContributionsRecordV3,
+        }[version]
     if name == "benchmark.hvs_contribution_annotation":
         from stella.benchmark.hvs_contribution_gold import (
             HvsContributionGoldAnnotation,
             HvsContributionGoldAnnotationV2,
+            HvsContributionGoldAnnotationV3,
         )
-        return (
-            HvsContributionGoldAnnotation
-            if version == 1
-            else HvsContributionGoldAnnotationV2
-        )
+        return {
+            1: HvsContributionGoldAnnotation,
+            2: HvsContributionGoldAnnotationV2,
+            3: HvsContributionGoldAnnotationV3,
+        }[version]
     if name == "benchmark.hvs_contribution_scorecard":
-        if version != 2:
+        if version not in (2, 3):
             raise ValueError(
                 "historical contribution scorecard v1 has no writable model"
             )
         from stella.benchmark.hvs_contribution_scorecard import (
             HvsContributionScorecardV2,
+            HvsContributionScorecardV3,
         )
-        return HvsContributionScorecardV2
+        return HvsContributionScorecardV2 if version == 2 else HvsContributionScorecardV3
     if name == "benchmark.hvs_contribution_scoring_details":
-        if version != 2:
+        if version not in (2, 3):
             raise ValueError(
                 "historical contribution scoring details v1 have no writable model"
             )
         from stella.benchmark.hvs_contribution_scorecard import (
             HvsContributionScoringDetailsV2,
+            HvsContributionScoringDetailsV3,
         )
-        return HvsContributionScoringDetailsV2
+        return HvsContributionScoringDetailsV2 if version == 2 else HvsContributionScoringDetailsV3
     raise ValueError(f"schema {name!r} has no registered model")
 
 
@@ -383,11 +387,15 @@ MODELLED_ARTIFACTS: tuple[tuple[str, int], ...] = (
     ("literature_hvs_candidates", 1),
     ("literature_hvs_contributions", 1),
     ("literature_hvs_contributions", 2),
+    ("literature_hvs_contributions", 3),
     ("benchmark.gold_annotation", 1),
     ("benchmark.hvs_contribution_annotation", 1),
     ("benchmark.hvs_contribution_annotation", 2),
+    ("benchmark.hvs_contribution_annotation", 3),
     ("benchmark.hvs_contribution_scorecard", 2),
+    ("benchmark.hvs_contribution_scorecard", 3),
     ("benchmark.hvs_contribution_scoring_details", 2),
+    ("benchmark.hvs_contribution_scoring_details", 3),
 )
 
 

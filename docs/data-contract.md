@@ -57,7 +57,7 @@ See [`../benchmark/AGENTS.md`](../benchmark/AGENTS.md) and
 | `literature/<paper_id>/catalog_assessment.json` | Canonical data-asset assessment | Validated operation output |
 | `literature/<paper_id>/catalog_review.json` | Canonical reviewed extraction plan | Validated operation output |
 | `literature/<paper_id>/catalog_extraction.json` and `<table>.ecsv` | Table extraction record and faithful tables | Deterministically regenerated from archived sources and review |
-| `literature/<paper_id>/literature_hvs_contributions.json` | Canonical `literature_hvs_contributions` v2 paper/object record; v1 remains readable history | Written by `literature.extract_contributions`; replacement requires `supersede` authority |
+| `literature/<paper_id>/literature_hvs_contributions.json` | Canonical `literature_hvs_contributions` v3 paper/object record; v1/v2 remain readable history | Written by `literature.extract_contributions`; replacement requires `supersede` authority |
 | `literature/01_literature_hvs_contributions_index.json` | Derived paper-level contribution index | Rebuilt by `literature.build_contribution_index` |
 | `literature/hvs_contribution_catalog/` | Derived object timelines | Rebuilt by `literature.build_object_timelines`; never asserts one global boundness state |
 | `literature/hvs_dynamics_input_selection.json` | Explicit human-approved dynamics input snapshot | Must hash and justify every selected scientific input |
@@ -81,6 +81,28 @@ selection, and model-completed Gaia prefixes are derived concerns and do not
 enter the canonical contribution. A transient production `range_groups`
 submission may be deterministically expanded, but canonical production and Gold
 store only ordinary one-object contributions.
+
+The transient `hvs_contribution_extraction.object_quantities` writer emits v2
+with partial delivery and conflict metadata; v1 remains readable.
+
+The current v3 production and Gold values omit `paper_preferred` entirely;
+strict validation rejects it even when null. Version-specific v1/v2 readers
+retain the historical required tri-state field. Current writers require v3.
+The explicit in-memory `migrate_contribution_document_to_v3` and
+`migrate_contribution_annotation_to_v3` helpers validate the old input, return a
+new validated document, and never write files. They remove only preference
+metadata and refuse obsolete quantity vocabulary or records that become exact
+duplicates after removal; migration is not scientific
+review, Gold approval, selection publication, or authority to replace history.
+
+An object may retain unresolved numeric or uncertainty conflicts in
+`quantity_conflicts`, with the quantity, a reason, and at least two evidence
+locators. Those conflicting results are deferred from `quantities`. Production
+objects with conflicts must use quantity status `partial`; other validated
+results remain available. Gold stores the same conflict metadata with PDF
+locators. Current scorecard/details v3 and score specification 3.2.0 remove
+preference diagnostics and affinity, and count partial quantity delivery
+separately. Earlier scorecards and their frozen semantics remain readable.
 
 ## 5. Benchmark artifacts
 

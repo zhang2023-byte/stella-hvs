@@ -18,7 +18,7 @@ from stella.lit.extraction.quantity_schema import (
 )
 from stella.lit.extraction_rules import (
     CONTRIBUTION_PROFILE_ID,
-    load_contribution_rule_catalog,
+    render_rule_profile,
 )
 
 QUANTITY_SYSTEM_TEMPLATE = """You are extracting grouped structured quantities for one already-confirmed
@@ -102,15 +102,10 @@ def render_contribution_quantity_rules(workspace: Path) -> str:
     roster prompt and never enter the quantity prompt.
     """
 
-    catalog = load_contribution_rule_catalog(workspace)
-    rules = [
-        rule
-        for rule in catalog.profile_rules(CONTRIBUTION_PROFILE_ID)
-        if rule.module_id != "hvs_contribution_roster"
-    ]
-    if not rules:
-        raise ValueError("contribution profile has no quantity-stage rules")
-    return "\n\n".join(f"[{rule.id}] {rule.title}\n{rule.text}" for rule in rules) + "\n"
+    return render_rule_profile(
+        workspace, CONTRIBUTION_PROFILE_ID,
+        exclude_modules=frozenset({"hvs_contribution_roster"}),
+    )
 
 
 def build_quantity_prompts(

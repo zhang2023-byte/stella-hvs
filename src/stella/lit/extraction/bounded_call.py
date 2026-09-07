@@ -752,6 +752,7 @@ def execute_with_format_correction(
     request_budget: ProviderRequestBudget | None = None,
     input_token_budget: int | None = None,
     max_correction_rounds: int = 1,
+    initial_request_kind: str = "initial",
     progress: Progress | None = None,
     progress_context: dict[str, Any] | None = None,
 ) -> BoundedSubmission:
@@ -782,7 +783,7 @@ def execute_with_format_correction(
         mode=mode,
         request_budget=effective_request_budget,
         input_token_budget=input_token_budget,
-        request_kind="initial",
+        request_kind=initial_request_kind,
         progress=progress,
         progress_context=progress_context,
     )
@@ -1013,11 +1014,11 @@ def project_allowed_corrections(
     corrected: dict[str, Any],
     allowed_roots: set[str],
 ) -> dict[str, Any] | None:
-    """Keep corrected error subtrees and restore unrelated scalar drift.
+    """Project flagged repairs, retaining exact anchors across allowed deletions.
 
-    Projection is deliberately unavailable when container keys or list
-    membership change outside an allowed root. That preserves the existing
-    guard against silently adding, deleting, or reordering scientific objects.
+    A shrinking array requires a unique order-preserving alignment against
+    the original indices. Unflagged retained elements must match exactly;
+    unrelated scalar drift elsewhere is restored from the original payload.
     """
 
     def project(old: Any, new: Any, path: str) -> Any:
@@ -1048,8 +1049,40 @@ def project_allowed_corrections(
                 projected[key] = copy.deepcopy(new[key])
             return projected
         if isinstance(old, list):
-            if len(old) != len(new):
+            if len(new) > len(old):
                 raise ValueError("changed length")
+            if len(new) < len(old):
+                allowed = _allowed_element_indices(allowed_roots, path)
+                memo: dict[tuple[int, int], list[tuple[int, ...]]] = {}
+
+                def align(i: int, j: int) -> list[tuple[int, ...]]:
+                    if (i, j) in memo:
+                        return memo[i, j]
+                    if j == len(new):
+                        return [()] if all(k in allowed for k in range(i, len(old))) else []
+                    if i == len(old):
+                        return []
+                    child = f"{path}[{i}]"
+                    child_roots = {
+                        "$.item" + root[len(child):]
+                        for root in allowed_roots
+                        if root == child or root.startswith(child + ".") or root.startswith(child + "[")
+                    }
+                    matches: list[tuple[int, ...]] = []
+                    if not drift_violations({"item": old[i]}, {"item": new[j]}, child_roots):
+                        matches.extend((i, *tail) for tail in align(i + 1, j + 1))
+                    if i in allowed:
+                        matches.extend(align(i + 1, j))
+                    memo[i, j] = matches[:2]
+                    return memo[i, j]
+
+                alignments = align(0, 0)
+                if len(alignments) != 1:
+                    raise ValueError("missing or ambiguous deletion alignment")
+                return [
+                    project(old[i], new[j], f"{path}[{i}]")
+                    for j, i in enumerate(alignments[0])
+                ]
             return [
                 project(old_item, new_item, f"{path}[{index}]")
                 for index, (old_item, new_item) in enumerate(zip(old, new))
@@ -1097,10 +1130,11 @@ def execute_with_evidence_correction(
     mode: str = "tool_submission",
     request_budget: ProviderRequestBudget | None = None,
     input_token_budget: int | None = None,
+    max_correction_rounds: int = 1,
     progress: Progress | None = None,
     progress_context: dict[str, Any] | None = None,
 ) -> EvidenceCorrectionResult:
-    """one drift-guarded correction for deterministic evidence errors."""
+    """One evidence correction, with bounded format recovery and a final drift guard."""
 
     if allowed_roots_fn is None:
         allowed_roots = {issue.path for issue in issues}
@@ -1109,41 +1143,42 @@ def execute_with_evidence_correction(
     correction_text = build_evidence_correction_message(
         issues, previous_payload, tool_name, mode=mode
     )
-    second = execute_model_call(
+    second = execute_with_format_correction(
         transport=transport,
-        transport_kwargs={
-            **transport_kwargs,
-            "messages": [*messages, {"role": "user", "content": correction_text}],
-        },
+        transport_kwargs=transport_kwargs,
+        messages=[*messages, {"role": "user", "content": correction_text}],
         tool_name=tool_name,
         schema=schema,
         sleep=sleep,
         mode=mode,
         request_budget=request_budget,
         input_token_budget=input_token_budget,
-        request_kind="evidence_correction",
+        initial_request_kind="evidence_correction",
+        max_correction_rounds=max_correction_rounds,
         progress=progress,
         progress_context=progress_context,
     )
     attempts = [
         {
             **record,
-            "transport_attempt_kind": record["kind"],
-            "kind": "evidence_correction",
+            "transport_attempt_kind": record.get("transport_attempt_kind", record["kind"]),
+            "kind": record["kind"] if record["kind"] == "format_correction" else "evidence_correction",
         }
         for record in second.attempts
     ]
     initial_errors = [issue.render() for issue in issues]
-    usages = [second.usage] if second.usage else []
+    usages = list(second.usages)
+    format_usage_count = sum(len(item.get("usage") or []) for item in second.repair_history)
     repair_history = [
         {
             "type": "evidence_correction",
             "trigger_errors": initial_errors,
-            "physical_requests_consumed": len(second.attempts),
+            "physical_requests_consumed": sum(record["kind"] != "format_correction" for record in second.attempts),
             "final_status": second.status,
             "final_result": "accepted" if second.status == OK else "failed",
-            "usage": usages,
-        }
+            "usage": usages[:len(usages) - format_usage_count],
+        },
+        *second.repair_history,
     ]
     if second.status != OK:
         if second.status in (
@@ -1155,9 +1190,7 @@ def execute_with_evidence_correction(
             return EvidenceCorrectionResult(
                 status=second.status,
                 attempts=attempts,
-                transport_error=second.transport_error.to_dict()
-                if second.transport_error
-                else None,
+                transport_error=second.transport_error,
                 other_error=second.other_error,
                 usages=usages,
                 initial_errors=initial_errors,
@@ -1167,7 +1200,7 @@ def execute_with_evidence_correction(
             status=EVIDENCE_VALIDATION_FAILURE,
             attempts=attempts,
             initial_errors=initial_errors,
-            correction_errors=_error_lines(second),
+            correction_errors=second.correction_errors or second.initial_errors,
             usages=usages,
             repair_history=repair_history,
         )

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+import copy
 
 from tests.hvs_contribution_fixtures import (
     MEASUREMENT_SUBMISSION,
@@ -27,9 +28,9 @@ from stella.lit.extraction.quantity_validate import (
     DIRECT_EVIDENCE_MISSING,
     DIRECT_EVIDENCE_COMPONENT_MISMATCH,
     DIRECT_EVIDENCE_WRONG_OBJECT,
+    DIRECT_EVIDENCE_OBJECT_UNBOUND,
     QUANTITY_DUPLICATE_GROUP,
     QUANTITY_NOT_IN_VOCABULARY,
-    PAPER_PREFERRED_REQUIRED,
     PROBABILITY_REPRESENTATION_INVALID,
     QUANTITY_UNIT_INCOMPATIBLE,
     REPORTED_VALUE_INVALID,
@@ -59,6 +60,39 @@ def codes(issues) -> set[str]:
 
 
 class MeasurementValidateTest(unittest.TestCase):
+    def test_conflict_requires_two_real_printings_and_withholds_the_numeric_item(self) -> None:
+        ctx = context("J1234 has distance 8.2 +/- 0.3 kpc.\nTable 2 repeats this measurement as 8.2 +/- 0.4 kpc.\n")
+        refs = [{"kind": "text", "path": "main.tex", "start_line": i,
+                 "end_line": i, "raw_value": raw}
+                for i, raw in ((1, "0.3"), (2, "0.4"))]
+        payload = {"quantities": [], "quantity_conflicts": [{
+            "quantity": "observed_phase_space.distance",
+            "reason": "The same measurement has conflicting uncertainties with no correction.",
+            "evidence": refs,
+        }]}
+        self.assertEqual(validate_quantity_submission(payload, ctx), [])
+        normalized, _ = normalize_quantity_submission(payload)
+        hydrated = hydrate_quantity_submission(normalized, ctx, tex_sha256={"main.tex": "a" * 64})
+        self.assertEqual(hydrated["quantities"], [])
+        self.assertEqual(len(hydrated["quantity_conflicts"][0]["evidence"]), 2)
+        self.assertIn("resolved_text", hydrated["quantity_conflicts"][0]["evidence"][0])
+        for mutate in ("duplicate", "missing", "invented", "double_count"):
+            broken = copy.deepcopy(payload)
+            if mutate == "duplicate":
+                broken["quantity_conflicts"][0]["evidence"] = [refs[0], refs[0]]
+            elif mutate == "missing":
+                broken["quantity_conflicts"][0]["evidence"] = [refs[0]]
+            elif mutate == "invented":
+                broken["quantity_conflicts"][0]["evidence"][1]["raw_value"] = "0.9"
+            else:
+                value = measurement_value(direct_evidence=[
+                    {"part": "value", "source": {**refs[0], "raw_value": "8.2"}},
+                    {"part": "error", "source": refs[0]},
+                ], context_evidence=[])
+                broken["quantities"] = [{"quantity": "observed_phase_space.distance", "values": [value]}]
+            with self.subTest(case=mutate):
+                self.assertTrue(validate_quantity_submission(broken, ctx))
+
     def test_full_submission_passes(self) -> None:
         issues = validate_quantity_submission(MEASUREMENT_SUBMISSION, context())
         self.assertEqual(issues, [])
@@ -246,7 +280,7 @@ class MeasurementValidateTest(unittest.TestCase):
         no_condition = measurement_value()
         del no_condition["condition"]
         no_preferred = measurement_value()
-        del no_preferred["paper_preferred"]
+        no_preferred["paper_preferred"] = None
         no_source = measurement_value()
         del no_source["source"]
         bad_kind = measurement_value(source="external")
@@ -267,7 +301,7 @@ class MeasurementValidateTest(unittest.TestCase):
         payload = {
             "quantities": [{"quantity": "observed_phase_space.distance", "values": [no_preferred]}]
         }
-        self.assertIn(PAPER_PREFERRED_REQUIRED, codes(validate_quantity_submission(payload, context())))
+        self.assertIn("reported_value_invalid", codes(validate_quantity_submission(payload, context())))
         payload = {
             "quantities": [{"quantity": "observed_phase_space.distance", "values": [no_source]}]
         }
@@ -518,6 +552,37 @@ class MeasurementValidateTest(unittest.TestCase):
 
         self.assertNotIn(DIRECT_EVIDENCE_WRONG_OBJECT, codes(issues))
 
+    def test_ecsv_binding_uses_identity_cells_and_explicit_paper_mapping(self) -> None:
+        def check(row, tex="No mapping.\n", column="source_id", assigned="J1234"):
+            ctx = context(tex)
+            ctx.ecsv_texts["table.ecsv"] = f"{column} distance note\n{row}\n"
+            ctx.ecsv_structures["table.ecsv"] = EcsvStructure(
+                columns=(column, "distance", "note"), column_row_line=1,
+                data_row_lines=(2,), line_count=2, sha256="synthetic",
+            )
+            value = measurement_value(error=None, direct_evidence=[{
+                "part": "value", "source": {"kind": "ecsv_cell", "path": "table.ecsv",
+                "line": 2, "column": "distance", "component_raw_value": "8.2"},
+            }], context_evidence=[{"kind": "text", "path": "main.tex", "start_line": 1, "end_line": 1}])
+            return codes(validate_quantity_submission(
+                {"quantities": [{"quantity": "observed_phase_space.distance", "values": [value]}]},
+                ctx, assigned_identifiers=(assigned,),
+            ))
+        self.assertEqual(check('J1234 8.2 "none"'), set())
+        for row in ['J12340 8.2 "none"', 'J9999 8.2 "J1234"', '42 8.2 "none"']:
+            self.assertIn(DIRECT_EVIDENCE_OBJECT_UNBOUND, check(row))
+        self.assertIn(DIRECT_EVIDENCE_OBJECT_UNBOUND, check('J1234 8.2 "none"', column="note_id"))
+        self.assertEqual(check('42 8.2 "none"', "J1234 corresponds to source 42.\n"), set())
+        self.assertIn(DIRECT_EVIDENCE_OBJECT_UNBOUND, check('43 8.2 "none"', "J1234 corresponds to source 42.\n"))
+        self.assertIn(DIRECT_EVIDENCE_OBJECT_UNBOUND, check('42 8.2 "none"', "J1234 is discussed with 42 stars.\n"))
+        for text in ["J1234 is 42 km/s.\n", "J1234 corresponds to 42 km/s.\n",
+                     "J1234 is discussed. Another object is source 42.\n"]:
+            self.assertIn(DIRECT_EVIDENCE_OBJECT_UNBOUND, check('42 8.2 "none"', text))
+        self.assertEqual(check('42 8.2 "none"', "J1234 has source id 42.\n"), set())
+        self.assertEqual(check('42 8.2 "none"', "B-2 is identified as source 42.\n", assigned="B-2"), set())
+        self.assertEqual(check('B-2 8.2 "none"', assigned="B-2"), set())
+
+
     def test_unstructured_source_note_needs_no_extra_citation_contract(self) -> None:
         value = prior_adopted_value(
             source_note="The paper attributes this value to Smith et al. (2020)."
@@ -766,7 +831,6 @@ class MeasurementValidateTest(unittest.TestCase):
                 error=None,
                 unit="km/s",
                 condition="ECSV row.",
-                paper_preferred=None,
                 direct_evidence=[
                     {"part": "value", "source": source},
                 ],

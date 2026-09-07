@@ -6,7 +6,7 @@
 
 schema:
   name: benchmark.hvs_contribution_annotation
-  version: 2
+  version: 3
 arxiv_id: "2601.00001"
 annotator: "expert-a"
 annotated_at: "2026-08-22"
@@ -50,7 +50,6 @@ contributions:
             unit: "kpc"
             limit_kind: none
             condition: "Fiducial model distance."
-            paper_preferred: true
             source: this_paper
             evidence:
               - location: "Table 2, row FIC-1, column d"
@@ -59,7 +58,6 @@ contributions:
             unit: "kpc"
             limit_kind: none
             condition: "Literature value adopted for comparison."
-            paper_preferred: null
             source: prior_work
             evidence:
               - location: "Section 3.2, second paragraph"
@@ -70,7 +68,6 @@ contributions:
             unit: "%"
             limit_kind: none
             condition: "Escape analysis."
-            paper_preferred: null
             source: this_paper
             evidence:
               - location: "Section 5, Table 3 note"

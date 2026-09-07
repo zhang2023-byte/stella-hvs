@@ -1,4 +1,4 @@
-"""Strict v2 contracts for contribution benchmark scoring outputs."""
+"""Current v3 and historical v2 contribution scoring contracts."""
 
 from __future__ import annotations
 
@@ -328,8 +328,80 @@ class HvsContributionScoringDetailsV2(StrictModel):
 
 
 def validate_scorecard_v2(payload: Any) -> dict[str, Any]:
-    """Validate and normalize the only writable contribution scorecard shape."""
+    """Read and normalize historical v2 scorecards without rewriting them."""
 
     return HvsContributionScorecardV2.model_validate(payload).model_dump(
+        mode="json", by_alias=True
+    )
+
+
+class ScorecardSchemaV3(ScorecardSchema):
+    version: Literal[3]
+
+
+class ScoringDetailsSchemaV3(ScoringDetailsSchema):
+    version: Literal[3]
+
+
+class ObjectQuantityDeliveryV3(ObjectQuantityDelivery):
+    partial: Count
+
+    @model_validator(mode="after")
+    def rate_matches_counts(self) -> "ObjectQuantityDeliveryV3":
+        if not _rate_matches(
+            self.complete_rate, self.complete, self.complete + self.partial + self.failed
+        ):
+            raise ValueError("complete_rate does not match quantity delivery counts")
+        return self
+
+
+class L0ScoreV3(L0Score):
+    object_quantity_delivery: ObjectQuantityDeliveryV3
+
+
+class ScorecardDiagnosticsV3(StrictModel):
+    contribution_type: ContributionTypeDiagnostic
+    paper_boundness: PaperBoundnessDiagnostic
+    source_kind: AgreementDiagnostic
+    summary_evidence: SummaryEvidenceDiagnostic
+
+
+class ScoringTargetV3(ScoringTarget):
+    @model_validator(mode="after")
+    def is_contribution_target(self) -> "ScoringTargetV3":
+        if (
+            self.gold_schema.name != "benchmark.hvs_contribution_annotation"
+            or self.ai_schema.name != "literature_hvs_contributions"
+            or self.gold_schema.version != 3
+            or self.ai_schema.version != 3
+        ):
+            raise ValueError("current scoring requires matching v3 contribution targets")
+        return self
+
+
+class ScoreSpecBindingV3(ScoreSpecBinding):
+    version: Literal["3.2.0"]
+
+
+class ScoringContractV3(ScoringContract):
+    target: ScoringTargetV3
+    score_spec: ScoreSpecBindingV3
+
+
+class HvsContributionScorecardV3(HvsContributionScorecardV2):
+    schema_: ScorecardSchemaV3 = Field(alias="schema")
+    l0: L0ScoreV3
+    diagnostics: ScorecardDiagnosticsV3
+    scoring_contract: ScoringContractV3
+
+
+class HvsContributionScoringDetailsV3(HvsContributionScoringDetailsV2):
+    schema_: ScoringDetailsSchemaV3 = Field(alias="schema")
+    scoring_contract: ScoringContractV3
+
+
+def validate_scorecard_v3(payload: Any) -> dict[str, Any]:
+    """Validate the current writable scorecard; historical readers stay separate."""
+    return HvsContributionScorecardV3.model_validate(payload).model_dump(
         mode="json", by_alias=True
     )

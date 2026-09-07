@@ -2,7 +2,7 @@
 
 The runtime ``paper_result.json`` remains the detailed operational record.
 This module deterministically derives the maintained
-``literature_hvs_contributions`` v2 document from it. A trusted roster
+``literature_hvs_contributions`` current document from it. A trusted roster
 contribution is never removed because its quantity request failed: it
 remains an L1 contribution with an empty quantities list and an explicit
 failure record. Hydration detail (resolved text, source hashes, cell
@@ -18,6 +18,7 @@ from typing import Any
 
 from stella.lit.extraction.finalize import (
     QUANTITY_EXTRACTION_COMPLETE,
+    QUANTITY_EXTRACTION_PARTIAL,
     QUANTITY_EXTRACTION_FAILED,
     PAPER_COMPLETE,
     PAPER_FAILED,
@@ -59,7 +60,7 @@ def _object_contribution(
     operational_failure = (entry or {}).get("failure") or {}
     canonical_failure = (
         None
-        if quantity_status == QUANTITY_EXTRACTION_COMPLETE
+        if quantity_status in (QUANTITY_EXTRACTION_COMPLETE, QUANTITY_EXTRACTION_PARTIAL)
         else {
             "code": operational_failure.get("code") or "quantity_result_unavailable",
             "detail": operational_failure.get("detail")
@@ -86,6 +87,7 @@ def _object_contribution(
         ),
         "quantity_extraction_status": quantity_status,
         "quantities": _strip_hydration((entry or {}).get("quantities") or []),
+        "quantity_conflicts": _strip_hydration((entry or {}).get("quantity_conflicts") or []),
         "failure": canonical_failure,
     }
 

@@ -1,10 +1,10 @@
 # HVS Contribution Benchmark Score Specification
 
-Status: **APPROVED v3.1.0 (2026-08-31)**.
+Status: **APPROVED v3.2.0 (2026-09-08)**.
 
 This document owns the current contribution-first L0, L1, and L2 scoring
 semantics. It defines no composite score or automatic pass/fail threshold.
-Candidate-era V6 scorecards and contribution scorecard v1 remain immutable
+Candidate-era V6 scorecards and contribution scorecard v1/v2 remain immutable
 historical records governed by the contracts frozen with those runs.
 
 ## 1. Evaluation inputs and privacy
@@ -30,8 +30,9 @@ comparisons remain private.
 
 The original V6 50-paper cohort is reused as a distinct contribution benchmark:
 dev10 is exposed development evaluation, and its 40-paper complement remains
-closed. All 50 have contribution Gold v1, but new quantity-v2 scoring requires
-PDF-re-reviewed Gold-v2 annotations and new split-specific selections. Reuse of
+closed. All 50 have contribution Gold v1, but new v3 scoring requires
+expert-approved Gold-v3 annotations and new split-specific selections. No
+existing selection or annotation is upgraded implicitly. Reuse of
 the cohort is not an unseen-generalization claim.
 
 ## 2. L0 delivery
@@ -43,8 +44,10 @@ It reports:
   `network_failed`, `interrupted`, `pending`, `running`, and `skipped`);
 - expected, delivered, missing, schema-valid, and schema-invalid contribution
   document counts and rates; and
-- delivered objects whose `quantity_extraction_status` is `complete` or
-  `failed`, plus the complete rate.
+- delivered objects whose `quantity_extraction_status` is `complete`,
+  `partial`, or `failed`, plus the complete rate over all three states.
+  Deferred `quantity_conflicts` keep partial objects in L1 and remain outside
+  the L2 numeric multiset; other validated quantities remain scoreable.
 
 A missing or invalid document is a delivery failure, not a scientifically
 correct empty roster. A roster-success/quantity-failure object remains
@@ -98,11 +101,11 @@ order:
 1. maximum number of paired values;
 2. maximum strict agreements;
 3. maximum lenient agreements;
-4. agreement of non-empty condition, source note, source category, and explicit
-   paper preference as soft tie-breakers; and
+4. agreement of non-empty condition, source note, and source category as soft
+   tie-breakers; and
 5. deterministic full-record fingerprints as the final tie-break.
 
-`condition`, `source_note`, `source`, and `paper_preferred` are never hard
+`condition`, `source_note`, and `source` are never hard
 matching gates; array order and display ordinals are never matching keys.
 Unmatched Gold values are `gold_only`; unmatched AI values are `ai_only`.
 L2 reports:
@@ -148,7 +151,7 @@ The following remain visible diagnostics but are not formal quality layers:
 - `contribution_type` accuracy and confusion on L1-matched objects;
 - `paper_boundness.status` coverage, accuracy, and confusion, including
   `gold_only` for unmatched Gold objects;
-- `paper_preferred` and `source` agreement on matched value pairs; and
+- `source` agreement on matched value pairs; and
 - required `contribution_summary` and `contribution_evidence` presence.
 
 The public diagnostics contain only aggregate counts and rates. Summary and
@@ -165,14 +168,14 @@ composite score and no pass/fail quality verdict.
 
 ## 7. Output integrity
 
-New public `benchmark.hvs_contribution_scorecard` v2 artifacts contain the
+New public `benchmark.hvs_contribution_scorecard` v3 artifacts contain the
 three quality layers, diagnostics, aggregate counts and rates, ordered exact
 input-hash lists, and the scoring-contract binding. The top-level
-`l0`/`l1`/`l2`/`diagnostics` structure is the only writable v2 wire shape and is
+`l0`/`l1`/`l2`/`diagnostics` structure is the only writable v3 wire shape and is
 validated against its generated strict schema before publication.
-Private `benchmark.hvs_contribution_scoring_details` v2 artifacts contain
+Private `benchmark.hvs_contribution_scoring_details` v3 artifacts contain
 paper-level matching rows and the same provenance binding, and stay outside this
 repository. `scored_run.json` stages the exact validated public scorecard
 payload; emission validates it again and copies that canonical shape without
-rebuilding it. Both outputs are write-once for their label. Historical v1
+rebuilding it. Both outputs are write-once for their label. Historical v1/v2
 artifacts remain readable and are never rewritten, migrated, or rescored.

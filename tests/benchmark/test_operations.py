@@ -661,7 +661,7 @@ class GoldSelectionAdapterTest(unittest.TestCase):
             root = Path(tmp)
             gold_dir = root / "private-gold"
             (gold_dir / "2601.00001").mkdir(parents=True)
-            annotation = fictional_annotation_payload(version=2)
+            annotation = fictional_annotation_payload(version=3)
             (gold_dir / "2601.00001" / f"annotation_{EXPERT}.json").write_text(
                 json.dumps(annotation),
                 encoding="utf-8",

@@ -1,5 +1,20 @@
 module_id: hvs_contribution_quantities
 rules:
+- id: hvs.contrib.source_authority
+  title: Use manuscript text for scientific meaning
+  text: |-
+    Use the author manuscript for scientific meaning, definitions, captions,
+    headers, notes, and conditions. Use converted ECSV only for exact table
+    addressing and interpret it through its mapped manuscript source. If ECSV
+    materially conflicts with the manuscript, use a manuscript-supported value
+    with text evidence; otherwise do not submit the unresolved value. Never let
+    converted ECSV override the paper.
+- id: hvs.contrib.structured_quantity_scope
+  title: Use only the structured quantity vocabulary
+  text: |-
+    Use only quantity paths declared by the submission schema. Preserve
+    scientifically material results outside that vocabulary concisely in
+    contribution_summary, not as structured quantities.
 - id: hvs.contrib.all_values_after_l1
   title: Collect all reported or adopted values
   text: |-
@@ -8,8 +23,8 @@ rules:
     in its analysis or comparison. Include current-paper results,
     recomputations, adopted prior values, cited comparison values, alternative
     conditional values, and explicitly superseded historical values. Do not
-    limit extraction to values produced by this paper or to the preferred,
-    final, easiest, or most-unbound value. Do not collect values for other
+    limit extraction to values produced by this paper or to the final, easiest,
+    or most-unbound value. Do not collect values for other
     objects mentioned only in background. Passing a sample-selection or
     quality-control criterion does not make that criterion an
     object-attributed reported value. Retain separately reported posterior
@@ -17,12 +32,25 @@ rules:
     explicit historical values adopted or compared by the paper. Before
     submission, scan every accessible table column for the assigned object's
     row and every object-specific prose result in the structured vocabulary.
-- id: hvs.contrib.structured_quantity_scope
-  title: Use only the structured quantity vocabulary
+- id: hvs.contrib.group_level_values
+  title: Limit group-level value propagation
   text: |-
-    Use only quantity paths declared by the submission schema. Preserve
-    scientifically material results outside that vocabulary concisely in
-    contribution_summary, not as structured quantities.
+    A value, limit, or condition stated for every member of a named group or
+    table may apply to the assigned object only when the paper explicitly
+    defines that scope and the object is individually identifiable as a member.
+    The same group-level evidence may support each covered object. Do not
+    propagate from statements about only some members, a bare heading or table,
+    or membership alone.
+
+    Selection, query, quality-control, or sample-entry thresholds are not
+    object-attributed reported values merely because an object passed the
+    workflow. Do not propagate such thresholds into structured quantities. A
+    threshold remains eligible only when the paper separately reports or adopts
+    it as a scientific object-level result, bound, or constraint for the object
+    or explicitly defined group. Repeating an entry criterion is not a separate
+    result. For example, selecting objects with probability below 1% does not
+    supply a limit to each member; reporting that all objects in a named table
+    have recalculated probabilities below 1% does.
 - id: hvs.contrib.coordinate_and_frame_mapping
   title: Define frame and state boundaries
   text: |-
@@ -59,46 +87,6 @@ rules:
     escape probability maps to unbound_probability. Do not substitute origin
     probabilities, classification confidence, escape velocity, ratios,
     margins, or other statistics.
-- id: hvs.contrib.group_level_values
-  title: Limit group-level value propagation
-  text: |-
-    A value, limit, or condition stated for every member of a named group or
-    table may apply to the assigned object only when the paper explicitly
-    defines that scope and the object is individually identifiable as a member.
-    The same group-level evidence may support each covered object. Do not
-    propagate from statements about only some members, a bare heading or table,
-    or membership alone.
-
-    Selection, query, quality-control, or sample-entry thresholds are not
-    object-attributed reported values merely because an object passed the
-    workflow. Do not propagate such thresholds into structured quantities. A
-    threshold remains eligible only when the paper separately reports or adopts
-    it as a scientific object-level result, bound, or constraint for the object
-    or explicitly defined group.
-- id: hvs.contrib.grouped_multivalue
-  title: Group values per quantity as an unordered multiset
-  text: |-
-    Use one unordered values group per quantity. Collapse restatements of the same
-    scientific result when source, method or model, condition, epoch, preference,
-    and representation are the same, including duplicate TeX/ECSV views and
-    prose/table or rounded restatements. When restatements differ only by rounding
-    or approximation, retain the most precise complete printing without calculating
-    a replacement. Preserve separate results when source, method or model, condition,
-    epoch, preference, or representation differs. Retain alternatives only when each
-    independently satisfies the quantity definition, and record their stated
-    assumptions in condition; condition cannot make an otherwise ineligible value
-    eligible.
-- id: hvs.contrib.uncertainty_limits
-  title: Preserve uncertainty and limit semantics
-  text: |-
-    Use error for a symmetric uncertainty and lower_error with upper_error for
-    an asymmetric uncertainty; never mix the two forms. Represent a one-sided
-    bound with the corresponding limit_kind. Represent a closed range with
-    range_lower and range_upper and no central value. Do not reinterpret
-    uncertainty bounds around a measurement as a reported range. An explicit
-    object-level boundary adopted as an analysis prior or support constraint is
-    eligible as the corresponding limit, but it is not a measurement, posterior,
-    or preferred result unless the paper separately says so.
 - id: hvs.contrib.no_derivation
   title: Preserve reported numerical representations
   text: |-
@@ -113,6 +101,48 @@ rules:
     word such as "zero" is not a printed numeric zero, and an event count such as
     "609 realisations out of 1000" is not a probability value unless the paper also
     reports that probability numerically.
+- id: hvs.contrib.uncertainty_limits
+  title: Preserve uncertainty and limit semantics
+  text: |-
+    Use error for a symmetric uncertainty and lower_error with upper_error for
+    an asymmetric uncertainty; never mix the two forms. Represent a one-sided
+    bound with the corresponding limit_kind. Represent a closed range with
+    range_lower and range_upper and no central value. Do not reinterpret
+    uncertainty bounds around a measurement as a reported range. An explicit
+    object-level boundary adopted as an analysis prior or support constraint is
+    eligible as the corresponding limit; preserve its prior or support role in
+    condition, without reinterpreting it as a measurement or posterior.
+- id: hvs.contrib.grouped_multivalue
+  title: Group values per quantity as an unordered multiset
+  text: |-
+    Use one unordered values group per quantity. Collapse restatements of the same
+    scientific result when source, method or model, condition, epoch,
+    and representation are the same, including duplicate TeX/ECSV views and
+    prose/table or rounded restatements. When restatements differ only by rounding
+    or approximation, retain the most precise complete printing without calculating
+    a replacement. Preserve separate results when source, method or model, condition,
+    epoch, or representation differs. Retain alternatives only when each
+    independently satisfies the quantity definition, and record their stated
+    assumptions in condition; condition cannot make an otherwise ineligible value
+    eligible. If printings of the same result materially disagree in a value or
+    uncertainty, check for an explicit author correction. If unresolved, omit
+    that result from values and record its quantity, reason, and both evidence
+    locations in quantity_conflicts. Do not choose prose or table by default,
+    average the printings, or represent the discrepancy as independent results.
+    Other supported results remain eligible. A rounding difference is a
+    restatement; 100 +/- 5 versus 100 +/- 8 for the same measurement is a conflict.
+- id: hvs.contrib.source_provenance
+  title: Preserve value provenance without guessing
+  text: |-
+    Set source to this_paper, prior_work, or unclear only as supported by the
+    current paper. A catalogue or literature value
+    reproduced unchanged by the current paper remains prior_work even when the
+    paper tabulates or adopts it; a value newly measured, fitted, or computed by
+    the current paper from prior inputs is this_paper. Use source_note only for
+    useful paper-visible source or citation detail; do not turn it into a
+    matching key. Preserve explicit adoption, replacement, or rejection context
+    in the relevant evidence and, when needed to explain use, condition; do not
+    assign a structured preference label or choose a value for later analysis.
 - id: hvs.contrib.value_evidence
   title: Support every numeric component
   text: |-
@@ -125,36 +155,3 @@ rules:
     component itself must agree with the cited raw component. For a table, anchor
     the locator to the assigned object's exact row and never take a value from an
     adjacent object's row.
-- id: hvs.contrib.source_authority
-  title: Use manuscript text for scientific meaning
-  text: |-
-    Use the author manuscript for scientific meaning, definitions, captions,
-    headers, notes, and conditions. Use converted ECSV only for exact table
-    addressing and interpret it through its mapped manuscript source. If ECSV
-    materially conflicts with the manuscript, use a manuscript-supported value
-    with text evidence; otherwise do not submit the unresolved value. Never let
-    converted ECSV override the paper.
-- id: hvs.contrib.paper_preferred
-  title: Record only the paper's explicit preference
-  text: |-
-    Set paper_preferred to true only when the paper explicitly marks a value as
-    adopted, preferred, fiducial, final, recommended, current, or a replacement
-    used in its analysis. Set it to false only when the paper explicitly marks
-    the value as superseded, replaced, rejected, non-adopted, or alternative;
-    otherwise use null. Never choose a preference yourself. Multiple true
-    values are allowed when the paper explicitly prefers multiple conditional
-    results. Before using null, check captions and methods text for an explicit
-    group-level adoption or preference statement and propagate it only to the
-    exact values and objects that statement covers; table membership alone is
-    not preference.
-- id: hvs.contrib.source_provenance
-  title: Preserve value provenance without guessing
-  text: |-
-    Set source to this_paper, prior_work, or unclear only as supported by the
-    current paper. Provenance is independent of preference, so an adopted
-    prior-work value may be paper_preferred. A catalogue or literature value
-    reproduced unchanged by the current paper remains prior_work even when the
-    paper tabulates or adopts it; a value newly measured, fitted, or computed by
-    the current paper from prior inputs is this_paper. Use source_note only for
-    useful paper-visible source or citation detail; do not turn it into a
-    matching key.

@@ -25,6 +25,62 @@ SKILLS_RULES = ROOT / "skills" / "hvs-candidates-extraction" / "rules"
 
 
 class ContributionRulesLocationTest(unittest.TestCase):
+    def test_decision_sections_are_shared_ordered_and_stage_filtered(self) -> None:
+        from stella.lit.extraction_rules import load_contribution_rule_catalog, render_rule_profile
+        from stella.lit.extraction.roster_prompts import render_contribution_roster_rules
+        from stella.lit.extraction.quantity_prompts import render_contribution_quantity_rules
+
+        catalog = load_contribution_rule_catalog(ROOT)
+        profile_id = "hvs_contribution_v1"
+        rules = catalog.profile_rules(profile_id)
+        self.assertEqual(len(rules), 26)
+        headings = list(catalog.sections[profile_id].values())
+        self.assertEqual(len(headings), 8)
+        rendered = render_rule_profile(ROOT, profile_id)
+        self.assertEqual([rendered.index("STEP " + h) for h in headings],
+                         sorted(rendered.index("STEP " + h) for h in headings))
+        roster = render_contribution_roster_rules(ROOT)
+        quantities = render_contribution_quantity_rules(ROOT)
+        self.assertLess(roster.index("hvs.contrib.substantive_object_work"),
+                        roster.index("hvs.contrib.follow_up"))
+        self.assertLess(roster.index("hvs.contrib.follow_up"),
+                        roster.index("hvs.contrib.candidates_found"))
+        self.assertLess(quantities.index("hvs.contrib.source_authority"),
+                        quantities.index("hvs.contrib.all_values_after_l1"))
+        self.assertNotIn("STEP 6.", roster)
+        self.assertNotIn("STEP 4.", quantities)
+        self.assertNotIn("paper_preferred", rendered)
+
+    def test_section_changes_are_fingerprinted_and_invalid_order_is_rejected(self) -> None:
+        from stella.lit.extraction_rules import load_contribution_rule_catalog, rule_profile_sha256
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            destination = root / "contracts/hvs-contributions/rules"
+            shutil.copytree(CONTRIBUTION_RULES, destination)
+            before = rule_profile_sha256(root, "hvs_contribution_v1")
+            path = destination / "profiles.yaml"
+            payload = yaml.safe_load(path.read_text())
+            sections = payload["sections"]["hvs_contribution_v1"]
+            sections[0]["title"] = "1. Revised evidence heading"
+            path.write_text(yaml.safe_dump(payload, sort_keys=False))
+            self.assertNotEqual(before, rule_profile_sha256(root, "hvs_contribution_v1"))
+            sections.reverse()
+            path.write_text(yaml.safe_dump(payload, sort_keys=False))
+            with self.assertRaises(ValueError):
+                load_contribution_rule_catalog(root)
+
+    def test_approved_scientific_boundaries_and_conflict_deferral_are_present(self) -> None:
+        from stella.lit.extraction_rules import load_contribution_rule_catalog
+        rules = load_contribution_rule_catalog(ROOT).rules
+        self.assertIn("authors explicitly retain", rules["hvs.contrib.candidates_found"].text)
+        self.assertIn("without a new per-object value", rules["hvs.contrib.substantive_object_work"].text)
+        self.assertIn("Repeating an entry criterion", rules["hvs.contrib.group_level_values"].text)
+        multivalue = rules["hvs.contrib.grouped_multivalue"].text
+        self.assertIn("quantity_conflicts", multivalue)
+        self.assertIn("both evidence", multivalue)
+        self.assertIn("Other supported results remain eligible", multivalue)
+        self.assertNotIn("preference", multivalue)
+
     def test_contribution_rule_modules_live_in_contracts(self) -> None:
         for name in (
             "paper-claims.yaml",
@@ -123,18 +179,6 @@ class ContributionRulesLocationTest(unittest.TestCase):
                 unstructured and belong in contribution_summary only when scientifically
                 material.
             """,
-            "hvs.contrib.grouped_multivalue": """
-                Use one unordered values group per quantity. Collapse restatements of the same
-                scientific result when source, method or model, condition, epoch, preference,
-                and representation are the same, including duplicate TeX/ECSV views and
-                prose/table or rounded restatements. When restatements differ only by rounding
-                or approximation, retain the most precise complete printing without calculating
-                a replacement. Preserve separate results when source, method or model, condition,
-                epoch, preference, or representation differs. Retain alternatives only when each
-                independently satisfies the quantity definition, and record their stated
-                assumptions in condition; condition cannot make an otherwise ineligible value
-                eligible.
-            """,
             "hvs.contrib.no_derivation": """
                 Preserve reported numeric content, precision, and unit; do not calculate, infer,
                 round, convert, average, or combine values. Do not propagate values unless the
@@ -213,13 +257,12 @@ class ContributionRulesLocationTest(unittest.TestCase):
         all_values = " ".join(catalog.rules["hvs.contrib.all_values_after_l1"].text.split())
         uncertainty = " ".join(catalog.rules["hvs.contrib.uncertainty_limits"].text.split())
         evidence = " ".join(catalog.rules["hvs.contrib.value_evidence"].text.split())
-        preferred = " ".join(catalog.rules["hvs.contrib.paper_preferred"].text.split())
         provenance = " ".join(catalog.rules["hvs.contrib.source_provenance"].text.split())
         self.assertIn("posterior modes, medians, and intervals", all_values)
         self.assertIn("scan every accessible table column", all_values)
         self.assertIn("adopted as an analysis prior or support constraint", uncertainty)
         self.assertIn("assigned object's exact row", evidence)
-        self.assertIn("check captions and methods text", preferred)
+        self.assertNotIn("hvs.contrib.paper_preferred", catalog.rules)
         self.assertIn("reproduced unchanged", provenance)
         self.assertIn("newly measured, fitted, or computed", provenance)
 

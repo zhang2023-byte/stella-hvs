@@ -1,29 +1,46 @@
 profiles:
   hvs_contribution_v1:
   - paper.claims.reported_not_truth
+  - hvs.contrib.source_authority
+  - hvs.contrib.paper_visible_identity
+  - hvs.contrib.group_level_anchor
+  - hvs.contrib.deterministic_range_groups
   - hvs.contrib.galactic_unbound_anchor
   - hvs.contrib.no_proxy_anchor
-  - hvs.contrib.candidates_found
-  - hvs.contrib.follow_up
   - hvs.contrib.substantive_object_work
+  - hvs.contrib.follow_up
+  - hvs.contrib.candidates_found
   - hvs.contrib.paper_boundness
   - hvs.contrib.boundness_synthesis
-  - hvs.contrib.group_level_anchor
-  - hvs.contrib.complete_identifiable_set
-  - hvs.contrib.deterministic_range_groups
-  - hvs.contrib.paper_visible_identity
-  - hvs.contrib.required_summary_evidence
-  - hvs.contrib.reviewed_exclusions
-  - hvs.contrib.all_values_after_l1
   - hvs.contrib.structured_quantity_scope
+  - hvs.contrib.all_values_after_l1
+  - hvs.contrib.group_level_values
   - hvs.contrib.coordinate_and_frame_mapping
   - hvs.contrib.velocity_mapping
   - hvs.contrib.probability_mapping
-  - hvs.contrib.group_level_values
-  - hvs.contrib.grouped_multivalue
-  - hvs.contrib.uncertainty_limits
   - hvs.contrib.no_derivation
-  - hvs.contrib.value_evidence
-  - hvs.contrib.source_authority
-  - hvs.contrib.paper_preferred
+  - hvs.contrib.uncertainty_limits
+  - hvs.contrib.grouped_multivalue
   - hvs.contrib.source_provenance
+  - hvs.contrib.value_evidence
+  - hvs.contrib.complete_identifiable_set
+  - hvs.contrib.required_summary_evidence
+  - hvs.contrib.reviewed_exclusions
+sections:
+  hvs_contribution_v1:
+  - title: 1. Evidence policy
+    start_rule: paper.claims.reported_not_truth
+  - title: 2. Identity and scope
+    start_rule: hvs.contrib.paper_visible_identity
+  - title: 3. Galactic-unbound anchors
+    start_rule: hvs.contrib.galactic_unbound_anchor
+  - title: 4. Inclusion and contribution type
+    start_rule: hvs.contrib.substantive_object_work
+  - title: 5. Current-paper boundness
+    start_rule: hvs.contrib.paper_boundness
+  - title: 6. Quantity eligibility and attribution
+    start_rule: hvs.contrib.structured_quantity_scope
+  - title: 7. Physical meaning and numerical records
+    start_rule: hvs.contrib.coordinate_and_frame_mapping
+  - title: 8. Evidence and completeness checks
+    start_rule: hvs.contrib.value_evidence

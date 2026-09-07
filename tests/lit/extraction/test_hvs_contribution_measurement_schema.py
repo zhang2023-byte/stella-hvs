@@ -48,7 +48,7 @@ class MeasurementSchemaTest(unittest.TestCase):
         )
         self.assertNotIn("derived_kinematics.total_velocity", enum)
 
-    def test_value_contract_requires_preference_and_provenance(self) -> None:
+    def test_value_contract_requires_provenance_and_omits_preference(self) -> None:
         schema = build_quantity_submission_schema(["main.tex"], [])
         value = schema["properties"]["quantities"]["items"]["properties"]["values"]["items"]
         required = set(value["required"])
@@ -62,7 +62,6 @@ class MeasurementSchemaTest(unittest.TestCase):
             "range_lower",
             "range_upper",
             "condition",
-            "paper_preferred",
             "source",
             "direct_evidence",
             "context_evidence",
@@ -73,11 +72,7 @@ class MeasurementSchemaTest(unittest.TestCase):
             source["enum"],
             ["this_paper", "prior_work", "unclear"],
         )
-        preferred = value["properties"]["paper_preferred"]
-        self.assertEqual(
-            {branch.get("type") for branch in preferred["oneOf"]},
-            {"boolean", "null"},
-        )
+        self.assertNotIn("paper_preferred", value["properties"])
         condition = value["properties"]["condition"]
         self.assertEqual(condition["type"], "string")
         self.assertEqual(value["properties"]["source_note"]["type"], "string")
@@ -142,7 +137,7 @@ class MeasurementPromptTest(unittest.TestCase):
         normalized_system = " ".join(system.split())
         self.assertIn("[hvs.contrib.all_values_after_l1]", system)
         self.assertIn("[hvs.contrib.grouped_multivalue]", system)
-        self.assertIn("[hvs.contrib.paper_preferred]", system)
+        self.assertNotIn("[hvs.contrib.paper_preferred]", system)
         self.assertIn(
             "Passing a sample-selection or quality-control criterion does not make",
             normalized_system,

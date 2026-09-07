@@ -17,6 +17,9 @@ from tests.hvs_contribution_fixtures import (
     frozen_contribution_config,
     make_measurement_workspace,
     measurement_value,
+    alternative_value,
+    probability_value,
+    measurement_manuscript_text,
     tool_name_of,
 )
 from stella.lit.extraction.quantity_stage import (
@@ -36,6 +39,42 @@ def run_dir_for(workspace: Path) -> Path:
 
 
 class MeasurementStageTest(unittest.TestCase):
+    def test_unresolved_print_conflict_preserves_other_values_and_delivers_partial(self) -> None:
+        from stella.lit.extraction.finalize import assemble_contribution_paper_result
+        from stella.lit.extraction.core_document import build_contribution_document
+        from stella.lit.extraction.schema_check import validate_contribution_document
+        for keep_other_value in (False, True):
+            with self.subTest(other_value=keep_other_value), tempfile.TemporaryDirectory() as tmp:
+                lines = measurement_manuscript_text().splitlines()
+                lines[3] = "Table 2 repeats the same J1234 distance as 8.2 +/- 0.4 kpc with no correction."
+                workspace = make_measurement_workspace(tmp, tex="\n".join(lines) + "\n")
+                conflict = {
+                    "quantity": "observed_phase_space.distance",
+                    "reason": "The same measurement has conflicting uncertainties.",
+                    "evidence": [{"kind": "text", "path": "main.tex", "start_line": i,
+                                  "end_line": i, "raw_value": raw}
+                                 for i, raw in ((3, "0.3"), (4, "0.4"))],
+                }
+                submission = {"quantities": ([{"quantity": "bound_assessment.unbound_probability",
+                                                "values": [probability_value()]}] if keep_other_value else []),
+                              "quantity_conflicts": [conflict]}
+                transport = RecordingTransport(lambda kwargs: fake_response(submission, tool_name=tool_name_of(kwargs)))
+                result = run_quantity_stage(workspace, MEASUREMENT_RUN_ID, MEASUREMENT_ARXIV_ID,
+                    config=frozen_contribution_config(), transport=transport,
+                    quantity_concurrency=1, sleep=lambda _: None, run_dir=run_dir_for(workspace))
+                self.assertEqual(result["status"], "partial")
+                paper = assemble_contribution_paper_result(workspace, MEASUREMENT_RUN_ID,
+                    MEASUREMENT_ARXIV_ID, run_dir=run_dir_for(workspace))
+                document = build_contribution_document(paper, method_fingerprint="synthetic")
+                record = validate_contribution_document(document)
+                self.assertEqual(record.extraction.status, "partial")
+                obj = record.object_contributions[0]
+                self.assertEqual(obj.quantity_extraction_status, "partial")
+                self.assertIsNone(obj.failure)
+                self.assertEqual(len(obj.quantity_conflicts), 1)
+                self.assertEqual(len(obj.quantities), int(keep_other_value))
+                self.assertNotIn("resolved_text", document["object_contributions"][0]["quantity_conflicts"][0]["evidence"][0])
+
     def test_resume_retries_only_transport_failures(self) -> None:
         self.assertTrue(
             _quantity_failure_is_retryable(
@@ -275,6 +314,7 @@ class MeasurementStageTest(unittest.TestCase):
                     }
                 ]
             }
+            invalid["quantities"][0]["values"].append(alternative_value())
             transport = RecordingTransport(
                 lambda kwargs: fake_response(invalid, tool_name=tool_name_of(kwargs))
             )
@@ -303,6 +343,21 @@ class MeasurementStageTest(unittest.TestCase):
             self.assertEqual(artifact["quantities"], [])
             self.assertIsNotNone(artifact["failure"])
             self.assertIn("obj-001", artifact["record_id"])
+            diagnostic = artifact["failure"]["validation_diagnostics"]
+            self.assertEqual(diagnostic["purpose"], "audit_only_not_delivered")
+            self.assertEqual(len(diagnostic["issues"]) > 0, True)
+            self.assertEqual(diagnostic["validated_values"], [{
+                "path": "$.quantities[0].values[1]",
+                "quantity": "observed_phase_space.distance", "value": alternative_value(),
+            }])
+            from stella.lit.extraction.core_document import _object_contribution
+            roster = json.loads((run_dir_for(workspace) / "papers" / MEASUREMENT_ARXIV_ID
+                                 / "contribution_roster_final.json").read_text())
+            canonical = _object_contribution(roster["object_contributions"][0], artifact)
+            self.assertEqual(canonical["quantities"], [])
+            self.assertEqual(canonical["quantity_extraction_status"], "failed")
+            self.assertNotIn("validation_diagnostics", canonical["failure"])
+
 
     def test_missing_run_dir_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -79,10 +79,10 @@ class HvsContributionCatalogTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             literature_dir = Path(tmp)
             values_one = [
-                ai_value("8.2", paper_preferred=True),
-                ai_value("8.6", paper_preferred=None),
+                ai_value("8.2"),
+                ai_value("8.6"),
             ]
-            values_two = [ai_value("8.2", paper_preferred=None, kind="prior_work")]
+            values_two = [ai_value("8.2", kind="prior_work")]
             one = ai_document(
                 contributions=[
                     ai_contribution(

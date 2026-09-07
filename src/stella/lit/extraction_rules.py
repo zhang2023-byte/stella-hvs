@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal
 
@@ -56,6 +56,7 @@ class ExtractionRule:
 class RuleCatalog:
     rules: dict[str, ExtractionRule]
     profiles: dict[str, tuple[str, ...]]
+    sections: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def profile_rules(self, profile_id: str) -> tuple[ExtractionRule, ...]:
         rule_ids = self.profiles.get(profile_id)
@@ -137,7 +138,10 @@ def _load_profiles(
 ) -> dict[str, tuple[str, ...]]:
     profiles_path = workspace / rules_dir_relative / PROFILES_FILENAME
     profiles_payload = _load_yaml_mapping(profiles_path)
-    _require_exact_keys(profiles_payload, {"profiles"}, str(profiles_path))
+    expected_keys = {"profiles"}
+    if rules_dir_relative == CONTRIBUTION_RULES_RELATIVE_DIR:
+        expected_keys.add("sections")
+    _require_exact_keys(profiles_payload, expected_keys, str(profiles_path))
     raw_profiles = profiles_payload["profiles"]
     if not isinstance(raw_profiles, dict):
         raise ValueError(f"{profiles_path}.profiles: expected mapping")
@@ -192,7 +196,31 @@ def load_contribution_rule_catalog(workspace: Path) -> RuleCatalog:
             f"profile {CONTRIBUTION_PROFILE_ID} must not contain V6 roster or "
             f"core-field rules: {sorted(forbidden)}"
         )
-    return RuleCatalog(rules=rules, profiles=profiles)
+    raw_sections = _load_yaml_mapping(
+        workspace / CONTRIBUTION_RULES_RELATIVE_DIR / PROFILES_FILENAME
+    )["sections"]
+    if not isinstance(raw_sections, dict) or set(raw_sections) != set(profiles):
+        raise ValueError("rule sections must name exactly the contribution profiles")
+    sections: dict[str, dict[str, str]] = {}
+    for profile_id, rows in raw_sections.items():
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("rule sections must be a non-empty ordered list")
+        starts: dict[str, str] = {}
+        indices: list[int] = []
+        for row in rows:
+            if not isinstance(row, dict):
+                raise ValueError("each rule section must be a mapping")
+            _require_exact_keys(row, {"title", "start_rule"}, profile_id)
+            start = _required_text(row["start_rule"], "section.start_rule")
+            title = _required_text(row["title"], "section.title")
+            if start not in profiles[profile_id] or start in starts or title in starts.values():
+                raise ValueError("rule sections require unique titles and profile start rules")
+            starts[start] = title
+            indices.append(profiles[profile_id].index(start))
+        if indices[0] != 0 or indices != sorted(indices):
+            raise ValueError("rule sections must start at the first rule and follow profile order")
+        sections[profile_id] = starts
+    return RuleCatalog(rules=rules, profiles=profiles, sections=sections)
 
 
 def load_candidate_rule_catalog(workspace: Path) -> RuleCatalog:
@@ -239,7 +267,7 @@ def load_rule_catalog(workspace: Path) -> RuleCatalog:
             continue
         rules[rule_id] = rule
     profiles = {**contribution.profiles, **candidate.profiles}
-    return RuleCatalog(rules=rules, profiles=profiles)
+    return RuleCatalog(rules=rules, profiles=profiles, sections=contribution.sections)
 
 
 def _catalog_for_profile(workspace: Path, profile_id: str) -> RuleCatalog:
@@ -254,7 +282,9 @@ def _canonical_profile_payload(
     catalog: RuleCatalog, profile_id: str
 ) -> list[dict[str, str]]:
     return [
-        {"id": rule.id, "title": rule.title, "text": rule.text}
+        {"id": rule.id, "title": rule.title, "text": rule.text,
+         **({"section": catalog.sections[profile_id].get(rule.id, "")}
+            if profile_id in catalog.sections else {})}
         for rule in catalog.profile_rules(profile_id)
     ]
 
@@ -271,14 +301,26 @@ def render_rule_profile(
     workspace: Path,
     profile_id: str,
     format: Literal["markdown", "prompt"] = "prompt",
+    *,
+    exclude_modules: frozenset[str] = frozenset(),
 ) -> str:
-    rules = _catalog_for_profile(workspace, profile_id).profile_rules(profile_id)
-    if format == "prompt":
-        blocks = [f"[{rule.id}] {rule.title}\n{rule.text}" for rule in rules]
-    elif format == "markdown":
-        blocks = [f"### `{rule.id}` — {rule.title}\n\n{rule.text}" for rule in rules]
-    else:
+    catalog = _catalog_for_profile(workspace, profile_id)
+    if format not in ("prompt", "markdown"):
         raise ValueError(f"unsupported extraction rule render format: {format}")
+    blocks: list[str] = []
+    active_section = ""
+    rendered_section = ""
+    for rule in catalog.profile_rules(profile_id):
+        active_section = catalog.sections.get(profile_id, {}).get(rule.id, active_section)
+        if rule.module_id in exclude_modules:
+            continue
+        if active_section != rendered_section:
+            blocks.append(f"## {active_section}" if format == "markdown" else f"STEP {active_section}")
+            rendered_section = active_section
+        if format == "prompt":
+            blocks.append(f"[{rule.id}] {rule.title}\n{rule.text}")
+        else:
+            blocks.append(f"### `{rule.id}` — {rule.title}\n\n{rule.text}")
     return "\n\n".join(blocks) + "\n"
 
 
