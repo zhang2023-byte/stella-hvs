@@ -332,3 +332,18 @@ subtrees only as internal audit diagnostics. Positive row binding is enforced
 for ECSV through exact identity or explicit manuscript mapping; general prose
 binding remains deferred until object and legitimate group scopes can be
 represented reliably.
+
+## D16. Project skill for repeated Gold review coordination
+
+The repository-scoped
+[stella-gold-review skill](../.agents/skills/stella-gold-review/SKILL.md)
+prepares self-contained launch packets in one session for later parallel reviews,
+expert approval, controlled saves, and final integration through the existing
+`gold_annotation` workflow. Receiving sessions use their generated prompts and
+packet-local materials without invoking the skill. The skill itself stops after
+preparation; it does not perform reviews, saves, or commits. It does not own
+scientific rules or expand the original-cohort AI-assisted exception.
+Each review packet binds current inputs and assignments; paper lists,
+schema versions, reviewer identities, and target creation/revision counts are
+resolved for that packet rather than inherited from an earlier run. Source
+annotator provenance and current reviewer responsibility remain distinct.

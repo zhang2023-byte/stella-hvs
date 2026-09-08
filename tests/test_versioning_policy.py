@@ -21,6 +21,11 @@ PERMANENT_MARKDOWN = {
     Path("docs/guide.md"),
     Path("docs/versions.md"),
     Path("docs/vision.md"),
+    Path(".agents/skills/stella-gold-review/SKILL.md"),
+    Path(".agents/skills/stella-gold-review/references/preparation.md"),
+    Path(".agents/skills/stella-gold-review/references/review.md"),
+    Path(".agents/skills/stella-gold-review/references/integration.md"),
+    Path(".agents/skills/stella-gold-review/assets/paper-report.md"),
 }
 
 
@@ -236,6 +241,10 @@ class DocumentationContractTest(unittest.TestCase):
             *(
                 path.relative_to(ROOT)
                 for path in (ROOT / "benchmark").glob("*.md")
+            ),
+            *(
+                path.relative_to(ROOT)
+                for path in (ROOT / ".agents" / "skills").rglob("*.md")
             ),
         }
         self.assertEqual(actual, PERMANENT_MARKDOWN)
