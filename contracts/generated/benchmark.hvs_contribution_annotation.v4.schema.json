@@ -1,0 +1,667 @@
+{
+  "$defs": {
+    "GoldContributionAnnotationProcessV4": {
+      "additionalProperties": false,
+      "description": "Final V4 provenance excludes the known Stage B work placeholder.",
+      "properties": {
+        "expert_review_scope": {
+          "const": "paper_level",
+          "default": "paper_level",
+          "title": "Expert Review Scope",
+          "type": "string"
+        },
+        "preannotation_agent": {
+          "default": "",
+          "title": "Preannotation Agent",
+          "type": "string"
+        },
+        "preannotation_model": {
+          "default": "",
+          "title": "Preannotation Model",
+          "type": "string"
+        },
+        "process_note": {
+          "default": "",
+          "title": "Process Note",
+          "type": "string"
+        },
+        "protocol": {
+          "title": "Protocol",
+          "type": "string"
+        },
+        "reconciliation_agent": {
+          "default": "",
+          "title": "Reconciliation Agent",
+          "type": "string"
+        },
+        "reconciliation_model": {
+          "default": "",
+          "title": "Reconciliation Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "protocol"
+      ],
+      "title": "GoldContributionAnnotationProcessV4",
+      "type": "object"
+    },
+    "GoldContributionV4": {
+      "additionalProperties": false,
+      "properties": {
+        "contribution_evidence": {
+          "items": {
+            "$ref": "#/$defs/GoldEvidence"
+          },
+          "minItems": 1,
+          "title": "Contribution Evidence",
+          "type": "array"
+        },
+        "contribution_summary": {
+          "title": "Contribution Summary",
+          "type": "string"
+        },
+        "contribution_type": {
+          "enum": [
+            "candidates_found",
+            "follow_up"
+          ],
+          "title": "Contribution Type",
+          "type": "string"
+        },
+        "identifiers": {
+          "items": {
+            "$ref": "#/$defs/GoldIdentifier"
+          },
+          "minItems": 1,
+          "title": "Identifiers",
+          "type": "array"
+        },
+        "paper_boundness": {
+          "$ref": "#/$defs/GoldPaperBoundness"
+        },
+        "quantities": {
+          "items": {
+            "$ref": "#/$defs/GoldQuantityGroupV4"
+          },
+          "title": "Quantities",
+          "type": "array"
+        },
+        "quantity_conflicts": {
+          "items": {
+            "$ref": "#/$defs/GoldQuantityConflict"
+          },
+          "title": "Quantity Conflicts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "identifiers",
+        "contribution_type",
+        "contribution_summary",
+        "contribution_evidence",
+        "paper_boundness"
+      ],
+      "title": "GoldContributionV4",
+      "type": "object"
+    },
+    "GoldErrorComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/GoldEvidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "lower_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lower Error"
+        },
+        "name": {
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        },
+        "upper_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upper Error"
+        }
+      },
+      "required": [
+        "name",
+        "evidence"
+      ],
+      "title": "GoldErrorComponent",
+      "type": "object"
+    },
+    "GoldEvidence": {
+      "additionalProperties": false,
+      "description": "Where in the PDF the expert saw it.",
+      "properties": {
+        "location": {
+          "title": "Location",
+          "type": "string"
+        },
+        "quote": {
+          "default": "",
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "location"
+      ],
+      "title": "GoldEvidence",
+      "type": "object"
+    },
+    "GoldIdentifier": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/GoldEvidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "title": "GoldIdentifier",
+      "type": "object"
+    },
+    "GoldIntervalProbability": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/GoldEvidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "unit": {
+          "enum": [
+            "fraction",
+            "%"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "pattern": "^\\s*[+\\-−﹣－＋]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][+\\-−﹣－＋]?\\d+)?\\s*$",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "evidence"
+      ],
+      "title": "GoldIntervalProbability",
+      "type": "object"
+    },
+    "GoldPaperBoundness": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/GoldEvidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "unbound",
+            "possibly_unbound",
+            "bound",
+            "no_overall_conclusion",
+            "not_assessed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "GoldPaperBoundness",
+      "type": "object"
+    },
+    "GoldQuantityConflict": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/GoldEvidence"
+          },
+          "minItems": 2,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "quantity": {
+          "enum": [
+            "observed_phase_space.ra",
+            "observed_phase_space.dec",
+            "observed_phase_space.distance",
+            "observed_phase_space.parallax",
+            "observed_phase_space.proper_motion_ra",
+            "observed_phase_space.proper_motion_dec",
+            "observed_phase_space.radial_velocity",
+            "derived_kinematics.galactocentric_x",
+            "derived_kinematics.galactocentric_y",
+            "derived_kinematics.galactocentric_z",
+            "derived_kinematics.galactocentric_radius",
+            "derived_kinematics.galactocentric_vx",
+            "derived_kinematics.galactocentric_vy",
+            "derived_kinematics.galactocentric_vz",
+            "derived_kinematics.tangential_velocity",
+            "derived_kinematics.galactic_rest_frame_velocity",
+            "bound_assessment.bound_probability",
+            "bound_assessment.unbound_probability"
+          ],
+          "title": "Quantity",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "quantity",
+        "reason",
+        "evidence"
+      ],
+      "title": "GoldQuantityConflict",
+      "type": "object"
+    },
+    "GoldQuantityGroupV4": {
+      "additionalProperties": false,
+      "properties": {
+        "quantity": {
+          "enum": [
+            "observed_phase_space.ra",
+            "observed_phase_space.dec",
+            "observed_phase_space.distance",
+            "observed_phase_space.parallax",
+            "observed_phase_space.proper_motion_ra",
+            "observed_phase_space.proper_motion_dec",
+            "observed_phase_space.radial_velocity",
+            "derived_kinematics.galactocentric_x",
+            "derived_kinematics.galactocentric_y",
+            "derived_kinematics.galactocentric_z",
+            "derived_kinematics.galactocentric_radius",
+            "derived_kinematics.galactocentric_vx",
+            "derived_kinematics.galactocentric_vy",
+            "derived_kinematics.galactocentric_vz",
+            "derived_kinematics.tangential_velocity",
+            "derived_kinematics.galactic_rest_frame_velocity",
+            "bound_assessment.bound_probability",
+            "bound_assessment.unbound_probability"
+          ],
+          "title": "Quantity",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/$defs/GoldReportedValueV4"
+          },
+          "minItems": 1,
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "quantity",
+        "values"
+      ],
+      "title": "GoldQuantityGroupV4",
+      "type": "object"
+    },
+    "GoldReportedValueV4": {
+      "additionalProperties": false,
+      "properties": {
+        "condition": {
+          "default": "",
+          "title": "Condition",
+          "type": "string"
+        },
+        "context_evidence": {
+          "items": {
+            "$ref": "#/$defs/GoldEvidence"
+          },
+          "title": "Context Evidence",
+          "type": "array"
+        },
+        "coordinate_format": {
+          "anyOf": [
+            {
+              "enum": [
+                "decimal_degrees",
+                "sexagesimal_hms",
+                "sexagesimal_dms",
+                "sexagesimal_colon"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coordinate Format"
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GoldIntervalProbability"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "error": {
+          "default": "",
+          "title": "Error",
+          "type": "string"
+        },
+        "error_components": {
+          "items": {
+            "$ref": "#/$defs/GoldErrorComponent"
+          },
+          "title": "Error Components",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/GoldEvidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "interval_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "ordinary_range",
+                "prior_support",
+                "confidence",
+                "credible",
+                "statistical_interval"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interval Kind"
+        },
+        "limit_kind": {
+          "default": "none",
+          "enum": [
+            "none",
+            "lower_limit",
+            "upper_limit",
+            "range"
+          ],
+          "title": "Limit Kind",
+          "type": "string"
+        },
+        "lower_error": {
+          "default": "",
+          "title": "Lower Error",
+          "type": "string"
+        },
+        "lower_quantile": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GoldIntervalProbability"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "range_lower": {
+          "default": "",
+          "title": "Range Lower",
+          "type": "string"
+        },
+        "range_upper": {
+          "default": "",
+          "title": "Range Upper",
+          "type": "string"
+        },
+        "representation": {
+          "anyOf": [
+            {
+              "enum": [
+                "linear",
+                "log10",
+                "distance_modulus"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Representation"
+        },
+        "source": {
+          "enum": [
+            "this_paper",
+            "prior_work",
+            "unclear"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "source_note": {
+          "default": "",
+          "title": "Source Note",
+          "type": "string"
+        },
+        "unit": {
+          "default": "",
+          "title": "Unit",
+          "type": "string"
+        },
+        "upper_error": {
+          "default": "",
+          "title": "Upper Error",
+          "type": "string"
+        },
+        "upper_quantile": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GoldIntervalProbability"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "value": {
+          "default": "",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "evidence"
+      ],
+      "title": "GoldReportedValueV4",
+      "type": "object"
+    },
+    "GoldReviewedExclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/GoldEvidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "evidence"
+      ],
+      "title": "GoldReviewedExclusion",
+      "type": "object"
+    },
+    "HvsContributionGoldSchemaV4": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "const": "benchmark.hvs_contribution_annotation",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "const": 4,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "HvsContributionGoldSchemaV4",
+      "type": "object"
+    }
+  },
+  "_stella_generated": {
+    "regenerate": "python -m stella schema generate",
+    "source_model": "stella.benchmark.hvs_contribution_gold:HvsContributionGoldAnnotationV4"
+  },
+  "additionalProperties": false,
+  "properties": {
+    "annotated_at": {
+      "title": "Annotated At",
+      "type": "string"
+    },
+    "annotation_process": {
+      "$ref": "#/$defs/GoldContributionAnnotationProcessV4"
+    },
+    "annotator": {
+      "title": "Annotator",
+      "type": "string"
+    },
+    "arxiv_id": {
+      "title": "Arxiv Id",
+      "type": "string"
+    },
+    "canary": {
+      "default": "",
+      "title": "Canary",
+      "type": "string"
+    },
+    "contributions": {
+      "items": {
+        "$ref": "#/$defs/GoldContributionV4"
+      },
+      "title": "Contributions",
+      "type": "array"
+    },
+    "evidence_basis": {
+      "const": "pdf",
+      "default": "pdf",
+      "title": "Evidence Basis",
+      "type": "string"
+    },
+    "guideline_version": {
+      "title": "Guideline Version",
+      "type": "string"
+    },
+    "reviewed_exclusions": {
+      "items": {
+        "$ref": "#/$defs/GoldReviewedExclusion"
+      },
+      "title": "Reviewed Exclusions",
+      "type": "array"
+    },
+    "schema": {
+      "$ref": "#/$defs/HvsContributionGoldSchemaV4"
+    },
+    "status": {
+      "enum": [
+        "contributions_found",
+        "no_contributions"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "arxiv_id",
+    "annotator",
+    "annotated_at",
+    "guideline_version",
+    "annotation_process",
+    "status"
+  ],
+  "title": "HvsContributionGoldAnnotationV4",
+  "type": "object"
+}

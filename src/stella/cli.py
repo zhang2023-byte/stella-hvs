@@ -117,6 +117,8 @@ def build_parser() -> argparse.ArgumentParser:
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--root")
+    serve.add_argument("--save-context-id")
+    serve.add_argument("--allow-supersede", action="store_true")
     return parser
 
 
@@ -259,6 +261,8 @@ def _dispatch(args: argparse.Namespace, as_json: bool) -> int:
             expert=args.expert,
             host=args.host,
             port=args.port,
+            save_context_id=args.save_context_id,
+            supersede_authorized=args.allow_supersede,
         )
         return 0
     raise StellaError("INTERNAL", f"unhandled command: {command}")

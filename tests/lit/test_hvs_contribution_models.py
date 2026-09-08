@@ -135,7 +135,7 @@ def contributions_document(**overrides: Any) -> dict[str, Any]:
 
 class ContributionRegistryTests(unittest.TestCase):
     def test_contribution_schema_names_resolve_to_current_versions(self) -> None:
-        version_three = {
+        version_four = {
             "literature_hvs_contributions",
             "benchmark.hvs_contribution_annotation",
             "benchmark.hvs_contribution_scorecard",
@@ -145,8 +145,8 @@ class ContributionRegistryTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(
                     schema_ref(name),
-                    {"name": name, "version": 3 if name in version_three else
-                     2 if name == "hvs_contribution_extraction.object_quantities" else 1},
+                    {"name": name, "version": 4 if name in version_four else
+                     3 if name == "hvs_contribution_extraction.object_quantities" else 1},
                 )
 
     def test_model_for_dispatches_contribution_models(self) -> None:
@@ -169,7 +169,7 @@ class ContributionRegistryTests(unittest.TestCase):
 
     def test_unsupported_version_fails(self) -> None:
         payload = contributions_document()
-        payload["schema"]["version"] = 4
+        payload["schema"]["version"] = 99
         with self.assertRaisesRegex(ValueError, "not readable"):
             require_schema(payload, "literature_hvs_contributions")
         with self.assertRaises(ValidationError):

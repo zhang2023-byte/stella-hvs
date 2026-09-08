@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from stella.lit.extraction.range_expand import expand_range_notation
+from stella.lit.identity import normalize_name
 
 SOURCE_PATH_NOT_ALLOWED = "source_path_not_allowed"
 SOURCE_LINE_RANGE_REVERSED = "source_line_range_reversed"
@@ -199,21 +200,20 @@ def _check_contribution(
         item_path = f"{base}.identifiers[{ii}]"
         if not isinstance(value, str) or not value:
             continue
-        # The canonical contract rejects case-insensitive identifier
-        # duplicates within one contribution; the submission check must
-        # use the same normalization so the correction loop can fix them.
-        normalized = value.strip().casefold()
-        if normalized in within:
+        # Original spellings are scientific source content. Normalized keys
+        # are used only to detect possible cross-object identity conflicts.
+        if value in within:
             issues.append(
-                EvidenceIssue(item_path, DUPLICATE_IDENTIFIER_WITHIN_CONTRIBUTION, f"identifier {value!r} case-insensitively repeats identifiers[{within[normalized]}] of the same contribution")
+                EvidenceIssue(item_path, DUPLICATE_IDENTIFIER_WITHIN_CONTRIBUTION, f"identifier {value!r} exactly repeats identifiers[{within[value]}]; combine its evidence")
             )
-        within.setdefault(normalized, ii)
+        within.setdefault(value, ii)
         if ci is not None:
-            if value in first_owner and first_owner[value] != ci:
+            normalized = normalize_name(value)
+            if normalized in first_owner and first_owner[normalized] != ci:
                 issues.append(
-                    EvidenceIssue(item_path, DUPLICATE_IDENTIFIER_ACROSS_CONTRIBUTIONS, f"identifier {value!r} is also submitted for object_contributions[{first_owner[value]}]")
+                    EvidenceIssue(item_path, DUPLICATE_IDENTIFIER_ACROSS_CONTRIBUTIONS, f"identifier {value!r} shares a matching key with object_contributions[{first_owner[normalized]}]; resolve object identity")
                 )
-            first_owner.setdefault(value, ci)
+            first_owner.setdefault(normalized, ci)
         refs = identifier.get("source_refs") or []
         for ri, ref in enumerate(refs):
             _check_coordinates(
@@ -317,7 +317,7 @@ def validate_contribution_roster_submission(
         )
 
     occupied = {
-        str(identifier.get("value") or "").strip().casefold():
+        normalize_name(str(identifier.get("value") or "")):
         f"object_contributions[{ci}]"
         for ci, contribution in enumerate(payload.get("object_contributions") or [])
         for identifier in contribution.get("identifiers") or []
@@ -373,7 +373,7 @@ def validate_contribution_roster_submission(
             )
             continue
         for identifier in expansion.identifiers:
-            normalized = identifier.strip().casefold()
+            normalized = normalize_name(identifier)
             if normalized in occupied:
                 issues.append(
                     EvidenceIssue(

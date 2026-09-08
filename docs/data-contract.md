@@ -47,6 +47,19 @@ Gold annotation and production extraction may not share contexts or data paths.
 See [`../benchmark/AGENTS.md`](../benchmark/AGENTS.md) and
 [`../benchmark/GUIDELINE.md`](../benchmark/GUIDELINE.md).
 
+For the approved original-50 protocol, `gold.validate_annotation` accepts an
+explicit `validation_stage=stage_a` to read only the paper's private
+`preannotation.json`. Its independent work model shares the version-matched v3/v4
+scientific validators and requires explicit empty reconciliation identities.
+The generated `benchmark.hvs_contribution_annotation.v{3,4}.stage_a.schema.json`
+files are work-validation views, not a registered canonical artifact or scoring
+input. The annotation-shaped draft header does not make it final Gold. No
+draft migration or mutation occurs during validation. Validation receipts bind
+the stage, paper/expert identity, path and exact file SHA; their gate checks the
+same bytes again. The default `final` stage and every save continue to require
+the completed final Gold model. Generated JSON Schema views describe structure;
+the Python validators also enforce semantic rules not expressible in those views.
+
 ## 3. Literature, contributions, and derived views
 
 | Path | Role | Mutation rule |
@@ -57,7 +70,7 @@ See [`../benchmark/AGENTS.md`](../benchmark/AGENTS.md) and
 | `literature/<paper_id>/catalog_assessment.json` | Canonical data-asset assessment | Validated operation output |
 | `literature/<paper_id>/catalog_review.json` | Canonical reviewed extraction plan | Validated operation output |
 | `literature/<paper_id>/catalog_extraction.json` and `<table>.ecsv` | Table extraction record and faithful tables | Deterministically regenerated from archived sources and review |
-| `literature/<paper_id>/literature_hvs_contributions.json` | Canonical `literature_hvs_contributions` v3 paper/object record; v1/v2 remain readable history | Written by `literature.extract_contributions`; replacement requires `supersede` authority |
+| `literature/<paper_id>/literature_hvs_contributions.json` | Canonical `literature_hvs_contributions` v4 paper/object record; v1/v2/v3 remain readable history | Written by `literature.extract_contributions`; replacement requires `supersede` authority |
 | `literature/01_literature_hvs_contributions_index.json` | Derived paper-level contribution index | Rebuilt by `literature.build_contribution_index` |
 | `literature/hvs_contribution_catalog/` | Derived object timelines | Rebuilt by `literature.build_object_timelines`; never asserts one global boundness state |
 | `literature/hvs_dynamics_input_selection.json` | Explicit human-approved dynamics input snapshot | Must hash and justify every selected scientific input |
@@ -82,12 +95,12 @@ enter the canonical contribution. A transient production `range_groups`
 submission may be deterministically expanded, but canonical production and Gold
 store only ordinary one-object contributions.
 
-The transient `hvs_contribution_extraction.object_quantities` writer emits v2
-with partial delivery and conflict metadata; v1 remains readable.
+The transient `hvs_contribution_extraction.object_quantities` writer emits v3
+with v4 quantities, partial delivery and conflict metadata; v1/v2 remain readable.
 
-The current v3 production and Gold values omit `paper_preferred` entirely;
+The current v4 production and Gold values omit `paper_preferred` entirely;
 strict validation rejects it even when null. Version-specific v1/v2 readers
-retain the historical required tri-state field. Current writers require v3.
+retain the historical required tri-state field. Current writers require v4.
 The explicit in-memory `migrate_contribution_document_to_v3` and
 `migrate_contribution_annotation_to_v3` helpers validate the old input, return a
 new validated document, and never write files. They remove only preference
@@ -100,9 +113,37 @@ An object may retain unresolved numeric or uncertainty conflicts in
 locators. Those conflicting results are deferred from `quantities`. Production
 objects with conflicts must use quantity status `partial`; other validated
 results remain available. Gold stores the same conflict metadata with PDF
-locators. Current scorecard/details v3 and score specification 3.2.0 remove
+locators. Scorecard/details v3 and score specification 3.2.0 removed
 preference diagnostics and affinity, and count partial quantity delivery
 separately. Earlier scorecards and their frozen semantics remain readable.
+
+V4 adds `interval_kind` for every endpoint range, optional author-printed
+`coverage`, `lower_quantile`, and `upper_quantile` with separate numeric evidence,
+and `error_components` for separately named errors. `statistical_interval` preserves
+an explicitly reported statistical or quantile interval when confidence or credible
+semantics are unspecified. It is distinct from `ordinary_range` and does not infer
+a statistical method or coverage. Simple errors and named
+components are mutually exclusive. `representation` is optional and can identify
+linear, base-10 logarithmic, or distance-modulus printings. Explicit v4 migration
+helpers require a JSON-pointer classification for each old range and never infer
+missing statistics or recover omitted values. Scoring v4.0.0 uses matching v4
+Gold, production, scorecard, and private-details contracts.
+
+Distinct raw identifier strings coexist within one object; exact strings combine
+evidence. Normalized keys only match identity and detect cross-object collisions.
+
+An explicit `prepare_save_context` action freezes clean committed or absent
+private targets. Its value-free handle is returned in
+`runs/gold_annotation/<run_id>/save_context.json`; the private context and receipt
+chain live under `<gold-work-root>/.save-contexts/`. Context saves bind an attempt
+ID, expert approval, the approved payload SHA, and the previous canonical SHA.
+The validate action returns the approval payload SHA; it is not itself approval.
+Receipts store approved-by, scope, time, schema, and predecessor separately from
+annotation provenance. Exact intermediate bytes are retained privately. Existing
+uncommitted files can be adopted only with an explicit per-paper baseline SHA
+map and starting-state expert approval. Their exact original bytes, Git base,
+source version and current adoption receipt are retained; no historical save
+receipt is invented. Preparation cannot silently adopt them. See decision D17.
 
 ## 5. Benchmark artifacts
 
@@ -110,7 +151,7 @@ separately. Earlier scorecards and their frozen semantics remain readable.
 |---|---|---|
 | `benchmark/campaigns/<id>/manifest/` | Public campaign, sample, assignment, and historical hash records | Immutable after the owning builder freezes them |
 | `$STELLA_GOLD_WORK_DIR/<paper_id>/draft_<expert>.json` | Private work state | Never scoring input; removed or retained only by the approved workflow |
-| `$STELLA_GOLD_DIR/<paper_id>/annotation_<expert>.json` | Canonical private contribution Gold | First write follows validation and paper-level approval; a contribution revision additionally needs `supersede`, retained migration audit, an exact-current-SHA pin, and a matching private Git `HEAD` base |
+| `$STELLA_GOLD_DIR/<paper_id>/annotation_<expert>.json` | Canonical private contribution Gold | First write follows validation and paper-level approval; a contribution revision additionally needs `supersede`, retained migration audit, an exact-current-SHA pin, and a matching private Git `HEAD` base or an explicitly approved save-context predecessor |
 | `<private-gold-repo>/legacy-v6/` | Preserved original-V6 Gold | Written only by the explicit transactional supersede path; never an active fallback |
 | `$STELLA_GOLD_WORK_DIR/<paper_id>/locks/` | Transient contribution-revision lock and rollback backup | Must be inside the private repository and verified by `git check-ignore`; exact backup restores a failed replacement and is removed after success |
 | `benchmark/gold_selections/<selection_id>.json` | Public, value-free contribution Gold selection | Named, ordered, hash-pinned, and write-once; every paper explicitly names its selected expert |

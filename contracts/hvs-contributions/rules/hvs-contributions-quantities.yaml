@@ -40,7 +40,10 @@ rules:
     defines that scope and the object is individually identifiable as a member.
     The same group-level evidence may support each covered object. Do not
     propagate from statements about only some members, a bare heading or table,
-    or membership alone.
+    or membership alone. Sample extrema, typical values, and distribution spans
+    describe the population and must not be copied to each member. Propagate
+    only results, limits, or analysis parameters explicitly reported or adopted
+    for every identified member.
 
     Selection, query, quality-control, or sample-entry thresholds are not
     object-attributed reported values merely because an object passed the
@@ -56,8 +59,14 @@ rules:
   text: |-
     Map observed_phase_space only to reported or adopted observer-centred values at
     a stated observational or catalogue epoch; a paper-reported propagation to
-    another epoch is eligible. Distance is heliocentric; parallax is astrometric,
-    including reported zero or negative values; proper-motion paths are equatorial
+    another epoch is eligible. Distance is heliocentric. Parallax includes
+    explicitly reported astrometric measurements (including zero or negative
+    values), model inferences or predictions, and object-specific conditions,
+    ranges, or prior features actually used in the analysis. State the method and
+    use concisely in condition. A conditional or prior value is not a new
+    measurement or a hard bound unless the author says so. Calibration offsets,
+    general selection thresholds, and plot ticks are not object parallax values.
+    Proper-motion paths are equatorial
     components with the reported mu-alpha versus mu-alpha-star convention; and
     radial_velocity is heliocentric or barycentric, not LSR/GSR.
 
@@ -96,7 +105,9 @@ rules:
     synthesize radii or velocity magnitudes. Preserve boundness probabilities in
     their reported fraction or percent form; do not infer boundness or create
     cross-quantity scenario joins. Preserve an explicitly printed logarithmic
-    quantity as its own representation with the scale stated in condition; never
+    quantity as its own representation with an explicit representation marker
+    and the scale stated in condition; use distance_modulus for a printed distance
+    modulus. Do not infer a representation from its numerical size. Never
     exponentiate it into a linear value or substitute a linear value for it. A prose
     word such as "zero" is not a printed numeric zero, and an event count such as
     "609 realisations out of 1000" is not a probability value unless the paper also
@@ -105,10 +116,20 @@ rules:
   title: Preserve uncertainty and limit semantics
   text: |-
     Use error for a symmetric uncertainty and lower_error with upper_error for
-    an asymmetric uncertainty; never mix the two forms. Represent a one-sided
-    bound with the corresponding limit_kind. Represent a closed range with
-    range_lower and range_upper and no central value. Do not reinterpret
-    uncertainty bounds around a measurement as a reported range. An explicit
+    an asymmetric uncertainty; never mix the two forms. When authors separately
+    report named uncertainty components, preserve them in error_components with
+    their names and individual evidence instead of combining them or duplicating
+    them in the simple error fields. Represent a one-sided bound with the
+    corresponding limit_kind. Store printed interval endpoints in range_lower
+    and range_upper with no central value and an explicit interval_kind:
+    ordinary_range, prior_support, confidence, credible, or statistical_interval.
+    Use statistical_interval only when authors explicitly report a statistical
+    or quantile interval without establishing confidence or credible semantics.
+    It is distinct from ordinary_range and does not imply a statistical method.
+    Preserve author-printed coverage and endpoint quantiles with their printed
+    fraction or percent units and their own evidence. Do not infer confidence or
+    credible semantics, a statistical method, or a coverage level. Keep separately printed modes and medians as separate results. Do not
+    derive error offsets from endpoints or coverage from quantiles. An explicit
     object-level boundary adopted as an analysis prior or support constraint is
     eligible as the corresponding limit; preserve its prior or support role in
     condition, without reinterpreting it as a measurement or posterior.
@@ -131,6 +152,9 @@ rules:
     average the printings, or represent the discrepancy as independent results.
     Other supported results remain eligible. A rounding difference is a
     restatement; 100 +/- 5 versus 100 +/- 8 for the same measurement is a conflict.
+    Do not introduce a small-difference tolerance to dismiss conflicting
+    printings. Establish a rounding restatement from the paper and its printed
+    precision, rather than judging the scientific impact of the discrepancy.
 - id: hvs.contrib.source_provenance
   title: Preserve value provenance without guessing
   text: |-

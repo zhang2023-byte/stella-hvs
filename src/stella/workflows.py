@@ -220,7 +220,8 @@ class GoldAnnotationRequest(WorkflowRequest):
 
     expert: str = ""
     papers: list[str] = Field(min_length=1)
-    action: Literal["queue", "open", "validate", "save", "selection"] = "queue"
+    action: Literal["queue", "open", "validate", "save", "selection", "prepare_save_context", "recover_save_context"] = "queue"
+    validation_stage: Literal["stage_a", "final"] = "final"
     selected_experts: dict[str, str] | None = None
     expert_approved: bool = False
     retain_migration_work: bool = False
@@ -228,12 +229,41 @@ class GoldAnnotationRequest(WorkflowRequest):
     legacy_selection_id: str | None = None
     legacy_preservation_ref: str | None = None
     expected_current_sha256: str | None = None
+    save_context_id: str | None = None
+    save_attempt_id: str | None = None
+    approved_payload_sha256: str | None = None
+    approved_baseline_sha256: dict[str, str] | None = None
     # Explicit phases override the action default for single-phase reuse;
     # unattended open->validate->save chains are never implied.
     phases: list[str] | None = None
 
     @model_validator(mode="after")
     def _expert_selection_shape(self) -> "GoldAnnotationRequest":
+        if self.approved_baseline_sha256 is not None:
+            if self.action != "prepare_save_context" or self.phases not in (None, ["save_context"]):
+                raise ValueError("baseline adoption is only available while preparing a save context")
+            if not set(self.approved_baseline_sha256).issubset(self.papers):
+                raise ValueError("baseline adoption hashes must belong to selected papers")
+        if self.action == "prepare_save_context" and self.phases not in (None, ["save_context"]):
+            raise ValueError("preparing a save context may select only the save_context phase")
+        save_selected = "save" in (self.phases if self.phases is not None else [self.action])
+        if self.action == "recover_save_context" or "save_recovery" in (self.phases or []):
+            if self.action != "recover_save_context" or self.phases not in (None, ["save_recovery"]):
+                raise ValueError("save recovery requires its explicit action and phase")
+            if not self.save_context_id or len(self.papers) != 1:
+                raise ValueError("save recovery requires one paper and an existing context")
+        if self.save_context_id is not None and save_selected:
+            if len(self.papers) != 1:
+                raise ValueError("a save-context approval binds exactly one paper")
+            if not self.save_attempt_id or not self.approved_payload_sha256:
+                raise ValueError("save context requires an attempt ID and approved payload SHA")
+        if self.validation_stage == "stage_a" and (
+            self.action != "validate"
+            or self.phases not in (None, ["validate"])
+        ):
+            raise ValueError(
+                "Stage A validation requires action=validate and only the validate phase"
+            )
         has_expert = bool(self.expert.strip())
         has_selected = self.selected_experts is not None
         if self.action == "selection":
@@ -258,6 +288,8 @@ GOLD_ACTION_PHASES: dict[str, list[str]] = {
     "validate": ["validate"],
     "save": ["save"],
     "selection": ["selection"],
+    "prepare_save_context": ["save_context"],
+    "recover_save_context": ["save_recovery"],
 }
 
 

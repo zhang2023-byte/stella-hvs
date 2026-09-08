@@ -147,8 +147,8 @@ class ContributionRosterValidateTest(unittest.TestCase):
         )
         self.assertIn(DUPLICATE_IDENTIFIER_WITHIN_CONTRIBUTION, codes(issues))
 
-    def test_case_variant_duplicate_identifiers_rejected(self) -> None:
-        """The canonical contract compares identifiers case-insensitively."""
+    def test_original_variants_share_only_an_internal_matching_key(self) -> None:
+        """Same-object spellings coexist; cross-object matching keys conflict."""
 
         contribution = dict(BOTH_TYPES_SUBMISSION["object_contributions"][0])
         identifiers = [dict(item) for item in contribution["identifiers"]]
@@ -162,10 +162,9 @@ class ContributionRosterValidateTest(unittest.TestCase):
             },
             **context(),
         )
-        self.assertIn(DUPLICATE_IDENTIFIER_WITHIN_CONTRIBUTION, codes(issues))
+        self.assertNotIn(DUPLICATE_IDENTIFIER_WITHIN_CONTRIBUTION, codes(issues))
 
-        # Exact cross-contribution duplicates stay exact-match only; the
-        # canonical document model does not compare across records.
+        # A normalized key shared across different objects requires adjudication.
         distinct_case = dict(BOTH_TYPES_SUBMISSION["object_contributions"][0])
         distinct_case["identifiers"] = [dict(case_variant)]
         second = dict(BOTH_TYPES_SUBMISSION["object_contributions"][0])
@@ -177,7 +176,7 @@ class ContributionRosterValidateTest(unittest.TestCase):
             },
             **context(),
         )
-        self.assertNotIn(DUPLICATE_IDENTIFIER_ACROSS_CONTRIBUTIONS, codes(issues))
+        self.assertIn(DUPLICATE_IDENTIFIER_ACROSS_CONTRIBUTIONS, codes(issues))
 
     def test_candidates_found_status_compatibility(self) -> None:
         for status in ("bound", "not_assessed"):

@@ -1,10 +1,10 @@
 # HVS Contribution Benchmark Score Specification
 
-Status: **APPROVED v3.2.0 (2026-09-08)**.
+Status: **APPROVED v4.0.0 (2026-09-08)**.
 
 This document owns the current contribution-first L0, L1, and L2 scoring
 semantics. It defines no composite score or automatic pass/fail threshold.
-Candidate-era V6 scorecards and contribution scorecard v1/v2 remain immutable
+Candidate-era V6 scorecards and contribution scorecard v1/v2/v3 remain immutable
 historical records governed by the contracts frozen with those runs.
 
 ## 1. Evaluation inputs and privacy
@@ -30,8 +30,8 @@ comparisons remain private.
 
 The original V6 50-paper cohort is reused as a distinct contribution benchmark:
 dev10 is exposed development evaluation, and its 40-paper complement remains
-closed. All 50 have contribution Gold v1, but new v3 scoring requires
-expert-approved Gold-v3 annotations and new split-specific selections. No
+closed. New v4 scoring requires expert-approved Gold-v4 annotations and new
+split-specific selections bound to matching v4 extraction documents. No
 existing selection or annotation is upgraded implicitly. Reuse of
 the cohort is not an unseen-generalization claim.
 
@@ -92,6 +92,10 @@ exact values, lower limits, upper limits, and ranges must have the same shape,
 and linear, logarithmic, and distance-modulus scales must agree. The explicit
 decimal/sexagesimal coordinate bridge and probability fraction/percent bridge
 remain compatible.
+For v4, `interval_kind` also separates ordinary ranges, prior support,
+confidence intervals, and credible intervals. An explicit `representation`
+(`linear`, `log10`, or `distance_modulus`) takes precedence over prose-based
+scale inference. If it is absent, the existing inference remains in effect.
 An incompatible Gold/AI pair remains `gold_only` plus `ai_only`; a wrong value
 within a compatible representation family remains a paired mismatch.
 
@@ -130,7 +134,8 @@ this section states the active semantics without reviving the candidate target.
   relative tolerance of `1e-9`.
 - `within_gold_error` is lenient agreement. For asymmetric uncertainty, use the
   upper error when AI is higher and the lower error when AI is lower. Extracted
-  uncertainty agreement is not separately scored.
+  simple uncertainty agreement is not separately scored. Named v4 uncertainty
+  components are compared as described below.
 - Normalize unit spelling and harmless LaTeX residue only. Never convert scale
   or dimensions. A unit on only one side is reported as
   `unit_missing_one_side`.
@@ -141,8 +146,35 @@ this section states the active semantics without reviving the candidate target.
 - Bound and unbound probabilities compare as fractions after interpreting an
   explicit percent representation. Never derive a complementary probability.
 
+For v4, interval kinds are distinct matching gates. `statistical_interval` matches
+only the same neutral type, preserving an explicitly reported statistical or
+quantile interval without inferring confidence or credible semantics. It cannot
+match `ordinary_range`, `prior_support`, `confidence`, or `credible` even when the
+endpoints agree. It does not derive coverage from quantiles.
+
 Evidence is required by the production and Gold schemas before scoring, but
 quotation wording or locator similarity is not a quality metric.
+
+V4 additionally compares the author's printed `coverage`, `lower_quantile`, and
+`upper_quantile` objects by their numeric value and explicit unit. A missing
+object or a different value/unit prevents strict and lenient agreement. The
+scorer does not convert coverage between percent and fraction, infer coverage
+from quantiles, or derive new interval endpoints.
+
+Named `error_components` match by the exact explicit component name,
+independently of array order. Both sides must have the same names and the same
+symmetric or asymmetric error fields, whose printed numbers use the scalar
+comparison tolerance above. Missing, additional, renamed, or numerically
+different components produce a paired mismatch even when the central value
+agrees. Component evidence is validated by the schemas; its wording is not
+scored. The scorer never combines components, collapses them into a total error,
+or uses them to infer a new lenient numeric match. Free-text `condition` remains
+a soft tie-breaker.
+
+These additions apply only to schema-v4 documents. The v1/v2/v3 comparator paths
+retain their historical behavior, including simple uncertainty handling and
+prose-based representation inference. Historical scoring bindings remain exact;
+new code does not authorize recalculating an existing run.
 
 ## 6. Diagnostics and interpretation
 
@@ -168,14 +200,14 @@ composite score and no pass/fail quality verdict.
 
 ## 7. Output integrity
 
-New public `benchmark.hvs_contribution_scorecard` v3 artifacts contain the
+New public `benchmark.hvs_contribution_scorecard` v4 artifacts contain the
 three quality layers, diagnostics, aggregate counts and rates, ordered exact
 input-hash lists, and the scoring-contract binding. The top-level
-`l0`/`l1`/`l2`/`diagnostics` structure is the only writable v3 wire shape and is
+`l0`/`l1`/`l2`/`diagnostics` structure is the only writable v4 wire shape and is
 validated against its generated strict schema before publication.
-Private `benchmark.hvs_contribution_scoring_details` v3 artifacts contain
+Private `benchmark.hvs_contribution_scoring_details` v4 artifacts contain
 paper-level matching rows and the same provenance binding, and stay outside this
 repository. `scored_run.json` stages the exact validated public scorecard
 payload; emission validates it again and copies that canonical shape without
-rebuilding it. Both outputs are write-once for their label. Historical v1/v2
+rebuilding it. Both outputs are write-once for their label. Historical v1/v2/v3
 artifacts remain readable and are never rewritten, migrated, or rescored.

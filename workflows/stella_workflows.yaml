@@ -53,6 +53,8 @@ workflows:
   - annotate contribution gold
   - open the contribution-only expert PDF form
   - validate and save expert annotations
+  - validate independent Stage A preannotation work without completing reconciliation
+  - prepare a private save context for approved sequential revisions before integration
   - list an expert's annotation queue
   - prepare the public value-free gold selection
   input_model: stella.workflows:GoldAnnotationRequest
@@ -72,10 +74,21 @@ workflows:
   - id: validate
     operations:
     - gold.validate_annotation
+    gate: validation_stage defaults to final; stage_a is read-only private work validation and may select only this phase
+  - id: save_context
+    operations:
+    - gold.prepare_save_context
+    optional: true
+    gate: freezes explicit clean committed or absent targets; uncommitted starting-state adoption requires exact hashes and explicit approval; this does not approve later revised content
   - id: save
     operations:
     - gold.save_annotation
-    gate: writes one annotation JSON per paper and expert; V6 migration needs preservation pins and contribution revision needs retained migration audit, a current-SHA pin, and a matching private Git HEAD base
+    gate: writes one annotation JSON per paper and expert; V6 migration needs preservation pins; revisions require retained migration audit and a current-SHA pin; a save context additionally binds fresh approved content and a fixed Git baseline or its latest transaction receipt
+  - id: save_recovery
+    operations:
+    - gold.recover_save_context
+    optional: true
+    gate: explicit recovery restores a prepared transaction predecessor and never approves new content
   - id: selection
     operations:
     - gold.prepare_selection

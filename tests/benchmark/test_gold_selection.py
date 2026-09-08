@@ -30,12 +30,12 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def _seed_gold(gold_dir: Path) -> None:
     save_expert_annotation(
-        fictional_annotation_payload(version=3), gold_dir, expert_approved=True
+        fictional_annotation_payload(version=4), gold_dir, expert_approved=True
     )
 
 
 def _seed_second_gold(gold_dir: Path, *, expert: str = EXPERT) -> None:
-    payload = fictional_annotation_payload(version=3)
+    payload = fictional_annotation_payload(version=4)
     payload["arxiv_id"] = PAPER_B
     payload["annotator"] = expert
     save_expert_annotation(payload, gold_dir, expert_approved=True)

@@ -8,6 +8,7 @@ import unittest
 from pydantic import ValidationError
 
 from stella.benchmark.hvs_contribution_gold import (
+    HvsContributionGoldAnnotationV3,
     migrate_contribution_annotation_to_v3,
     validate_contribution_gold_annotation,
 )
@@ -17,6 +18,7 @@ from stella.benchmark.hvs_contribution_scoring import (
     score_contribution_suite,
 )
 from stella.lit.hvs_contribution_models import (
+    LiteratureHvsContributionsRecordV3,
     QuantityConflict,
     migrate_contribution_document_to_v3,
     validate_literature_hvs_contributions_document,
@@ -64,7 +66,7 @@ class ContributionV3Test(unittest.TestCase):
             new = migrate_contribution_annotation_to_v3(old)
             self.assertEqual(old, before)
             self.assertNotIn("paper_preferred", json.dumps(new))
-            validate_contribution_gold_annotation(new, require_current=True)
+            HvsContributionGoldAnnotationV3.model_validate(new)
             new["contributions"][0]["quantities"][0]["values"][0]["paper_preferred"] = None
             with self.assertRaises(ValidationError):
                 validate_contribution_gold_annotation(new)
@@ -100,7 +102,7 @@ class ContributionV3Test(unittest.TestCase):
             "reason": "Unresolved velocity uncertainty conflict.",
             "evidence": [text_ref(start=10, end=10), text_ref(start=20, end=20)],
         }]
-        validate_literature_hvs_contributions_document(document, require_current=True)
+        LiteratureHvsContributionsRecordV3.model_validate(document)
         result = score_contribution_paper(gold_payload(), document)
         self.assertEqual(result["details"]["l2"]["paired"], 2)
         self.assertEqual(result["details"]["l0"]["object_quantity_delivery"]["partial"], 1)
@@ -130,7 +132,7 @@ class ContributionV3Test(unittest.TestCase):
         self.assertIn("no resolved structured values", rendered)
         self.assertIn("Deferred quantity:", rendered)
         self.assertNotIn("no structured values reported", rendered)
-        validate_literature_hvs_contributions_document(document, require_current=True)
+        LiteratureHvsContributionsRecordV3.model_validate(document)
         result = score_contribution_paper(gold_payload(), document)
         self.assertEqual(result["details"]["l0"]["object_quantity_delivery"],
                          {"complete": 0, "partial": 1, "failed": 0})

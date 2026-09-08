@@ -6,6 +6,14 @@ results. Git preserves the complete implementation history.
 
 ## 0.11.4
 
+- Contribution and Gold v4 preserve original identifier variants and add typed
+  intervals, printed statistical levels, named error components, and simple
+  representation markers. Production validation and scoring v4.0.0 share the
+  new structure; historical readers remain version-specific.
+- Gold work supports non-destructive reopening, independent Stage A validation,
+  and explicit private save contexts with fresh approval hashes, sequential
+  transaction receipts, retained intermediate bytes, and crash recovery.
+
 - Contribution and Gold v3 remove structured paper preference while preserving
   source, conditions and evidence; v1/v2 remain readable. Scorecard/details v3
   use scoring specification 3.2.0 and count partial quantity delivery explicitly.

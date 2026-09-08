@@ -300,18 +300,63 @@ operations:
   input_model: stella.workflows:GoldAnnotationRequest
   output_model: stella.workflows:OperationResult
   reads:
-  - <private-gold-root>/<paper_id>/draft_<expert>.json
+  - <gold-work-root>/<paper_id>/preannotation.json
+  - <gold-work-root>/<paper_id>/draft_<expert>.json
   validators:
   - stella.benchmark.hvs_contribution_gold_form:validate_draft_gate
   authorities: [gold_private]
   per_paper: worker_per_paper
   retry_classification: terminal
-  risk: validates a draft against the contribution contract before save
+  risk: reads only the requested validation stage; Stage A checks private preannotation work, final checks the expert draft; receipts bind stage, identity and exact file SHA and do not authorize save
   contracts:
   - contracts/hvs-contributions/rules/profiles.yaml
+  - contracts/generated/benchmark.hvs_contribution_annotation.v3.stage_a.schema.json
+  - contracts/generated/benchmark.hvs_contribution_annotation.v4.stage_a.schema.json
   tests:
   - tests/benchmark/test_contribution_gold_form.py
+  - tests/benchmark/test_gold_stage_validation.py
   - tests/integration/test_gold_annotation_workflow.py
+- id: gold.prepare_save_context
+  owner: stella.benchmark
+  callable: stella.benchmark.gold_save_workflow:prepare_context
+  input_model: stella.workflows:GoldAnnotationRequest
+  output_model: stella.workflows:OperationResult
+  reads:
+  - <private-gold-root>/<paper_id>/annotation_<expert>.json
+  - <private-gold-repo>/.git
+  writes:
+  - <gold-work-root>/.save-contexts/<context_id>/context.json
+  - runs/gold_annotation/<run_id>/save_context.json
+  validators:
+  - stella.benchmark.gold_save_workflow:validate_context
+  authorities: [gold_private]
+  per_paper: workflow_scoped
+  retry_classification: terminal
+  risk: freezes a verified private baseline; adopting uncommitted starting bytes requires exact hashes and explicit approval; no historical receipt or later-content approval is invented
+  contracts: []
+  tests:
+  - tests/benchmark/test_contribution_gold_save_state.py
+  - tests/integration/test_gold_save_context_workflow.py
+- id: gold.recover_save_context
+  owner: stella.benchmark
+  callable: stella.benchmark.gold_save_workflow:recover_context
+  input_model: stella.workflows:GoldAnnotationRequest
+  output_model: stella.workflows:OperationResult
+  reads:
+  - <gold-work-root>/.save-contexts/<context_id>/
+  writes:
+  - <private-gold-root>/<paper_id>/annotation_<expert>.json
+  - <gold-work-root>/.save-contexts/<context_id>/
+  validators:
+  - stella.benchmark.gold_save_workflow:validate_recovery
+  authorities: [gold_private]
+  per_paper: worker_per_paper
+  retry_classification: terminal
+  risk: restores only a verified prepared transaction predecessor; rejects third-party byte drift and does not approve new content
+  contracts: []
+  tests:
+  - tests/benchmark/test_contribution_gold_save_state.py
+  - tests/integration/test_gold_save_context_workflow.py
 - id: gold.save_annotation
   owner: stella.benchmark
   callable: stella.benchmark.hvs_contribution_gold_form:save_annotation
@@ -328,12 +373,13 @@ operations:
   - <private-gold-repo>/legacy-v6/<paper_id>/annotation_<expert>_old.json
   - <gold-work-root>/<paper_id>/locks/revision_<expert>.lock
   - <gold-work-root>/<paper_id>/locks/revision_<expert>.previous.json
+  - <gold-work-root>/.save-contexts/<context_id>/
   validators:
   - stella.benchmark.hvs_contribution_gold_form:validate_save_gate
   authorities: [gold_private, supersede]
   per_paper: worker_per_paper
   retry_classification: terminal
-  risk: one active JSON per paper/expert; V6 migration requires frozen-selection and Git-ref pins, while contribution revision requires supersede authority, retained migration audit, expected current SHA, a matching private Git HEAD base, and ignored transient rollback material
+  risk: one active JSON per paper/expert; V6 migration requires frozen-selection and Git-ref pins; revision requires supersede authority, retained migration audit and expected current SHA; legacy revisions require private Git HEAD equality; explicit save contexts require a fresh approved payload SHA and verified fixed-baseline receipt chain, retaining exact private intermediate bytes
   contracts: []
   tests:
   - tests/benchmark/test_contribution_gold_form.py

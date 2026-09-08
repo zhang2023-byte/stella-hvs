@@ -14,6 +14,7 @@ from stella.benchmark.hvs_contribution_gold import (
     HvsContributionGoldAnnotation,
     HvsContributionGoldAnnotationV2,
     HvsContributionGoldAnnotationV3,
+    HvsContributionGoldAnnotationV4,
     contribution_annotation_canary,
     contribution_gold_json_document,
     lint_contribution_annotation,
@@ -81,7 +82,7 @@ def fictional_annotation_payload(*, version: int = 1, **overrides) -> dict:
         ],
     }
     payload.update(overrides)
-    if version == 3:
+    if version >= 3:
         for contribution in payload["contributions"]:
             for group in contribution["quantities"]:
                 for value in group["values"]:
@@ -119,7 +120,7 @@ class ContributionGoldSchemaTest(unittest.TestCase):
 
     def test_fictional_example_template_validates(self) -> None:
         payload = yaml.safe_load(EXAMPLE_PATH.read_text(encoding="utf-8"))
-        annotation = HvsContributionGoldAnnotationV3.model_validate(payload)
+        annotation = HvsContributionGoldAnnotationV4.model_validate(payload)
         self.assertEqual(annotation.status, "contributions_found")
         self.assertEqual(len(annotation.contributions), 2)
         self.assertEqual(annotation.contributions[1].paper_boundness.status, "not_assessed")
@@ -128,7 +129,7 @@ class ContributionGoldSchemaTest(unittest.TestCase):
         payload = yaml.safe_load(TEMPLATE_PATH.read_text(encoding="utf-8"))
         self.assertEqual(
             payload["schema"],
-            {"name": "benchmark.hvs_contribution_annotation", "version": 3},
+            {"name": "benchmark.hvs_contribution_annotation", "version": 4},
         )
 
     def test_legacy_split_identity_fields_are_rejected(self) -> None:

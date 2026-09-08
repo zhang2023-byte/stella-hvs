@@ -62,7 +62,7 @@ class ContributionGoldFormTest(unittest.TestCase):
                 save_draft({"arxiv_id": "", "annotator": ""}, Path(tmp))
 
     def test_validate_and_lint_reports_notice(self) -> None:
-        result = validate_and_lint(fictional_annotation_payload(version=3))
+        result = validate_and_lint(fictional_annotation_payload(version=4))
         self.assertTrue(result["valid"])
         self.assertEqual(result["notice"], CONTRIBUTION_GOLD_NOTICE)
         self.assertIsInstance(result["lint_warnings"], list)
@@ -77,7 +77,7 @@ class ContributionGoldFormTest(unittest.TestCase):
             root = Path(tmp)
             gold_dir = root / "gold"
             work_dir = root / "work"
-            payload = fictional_annotation_payload(version=3)
+            payload = fictional_annotation_payload(version=4)
             paper_work = work_dir / payload["arxiv_id"]
             paper_work.mkdir(parents=True)
             for name in (

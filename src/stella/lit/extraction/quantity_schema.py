@@ -107,21 +107,51 @@ def _ecsv_cell_schema(ecsv_paths: list[str]) -> dict:
     }
 
 
-def _direct_evidence_schema(tex_paths: list[str], ecsv_paths: list[str]) -> dict:
+def _direct_evidence_schema(
+    tex_paths: list[str], ecsv_paths: list[str], *,
+    parts: tuple[str, ...] = QUANTITY_PARTS,
+    min_items: int = 0, max_items: int | None = None,
+) -> dict:
     branches = [_text_locator_schema(tex_paths, with_raw_value=True)]
     if ecsv_paths:
         branches.append(_ecsv_cell_schema(ecsv_paths))
-    return {
+    schema = {
         "type": "array",
         "items": {
             "type": "object",
             "additionalProperties": False,
             "required": ["part", "source"],
             "properties": {
-                "part": {"enum": list(QUANTITY_PARTS)},
+                "part": {"enum": list(parts)},
                 "source": {"oneOf": branches},
             },
         },
+    }
+    if min_items:
+        schema["minItems"] = min_items
+    if max_items is not None:
+        schema["maxItems"] = max_items
+    return schema
+
+
+def _interval_probability_schema(tex_paths: list[str], ecsv_paths: list[str]) -> dict:
+    return {
+        "oneOf": [
+            {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["value", "unit", "direct_evidence"],
+                "properties": {
+                    "value": {"type": "string", "pattern": PLAIN_NUMBER_JSON_PATTERN},
+                    "unit": {"enum": ["fraction", "%"]},
+                    "direct_evidence": _direct_evidence_schema(
+                        tex_paths, ecsv_paths, parts=("value",), min_items=1, max_items=1,
+                    ),
+                },
+            },
+            {"type": "null"},
+        ],
+        "description": "Only if explicitly printed; never derive this number from endpoints or quantiles.",
     }
 
 
@@ -155,6 +185,42 @@ def _reported_value_schema(tex_paths: list[str], ecsv_paths: list[str]) -> dict:
         "limit_kind": {"enum": ["none", "lower_limit", "upper_limit", "range"]},
         "range_lower": _plain_number_or_null(),
         "range_upper": _plain_number_or_null(),
+        "interval_kind": {
+            "enum": ["ordinary_range", "prior_support", "confidence", "credible", "statistical_interval", None],
+            "description": (
+                "Required for range endpoints; preserve their stated meaning. "
+                "statistical_interval means an explicitly reported statistical or "
+                "quantile interval with unspecified confidence/credible semantics; "
+                "do not infer a statistical method or coverage."
+            ),
+        },
+        "representation": {
+            "enum": ["linear", "log10", "distance_modulus", None],
+            "description": "Printed representation; distance_modulus applies only to distance.",
+        },
+        **{
+            key: _interval_probability_schema(tex_paths, ecsv_paths)
+            for key in ("coverage", "lower_quantile", "upper_quantile")
+        },
+        "error_components": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["name", "direct_evidence"],
+                "properties": {
+                    "name": {"type": "string", "minLength": 1, "pattern": r"\S"},
+                    "error": _plain_number_or_null(),
+                    "lower_error": _plain_number_or_null(),
+                    "upper_error": _plain_number_or_null(),
+                    "direct_evidence": _direct_evidence_schema(
+                        tex_paths, ecsv_paths,
+                        parts=("error", "lower_error", "upper_error"), min_items=1, max_items=2,
+                    ),
+                },
+            },
+            "description": "Separately named author-reported errors; mutually exclusive with simple errors. Do not combine components.",
+        },
         "coordinate_format": {
             "enum": list(COORDINATE_FORMATS),
             "_applies_to": list(COORDINATE_QUANTITY_PATHS),

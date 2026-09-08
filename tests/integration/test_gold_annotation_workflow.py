@@ -123,6 +123,33 @@ class GoldAnnotationWorkflowTest(unittest.TestCase):
             [], list(self.gold_dir.rglob("annotation_*.json"))
         )
 
+    def test_stage_a_validate_checks_preannotation_in_the_paper_worker(self) -> None:
+        document = fictional_annotation_payload(version=4)
+        document["arxiv_id"] = PAPER
+        document["annotator"] = EXPERT
+        document["annotation_process"]["reconciliation_agent"] = ""
+        document["annotation_process"]["reconciliation_model"] = ""
+        paper_work = self.work_dir / PAPER
+        paper_work.mkdir()
+        preannotation = paper_work / "preannotation.json"
+        raw = json.dumps(document).encode()
+        preannotation.write_bytes(raw)
+        summary = self._run("validate", validation_stage="stage_a")
+        self.assertEqual(summary["status"], "complete")
+        self.assertEqual(preannotation.read_bytes(), raw)
+        self.assertFalse((paper_work / f"draft_{EXPERT}.json").exists())
+        self.assertEqual([], list(self.gold_dir.rglob("annotation_*.json")))
+
+    def test_default_final_validation_does_not_fall_back_to_preannotation(self) -> None:
+        document = fictional_annotation_payload(version=4)
+        document["arxiv_id"] = PAPER
+        document["annotator"] = EXPERT
+        paper_work = self.work_dir / PAPER
+        paper_work.mkdir()
+        (paper_work / "preannotation.json").write_text(json.dumps(document))
+        summary = self._run("validate")
+        self.assertNotEqual(summary["status"], "complete")
+
     def test_save_action_requires_expert_approval(self) -> None:
         self._run("open")
         blocked = self._run("save")
@@ -150,10 +177,10 @@ class GoldAnnotationWorkflowTest(unittest.TestCase):
         )
 
     def test_selection_action_publishes_a_mixed_expert_manifest(self) -> None:
-        first = fictional_annotation_payload(version=3)
+        first = fictional_annotation_payload(version=4)
         first["arxiv_id"] = PAPER
         first["annotator"] = EXPERT
-        second = fictional_annotation_payload(version=3)
+        second = fictional_annotation_payload(version=4)
         second["arxiv_id"] = PAPER_B
         second["annotator"] = EXPERT_B
         save_expert_annotation(first, self.gold_dir, expert_approved=True)

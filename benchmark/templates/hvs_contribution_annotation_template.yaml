@@ -7,7 +7,7 @@
 
 schema:
   name: benchmark.hvs_contribution_annotation
-  version: 3
+  version: 4
 arxiv_id: ""              # must match the directory name
 annotator: ""             # your short handle, stable across the project
 annotated_at: ""          # date you finished this paper
@@ -60,6 +60,12 @@ contributions:
             limit_kind: none  # none | lower_limit | upper_limit | range
             range_lower: ""  # only for limit_kind: range
             range_upper: ""
+            interval_kind: null  # required for range: ordinary_range | prior_support | confidence | credible
+            representation: null  # linear | log10 | distance_modulus; keep unknown unspecified
+            # Optional original coverage/lower_quantile/upper_quantile:
+            # coverage: {value: "95", unit: "%", evidence: [{location: "Table note"}]}
+            # Optional named errors instead of the simple error fields:
+            # error_components: [{name: statistical, error: "1", evidence: [{location: "Table"}]}]
             coordinate_format: ""  # ra/dec only: decimal_degrees |
                                    # sexagesimal_hms | sexagesimal_dms |
                                    # sexagesimal_colon

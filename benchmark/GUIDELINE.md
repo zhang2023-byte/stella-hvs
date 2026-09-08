@@ -1,11 +1,11 @@
 # Contribution-First Gold Annotation Guideline
 
-Status: approved contribution protocol v3, with an ordered scientific rule
+Status: approved contribution protocol v4, with an ordered scientific rule
 profile and no structured preference field. Gold files live only in the external private repository selected by
 `STELLA_GOLD_DIR`. Record the Git short hash of this file in each annotation's
 `guideline_version` field.
 
-This is the human protocol for `benchmark.hvs_contribution_annotation` v3. The
+This is the human protocol for `benchmark.hvs_contribution_annotation` v4. The
 paper PDF is the normative scientific evidence. Production extraction output,
 runs, scorecards, private scoring details, and external catalog knowledge are
 never Gold inputs. Final publication requires paper-level expert approval.
@@ -125,7 +125,8 @@ The eighteen allowed quantity paths are:
 
 Copy numeric representations without calculation, conversion, averaging, or
 complementing probabilities. Preserve coordinate format, uncertainty or limit
-shape, condition, `source`, and optional
+shape, interval type, printed statistical levels, named error components,
+representation, condition, `source`, and optional
 `source_note`. Results outside the vocabulary belong in
 `contribution_summary`, not new structured fields.
 
@@ -200,7 +201,11 @@ attach that notation's evidence. Treat identifiers as an unordered set and
 merge them only when the paper shows that they refer to the same object. Do
 not add external aliases, normalize or complete identifiers, add an
 unprinted Gaia release or prefix, merge uncertain identities, or split one
-object across records.
+object across records. Preserve distinct original spellings even when a
+matching-only normalized key is identical. Within an object, combine evidence
+for an exactly identical original string instead of repeating that string.
+A shared normalized key across objects requires an identity-conflict check;
+it never authorizes rewriting original identifiers.
 
 ### `hvs.contrib.group_level_anchor` — Limit group-level anchors
 
@@ -235,7 +240,11 @@ unbound from or escaping the Milky Way. Accept hedged or model-dependent
 statements when the work being described retains possible unboundness as
 scientifically viable. An explicit prose conclusion is unnecessary when
 the paper defines a numerical rule, physical test, or flag for Galactic
-unboundness and clearly shows that the object satisfies it.
+unboundness and clearly shows that the object satisfies it. The claim must
+concern the current or stated reference state, or ongoing Galactic escape.
+A future orbit event alone does not establish eligibility. A qualifying
+historical identity can still support follow_up when the current work finds
+the object bound.
 
 ### `hvs.contrib.no_proxy_anchor` — Do not use proxy evidence
 
@@ -266,7 +275,12 @@ statistical tests, and physical analysis using existing object data qualify
 without a new per-object value or Galactic-boundness assessment. Judge the
 actual analytical role, including in a comparison section: recalculation or
 material use qualifies; a background mention, unchanged restatement, or
-reference-only table or plot does not by itself qualify.
+reference-only table or plot does not by itself qualify. An initial quality
+flag or insufficient-observation check followed by exclusion is screening.
+Diagnosing a faulty measurement through substantive object-specific analysis
+and revising the object's interpretation qualifies. For intermediate cases,
+cite the analysis actually performed; merely saying data were processed is
+insufficient.
 
 ### `hvs.contrib.follow_up` — Classify follow-up of prior unbound claims
 
@@ -276,7 +290,10 @@ work on it. Using new or reprocessed data does not make it
 candidates_found. The type remains follow_up whether the current paper
 retains, rejects, or does not reassess Galactic unboundness. Historical
 preselection takes precedence even when the current paper also remeasures,
-reprocesses, or reselects the object through its own workflow.
+reprocesses, or reselects the object through its own workflow. Determine this
+from the sample-entry chronology. Spectroscopic follow-up arranged after
+discovery within the same search remains part of that search; the phrase
+follow-up spectroscopy does not itself establish historical preselection.
 
 ### `hvs.contrib.candidates_found` — Classify objects found by the current paper
 
@@ -312,7 +329,9 @@ it does not assess Galactic boundness. candidates_found may use only
 unbound, possibly_unbound, or no_overall_conclusion; follow_up may use all
 five statuses. A numerical rule, physical test, or flag can be sufficient
 for roster eligibility without itself selecting the current paper's
-boundness status.
+boundness status. Failure to confirm escape is not an explicit bound
+conclusion. If boundness was assessed but no overall conclusion was reached,
+use no_overall_conclusion.
 
 ### `hvs.contrib.boundness_synthesis` — Do not synthesize a boundness conclusion
 
@@ -328,7 +347,10 @@ bound-outlier probability while explicitly withholding an object-level
 conclusion, use no_overall_conclusion rather than possibly_unbound. Never
 derive a status from raw numbers or from a selection threshold, model, or
 Galactic potential that you choose. An HVS or similar class label is not
-itself a current-paper object-level boundness conclusion.
+itself a current-paper object-level boundness conclusion. Explicit current
+adoption of a historical unbound conclusion can support the current claim
+without a new orbit calculation. Merely attributing a candidate classification
+to an earlier paper does not establish current adoption.
 
 ## 6. Quantity eligibility and attribution
 
@@ -362,7 +384,10 @@ table may apply to the assigned object only when the paper explicitly
 defines that scope and the object is individually identifiable as a member.
 The same group-level evidence may support each covered object. Do not
 propagate from statements about only some members, a bare heading or table,
-or membership alone.
+or membership alone. Sample extrema, typical values, and distribution spans
+describe the population and must not be copied to each member. Propagate
+only results, limits, or analysis parameters explicitly reported or adopted
+for every identified member.
 
 Selection, query, quality-control, or sample-entry thresholds are not
 object-attributed reported values merely because an object passed the
@@ -380,8 +405,14 @@ have recalculated probabilities below 1% does.
 
 Map observed_phase_space only to reported or adopted observer-centred values at
 a stated observational or catalogue epoch; a paper-reported propagation to
-another epoch is eligible. Distance is heliocentric; parallax is astrometric,
-including reported zero or negative values; proper-motion paths are equatorial
+another epoch is eligible. Distance is heliocentric. Parallax includes
+explicitly reported astrometric measurements (including zero or negative
+values), model inferences or predictions, and object-specific conditions,
+ranges, or prior features actually used in the analysis. State the method and
+use concisely in condition. A conditional or prior value is not a new
+measurement or a hard bound unless the author says so. Calibration offsets,
+general selection thresholds, and plot ticks are not object parallax values.
+Proper-motion paths are equatorial
 components with the reported mu-alpha versus mu-alpha-star convention; and
 radial_velocity is heliocentric or barycentric, not LSR/GSR.
 
@@ -420,7 +451,9 @@ paper reports the propagated result, convert between distance and parallax, or
 synthesize radii or velocity magnitudes. Preserve boundness probabilities in
 their reported fraction or percent form; do not infer boundness or create
 cross-quantity scenario joins. Preserve an explicitly printed logarithmic
-quantity as its own representation with the scale stated in condition; never
+quantity as its own representation with an explicit representation marker
+and the scale stated in condition; use distance_modulus for a printed distance
+modulus. Do not infer a representation from its numerical size. Never
 exponentiate it into a linear value or substitute a linear value for it. A prose
 word such as "zero" is not a printed numeric zero, and an event count such as
 "609 realisations out of 1000" is not a probability value unless the paper also
@@ -429,10 +462,20 @@ reports that probability numerically.
 ### `hvs.contrib.uncertainty_limits` — Preserve uncertainty and limit semantics
 
 Use error for a symmetric uncertainty and lower_error with upper_error for
-an asymmetric uncertainty; never mix the two forms. Represent a one-sided
-bound with the corresponding limit_kind. Represent a closed range with
-range_lower and range_upper and no central value. Do not reinterpret
-uncertainty bounds around a measurement as a reported range. An explicit
+an asymmetric uncertainty; never mix the two forms. When authors separately
+report named uncertainty components, preserve them in error_components with
+their names and individual evidence instead of combining them or duplicating
+them in the simple error fields. Represent a one-sided bound with the
+corresponding limit_kind. Store printed interval endpoints in range_lower
+and range_upper with no central value and an explicit interval_kind:
+ordinary_range, prior_support, confidence, credible, or statistical_interval.
+Use statistical_interval only when authors explicitly report a statistical
+or quantile interval without establishing confidence or credible semantics.
+It is distinct from ordinary_range and does not imply a statistical method.
+Preserve author-printed coverage and endpoint quantiles with their printed
+fraction or percent units and their own evidence. Do not infer confidence or
+credible semantics, a statistical method, or a coverage level. Keep separately printed modes and medians as separate results. Do not
+derive error offsets from endpoints or coverage from quantiles. An explicit
 object-level boundary adopted as an analysis prior or support constraint is
 eligible as the corresponding limit; preserve its prior or support role in
 condition, without reinterpreting it as a measurement or posterior.
@@ -455,6 +498,9 @@ locations in quantity_conflicts. Do not choose prose or table by default,
 average the printings, or represent the discrepancy as independent results.
 Other supported results remain eligible. A rounding difference is a
 restatement; 100 +/- 5 versus 100 +/- 8 for the same measurement is a conflict.
+Do not introduce a small-difference tolerance to dismiss conflicting
+printings. Establish a rounding restatement from the paper and its printed
+precision, rather than judging the scientific impact of the discrepancy.
 
 ### `hvs.contrib.source_provenance` — Preserve value provenance without guessing
 
@@ -532,7 +578,7 @@ only:
 - `literature/<arxiv_id>/arxiv.pdf`;
 - this guideline;
 - `benchmark/templates/hvs_contribution_annotation_template.yaml`; and
-- `contracts/generated/benchmark.hvs_contribution_annotation.v3.schema.json`.
+- `contracts/generated/benchmark.hvs_contribution_annotation.v4.stage_a.schema.json`.
 
 It must not read legacy Gold or notes, TeX/ECSV, production contribution output,
 run artifacts, scorecards, scoring details, or another paper. It produces a
@@ -602,24 +648,39 @@ mismatch, partial pair, or existing archive fails closed. The `_old` pair is
 preservation material only and never participates in active selection or
 scoring.
 
-If the active path already contains contribution Gold, a reviewed correction
-uses the same save operation but a distinct revision transaction. It requires
-explicit `supersede` authority, paper-level expert approval, an exact expected
-current SHA, and an active canonical already committed in private Git `HEAD`.
-The request must retain its paper-scoped migration audit: refusal or failure to
-enumerate those artifacts happens before rollback-backup or canonical writes,
-and no audit cleanup follows a successful revision. Under a paper-scoped lock
-whose work path is verified as ignored by the private Git repository, write an
-ignored transient backup, recheck the active bytes, and use same-directory
-fsync-and-rename replacement. A later failure restores the exact backup; a
-success removes it. Private Git, rather than a second artifact store, provides
-durable revision history. This branch does not require or modify the V6
-preservation ref or `legacy-v6` archive.
+A reviewed correction uses `gold.save_annotation`, explicit `supersede`,
+paper-level approval, an exact current SHA, and retained paper-scoped audit.
+The legacy revision branch requires the active canonical to match private Git
+`HEAD`; it uses an ignored rollback backup and leaves history in Git.
+
+For sequential saves before the integration commit, prepare an explicit private
+save context with `action=prepare_save_context`. It fixes the Git baseline and
+paper/expert targets. A clean committed or absent target needs no adoption.
+An existing uncommitted target requires a per-paper `approved_baseline_sha256`
+map and explicit approval of that starting state. Adoption retains its exact
+bytes, original Git blob or absence, source schema, and present approval; it
+never fabricates a historical save receipt or approves later edits.
+
+Each context save requires `save_context_id`, a fresh `save_attempt_id`, the
+`approved_payload_sha256` returned by final validation, and the exact
+`expected_current_sha256` (null only for an initially absent target). Expert
+approval remains separate from validation. A transaction receipt is generated
+only after the saved bytes and audit pass validation. Receipts and exact
+intermediate bytes remain in ignored private context storage. A prior receipt
+establishes the predecessor but cannot approve the next payload. HEAD changes
+stop the context. Prepared crashes require the explicit `recover_save_context` action; committed retries
+return the original receipt. This branch does not alter V6 archives, create Git
+commits, or publish selections.
+
+Stable A/B provenance remains in annotation_process; approval time, approved
+version, and predecessor belong to transaction receipts. Review historical
+process notes explicitly. Never delete them by keyword or invent missing
+reviewer identities; v4 rejects the known unfinished Stage B placeholder.
 
 Contribution selections are active-only: the selected expert, filename, and
 SHA must match the current canonical exactly. The resolver never chooses a
 different expert, hash, Git revision, or fallback file. A malformed or
-mismatched SHA, uncommitted active base, concurrent drift, unignored lock path,
+mismatched SHA, unverified active base, concurrent drift, unignored lock path,
 stale rollback backup, or rollback failure fails closed. This correction
 capability does not publish a new selection or imply that any annotation has
 been revised. These transaction mechanics do not change the scientific rules

@@ -75,7 +75,7 @@ class ContributionGoldRevisionTest(unittest.TestCase):
         self.old_bytes = self.active.read_bytes()
         self.old_sha = sha256_file(self.active)
 
-        draft = fictional_annotation_payload(version=3)
+        draft = fictional_annotation_payload(version=4)
         draft["guideline_version"] = "new-guideline"
         save_draft(draft, self.work_dir)
 
@@ -206,7 +206,7 @@ class ContributionGoldRevisionTest(unittest.TestCase):
             )
 
         self.assertEqual(result["status"], "failed")
-        self.assertIn("retained-list failure", json.dumps(result))
+        self.assertEqual(result["detail"]["errors"][0]["stage"], "retained_migration_inspection")
         self.assertEqual(self.active.read_bytes(), self.old_bytes)
 
     def test_revision_requires_the_active_gold_to_match_private_head(self) -> None:
@@ -228,7 +228,7 @@ class ContributionGoldRevisionTest(unittest.TestCase):
         )
 
         self.assertEqual(result["status"], "failed")
-        self.assertIn("Git HEAD", json.dumps(result))
+        self.assertEqual(result["detail"]["errors"][0]["stage"], "contribution_revision")
         self.assertEqual(self.active.read_bytes(), uncommitted_bytes)
 
     def test_expected_sha_mismatch_fails_before_replacement(self) -> None:
@@ -239,7 +239,7 @@ class ContributionGoldRevisionTest(unittest.TestCase):
         )
 
         self.assertEqual(result["status"], "failed")
-        self.assertIn("drifted", json.dumps(result))
+        self.assertEqual(result["detail"]["errors"][0]["stage"], "contribution_revision")
         self.assertEqual(self.active.read_bytes(), self.old_bytes)
 
     def test_success_uses_git_history_and_leaves_no_permanent_sidecar(self) -> None:
@@ -254,7 +254,7 @@ class ContributionGoldRevisionTest(unittest.TestCase):
         self.assertNotIn("paper_preferred", self.active.read_text(encoding="utf-8"))
         self.assertEqual(
             json.loads(self.active.read_text(encoding="utf-8"))["schema"]["version"],
-            3,
+            4,
         )
         self.assertEqual(self._legacy_archive_snapshot(), self.legacy_before)
         self.assertFalse((self.private_repo / "contribution-history").exists())
@@ -298,14 +298,14 @@ class ContributionGoldRevisionTest(unittest.TestCase):
         unignored = self.private_repo / "unignored-work"
         unignored.mkdir()
         os.environ["STELLA_GOLD_WORK_DIR"] = str(unignored)
-        save_draft(fictional_annotation_payload(version=3), unignored)
+        save_draft(fictional_annotation_payload(version=4), unignored)
 
         result = save_annotation(
             self._request(), root=self.workspace, paper_id=PAPER
         )
 
         self.assertEqual(result["status"], "failed")
-        self.assertIn("ignored", json.dumps(result))
+        self.assertEqual(result["detail"]["errors"][0]["stage"], "contribution_revision")
         self.assertEqual(self.active.read_bytes(), self.old_bytes)
 
     def test_existing_lock_or_backup_fails_closed(self) -> None:
@@ -341,7 +341,7 @@ class ContributionGoldRevisionTest(unittest.TestCase):
             )
 
         self.assertEqual(result["status"], "failed")
-        self.assertIn("drift", json.dumps(result))
+        self.assertEqual(result["detail"]["errors"][0]["stage"], "contribution_revision")
         self.assertEqual(self.active.read_bytes(), b"concurrent-change\n")
         self.assertFalse(revision_backup_path(self.work_dir, PAPER, EXPERT).exists())
 

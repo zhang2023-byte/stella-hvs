@@ -14,7 +14,7 @@ import hashlib
 import json
 from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 
 from stella.benchmark.gold import (
     GoldEvidence,
@@ -23,8 +23,18 @@ from stella.benchmark.gold import (
 )
 from stella.lit.identity import normalize_name
 from stella.lit.hvs_contribution_models import (
+    ErrorComponentNumbers,
+    IntervalKind,
+    IntervalProbabilityNumbers,
+    ValueRepresentation,
+    classify_v4_migration_ranges,
     derived_identifier_display_name,
+    validate_cross_object_identifiers,
     validate_contribution_probability_representation,
+    validate_raw_contribution_identifiers,
+    validate_v4_quantity_representation,
+    validate_v4_value_extensions,
+    v4_numeric_evidence,
 )
 from stella.lit.schema_models import StrictModel
 from stella.lit.schema_specs import (
@@ -76,6 +86,17 @@ class GoldContributionAnnotationProcess(StrictModel):
                         f"annotation_process.{field} is required for the migration protocol"
                     )
         return self
+
+
+class GoldContributionAnnotationProcessV4(GoldContributionAnnotationProcess):
+    """Final V4 provenance excludes the known Stage B work placeholder."""
+
+    @field_validator("reconciliation_agent", "reconciliation_model")
+    @classmethod
+    def reconciliation_identity_is_not_work_placeholder(cls, value: str) -> str:
+        if value == "PENDING_STAGE_B":
+            raise ValueError("final reconciliation identity cannot be PENDING_STAGE_B")
+        return value
 
 
 class GoldReviewedExclusion(StrictModel):
@@ -396,10 +417,94 @@ class HvsContributionGoldAnnotationV3(HvsContributionGoldAnnotation):
     contributions: list[GoldContributionV3] = Field(default_factory=list)
 
 
+class GoldIntervalProbability(IntervalProbabilityNumbers):
+    evidence: list[GoldEvidence] = Field(min_length=1)
+
+
+class GoldErrorComponent(ErrorComponentNumbers):
+    evidence: list[GoldEvidence] = Field(min_length=1)
+
+
+class GoldReportedValueV4(GoldReportedValueV3):
+    interval_kind: IntervalKind | None = None
+    coverage: GoldIntervalProbability | None = None
+    lower_quantile: GoldIntervalProbability | None = None
+    upper_quantile: GoldIntervalProbability | None = None
+    error_components: list[GoldErrorComponent] = Field(default_factory=list)
+    representation: ValueRepresentation | None = None
+
+    @model_validator(mode="after")
+    def validate_extensions(self) -> "GoldReportedValueV4":
+        validate_v4_value_extensions(self)
+        return self
+
+
+class GoldQuantityGroupV4(GoldQuantityGroupV3):
+    values: list[GoldReportedValueV4] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def representation_matches_quantity(self) -> "GoldQuantityGroupV4":
+        validate_v4_quantity_representation(self.quantity, self.values)
+        return self
+
+
+class GoldContributionV4(GoldContributionV3):
+    quantities: list[GoldQuantityGroupV4] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def check_contribution(self) -> "GoldContributionV4":
+        validate_raw_contribution_identifiers(self.identifiers)
+        if not self.contribution_summary.strip():
+            raise ValueError("contribution_summary is required")
+        if self.contribution_type == "candidates_found" and self.paper_boundness.status in ("bound", "not_assessed"):
+            raise ValueError("candidates_found cannot use paper_boundness bound or not_assessed")
+        quantities = [group.quantity for group in self.quantities]
+        if len(quantities) != len(set(quantities)):
+            raise ValueError("each structured quantity occurs at most once")
+        return self
+
+    @model_validator(mode="after")
+    def deferred_results_are_not_values(self) -> "GoldContributionV4":
+        for conflict in self.quantity_conflicts:
+            deferred = {item.model_dump_json() for item in conflict.evidence}
+            if any(
+                evidence.model_dump_json() in deferred
+                for group in self.quantities if group.quantity == conflict.quantity
+                for value in group.values for evidence in v4_numeric_evidence(value)
+            ):
+                raise ValueError("a deferred conflict printing cannot also be a numeric result")
+        return self
+
+
+class HvsContributionGoldSchemaV4(StrictModel):
+    name: Literal["benchmark.hvs_contribution_annotation"]
+    version: Literal[4]
+
+
+class HvsContributionGoldAnnotationV4(HvsContributionGoldAnnotationV3):
+    schema_: HvsContributionGoldSchemaV4 = Field(alias="schema")
+    annotation_process: GoldContributionAnnotationProcessV4
+    contributions: list[GoldContributionV4] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def check_document(self) -> "HvsContributionGoldAnnotationV4":
+        for name in ("arxiv_id", "annotator", "annotated_at", "guideline_version"):
+            if not getattr(self, name).strip():
+                raise ValueError(f"{name} is required")
+        validate_annotator_handle(self.annotator)
+        if self.status == "no_contributions" and self.contributions:
+            raise ValueError("no_contributions documents must not list contributions")
+        if self.status == "contributions_found" and not self.contributions:
+            raise ValueError("contributions_found documents need contributions")
+        validate_cross_object_identifiers(self.contributions)
+        return self
+
+
 ContributionGoldAnnotation = (
     HvsContributionGoldAnnotation
     | HvsContributionGoldAnnotationV2
     | HvsContributionGoldAnnotationV3
+    | HvsContributionGoldAnnotationV4
 )
 
 
@@ -417,6 +522,7 @@ def validate_contribution_gold_annotation(
         1: HvsContributionGoldAnnotation,
         2: HvsContributionGoldAnnotationV2,
         3: HvsContributionGoldAnnotationV3,
+        4: HvsContributionGoldAnnotationV4,
     }[version]
     return model.model_validate(payload)
 
@@ -533,5 +639,30 @@ def migrate_contribution_annotation_to_v3(payload: dict) -> dict:
     document["schema"]["version"] = 3
     document["canary"] = ""
     return contribution_gold_json_document(
-        validate_contribution_gold_annotation(document, require_current=True)
+        HvsContributionGoldAnnotationV3.model_validate(document)
+    )
+
+
+def migrate_contribution_annotation_to_v4(
+    payload: dict, *, range_interval_kinds: dict[str, str] | None = None
+) -> dict:
+    """Pure metadata migration with explicit classification of every old range.
+
+    This does not add omitted scientific results, infer interval probability,
+    declare a numeric representation, or supply expert review/save authority.
+    """
+
+    header = payload.get("schema")
+    if isinstance(header, dict) and header.get("version") == 4:
+        raise ValueError("v4 migration requires a historical source annotation")
+    document = validate_contribution_gold_annotation(payload).model_dump(
+        mode="json", by_alias=True
+    )
+    classify_v4_migration_ranges(
+        document, object_key="contributions", range_interval_kinds=range_interval_kinds
+    )
+    document["schema"]["version"] = 4
+    document["canary"] = ""
+    return contribution_gold_json_document(
+        HvsContributionGoldAnnotationV4.model_validate(document)
     )

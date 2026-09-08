@@ -92,35 +92,100 @@ def gold_contribution_identity(gold_contribution: dict[str, Any]) -> CandidateId
 
 
 
-def _value_fingerprint(value: dict[str, Any]) -> str:
+def _value_fingerprint(value: dict[str, Any], *, schema_version: int = 3) -> str:
+    components = {key: value.get(key) for key in _VALUE_COMPONENTS}
+    if schema_version == 4:
+        components.update(
+            {key: value.get(key) for key in (
+                "interval_kind", "representation", "coverage",
+                "lower_quantile", "upper_quantile",
+            )}
+        )
+        components["error_components"] = sorted(
+            value.get("error_components") or [], key=lambda item: item["name"]
+        )
     return json.dumps(
-        {key: value.get(key) for key in _VALUE_COMPONENTS},
+        components,
         ensure_ascii=False,
         sort_keys=True,
     )
 
 
-def _value_tiebreak_fingerprint(value: dict[str, Any]) -> str:
+def _value_tiebreak_fingerprint(value: dict[str, Any], *, schema_version: int = 3) -> str:
     """Canonical full-record ordering only; never a scientific match key."""
 
     ordering_record = {key: item for key, item in value.items() if key != "paper_preferred"}
+    if schema_version == 4 and "error_components" in ordering_record:
+        ordering_record["error_components"] = sorted(
+            ordering_record["error_components"] or [], key=lambda item: item["name"]
+        )
     return json.dumps(
         ordering_record, ensure_ascii=False, sort_keys=True, separators=(",", ":")
     )
 
 
-def _pair_outcome(quantity: str, gold_value: dict, ai_value: dict) -> dict[str, Any]:
+def _reported_number_matches(left: Any, right: Any) -> bool:
+    """Compare one printed scalar without inferring any uncertainty or scale."""
+
+    left_missing = left is None or left == ""
+    right_missing = right is None or right == ""
+    if left_missing or right_missing:
+        return left_missing and right_missing
+    return compare_quantity(
+        "reported_scalar", {"value": left}, {"value": right}
+    ).get("status") == "value_match"
+
+
+def _v4_structure_status(gold: dict, ai: dict) -> str | None:
+    for key in ("coverage", "lower_quantile", "upper_quantile"):
+        gold_metadata, ai_metadata = gold.get(key), ai.get(key)
+        if gold_metadata is None or ai_metadata is None:
+            if gold_metadata is not ai_metadata:
+                return "interval_metadata_mismatch"
+            continue
+        if (
+            gold_metadata.get("unit") != ai_metadata.get("unit")
+            or not _reported_number_matches(
+                gold_metadata.get("value"), ai_metadata.get("value")
+            )
+        ):
+            return "interval_metadata_mismatch"
+
+    gold_components = gold.get("error_components") or []
+    ai_components = ai.get("error_components") or []
+    gold_named = {item.get("name"): item for item in gold_components}
+    ai_named = {item.get("name"): item for item in ai_components}
+    if (
+        len(gold_named) != len(gold_components)
+        or len(ai_named) != len(ai_components)
+        or gold_named.keys() != ai_named.keys()
+    ):
+        return "uncertainty_components_mismatch"
+    for name, gold_component in gold_named.items():
+        if any(
+            not _reported_number_matches(gold_component.get(key), ai_named[name].get(key))
+            for key in ("error", "lower_error", "upper_error")
+        ):
+            return "uncertainty_components_mismatch"
+    return None
+
+
+def _pair_outcome(
+    quantity: str, gold_value: dict, ai_value: dict, *, schema_version: int = 3
+) -> dict[str, Any]:
     status = compare_quantity(quantity, gold_value, ai_value).get("status")
+    if schema_version == 4 and status in STRICT_STATUSES + LENIENT_STATUSES:
+        status = _v4_structure_status(gold_value, ai_value) or status
     strict = status in STRICT_STATUSES
     lenient = status in LENIENT_STATUSES
     return {
         "status": status,
         "strict": strict,
         "lenient": lenient,
-        "gold_fingerprint": _value_fingerprint(gold_value),
-        "ai_fingerprint": _value_fingerprint(ai_value),
-        "gold_tiebreak": _value_tiebreak_fingerprint(gold_value),
-        "ai_tiebreak": _value_tiebreak_fingerprint(ai_value),
+        "gold_fingerprint": _value_fingerprint(gold_value, schema_version=schema_version),
+        "ai_fingerprint": _value_fingerprint(ai_value, schema_version=schema_version),
+        "gold_tiebreak": _value_tiebreak_fingerprint(gold_value, schema_version=schema_version),
+        "ai_tiebreak": _value_tiebreak_fingerprint(ai_value, schema_version=schema_version),
         "metadata_affinity": (
             _same_nonempty_text(gold_value.get("condition"), ai_value.get("condition")),
             _same_nonempty_text(gold_value.get("source_note"), ai_value.get("source_note")),
@@ -150,7 +215,10 @@ def _limit_shape(value: dict[str, Any]) -> str:
     return "exact" if kind in {"", "none"} else kind
 
 
-def _scale_family(quantity: str, value: dict[str, Any]) -> str:
+def _scale_family(quantity: str, value: dict[str, Any], *, schema_version: int = 3) -> str:
+    if schema_version == 4 and value.get("representation") is not None:
+        representation = value["representation"]
+        return "logarithmic" if representation == "log10" else representation
     description = " ".join(
         str(value.get(key) or "") for key in ("condition", "source_note", "notes")
     )
@@ -168,6 +236,8 @@ def _representation_compatible(
     quantity: str,
     gold_value: dict[str, Any],
     ai_value: dict[str, Any],
+    *,
+    schema_version: int = 3,
 ) -> bool:
     """Return whether two records can describe the same printed representation.
 
@@ -179,15 +249,26 @@ def _representation_compatible(
 
     if _limit_shape(gold_value) != _limit_shape(ai_value):
         return False
+    if schema_version == 4:
+        if gold_value.get("interval_kind") != ai_value.get("interval_kind"):
+            return False
+        if _limit_shape(gold_value) == "range" and gold_value.get("interval_kind") not in {
+            "ordinary_range", "prior_support", "confidence", "credible", "statistical_interval",
+        }:
+            return False
     if quantity in {"observed_phase_space.ra", "observed_phase_space.dec"}:
         return True
-    return _scale_family(quantity, gold_value) == _scale_family(quantity, ai_value)
+    return _scale_family(quantity, gold_value, schema_version=schema_version) == _scale_family(
+        quantity, ai_value, schema_version=schema_version
+    )
 
 
 def match_value_multisets(
     quantity: str,
     gold_values: list[dict[str, Any]],
     ai_values: list[dict[str, Any]],
+    *,
+    schema_version: int = 3,
 ) -> dict[str, Any]:
     """Deterministic order-independent bipartite multiset matching.
 
@@ -198,11 +279,13 @@ def match_value_multisets(
     and any IDs.
     """
 
+    if schema_version not in (1, 2, 3, 4):
+        raise ValueError("unsupported contribution quantity scoring schema version")
     gold_count, ai_count = len(gold_values), len(ai_values)
     outcomes = [
         [
-            _pair_outcome(quantity, gold, ai)
-            if _representation_compatible(quantity, gold, ai)
+            _pair_outcome(quantity, gold, ai, schema_version=schema_version)
+            if _representation_compatible(quantity, gold, ai, schema_version=schema_version)
             else None
             for ai in ai_values
         ]
@@ -322,6 +405,10 @@ def score_contribution_paper(
             )
         except ValueError:
             ai_version = None
+        if gold_version == 4 and ai_version != 4:
+            raise ValueError(
+                "v4 contribution Gold requires an explicitly matching v4 extraction schema"
+            )
         if ai_version is not None and ai_version != gold_version:
             raise ValueError(
                 "contribution Gold and extraction schema versions must match"
@@ -417,7 +504,9 @@ def score_contribution_paper(
                 continue
             l2_counts["gold_values"] += len(gold_values)
             l2_counts["ai_values"] += len(ai_values)
-            result = match_value_multisets(quantity, gold_values, ai_values)
+            result = match_value_multisets(
+                quantity, gold_values, ai_values, schema_version=gold_version
+            )
             for pair in result["pairs"]:
                 l2_counts["paired"] += 1
                 if pair["status"] in STRICT_STATUSES:
@@ -568,6 +657,9 @@ def score_contribution_suite(
 ) -> dict[str, Any]:
     """Score a suite; returns the aggregate view and per-paper details."""
 
+    target_versions = {(payload.get("schema") or {}).get("version") for payload in gold_payloads}
+    if 4 in target_versions and target_versions != {4}:
+        raise ValueError("a v4 contribution scoring suite cannot mix target versions")
     per_paper = []
     totals = {
         "papers": 0,
@@ -765,7 +857,27 @@ def score_contribution_suite(
             },
         },
     }
-    return {"aggregate": aggregate, "totals": totals, "papers": per_paper}
+    result = {"aggregate": aggregate, "totals": totals, "papers": per_paper}
+    if target_versions == {4}:
+        result["target_schema_version"] = 4
+    return result
+
+
+def _score_output_version(suite_result: dict, scoring_contract: dict) -> int:
+    target = scoring_contract.get("target") or {}
+    gold = target.get("gold_schema") or {}
+    ai = target.get("ai_schema") or {}
+    version = gold.get("version")
+    if (
+        gold.get("name") != "benchmark.hvs_contribution_annotation"
+        or ai.get("name") != "literature_hvs_contributions"
+        or version not in (3, 4)
+        or ai.get("version") != version
+    ):
+        raise ValueError("score output requires matching v3 or v4 contribution targets")
+    if (version == 4) != (suite_result.get("target_schema_version") == 4):
+        raise ValueError("scoring contract target does not match the scored suite")
+    return version
 
 
 def build_public_scorecard(
@@ -776,11 +888,12 @@ def build_public_scorecard(
     input_hashes: dict[str, Any],
     scoring_contract: dict[str, Any],
 ) -> dict[str, Any]:
-    """Build the current v3 public scorecard wire shape."""
+    """Build the scorecard for the explicitly bound contribution target."""
 
     from stella.benchmark.hvs_contribution_scorecard import validate_scorecard_v3
     from stella.schema_registry import schema_ref
 
+    version = _score_output_version(suite_result, scoring_contract)
     l0_totals = suite_result["totals"]["l0"]
     l0 = {
         "paper_delivery": paper_delivery,
@@ -810,7 +923,7 @@ def build_public_scorecard(
         },
     }
     scorecard = {
-        "schema": schema_ref("benchmark.hvs_contribution_scorecard"),
+        "schema": schema_ref("benchmark.hvs_contribution_scorecard", version),
         "run_id": run_id,
         "l0": l0,
         "l1": suite_result["aggregate"]["l1"],
@@ -821,6 +934,10 @@ def build_public_scorecard(
         "scoring_contract": scoring_contract,
         "contract_note": "three quality layers and diagnostics; no fused score",
     }
+    if version == 4:
+        from stella.benchmark.hvs_contribution_scorecard import validate_scorecard_v4
+
+        return validate_scorecard_v4(scorecard)
     return validate_scorecard_v3(scorecard)
 
 
@@ -835,13 +952,19 @@ def build_private_details(
     )
     from stella.schema_registry import schema_ref
 
+    version = _score_output_version(suite_result, scoring_contract)
+    details_model = HvsContributionScoringDetailsV3
+    if version == 4:
+        from stella.benchmark.hvs_contribution_scorecard import HvsContributionScoringDetailsV4
+
+        details_model = HvsContributionScoringDetailsV4
     details = {
-        "schema": schema_ref("benchmark.hvs_contribution_scoring_details"),
+        "schema": schema_ref("benchmark.hvs_contribution_scoring_details", version),
         "input_hashes": input_hashes,
         "scoring_contract": scoring_contract,
         "papers": suite_result["papers"],
     }
-    return HvsContributionScoringDetailsV3.model_validate(details).model_dump(
+    return details_model.model_validate(details).model_dump(
         mode="json", by_alias=True
     )
 

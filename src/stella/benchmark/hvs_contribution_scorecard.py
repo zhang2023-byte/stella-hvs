@@ -405,3 +405,50 @@ def validate_scorecard_v3(payload: Any) -> dict[str, Any]:
     return HvsContributionScorecardV3.model_validate(payload).model_dump(
         mode="json", by_alias=True
     )
+
+
+class ScorecardSchemaV4(ScorecardSchema):
+    version: Literal[4]
+
+
+class ScoringDetailsSchemaV4(ScoringDetailsSchema):
+    version: Literal[4]
+
+
+class ScoringTargetV4(ScoringTarget):
+    @model_validator(mode="after")
+    def is_contribution_target(self) -> "ScoringTargetV4":
+        if (
+            self.gold_schema.name != "benchmark.hvs_contribution_annotation"
+            or self.ai_schema.name != "literature_hvs_contributions"
+            or self.gold_schema.version != 4
+            or self.ai_schema.version != 4
+        ):
+            raise ValueError("v4 scoring requires matching v4 contribution targets")
+        return self
+
+
+class ScoreSpecBindingV4(ScoreSpecBinding):
+    version: Literal["4.0.0"]
+
+
+class ScoringContractV4(ScoringContract):
+    target: ScoringTargetV4
+    score_spec: ScoreSpecBindingV4
+
+
+class HvsContributionScorecardV4(HvsContributionScorecardV3):
+    schema_: ScorecardSchemaV4 = Field(alias="schema")
+    scoring_contract: ScoringContractV4
+
+
+class HvsContributionScoringDetailsV4(HvsContributionScoringDetailsV3):
+    schema_: ScoringDetailsSchemaV4 = Field(alias="schema")
+    scoring_contract: ScoringContractV4
+
+
+def validate_scorecard_v4(payload: Any) -> dict[str, Any]:
+    """Validate v4 without changing historical scorecard contracts."""
+    return HvsContributionScorecardV4.model_validate(payload).model_dump(
+        mode="json", by_alias=True
+    )

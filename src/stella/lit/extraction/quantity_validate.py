@@ -67,7 +67,7 @@ from stella.lit.extraction.quantity_schema import (
 )
 from stella.lit.schema_specs import HVS_CONTRIBUTION_QUANTITIES
 from stella.lit.hvs_contribution_models import (
-    ReportedValueV3,
+    ReportedValueV4,
     QuantityConflict,
     validate_contribution_probability_representation,
 )
@@ -148,6 +148,9 @@ def _expected_unit_family(quantity: str) -> str | None:
 def _unit_family_is_compatible(
     quantity: str, value: dict[str, Any], expected: str, actual: str
 ) -> bool:
+    if value.get("representation") in ("log10", "distance_modulus"):
+        if value["representation"] != "distance_modulus" or quantity == "observed_phase_space.distance":
+            return actual in {expected, "dimensionless", "unknown"}
     if actual == expected or actual == "unknown":
         return True
     if (
@@ -451,6 +454,23 @@ def normalize_quantity_submission(
     }
 
 
+def _numeric_records(path: str, value: dict, quantity: str):
+    """Visit all independently evidenced numbers, retaining parent object context."""
+    yield path, value, quantity
+    for key in ("coverage", "lower_quantile", "upper_quantile"):
+        item = value.get(key)
+        if isinstance(item, dict):
+            yield f"{path}.{key}", {
+                **item, "context_evidence": value.get("context_evidence") or []
+            }, "statistical_level"
+    for index, item in enumerate(value.get("error_components") or []):
+        if isinstance(item, dict):
+            yield f"{path}.error_components[{index}]", {
+                **item, "unit": value.get("unit"),
+                "context_evidence": value.get("context_evidence") or []
+            }, quantity
+
+
 def validate_quantity_submission(
     payload: dict[str, Any],
     ctx: FieldValidationContext,
@@ -478,8 +498,14 @@ def validate_quantity_submission(
         for group in payload.get("quantities") or []:
             if group.get("quantity") != conflict["quantity"]:
                 continue
-            if any(item.get("source") in refs for value in group.get("values") or []
-                   for item in value.get("direct_evidence") or []):
+            if any(
+                item.get("source") in refs
+                for value in group.get("values") or []
+                for _numeric_path, numeric_value, _quantity in _numeric_records(
+                    path, value, str(group.get("quantity") or "")
+                )
+                for item in numeric_value.get("direct_evidence") or []
+            ):
                 issues.append(FieldIssue(path, "quantity_conflict_value_included", "a deferred conflict printing is also submitted as a numerical result"))
     seen_quantities: dict[str, int] = {}
     for gi, group in enumerate(payload.get("quantities") or []):
@@ -540,7 +566,7 @@ def validate_quantity_submission(
                 )
 
             try:
-                ReportedValueV3.model_validate(value)
+                ReportedValueV4.model_validate(value)
             except ValidationError as exc:
                 details = "; ".join(
                     str(error.get("msg") or "invalid reported value")
@@ -572,6 +598,8 @@ def validate_quantity_submission(
                     )
                 )
 
+            if value.get("representation") == "distance_modulus" and quantity != "observed_phase_space.distance":
+                issues.append(FieldIssue(value_path, REPORTED_VALUE_INVALID, "distance_modulus applies only to distance"))
             issues.extend(_issues_for_quantity(value_path, value))
             try:
                 validate_contribution_probability_representation(
@@ -610,72 +638,75 @@ def validate_quantity_submission(
                     )
                 )
 
-            for di, item in enumerate(value.get("direct_evidence") or []):
-                source_ref = item.get("source") or {}
-                source_path = f"{value_path}.direct_evidence[{di}].source"
-                part = str(item.get("part") or "")
-                raw_component = (
-                    source_ref.get("raw_value")
-                    if source_ref.get("kind") == "text"
-                    else source_ref.get("component_raw_value")
-                )
-                if raw_component is not None and not _component_matches_raw(
-                    str(quantity or ""), value, part, raw_component
-                ):
-                    issues.append(
-                        FieldIssue(
-                            source_path,
-                            DIRECT_EVIDENCE_COMPONENT_MISMATCH,
-                            "direct evidence raw component "
-                            f"{raw_component!r} does not support submitted "
-                            f"{part}={value.get(part)!r}",
+            for numeric_path, numeric_value, numeric_quantity in _numeric_records(
+                value_path, value, str(quantity or "")
+            ):
+                for di, item in enumerate(numeric_value.get("direct_evidence") or []):
+                    source_ref = item.get("source") or {}
+                    source_path = f"{numeric_path}.direct_evidence[{di}].source"
+                    part = str(item.get("part") or "")
+                    raw_component = (
+                        source_ref.get("raw_value")
+                        if source_ref.get("kind") == "text"
+                        else source_ref.get("component_raw_value")
+                    )
+                    if raw_component is not None and not _component_matches_raw(
+                        numeric_quantity, numeric_value, part, raw_component
+                    ):
+                        issues.append(
+                            FieldIssue(
+                                source_path,
+                                DIRECT_EVIDENCE_COMPONENT_MISMATCH,
+                                "direct evidence raw component "
+                                f"{raw_component!r} does not support submitted "
+                                f"{part}={numeric_value.get(part)!r}",
+                            )
                         )
+                    source_text = _locator_source_text(source_ref, ctx)
+                    assigned_present = any(
+                        _identifier_occurs(identifier, source_text)
+                        for identifier in assigned_identifiers
                     )
-                source_text = _locator_source_text(source_ref, ctx)
-                assigned_present = any(
-                    _identifier_occurs(identifier, source_text)
-                    for identifier in assigned_identifiers
-                )
-                other_present = [
-                    identifier
-                    for identifier in other_identifiers
-                    if _identifier_occurs(identifier, source_text)
-                ]
-                if other_present and not assigned_present:
-                    issues.append(
-                        FieldIssue(
-                            source_path,
-                            DIRECT_EVIDENCE_WRONG_OBJECT,
-                            "direct evidence names a different roster object but not the assigned object",
+                    other_present = [
+                        identifier
+                        for identifier in other_identifiers
+                        if _identifier_occurs(identifier, source_text)
+                    ]
+                    if other_present and not assigned_present:
+                        issues.append(
+                            FieldIssue(
+                                source_path,
+                                DIRECT_EVIDENCE_WRONG_OBJECT,
+                                "direct evidence names a different roster object but not the assigned object",
+                            )
                         )
-                    )
-                if (
-                    source_ref.get("kind") == "ecsv_cell"
-                    and assigned_identifiers
-                    and not _has_positive_ecsv_binding(
-                        source_ref, value.get("context_evidence") or [], ctx, assigned_identifiers
-                    )
-                ):
-                    issues.append(
-                        FieldIssue(
-                            source_path,
-                            DIRECT_EVIDENCE_OBJECT_UNBOUND,
-                            "ECSV direct evidence lacks positive assigned-object identity: "
-                            "cite an exact identity cell or an explicit manuscript alias mapping",
+                    if (
+                        source_ref.get("kind") == "ecsv_cell"
+                        and assigned_identifiers
+                        and not _has_positive_ecsv_binding(
+                            source_ref, numeric_value.get("context_evidence") or [], ctx, assigned_identifiers
                         )
-                    )
-                if source_ref.get("kind") == "text":
-                    issues.extend(_validate_text_locator(source_path, source_ref, ctx, require_raw_value=True))
-                elif source_ref.get("kind") == "ecsv_cell":
-                    issues.extend(
-                        _validate_ecsv_locator(
-                            source_path,
-                            source_ref,
-                            ctx,
-                            allow_component=True,
-                            require_component=True,
+                    ):
+                        issues.append(
+                            FieldIssue(
+                                source_path,
+                                DIRECT_EVIDENCE_OBJECT_UNBOUND,
+                                "ECSV direct evidence lacks positive assigned-object identity: "
+                                "cite an exact identity cell or an explicit manuscript alias mapping",
+                            )
                         )
-                    )
+                    if source_ref.get("kind") == "text":
+                        issues.extend(_validate_text_locator(source_path, source_ref, ctx, require_raw_value=True))
+                    elif source_ref.get("kind") == "ecsv_cell":
+                        issues.extend(
+                            _validate_ecsv_locator(
+                                source_path,
+                                source_ref,
+                                ctx,
+                                allow_component=True,
+                                require_component=True,
+                            )
+                        )
             for ci, ref in enumerate(value.get("context_evidence") or []):
                 issues.extend(
                     _validate_text_locator(f"{value_path}.context_evidence[{ci}]", ref, ctx, require_raw_value=False)
@@ -703,8 +734,23 @@ def hydrate_quantity_submission(
         return {"part": item["part"], "source": _hydrate_source(source, ctx)}
 
     def hydrate_value(value: dict[str, Any]) -> dict[str, Any]:
+        nested = {}
+        for key in ("coverage", "lower_quantile", "upper_quantile"):
+            item = value.get(key)
+            if isinstance(item, dict):
+                nested[key] = {**item, "direct_evidence": [
+                    hydrate_direct(ref) for ref in item.get("direct_evidence") or []
+                ]}
+        if value.get("error_components"):
+            nested["error_components"] = [
+                {**item, "direct_evidence": [
+                    hydrate_direct(ref) for ref in item.get("direct_evidence") or []
+                ]}
+                for item in value["error_components"]
+            ]
         return {
             **value,
+            **nested,
             "direct_evidence": [hydrate_direct(item) for item in value.get("direct_evidence") or []],
             "context_evidence": [hydrate_text(ref) for ref in value.get("context_evidence") or []],
         }

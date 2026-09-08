@@ -268,7 +268,7 @@ def load_selected_contribution_annotation(
     return document
 
 
-def revise_contribution_annotation(
+def _revise_contribution_annotation_legacy(
     *,
     root: Path,
     gold_dir: Path,
@@ -399,3 +399,305 @@ def revise_contribution_annotation(
         "previous_git_commit": previous_git_commit,
         "lint_warnings": lint_warnings,
     }
+
+
+def revise_contribution_annotation(**kwargs: Any) -> dict[str, Any]:
+    """Keep the committed-base legacy interface under the shared save lock."""
+
+    from stella.benchmark.contribution_gold_save_state import held_save_lock
+
+    with held_save_lock(
+        gold_dir=kwargs["gold_dir"], work_dir=kwargs["work_dir"],
+        paper_id=kwargs["paper_id"], annotator=kwargs["annotator"],
+    ):
+        return _revise_contribution_annotation_legacy(**kwargs)
+
+
+def contribution_approved_payload_sha256(draft: dict[str, Any], *, require_current: bool = True) -> str:
+    """Hash the validated, compact full payload, excluding only its canary."""
+
+    annotation = validate_contribution_gold_annotation(draft, require_current=require_current)
+    document = contribution_gold_json_document(annotation)
+    document.pop("canary", None)
+    canonical = json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return _sha256_bytes(canonical.encode("utf-8"))
+
+
+def _audit_snapshot(work_dir: Path, paper_id: str, annotator: str) -> dict[str, str]:
+    from stella.benchmark.contribution_gold_save_state import _no_symlinks
+    from stella.benchmark.hvs_contribution_gold_form import existing_migration_artifacts
+
+    paths = existing_migration_artifacts(work_dir, paper_id, annotator)
+    if not paths:
+        raise ContributionGoldRevisionError("retained migration audit must not be empty")
+    return {str(path): _sha256_bytes(_no_symlinks(Path(path)).read_bytes()) for path in paths}
+
+
+def _create_canonical_bytes(path: Path, payload: bytes) -> None:
+    """No-clobber publication for an explicitly absent predecessor."""
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(f".{path.name}.{secrets.token_hex(8)}.tmp")
+    try:
+        with temporary.open("xb") as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.link(temporary, path)
+        _fsync_directory(path.parent)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def _recover_pending(
+    *, context: dict[str, Any], ledger: dict[str, Any], directory: Path, active: Path
+) -> dict[str, Any]:
+    from stella.benchmark import contribution_gold_save_state as state
+
+    previous_sha = state.verify_chain(context, ledger, directory)
+    pending = ledger.get("pending")
+    if pending is None:
+        return ledger
+    parent = ledger["receipts"][-1]["record_sha256"] if ledger["receipts"] else None
+    if (not isinstance(pending, dict) or pending.get("record_sha256") != state.record_digest(pending)
+        or pending.get("context_id") != context["context_id"] or pending.get("target") != ledger["target"]
+        or pending.get("previous_sha256") != previous_sha or pending.get("parent_receipt_sha256") != parent
+        or pending.get("sequence") != len(ledger["receipts"]) + 1):
+        raise state.ContributionGoldSaveStateError("recovery_required: pending receipt mismatch")
+    old = state.preserved_bytes(directory, previous_sha) if previous_sha is not None else None
+    new = state.preserved_bytes(directory, pending["replacement_sha256"])
+    current = state.read_active(active)
+    if current != old and current != new:
+        raise state.ContributionGoldSaveStateError("recovery_required: active canonical has an unknown SHA")
+    if current == new:
+        if old is None:
+            active.unlink()
+            _fsync_directory(active.parent)
+        else:
+            _atomic_replace_bytes(active, old)
+        if state.read_active(active) != old:
+            raise state.ContributionGoldSaveStateError("recovery_required: exact rollback failed")
+    restored = dict(ledger)
+    restored["pending"] = None
+    restored["aborted"] = [*ledger["aborted"], pending["save_attempt_id"]]
+    state.save_ledger(directory, restored)
+    return restored
+
+
+def recover_save_context(
+    *, gold_dir: Path, work_dir: Path, context_id: str, paper_id: str,
+    annotator: str, gold_private: bool = False,
+) -> dict[str, Any]:
+    """Roll an interrupted prepared attempt back; never approve new content."""
+
+    from stella.benchmark import contribution_gold_save_state as state
+
+    if gold_private is not True:
+        raise state.ContributionGoldSaveStateError("recovery requires gold_private authority")
+    with state.held_save_lock(gold_dir=gold_dir, work_dir=work_dir, paper_id=paper_id, annotator=annotator):
+        context, directory = state.load_save_context(gold_dir=gold_dir, work_dir=work_dir, context_id=context_id)
+        ledger, target_dir = state.target_state(context, directory, paper_id, annotator)
+        active = _active_path(gold_dir, paper_id, annotator)
+        state.check_git_base(Path(context["repo"]), context["base_commit"], context["targets"][ledger["target"]]["relative_path"])
+        had_pending = ledger.get("pending") is not None
+        ledger = _recover_pending(context=context, ledger=ledger, directory=target_dir, active=active)
+        expected = state.verify_chain(context, ledger, target_dir)
+        current = state.read_active(active)
+        if (state.digest_bytes(current) if current is not None else None) != expected:
+            raise state.ContributionGoldSaveStateError("recovery_required: active canonical differs from trusted predecessor")
+        return {"status": "rolled_back" if had_pending else "recovered", "context_id": context_id, "current_sha256": expected}
+
+
+def _receipt_summary(receipt: dict[str, Any], active: Path, *, idempotent: bool = False, lint_warnings: list[str] | None = None) -> dict[str, Any]:
+    return {
+        "status": "annotation_saved" if receipt["previous_sha256"] is None else "annotation_revised",
+        "annotation_path": str(active), "json_path": str(active),
+        "previous_sha256": receipt["previous_sha256"],
+        "replacement_sha256": receipt["replacement_sha256"],
+        "previous_git_commit": receipt["base_commit"],
+        "receipt": receipt, "idempotent": idempotent,
+        "retained_migration_artifacts": list(receipt["retained_audit_sha256"]),
+        "deleted_temporary_artifacts": [], "lint_warnings": list(lint_warnings or []),
+    }
+
+
+def validate_context_save_receipt(
+    *, gold_dir: Path, work_dir: Path, context_id: str, paper_id: str, annotator: str,
+    summary: dict[str, Any], approved_payload_sha256: str,
+    expected_current_sha256: str | None, save_attempt_id: str, gold_private: bool = False,
+) -> list[str]:
+    """Read-only output gate; an older receipt may have a valid successor.
+
+    No context, ledger, lock, backup, or approval is created here. The caller
+    must not infer current canonical bytes from an older idempotent receipt.
+    """
+
+    from stella.benchmark import contribution_gold_save_state as state
+
+    if gold_private is not True:
+        return ["receipt validation requires gold_private authority"]
+    try:
+        approved_sha = _validated_sha256(approved_payload_sha256, label="approved payload SHA")
+        expected_sha = _validated_sha256(expected_current_sha256, label="expected current SHA") if expected_current_sha256 is not None else None
+        context, context_dir = state.load_save_context(gold_dir=gold_dir, work_dir=work_dir, context_id=context_id)
+        ledger, directory = state.target_state(context, context_dir, paper_id, annotator)
+        if ledger.get("pending") is not None:
+            return ["receipt validation requires recovery of a pending save"]
+        target = context["targets"][ledger["target"]]
+        state.check_git_base(Path(context["repo"]), context["base_commit"], target["relative_path"])
+        latest_sha = state.verify_chain(context, ledger, directory)
+        receipt = next((item for item in ledger["receipts"] if item["save_attempt_id"] == save_attempt_id), None)
+        if (receipt is None or summary.get("receipt") != receipt
+            or receipt["approved_payload_sha256"] != approved_sha
+            or receipt["previous_sha256"] != expected_sha):
+            return ["save summary does not match the trusted approved receipt"]
+        if summary.get("idempotent") is True or "current_sha256" in summary or "is_current" in summary:
+            if (summary.get("current_sha256") != latest_sha
+                or summary.get("is_current") is not (receipt["replacement_sha256"] == latest_sha)):
+                return ["idempotent save summary does not match the latest canonical state"]
+        active = _active_path(gold_dir, paper_id, annotator)
+        if summary.get("annotation_path") != str(active) or summary.get("replacement_sha256") != receipt["replacement_sha256"]:
+            return ["save summary path or SHA differs from its receipt"]
+        current = state.read_active(active)
+        if current is None or state.digest_bytes(current) != latest_sha or active.with_suffix(".yaml").exists():
+            return ["current canonical does not match the latest trusted receipt"]
+        latest_document = _load_json_bytes(current, label="current saved Gold")
+        model = _validate_contribution_document(latest_document, paper_id=paper_id, annotator=annotator, label="current saved Gold")
+        if contribution_gold_json_document(model) != latest_document:
+            return ["current canonical does not pass normalization/canary validation"]
+        reread, _ = state.target_state(context, context_dir, paper_id, annotator)
+        if reread != ledger:
+            return ["save ledger changed during receipt validation; retry verification"]
+        return []
+    except Exception as error:
+        return [f"save receipt failed validation: {type(error).__name__}: {error}"]
+
+
+def save_contribution_annotation(
+    *, gold_dir: Path, work_dir: Path, context_id: str, paper_id: str, annotator: str,
+    draft: dict[str, Any], approved_payload_sha256: str, expected_current_sha256: str | None,
+    expert_approved: bool, gold_private: bool, supersede: bool, save_attempt_id: str,
+    approved_by: str | None = None, retain_migration_work: bool = True,
+) -> dict[str, Any]:
+    """Save one exact approved snapshot using a runtime-owned receipt chain.
+
+    ``None`` is the explicit absent predecessor for a first create only.
+    A receipt is provenance, never authorization for a later draft. Prepared
+    attempts roll back on recovery; committed attempts are idempotent. Neither
+    saved intermediate bytes nor receipts are automatically cleaned up.
+    """
+
+    from datetime import datetime, timezone
+    from stella.benchmark import contribution_gold_save_state as state
+
+    if gold_private is not True or expert_approved is not True:
+        raise state.ContributionGoldSaveStateError("save requires gold_private and explicit expert approval")
+    if not retain_migration_work:
+        raise state.ContributionGoldSaveStateError("save context requires retained migration work")
+    if approved_by is not None and approved_by != annotator:
+        raise state.ContributionGoldSaveStateError("approved expert does not match annotation expert")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,95}", save_attempt_id or ""):
+        raise state.ContributionGoldSaveStateError("save attempt ID must be an explicit safe identifier")
+    approved_sha = _validated_sha256(approved_payload_sha256, label="approved payload SHA")
+    expected_sha = _validated_sha256(expected_current_sha256, label="expected current SHA") if expected_current_sha256 is not None else None
+    annotation = validate_contribution_gold_annotation(draft, require_current=True)
+    if annotation.arxiv_id != paper_id or annotation.annotator != annotator:
+        raise state.ContributionGoldSaveStateError("approved draft identity mismatch")
+    document = contribution_gold_json_document(annotation)
+    if contribution_approved_payload_sha256(document) != approved_sha:
+        raise state.ContributionGoldSaveStateError("approved payload SHA does not match the current draft")
+    replacement = (json.dumps(document, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    replacement_sha = _sha256_bytes(replacement)
+    lint_warnings = lint_contribution_annotation(annotation)
+    committed_summary: dict[str, Any] | None = None
+    try:
+        with state.held_save_lock(gold_dir=gold_dir, work_dir=work_dir, paper_id=paper_id, annotator=annotator):
+            context, context_dir = state.load_save_context(gold_dir=gold_dir, work_dir=work_dir, context_id=context_id)
+            ledger, target_dir = state.target_state(context, context_dir, paper_id, annotator)
+            target = context["targets"][ledger["target"]]
+            repo = Path(context["repo"])
+            active = _active_path(gold_dir, paper_id, annotator)
+            state.check_git_base(repo, context["base_commit"], target["relative_path"])
+            if active.with_suffix(".yaml").exists():
+                raise state.ContributionGoldSaveStateError("canonical must not have a YAML twin")
+            predecessor = state.verify_chain(context, ledger, target_dir)
+            if ledger.get("pending") is not None:
+                raise state.ContributionGoldSaveStateError("recovery_required: prior prepared attempt must be recovered")
+            current = state.read_active(active)
+            current_sha = _sha256_bytes(current) if current is not None else None
+            if current_sha != predecessor:
+                raise state.ContributionGoldSaveStateError("active canonical differs from trusted predecessor; no matching receipt")
+            matching = next((r for r in ledger["receipts"] if r["save_attempt_id"] == save_attempt_id), None)
+            if matching is not None:
+                if (matching["approved_payload_sha256"] != approved_sha or matching["previous_sha256"] != expected_sha or matching["replacement_sha256"] != replacement_sha):
+                    raise state.ContributionGoldSaveStateError("save attempt ID was already used for different approved content")
+                if matching["previous_sha256"] is not None and supersede is not True:
+                    raise state.ContributionGoldSaveStateError("revision requires supersede authority")
+                committed_summary = _receipt_summary(matching, active, idempotent=True, lint_warnings=lint_warnings)
+                committed_summary["current_sha256"] = current_sha
+                committed_summary["is_current"] = current_sha == matching["replacement_sha256"]
+                return committed_summary
+            if save_attempt_id in ledger["aborted"]:
+                raise state.ContributionGoldSaveStateError("rolled-back attempt requires a new approval attempt ID")
+            if expected_sha != predecessor:
+                raise state.ContributionGoldSaveStateError("expected current SHA differs from trusted predecessor")
+            if predecessor is not None and supersede is not True:
+                raise state.ContributionGoldSaveStateError("revision requires supersede authority")
+            if replacement == current:
+                raise state.ContributionGoldSaveStateError("approved content is unchanged; no new save was made")
+            audit = _audit_snapshot(Path(context["work_dir"]), paper_id, annotator)
+            if current is not None:
+                state.preserve_bytes(target_dir, current)
+            state.preserve_bytes(target_dir, replacement)
+            receipt = {
+                "version": 1, "context_id": context_id, "target": ledger["target"],
+                "save_attempt_id": save_attempt_id, "sequence": len(ledger["receipts"]) + 1,
+                "base_commit": context["base_commit"], "previous_sha256": predecessor,
+                "replacement_sha256": replacement_sha, "approved_payload_sha256": approved_sha,
+                "approved_by": annotator, "expert_review_scope": "paper_level",
+                "approved_at": datetime.now(timezone.utc).isoformat(), "source_schema": document["schema"],
+                "parent_receipt_sha256": ledger["receipts"][-1]["record_sha256"] if ledger["receipts"] else None,
+                "retained_audit_sha256": audit,
+            }
+            receipt["record_sha256"] = state.record_digest(receipt)
+            prepared = {**ledger, "pending": receipt}
+            state.save_ledger(target_dir, prepared)
+            try:
+                state.check_git_base(repo, context["base_commit"], target["relative_path"])
+                if state.read_active(active) != current:
+                    raise state.ContributionGoldSaveStateError("active canonical drifted before replacement")
+                if current is None:
+                    _create_canonical_bytes(active, replacement)
+                else:
+                    _atomic_replace_bytes(active, replacement)
+                if state.read_active(active) != replacement:
+                    raise state.ContributionGoldSaveStateError("replacement did not persist exact bytes")
+                saved_document = _load_json_bytes(active.read_bytes(), label="saved Gold")
+                saved_model = _validate_contribution_document(saved_document, paper_id=paper_id, annotator=annotator, label="saved Gold")
+                if (contribution_gold_json_document(saved_model) != document
+                    or contribution_approved_payload_sha256(saved_document) != approved_sha
+                    or active.with_suffix(".yaml").exists()
+                    or _audit_snapshot(Path(context["work_dir"]), paper_id, annotator) != audit):
+                    raise state.ContributionGoldSaveStateError("saved annotation failed its approval/audit gate")
+                state.check_git_base(repo, context["base_commit"], target["relative_path"])
+                committed = {**ledger, "pending": None, "receipts": [*ledger["receipts"], receipt]}
+                state.save_ledger(target_dir, committed)
+                committed_summary = _receipt_summary(receipt, active, lint_warnings=lint_warnings)
+            except Exception as error:
+                # A post-rename exception may occur after the durable ledger
+                # commit. Never overwrite that committed state during cleanup.
+                disk, _ = state.target_state(context, context_dir, paper_id, annotator)
+                if any(item.get("record_sha256") == receipt["record_sha256"] for item in disk["receipts"]):
+                    state.verify_chain(context, disk, target_dir)
+                    committed_summary = _receipt_summary(receipt, active, lint_warnings=lint_warnings)
+                    committed_summary["warnings"] = [f"committed save needs state inspection: {type(error).__name__}"]
+                else:
+                    _recover_pending(context=context, ledger=disk, directory=target_dir, active=active)
+                    raise
+        assert committed_summary is not None
+        return committed_summary
+    except Exception as error:
+        if committed_summary is not None:
+            committed_summary.setdefault("warnings", []).append(f"committed save cleanup pending: {type(error).__name__}")
+            return committed_summary
+        raise

@@ -325,50 +325,166 @@ def _annotation_work_dir() -> Path:
     return Path(os.environ["STELLA_GOLD_DIR"]).expanduser() / "work"
 
 
-def open_annotation(payload: dict, *, root: Path, paper_id: str | None = None) -> dict:
-    """gold.open_annotation adapter: PDF-only contribution form draft."""
+def _open_draft_directory(
+    work_dir: Path, paper_id: str, *, create: bool
+) -> tuple[Path, int]:
+    """Pin the paper directory and refuse symlink traversal below the work root."""
 
-    import os
+    work_dir = Path(work_dir).expanduser()
+    if work_dir.is_symlink():
+        raise ContributionGoldFormError("draft work root must not be a symlink")
+    work_dir = work_dir.resolve()
+    if create:
+        work_dir.mkdir(parents=True, exist_ok=True)
+    descriptor = os.open(work_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        for component in Path(paper_id).parts:
+            if create:
+                try:
+                    os.mkdir(component, dir_fd=descriptor)
+                except FileExistsError:
+                    pass
+            child = os.open(
+                component, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
+                dir_fd=descriptor,
+            )
+            os.close(descriptor)
+            descriptor = child
+        return work_dir / paper_id, descriptor
+    except BaseException:
+        os.close(descriptor)
+        raise
+
+
+def _read_open_draft(
+    directory: int, filename: str, paper_id: str, annotator: str
+) -> dict[str, Any] | None:
+    """Check draft syntax and identity; unfinished scientific fields may remain."""
+
+    import stat
+
+    try:
+        descriptor = os.open(
+            filename, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+            dir_fd=directory,
+        )
+    except FileNotFoundError:
+        return None
+    with os.fdopen(descriptor, "r", encoding="utf-8") as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            raise ContributionGoldFormError("draft must be a regular file")
+        try:
+            document = json.load(stream)
+        except (ValueError, UnicodeError) as error:
+            raise ContributionGoldFormError("draft is not a readable JSON object") from error
+    if not isinstance(document, dict):
+        raise ContributionGoldFormError("draft must contain a JSON object")
+    if document.get("arxiv_id") != paper_id:
+        raise ContributionGoldFormError("draft arxiv_id does not match selected paper")
+    if document.get("annotator") != annotator:
+        raise ContributionGoldFormError("draft annotator does not match selected expert")
+    return document
+
+
+def read_annotation_draft(work_dir: Path, paper_id: str, annotator: str) -> dict[str, Any]:
+    """Read the selected draft safely without creating or repairing any file."""
+
+    paper_id, annotator = _validated_identity(paper_id, annotator)
+    _paper_dir, directory = _open_draft_directory(work_dir, paper_id, create=False)
+    try:
+        document = _read_open_draft(directory, f"draft_{annotator}.json", paper_id, annotator)
+        if document is None:
+            raise ContributionGoldFormError("selected annotation draft is missing")
+        return document
+    finally:
+        os.close(directory)
+
+
+def open_or_resume_draft(
+    work_dir: Path, paper_id: str, annotator: str
+) -> tuple[Path, dict[str, Any]]:
+    """Share no-clobber draft opening between the workflow and local form."""
+
+    paper_id, annotator = _validated_identity(paper_id, annotator)
+    try:
+        paper_dir, directory = _open_draft_directory(
+            work_dir, paper_id, create=True
+        )
+        filename = f"draft_{annotator}.json"
+        try:
+            document = _read_open_draft(directory, filename, paper_id, annotator)
+            if document is None:
+                document = build_empty_contribution_payload(
+                    arxiv_id=paper_id, annotator=annotator
+                )
+                temporary = f".{filename}.{secrets.token_hex(16)}.tmp"
+                descriptor = os.open(
+                    temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                    0o600, dir_fd=directory,
+                )
+                try:
+                    with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+                        json.dump(document, stream, ensure_ascii=False, indent=2)
+                        stream.write("\n")
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                    try:
+                        os.link(
+                            temporary, filename, src_dir_fd=directory,
+                            dst_dir_fd=directory, follow_symlinks=False,
+                        )
+                    except FileExistsError:
+                        # A concurrent opener published first; inspect its full file.
+                        pass
+                finally:
+                    os.unlink(temporary, dir_fd=directory)
+                document = _read_open_draft(directory, filename, paper_id, annotator)
+                if document is None:
+                    raise ContributionGoldFormError("draft disappeared while opening")
+            return paper_dir / filename, document
+        finally:
+            os.close(directory)
+    except (OSError, ContributionGoldFormError) as error:
+        # Do not include JSON contents or private values in workflow reports.
+        message = (
+            str(error) if isinstance(error, ContributionGoldFormError)
+            else "draft path is unsafe or inaccessible"
+        )
+        raise ContributionGoldFormError(message) from error
+
+
+def open_annotation(payload: dict, *, root: Path, paper_id: str | None = None) -> dict:
+    """Open or resume a PDF-only draft without replacing existing work."""
 
     from stella.workflows import operation_complete, operation_failed
 
     if not _gold_authority(payload):
         return operation_failed(
             "opening the contribution form requires private gold authority",
-            kind="authority",
-            blockers=["gold_private"],
+            kind="authority", blockers=["gold_private"],
         )
     if paper_id is None:
-        return operation_failed(
-            "annotation is a per-paper operation", kind="precondition"
-        )
+        return operation_failed("annotation is a per-paper operation", kind="precondition")
     if not os.environ.get("STELLA_GOLD_DIR"):
         return operation_failed(
             "STELLA_GOLD_DIR must point at the external private gold repository",
             kind="precondition",
         )
-    pdf = resolve_paper_pdf(root, paper_id)
-    if pdf is None:
-        return operation_failed(
-            "the contribution gold form is PDF-only; no paper PDF is archived",
-            kind="precondition",
-        )
-    annotator = str(payload.get("expert") or "")
-    if not annotator:
-        return operation_failed(
-            "an expert annotator handle is required", kind="precondition"
-        )
-    work_dir = _annotation_work_dir()
-    work_dir.mkdir(parents=True, exist_ok=True)
-    document = build_empty_contribution_payload(
-        arxiv_id=paper_id, annotator=annotator
-    )
-    summary = save_draft(document, work_dir)
+    try:
+        paper_id, annotator = _validated_identity(paper_id, str(payload.get("expert") or ""))
+        pdf = resolve_paper_pdf(root, paper_id)
+        if pdf is None:
+            raise ContributionGoldFormError(
+                "the contribution gold form is PDF-only; no paper PDF is archived"
+            )
+        path, _document = open_or_resume_draft(_annotation_work_dir(), paper_id, annotator)
+    except ContributionGoldFormError as error:
+        return operation_failed(str(error), kind="precondition")
     return operation_complete(
         annotator=annotator,
+        arxiv_id=paper_id,
         pdf=str(pdf),
-        draft_path=summary.get("draft_path")
-        or str(draft_path(work_dir, paper_id, annotator)),
+        draft_path=str(path),
         form_url=f"http://127.0.0.1:8765/papers/{paper_id}",
         serve_command=(
             "python -m stella gold-form serve "
@@ -383,16 +499,107 @@ def validate_open(payload: dict, result: dict, *, root: Path) -> list[str]:
     if result.get("status") != "complete":
         return []
     detail = result.get("detail") or {}
-    draft = detail.get("draft_path")
-    if not draft or not Path(draft).is_file():
-        return ["open reported complete but its draft file is missing"]
-    if not detail.get("annotator"):
-        return ["open result does not name its annotator"]
+    if not _gold_authority(payload):
+        return ["checking an open draft requires private gold authority"]
+    if not os.environ.get("STELLA_GOLD_DIR"):
+        return ["STELLA_GOLD_DIR is required to check an open draft"]
+    try:
+        paper_id, annotator = _validated_identity(
+            result.get("paper_id") or detail.get("arxiv_id") or "",
+            str(payload.get("expert") or ""),
+        )
+        if detail.get("annotator") != annotator:
+            return ["open result does not match the requested annotator"]
+        if resolve_paper_pdf(root, paper_id) is None:
+            return ["open draft no longer has an archived paper PDF"]
+        paper_dir, directory = _open_draft_directory(
+            _annotation_work_dir(), paper_id, create=False
+        )
+        try:
+            filename = f"draft_{annotator}.json"
+            if detail.get("draft_path") != str(paper_dir / filename):
+                return ["open result does not name the expected draft path"]
+            if _read_open_draft(directory, filename, paper_id, annotator) is None:
+                return ["open reported complete but its draft file is missing"]
+        finally:
+            os.close(directory)
+    except (OSError, ContributionGoldFormError):
+        return ["open draft is unsafe, unreadable, or does not match its identity"]
     return []
 
 
+def _validation_stage(payload: dict) -> str:
+    stage = payload.get("validation_stage", "final")
+    if stage not in ("stage_a", "final"):
+        raise ContributionGoldFormError("unknown annotation validation stage")
+    if stage == "stage_a" and (
+        payload.get("action") != "validate"
+        or payload.get("phases") not in (None, ["validate"])
+    ):
+        raise ContributionGoldFormError(
+            "Stage A validation requires action=validate and only the validate phase"
+        )
+    return stage
+
+
+def _validation_snapshot(payload: dict, paper_id: str) -> tuple[dict, dict]:
+    """Read one confined work file once; bind its identity and exact bytes."""
+
+    import hashlib
+    import stat
+
+    stage = _validation_stage(payload)
+    paper_id, annotator = _validated_identity(
+        paper_id, str(payload.get("expert") or "")
+    )
+    if "papers" in payload and paper_id not in payload["papers"]:
+        raise ContributionGoldFormError("validation paper is not selected")
+    paper_dir, directory = _open_draft_directory(
+        _annotation_work_dir(), paper_id, create=False
+    )
+    filename = "preannotation.json" if stage == "stage_a" else f"draft_{annotator}.json"
+    try:
+        descriptor = os.open(
+            filename, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+            dir_fd=directory,
+        )
+        with os.fdopen(descriptor, "rb") as stream:
+            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                raise ContributionGoldFormError("validation input must be a regular file")
+            content = stream.read()
+    finally:
+        os.close(directory)
+    try:
+        document = json.loads(content)
+    except (ValueError, UnicodeError) as error:
+        raise ContributionGoldFormError("validation input is not readable JSON") from error
+    if not isinstance(document, dict):
+        raise ContributionGoldFormError("validation input must contain a JSON object")
+    if document.get("arxiv_id") != paper_id or document.get("annotator") != annotator:
+        raise ContributionGoldFormError("validation input does not match selected paper/expert")
+    return document, {
+        "arxiv_id": paper_id,
+        "annotator": annotator,
+        "validation_stage": stage,
+        "artifact_path": str(paper_dir / filename),
+        "artifact_sha256": hashlib.sha256(content).hexdigest(),
+        "final_schema_validated": stage == "final",
+    }
+
+
+def _validate_stage_document(document: dict, stage: str) -> None:
+    if stage == "stage_a":
+        from stella.benchmark.hvs_contribution_stage_validation import (
+            validate_stage_a_payload,
+        )
+
+        validate_stage_a_payload(document)
+    else:
+        validate_contribution_payload(document)
+
+
 def validate_annotation(payload: dict, *, root: Path, paper_id: str | None = None) -> dict:
-    """gold.validate_annotation adapter: validate-before-save gate."""
+    """Validate the selected work stage; final validation remains the default."""
 
     from stella.workflows import operation_complete, operation_failed
 
@@ -406,46 +613,64 @@ def validate_annotation(payload: dict, *, root: Path, paper_id: str | None = Non
         return operation_failed(
             "annotation is a per-paper operation", kind="precondition"
         )
-    annotator = str(payload.get("expert") or "")
     try:
-        draft = load_draft(_annotation_work_dir(), paper_id, annotator)
-    except Exception as error:  # noqa: BLE001
+        document, receipt = _validation_snapshot(payload, paper_id)
+    except (OSError, KeyError, ValueError) as error:
+        message = (
+            str(error) if isinstance(error, ContributionGoldFormError)
+            else "validation input is missing, unsafe or inaccessible"
+        )
         return operation_failed(
-            f"draft not loadable: {error}", kind="precondition"
+            message, kind="precondition"
         )
     try:
-        result = validate_and_lint(draft)
-    except Exception as error:  # noqa: BLE001 - a blocked save is the point
+        _validate_stage_document(document, receipt["validation_stage"])
+    except ValidationError as error:
+        # Operation receipts live outside the private work root. Keep rejected
+        # scientific input values and content-bearing validator messages out.
         return operation_failed(
-            f"draft failed validation; save is blocked: {error}",
+            "annotation work failed its selected validation stage",
             kind="validation",
-            errors=[f"{type(error).__name__}: {error}"],
+            errors=[
+                {"loc": list(item["loc"]), "type": item["type"]}
+                for item in error.errors(include_input=False, include_context=False)
+            ],
         )
-    if result.get("ok") is False or result.get("errors"):
+    except ValueError:
         return operation_failed(
-            "draft failed validation; save is blocked",
+            "annotation work failed its selected schema contract",
             kind="validation",
-            errors=result.get("errors"),
         )
-    return operation_complete(annotator=annotator)
+    if receipt["validation_stage"] == "final":
+        from stella.benchmark.contribution_gold_revision import contribution_approved_payload_sha256
+
+        receipt["approved_payload_sha256"] = contribution_approved_payload_sha256(document)
+    return operation_complete(**receipt)
 
 
 def validate_draft_gate(payload: dict, result: dict, *, root: Path) -> list[str]:
-    """A completed validate gate must be re-checkable from its draft."""
+    """Recheck stage, identity, exact bytes and semantic validation together."""
 
     if result.get("status") != "complete":
         return []
-    paper_id = result.get("paper_id")
-    annotator = (result.get("detail") or {}).get("annotator") or payload.get("expert")
-    if not paper_id or not annotator:
+    if not _gold_authority(payload):
+        return ["private Gold authority is required to verify a draft receipt"]
+    detail = result.get("detail") or {}
+    paper_id = result.get("paper_id") or detail.get("arxiv_id")
+    if not paper_id:
         return ["validate result does not identify its paper and annotator"]
     try:
-        draft = load_draft(_annotation_work_dir(), paper_id, annotator)
-    except Exception as error:  # noqa: BLE001
-        return [f"validated draft is no longer loadable: {error}"]
-    outcome = validate_and_lint(draft)
-    if outcome.get("ok") is False or outcome.get("errors"):
-        return ["validated draft no longer passes its own gate"]
+        document, current = _validation_snapshot(payload, paper_id)
+        if any(detail.get(key) != value for key, value in current.items()):
+            return ["validated stage, identity, path or file SHA no longer matches its receipt"]
+        _validate_stage_document(document, current["validation_stage"])
+        if current["validation_stage"] == "final":
+            from stella.benchmark.contribution_gold_revision import contribution_approved_payload_sha256
+
+            if detail.get("approved_payload_sha256") != contribution_approved_payload_sha256(document):
+                return ["validated approval payload SHA does not match the current draft"]
+    except (OSError, KeyError, ValueError):
+        return ["validated work is no longer readable or valid for its recorded stage"]
     return []
 
 
@@ -455,6 +680,15 @@ def save_annotation(payload: dict, *, root: Path, paper_id: str | None = None) -
     import os
 
     from stella.workflows import operation_complete, operation_failed
+
+    def failed_stage(stage: str, error: Exception) -> dict:
+        # Exception text may embed rejected scientific values, object names,
+        # or an inner ValidationError. Public receipts carry only code metadata.
+        return operation_failed(
+            f"annotation save failed during {stage}",
+            kind="validation",
+            errors=[{"stage": stage, "type": type(error).__name__}],
+        )
 
     if not _gold_authority(payload):
         return operation_failed(
@@ -466,7 +700,10 @@ def save_annotation(payload: dict, *, root: Path, paper_id: str | None = None) -
         return operation_failed(
             "annotation is a per-paper operation", kind="precondition"
         )
-    gate = validate_annotation(payload, root=root, paper_id=paper_id)
+    try:
+        gate = validate_annotation(payload, root=root, paper_id=paper_id)
+    except Exception as error:  # noqa: BLE001 - keep private diagnostics out of runtime
+        return failed_stage("save_validation", error)
     if gate["status"] != "complete":
         return operation_failed(
             "validate-before-save gate failed",
@@ -486,10 +723,17 @@ def save_annotation(payload: dict, *, root: Path, paper_id: str | None = None) -
             "final save requires explicit paper-level expert approval",
             kind="precondition",
         )
-    resolved_gold_dir = Path(gold_dir).expanduser().resolve()
-    final_json = annotation_json_path(resolved_gold_dir, paper_id, annotator)
-    legacy_yaml = annotation_paths(resolved_gold_dir, paper_id, annotator)[0]
-    draft = load_draft(_annotation_work_dir(), paper_id, annotator)
+    try:
+        resolved_gold_dir = Path(gold_dir).expanduser().resolve()
+        final_json = annotation_json_path(resolved_gold_dir, paper_id, annotator)
+        legacy_yaml = annotation_paths(resolved_gold_dir, paper_id, annotator)[0]
+        draft = load_draft(_annotation_work_dir(), paper_id, annotator)
+    except Exception as error:  # noqa: BLE001 - a draft may change after validation
+        return failed_stage("draft_read", error)
+    if payload.get("save_context_id"):
+        from stella.benchmark.gold_save_workflow import save_in_context
+
+        return save_in_context(payload, paper_id=paper_id, draft=draft)
     superseded_previous_sha256: str | None = None
     if final_json.exists():
         authorities = (payload or {}).get("authorities") or {}
@@ -501,10 +745,8 @@ def save_annotation(payload: dict, *, root: Path, paper_id: str | None = None) -
             )
         try:
             active_document = json.loads(final_json.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as error:
-            return operation_failed(
-                f"existing Gold is not valid JSON: {error}", kind="validation"
-            )
+        except (OSError, ValueError) as error:
+            return failed_stage("canonical_read", error)
         active_schema = (
             active_document.get("schema")
             if isinstance(active_document, dict)
@@ -531,11 +773,7 @@ def save_annotation(payload: dict, *, root: Path, paper_id: str | None = None) -
                     _annotation_work_dir(), paper_id, annotator
                 )
             except Exception as error:  # noqa: BLE001 - fail before transaction
-                return operation_failed(
-                    f"contribution revision could not inspect retained migration work: {error}",
-                    kind="validation",
-                    errors=[f"{type(error).__name__}: {error}"],
-                )
+                return failed_stage("retained_migration_inspection", error)
             expected_current_sha256 = str(
                 payload.get("expected_current_sha256") or ""
             )
@@ -567,11 +805,7 @@ def save_annotation(payload: dict, *, root: Path, paper_id: str | None = None) -
                 )
                 summary["deleted_temporary_artifacts"] = []
             except Exception as error:  # noqa: BLE001 - rollback is internal
-                return operation_failed(
-                    f"contribution revision failed: {error}",
-                    kind="validation",
-                    errors=[f"{type(error).__name__}: {error}"],
-                )
+                return failed_stage("contribution_revision", error)
         else:
             if not legacy_yaml.exists():
                 return operation_failed(
@@ -621,11 +855,7 @@ def save_annotation(payload: dict, *, root: Path, paper_id: str | None = None) -
                     )
                 summary["legacy_archive"] = archive_summary
             except Exception as error:  # noqa: BLE001 - preserve legacy pair
-                return operation_failed(
-                    f"legacy archival replacement failed: {error}",
-                    kind="validation",
-                    errors=[f"{type(error).__name__}: {error}"],
-                )
+                return failed_stage("legacy_archive_replacement", error)
     else:
         if legacy_yaml.exists():
             return operation_failed(
@@ -648,11 +878,9 @@ def save_annotation(payload: dict, *, root: Path, paper_id: str | None = None) -
                     )
                 )
         except Exception as error:  # noqa: BLE001 - operation failure is structured
-            return operation_failed(
-                f"annotation save failed: {error}",
-                kind="validation",
-                errors=[f"{type(error).__name__}: {error}"],
-            )
+            return failed_stage("annotation_publication", error)
+    # Public workflow receipts must not carry content-bearing private lint.
+    summary.pop("lint_warnings", None)
     detail: dict[str, Any] = {"save": summary}
     if superseded_previous_sha256:
         detail["superseded_previous_sha256"] = superseded_previous_sha256
@@ -666,6 +894,23 @@ def validate_save_gate(payload: dict, result: dict, *, root: Path) -> list[str]:
 
     if result.get("status") != "complete":
         return []
+    if payload.get("save_context_id"):
+        from stella.benchmark.contribution_gold_revision import validate_context_save_receipt
+
+        try:
+            return validate_context_save_receipt(
+                gold_dir=Path(os.environ["STELLA_GOLD_DIR"]).expanduser(),
+                work_dir=_annotation_work_dir(), context_id=payload["save_context_id"],
+                paper_id=result.get("paper_id") or (payload.get("papers") or [""])[0],
+                annotator=payload.get("expert") or "",
+                summary=(result.get("detail") or {}).get("save") or {},
+                approved_payload_sha256=payload.get("approved_payload_sha256") or "",
+                expected_current_sha256=payload.get("expected_current_sha256"),
+                save_attempt_id=payload.get("save_attempt_id") or "",
+                gold_private=_gold_authority(payload),
+            )
+        except (KeyError, OSError, ValueError):
+            return ["controlled save receipt cannot be verified"]
     paper_id = result.get("paper_id")
     if not paper_id:
         return ["save result does not identify its paper"]
@@ -681,8 +926,8 @@ def validate_save_gate(payload: dict, result: dict, *, root: Path) -> list[str]:
     try:
         document = json.loads(path.read_text(encoding="utf-8"))
         validate_contribution_payload(document)
-    except (ValueError, ValidationError) as error:
-        return [f"saved annotation does not revalidate: {error}"]
+    except (ValueError, ValidationError):
+        return ["saved annotation does not revalidate"]
     if document.get("canary") != contribution_annotation_canary(document):
         return ["saved annotation canary does not match its validated content"]
     if payload.get("retain_migration_work"):

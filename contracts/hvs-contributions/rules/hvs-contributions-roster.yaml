@@ -11,7 +11,11 @@ rules:
     merge them only when the paper shows that they refer to the same object. Do
     not add external aliases, normalize or complete identifiers, add an
     unprinted Gaia release or prefix, merge uncertain identities, or split one
-    object across records.
+    object across records. Preserve distinct original spellings even when a
+    matching-only normalized key is identical. Within an object, combine evidence
+    for an exactly identical original string instead of repeating that string.
+    A shared normalized key across objects requires an identity-conflict check;
+    it never authorizes rewriting original identifiers.
 - id: hvs.contrib.group_level_anchor
   title: Limit group-level anchors
   text: |-
@@ -44,7 +48,11 @@ rules:
     statements when the work being described retains possible unboundness as
     scientifically viable. An explicit prose conclusion is unnecessary when
     the paper defines a numerical rule, physical test, or flag for Galactic
-    unboundness and clearly shows that the object satisfies it.
+    unboundness and clearly shows that the object satisfies it. The claim must
+    concern the current or stated reference state, or ongoing Galactic escape.
+    A future orbit event alone does not establish eligibility. A qualifying
+    historical identity can still support follow_up when the current work finds
+    the object bound.
 - id: hvs.contrib.no_proxy_anchor
   title: Do not use proxy evidence
   text: |-
@@ -73,7 +81,12 @@ rules:
     without a new per-object value or Galactic-boundness assessment. Judge the
     actual analytical role, including in a comparison section: recalculation or
     material use qualifies; a background mention, unchanged restatement, or
-    reference-only table or plot does not by itself qualify.
+    reference-only table or plot does not by itself qualify. An initial quality
+    flag or insufficient-observation check followed by exclusion is screening.
+    Diagnosing a faulty measurement through substantive object-specific analysis
+    and revising the object's interpretation qualifies. For intermediate cases,
+    cite the analysis actually performed; merely saying data were processed is
+    insufficient.
 - id: hvs.contrib.follow_up
   title: Classify follow-up of prior unbound claims
   text: |-
@@ -83,7 +96,10 @@ rules:
     candidates_found. The type remains follow_up whether the current paper
     retains, rejects, or does not reassess Galactic unboundness. Historical
     preselection takes precedence even when the current paper also remeasures,
-    reprocesses, or reselects the object through its own workflow.
+    reprocesses, or reselects the object through its own workflow. Determine this
+    from the sample-entry chronology. Spectroscopic follow-up arranged after
+    discovery within the same search remains part of that search; the phrase
+    follow-up spectroscopy does not itself establish historical preselection.
 - id: hvs.contrib.candidates_found
   title: Classify objects found by the current paper
   text: |-
@@ -117,7 +133,9 @@ rules:
     unbound, possibly_unbound, or no_overall_conclusion; follow_up may use all
     five statuses. A numerical rule, physical test, or flag can be sufficient
     for roster eligibility without itself selecting the current paper's
-    boundness status.
+    boundness status. Failure to confirm escape is not an explicit bound
+    conclusion. If boundness was assessed but no overall conclusion was reached,
+    use no_overall_conclusion.
 - id: hvs.contrib.boundness_synthesis
   title: Do not synthesize a boundness conclusion
   text: |-
@@ -133,7 +151,10 @@ rules:
     conclusion, use no_overall_conclusion rather than possibly_unbound. Never
     derive a status from raw numbers or from a selection threshold, model, or
     Galactic potential that you choose. An HVS or similar class label is not
-    itself a current-paper object-level boundness conclusion.
+    itself a current-paper object-level boundness conclusion. Explicit current
+    adoption of a historical unbound conclusion can support the current claim
+    without a new orbit calculation. Merely attributing a candidate classification
+    to an earlier paper does not establish current adoption.
 - id: hvs.contrib.complete_identifiable_set
   title: Return the complete identifiable set
   text: |-

@@ -26,6 +26,7 @@ from stella.lit.extraction.bounded_call import (
 )
 from stella.lit.extraction.prepare import estimate_tokens
 from stella.lit.extraction.range_expand import expand_range_notation
+from stella.lit.identity import normalize_name
 from stella.lit.extraction.identity import (
     GAIA_RELEASE_MENTION_RE,
     recognize_identifier,
@@ -527,7 +528,7 @@ def finalize_contribution_roster(
 
     reviewed_exclusions = list(hydrated["reviewed_exclusions"])
     occupied = {
-        identifier["value"].strip().casefold()
+        normalize_name(identifier["value"])
         for contribution in contributions
         for identifier in contribution["identifiers"]
     }
@@ -538,7 +539,7 @@ def finalize_contribution_roster(
                 "validated range notation became unparseable: " + expansion.error
             )
         for value in expansion.identifiers:
-            normalized = value.strip().casefold()
+            normalized = normalize_name(value)
             if normalized in occupied:
                 raise ValueError(
                     f"validated range expansion collides with identifier {value!r}"

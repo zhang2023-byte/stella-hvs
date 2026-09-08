@@ -347,3 +347,57 @@ Each review packet binds current inputs and assignments; paper lists,
 schema versions, reviewer identities, and target creation/revision counts are
 resolved for that packet rather than inherited from an earlier run. Source
 annotator provenance and current reviewer responsibility remain distinct.
+
+## D17. Original printings, statistical intervals, and controlled draft lifecycle
+
+Gold and production contribution v4 preserve distinct original identifier
+strings within one object. Exactly identical strings share evidence; normalized
+keys remain internal identity indexes and detect collisions across objects.
+They never rewrite the original spelling.
+
+The quantity vocabulary stays unchanged. Printed interval endpoints use the
+existing range fields with explicit ordinary-range, prior-support, confidence,
+credible, or neutral statistical-interval semantics. `statistical_interval`
+records an explicitly reported statistical or quantile interval whose confidence
+or credible interpretation is unspecified; it does not infer a method or coverage. Independently printed coverage and quantiles retain
+their numeric representation and evidence. Named uncertainty components retain
+their separate symmetric or asymmetric errors. Extraction does not calculate
+offsets, coverage, combined errors, or new physical values. A small optional
+representation marker distinguishes linear, base-10 logarithmic, and distance
+modulus printings; condition remains short free text. V4 scoring compares this
+additional structure, with v4 output contracts and specification 4.0.0.
+Historical v1-v3 documents, schemas, and frozen scoring semantics stay readable.
+Explicit in-memory migration requires a classification for each old interval;
+schema migration cannot recover unstructured or previously omitted science.
+
+For an eligible object, parallax includes author-printed astrometry, inference,
+prediction, and object-specific analysis conditions or prior features, with
+their method and use explained. Calibration offsets and generic entry thresholds
+are not stellar parallax results. Population extrema, typical values, and
+distribution spans are not copied to individual stars. The roster rules use
+sample-entry chronology, actual object analysis, explicit adoption of historical
+claims, and the author's conclusion strength. A future orbital event alone does
+not supply a current/reference-state Galactic-unbound anchor. Numerical conflicts
+are not dismissed by an invented scientific-impact tolerance.
+
+Opening a draft preserves existing bytes and refuses corrupt or misidentified
+files. Stage A has independent private work-validation views, including explicit
+empty reconciliation identities. A completed Stage A is not final Gold.
+
+Sequential saves use an explicit private save context under gold_annotation.
+The context fixes the Git baseline and target identities. Every save binds fresh
+paper-level approval, the approved normalized payload hash, and the exact previous
+canonical hash (or a verified absent target). Transaction-owned receipts and exact
+intermediate bytes remain in ignored private work storage. A prior receipt proves
+lineage, not approval of the next draft. Prepared crashes require explicit recovery;
+committed retries return the original receipt. Stable annotation provenance stays
+separate from these changing approval records. Historical process notes must be
+reviewed explicitly; no keyword deletion or invented reconciliation is allowed.
+
+A pre-existing uncommitted canonical without a trusted receipt cannot be adopted
+automatically into this chain. Explicit baseline adoption requires the exact current SHA and paper-level
+approval of that starting state. It records the adoption time, original Git
+blob or absence, source schema, and exact preserved bytes. It creates no
+historical save receipt and does not approve a later changed annotation. Context creation does not commit, publish a selection, score,
+or approve a scientific payload. Intermediate receipts and bytes are retained
+without automatic cleanup.

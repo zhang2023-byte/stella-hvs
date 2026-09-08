@@ -156,8 +156,14 @@ class ContributionRulesLocationTest(unittest.TestCase):
             "hvs.contrib.coordinate_and_frame_mapping": """
                 Map observed_phase_space only to reported or adopted observer-centred values at
                 a stated observational or catalogue epoch; a paper-reported propagation to
-                another epoch is eligible. Distance is heliocentric; parallax is astrometric,
-                including reported zero or negative values; proper-motion paths are equatorial
+                another epoch is eligible. Distance is heliocentric. Parallax includes
+                explicitly reported astrometric measurements (including zero or negative
+                values), model inferences or predictions, and object-specific conditions,
+                ranges, or prior features actually used in the analysis. State the method and
+                use concisely in condition. A conditional or prior value is not a new
+                measurement or a hard bound unless the author says so. Calibration offsets,
+                general selection thresholds, and plot ticks are not object parallax values.
+                Proper-motion paths are equatorial
                 components with the reported mu-alpha versus mu-alpha-star convention; and
                 radial_velocity is heliocentric or barycentric, not LSR/GSR.
 
@@ -186,7 +192,9 @@ class ContributionRulesLocationTest(unittest.TestCase):
                 synthesize radii or velocity magnitudes. Preserve boundness probabilities in
                 their reported fraction or percent form; do not infer boundness or create
                 cross-quantity scenario joins. Preserve an explicitly printed logarithmic
-                quantity as its own representation with the scale stated in condition; never
+                quantity as its own representation with an explicit representation marker
+                and the scale stated in condition; use distance_modulus for a printed distance
+                modulus. Do not infer a representation from its numerical size. Never
                 exponentiate it into a linear value or substitute a linear value for it. A prose
                 word such as "zero" is not a printed numeric zero, and an event count such as
                 "609 realisations out of 1000" is not a probability value unless the paper also

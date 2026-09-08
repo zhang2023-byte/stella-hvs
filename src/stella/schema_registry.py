@@ -104,7 +104,7 @@ SCHEMAS: tuple[SchemaEntry, ...] = (
         model_key="hvs_candidates",
     ),
     _entry("literature_hvs_candidates.index", 1, lifecycle="read_only", aliases=("stella.literature_hvs_candidates.index.v0.1",)),
-    _entry("literature_hvs_contributions", 3, readable=(1, 2, 3), model_key="hvs_contributions"),
+    _entry("literature_hvs_contributions", 4, readable=(1, 2, 3, 4), model_key="hvs_contributions"),
     _entry("literature_hvs_contributions.index", 1),
     _entry("hvs_contribution_catalog.object", 1),
     _entry("hvs_contribution_catalog.index", 1),
@@ -116,7 +116,7 @@ SCHEMAS: tuple[SchemaEntry, ...] = (
     _entry("benchmark.campaign", 1, aliases=("stella.benchmark_campaign.v0.1",)),
     _entry("benchmark.legacy_campaign", 1, lifecycle="read_only"),
     _entry("benchmark.gold_annotation", 1, aliases=("stella.benchmark_gold_annotation.v0.1",), model_key="gold_annotation"),
-    _entry("benchmark.hvs_contribution_annotation", 3, readable=(1, 2, 3), model_key="hvs_contribution_gold"),
+    _entry("benchmark.hvs_contribution_annotation", 4, readable=(1, 2, 3, 4), model_key="hvs_contribution_gold"),
     _entry("benchmark.hvs_contribution_gold_selection", 1),
     _entry("benchmark.hvs_contribution_form_draft", 1, lifecycle="transient"),
     _entry("benchmark.gold_form_draft", 1, lifecycle="transient", aliases=("stella.benchmark_gold_form_draft.v0.1",)),
@@ -178,7 +178,7 @@ SCHEMAS: tuple[SchemaEntry, ...] = (
     _entry("hvs_contribution_extraction.prepared_input", 1, lifecycle="transient"),
     _entry("hvs_contribution_extraction.roster_proposal", 1, lifecycle="transient"),
     _entry("hvs_contribution_extraction.roster_final", 1, lifecycle="transient"),
-    _entry("hvs_contribution_extraction.object_quantities", 2, readable=(1, 2), lifecycle="transient"),
+    _entry("hvs_contribution_extraction.object_quantities", 3, readable=(1, 2, 3), lifecycle="transient"),
     _entry("hvs_contribution_extraction.paper_result", 1, lifecycle="transient"),
     _entry("hvs_contribution_extraction.run_summary", 1, lifecycle="transient"),
     _entry("full_fields_supplement", 1),
@@ -202,8 +202,8 @@ SCHEMAS: tuple[SchemaEntry, ...] = (
         ),
     ),
     _entry("benchmark.model_pricing_snapshot", 1),
-    _entry("benchmark.hvs_contribution_scorecard", 3, readable=(1, 2, 3)),
-    _entry("benchmark.hvs_contribution_scoring_details", 3, readable=(1, 2, 3)),
+    _entry("benchmark.hvs_contribution_scorecard", 4, readable=(1, 2, 3, 4)),
+    _entry("benchmark.hvs_contribution_scoring_details", 4, readable=(1, 2, 3, 4)),
     _entry(
         "benchmark.scoring_details",
         5,
@@ -316,43 +316,49 @@ def model_for(name: str, version: int) -> type[Any]:
             LiteratureHvsContributionsRecord,
             LiteratureHvsContributionsRecordV2,
             LiteratureHvsContributionsRecordV3,
+            LiteratureHvsContributionsRecordV4,
         )
         return {
             1: LiteratureHvsContributionsRecord,
             2: LiteratureHvsContributionsRecordV2,
             3: LiteratureHvsContributionsRecordV3,
+            4: LiteratureHvsContributionsRecordV4,
         }[version]
     if name == "benchmark.hvs_contribution_annotation":
         from stella.benchmark.hvs_contribution_gold import (
             HvsContributionGoldAnnotation,
             HvsContributionGoldAnnotationV2,
             HvsContributionGoldAnnotationV3,
+            HvsContributionGoldAnnotationV4,
         )
         return {
             1: HvsContributionGoldAnnotation,
             2: HvsContributionGoldAnnotationV2,
             3: HvsContributionGoldAnnotationV3,
+            4: HvsContributionGoldAnnotationV4,
         }[version]
     if name == "benchmark.hvs_contribution_scorecard":
-        if version not in (2, 3):
+        if version not in (2, 3, 4):
             raise ValueError(
                 "historical contribution scorecard v1 has no writable model"
             )
         from stella.benchmark.hvs_contribution_scorecard import (
             HvsContributionScorecardV2,
             HvsContributionScorecardV3,
+            HvsContributionScorecardV4,
         )
-        return HvsContributionScorecardV2 if version == 2 else HvsContributionScorecardV3
+        return {2: HvsContributionScorecardV2, 3: HvsContributionScorecardV3, 4: HvsContributionScorecardV4}[version]
     if name == "benchmark.hvs_contribution_scoring_details":
-        if version not in (2, 3):
+        if version not in (2, 3, 4):
             raise ValueError(
                 "historical contribution scoring details v1 have no writable model"
             )
         from stella.benchmark.hvs_contribution_scorecard import (
             HvsContributionScoringDetailsV2,
             HvsContributionScoringDetailsV3,
+            HvsContributionScoringDetailsV4,
         )
-        return HvsContributionScoringDetailsV2 if version == 2 else HvsContributionScoringDetailsV3
+        return {2: HvsContributionScoringDetailsV2, 3: HvsContributionScoringDetailsV3, 4: HvsContributionScoringDetailsV4}[version]
     raise ValueError(f"schema {name!r} has no registered model")
 
 
@@ -376,6 +382,10 @@ def list_schema_status() -> list[dict[str, Any]]:
 # generate`; `python -m stella schema check` fails on drift.
 
 GENERATED_VIEWS_RELATIVE_DIR = Path("contracts/generated")
+STAGE_A_VALIDATION_VIEW = (
+    GENERATED_VIEWS_RELATIVE_DIR
+    / "benchmark.hvs_contribution_annotation.v3.stage_a.schema.json"
+)
 
 MODELLED_ARTIFACTS: tuple[tuple[str, int], ...] = (
     ("article_data_assets.review", 1),
@@ -388,14 +398,18 @@ MODELLED_ARTIFACTS: tuple[tuple[str, int], ...] = (
     ("literature_hvs_contributions", 1),
     ("literature_hvs_contributions", 2),
     ("literature_hvs_contributions", 3),
+    ("literature_hvs_contributions", 4),
     ("benchmark.gold_annotation", 1),
     ("benchmark.hvs_contribution_annotation", 1),
     ("benchmark.hvs_contribution_annotation", 2),
     ("benchmark.hvs_contribution_annotation", 3),
+    ("benchmark.hvs_contribution_annotation", 4),
     ("benchmark.hvs_contribution_scorecard", 2),
     ("benchmark.hvs_contribution_scorecard", 3),
+    ("benchmark.hvs_contribution_scorecard", 4),
     ("benchmark.hvs_contribution_scoring_details", 2),
     ("benchmark.hvs_contribution_scoring_details", 3),
+    ("benchmark.hvs_contribution_scoring_details", 4),
 )
 
 
@@ -411,6 +425,33 @@ def build_generated_schema_payload(name: str, version: int) -> dict[str, Any]:
         "regenerate": "python -m stella schema generate",
     }
     return payload
+
+
+def generated_schema_views() -> dict[Path, dict[str, Any]]:
+    """Include the private Stage A work view without registering it as Gold."""
+
+    from stella.benchmark.hvs_contribution_stage_validation import (
+        HvsContributionStageADraftV3,
+        HvsContributionStageADraftV4,
+    )
+
+    views = {
+        generated_view_relative_path(name, version): build_generated_schema_payload(
+            name, version
+        )
+        for name, version in MODELLED_ARTIFACTS
+    }
+    for version, model in ((3, HvsContributionStageADraftV3), (4, HvsContributionStageADraftV4)):
+        stage_a = model.model_json_schema()
+        stage_a["_stella_generated"] = {
+            "source_model": f"{model.__module__}:{model.__qualname__}",
+            "regenerate": "python -m stella schema generate",
+            "validation_stage": "stage_a",
+            "private_work_only": True,
+            "scoring_input": False,
+        }
+        views[GENERATED_VIEWS_RELATIVE_DIR / f"benchmark.hvs_contribution_annotation.v{version}.stage_a.schema.json"] = stage_a
+    return views
 
 
 def _render_view_text(payload: dict[str, Any]) -> str:
@@ -455,10 +496,10 @@ def check_views(
 
     contracts_root = _contracts_root(root, contracts_dir)
     drift: list[str] = []
-    for name, version in MODELLED_ARTIFACTS:
-        relative = generated_view_relative_path(name, version)
+    views = generated_schema_views()
+    for relative, payload in views.items():
         path = contracts_root / relative.relative_to("contracts")
-        expected = _render_view_text(build_generated_schema_payload(name, version))
+        expected = _render_view_text(payload)
         current = path.read_text(encoding="utf-8") if path.is_file() else ""
         if current != expected:
             drift.append(relative.as_posix())
@@ -472,7 +513,7 @@ def check_views(
         )
         if current_versions != render_versions_markdown():
             drift.append("docs/versions.md")
-    return {"drift": drift, "checked": len(MODELLED_ARTIFACTS)}
+    return {"drift": drift, "checked": len(views)}
 
 
 def generate_views(
@@ -484,10 +525,9 @@ def generate_views(
 
     contracts_root = _contracts_root(root, contracts_dir)
     changed: list[str] = []
-    for name, version in MODELLED_ARTIFACTS:
-        relative = generated_view_relative_path(name, version)
+    for relative, payload in generated_schema_views().items():
         path = contracts_root / relative.relative_to("contracts")
-        expected = _render_view_text(build_generated_schema_payload(name, version))
+        expected = _render_view_text(payload)
         current = path.read_text(encoding="utf-8") if path.is_file() else ""
         if current == expected:
             continue

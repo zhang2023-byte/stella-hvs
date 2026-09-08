@@ -88,7 +88,7 @@ performed the cohort audit and created one selective private commit.
   PDF-grounded.
 - A formal score is meaningful only when the run freezes the current v3 rules
   and extraction schema, reaches one-way finalization, and binds a new
-  same-split Gold-v3 selection in exact campaign order.
+  same-split Gold-v4 selection in exact campaign order.
 - Contribution selections are active-only. Any future Gold revision requires a
   new named selection before scoring; older selections are not runtime
   fallbacks.

@@ -680,6 +680,223 @@ class LiteratureHvsContributionsRecordV3(LiteratureHvsContributionsRecord):
         return self
 
 
+IntervalKind = Literal["ordinary_range", "prior_support", "confidence", "credible", "statistical_interval"]
+ValueRepresentation = Literal["linear", "log10", "distance_modulus"]
+
+
+class IntervalProbabilityNumbers(StrictModel):
+    """An explicitly printed coverage or quantile, never inferred from peers."""
+
+    value: str = Field(pattern=PLAIN_NUMBER_JSON_PATTERN)
+    unit: Literal["fraction", "%"]
+
+    @model_validator(mode="after")
+    def probability_scale(self) -> "IntervalProbabilityNumbers":
+        number = float(_normalize_number(self.value))
+        if not 0 <= number <= (1 if self.unit == "fraction" else 100):
+            raise ValueError("coverage and quantiles must use their stated probability scale")
+        return self
+
+
+class IntervalProbability(IntervalProbabilityNumbers):
+    direct_evidence: list[QuantityDirectEvidence] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def value_has_direct_evidence(self) -> "IntervalProbability":
+        if [item.part for item in self.direct_evidence] != ["value"]:
+            raise ValueError("coverage or quantile needs exactly one value direct evidence")
+        return self
+
+
+class ErrorComponentNumbers(StrictModel):
+    """One named, original uncertainty component; no combined error is derived."""
+
+    name: str = Field(pattern=r"\S")
+    error: str | None = None
+    lower_error: str | None = None
+    upper_error: str | None = None
+
+    @model_validator(mode="after")
+    def component_shape(self) -> "ErrorComponentNumbers":
+        populated = {
+            part for part in ("error", "lower_error", "upper_error")
+            if str(getattr(self, part) or "").strip()
+        }
+        if populated not in ({"error"}, {"lower_error", "upper_error"}):
+            raise ValueError("error component needs symmetric error or both asymmetric errors")
+        for part in populated:
+            if not _PLAIN_NUMBER_RE.fullmatch(_normalize_number(getattr(self, part))):
+                raise ValueError("error component must contain plain numeric strings")
+        return self
+
+
+class ErrorComponent(ErrorComponentNumbers):
+    direct_evidence: list[QuantityDirectEvidence] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def components_have_direct_evidence(self) -> "ErrorComponent":
+        populated = {
+            part for part in ("error", "lower_error", "upper_error")
+            if str(getattr(self, part) or "").strip()
+        }
+        parts = [item.part for item in self.direct_evidence]
+        if len(parts) != len(set(parts)) or set(parts) != populated:
+            raise ValueError("error component direct evidence must cover exactly its numeric parts")
+        return self
+
+
+def validate_v4_value_extensions(item: Any) -> None:
+    """Shared Gold/AI interval and component semantics without rewriting values."""
+
+    simple_errors = any(
+        str(getattr(item, part) or "").strip()
+        for part in ("error", "lower_error", "upper_error")
+    )
+    if item.limit_kind == "range":
+        if item.interval_kind is None:
+            raise ValueError("range values require interval_kind")
+        if simple_errors or item.error_components:
+            raise ValueError("standalone intervals cannot carry central-value errors")
+    elif any(
+        getattr(item, part) is not None
+        for part in ("interval_kind", "coverage", "lower_quantile", "upper_quantile")
+    ):
+        raise ValueError("interval metadata requires limit_kind range")
+    if simple_errors and item.error_components:
+        raise ValueError("simple errors and named error_components cannot coexist")
+    names = [component.name.strip() for component in item.error_components]
+    if len(names) != len(set(names)):
+        raise ValueError("error component names must be unique")
+    # Ordering is checked on the supplied scales, without deriving a coverage
+    # or changing either printed quantile or endpoint.
+    if item.lower_quantile is not None and item.upper_quantile is not None:
+        def fraction(value: Any) -> float:
+            return float(_normalize_number(value.value)) / (100 if value.unit == "%" else 1)
+        if fraction(item.lower_quantile) >= fraction(item.upper_quantile):
+            raise ValueError("lower quantile must be below upper quantile")
+
+
+def validate_v4_quantity_representation(quantity: str, values: list[Any]) -> None:
+    for value in values:
+        if value.representation == "distance_modulus" and quantity != "observed_phase_space.distance":
+            raise ValueError("distance_modulus representation is only valid for distance")
+
+
+def validate_raw_contribution_identifiers(identifiers: list[Any]) -> None:
+    raw = [item.value for item in identifiers]
+    if len(raw) != len(set(raw)):
+        raise ValueError("identical raw identifiers must merge their evidence")
+
+
+def validate_cross_object_identifiers(contributions: list[Any]) -> None:
+    from stella.lit.identity import normalize_name
+
+    owner: dict[str, int] = {}
+    for index, contribution in enumerate(contributions):
+        for identifier in contribution.identifiers:
+            key = normalize_name(identifier.value)
+            if key in owner and owner[key] != index:
+                raise ValueError("normalized identifier occurs in multiple objects")
+            owner[key] = index
+
+
+def v4_numeric_evidence(item: Any) -> list[Any]:
+    """Direct numeric sources, including new nested printed metadata."""
+
+    nodes = [item, *item.error_components]
+    nodes.extend(
+        value for value in (item.coverage, item.lower_quantile, item.upper_quantile)
+        if value is not None
+    )
+    sources: list[Any] = []
+    for node in nodes:
+        if hasattr(node, "direct_evidence"):
+            sources.extend(entry.source for entry in node.direct_evidence)
+        else:
+            sources.extend(node.evidence)
+    return sources
+
+
+class ReportedValueV4(ReportedValueV3):
+    interval_kind: IntervalKind | None = None
+    coverage: IntervalProbability | None = None
+    lower_quantile: IntervalProbability | None = None
+    upper_quantile: IntervalProbability | None = None
+    error_components: list[ErrorComponent] = Field(default_factory=list)
+    # Absence preserves the need to inspect the paper's prose/convention. It
+    # must not silently relabel an old logarithmic value as linear.
+    representation: ValueRepresentation | None = None
+
+    @model_validator(mode="after")
+    def validate_extensions(self) -> "ReportedValueV4":
+        validate_v4_value_extensions(self)
+        return self
+
+
+class QuantityGroupV4(QuantityGroupV3):
+    values: list[ReportedValueV4] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def representation_matches_quantity(self) -> "QuantityGroupV4":
+        validate_v4_quantity_representation(self.quantity, self.values)
+        return self
+
+
+class ObjectContributionV4(ObjectContributionV3):
+    quantities: list[QuantityGroupV4] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def check_contribution(self) -> "ObjectContributionV4":
+        # Override only the new version's identity rule; retain delivery and
+        # conflict semantics without mutating status or identifier spellings.
+        if not self.record_id.strip():
+            raise ValueError("record_id is required")
+        validate_raw_contribution_identifiers(self.identifiers)
+        if not self.contribution_summary.strip():
+            raise ValueError("contribution_summary is required")
+        if self.contribution_type == "candidates_found" and self.paper_boundness.status in ("bound", "not_assessed"):
+            raise ValueError("candidates_found cannot use paper_boundness bound or not_assessed")
+        quantities = [group.quantity for group in self.quantities]
+        if len(quantities) != len(set(quantities)):
+            raise ValueError("each structured quantity occurs at most once")
+        if self.quantity_extraction_status == "failed":
+            if self.quantities or self.failure is None:
+                raise ValueError("failed quantity extraction requires a failure and no quantities")
+        elif self.failure is not None:
+            raise ValueError("failure is only allowed when quantity extraction failed")
+        if self.quantity_extraction_status == "partial":
+            if not self.quantity_conflicts:
+                raise ValueError("partial quantity extraction requires quantity_conflicts")
+        elif self.quantity_conflicts:
+            raise ValueError("quantity_conflicts require partial quantity extraction")
+        for conflict in self.quantity_conflicts:
+            deferred = {item.model_dump_json() for item in conflict.evidence}
+            if any(
+                evidence.model_dump_json() in deferred
+                for group in self.quantities if group.quantity == conflict.quantity
+                for value in group.values for evidence in v4_numeric_evidence(value)
+            ):
+                raise ValueError("a deferred conflict printing cannot also be a numeric result")
+        return self
+
+
+class HvsContributionsSchemaV4(StrictModel):
+    name: Literal["literature_hvs_contributions"]
+    version: Literal[4]
+
+
+class LiteratureHvsContributionsRecordV4(LiteratureHvsContributionsRecordV3):
+    """Raw aliases and explicitly typed original uncertainty structures."""
+
+    schema_: HvsContributionsSchemaV4 = Field(alias="schema")
+    object_contributions: list[ObjectContributionV4] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def identifiers_belong_to_one_object(self) -> "LiteratureHvsContributionsRecordV4":
+        validate_cross_object_identifiers(self.object_contributions)
+        return self
+
+
 def validate_literature_hvs_contributions_document(
     payload: Any, *, require_current: bool = False
 ) -> StrictModel:
@@ -694,6 +911,7 @@ def validate_literature_hvs_contributions_document(
         1: LiteratureHvsContributionsRecord,
         2: LiteratureHvsContributionsRecordV2,
         3: LiteratureHvsContributionsRecordV3,
+        4: LiteratureHvsContributionsRecordV4,
     }[version]
     return model.model_validate(payload)
 
@@ -712,6 +930,53 @@ def migrate_contribution_document_to_v3(payload: dict) -> dict:
             for value in group["values"]:
                 value.pop("paper_preferred", None)
     document["schema"]["version"] = 3
-    return validate_literature_hvs_contributions_document(
-        document, require_current=True
-    ).model_dump(mode="json", by_alias=True)
+    return LiteratureHvsContributionsRecordV3.model_validate(document).model_dump(
+        mode="json", by_alias=True
+    )
+
+
+def classify_v4_migration_ranges(
+    document: dict, *, object_key: str, range_interval_kinds: dict[str, str] | None
+) -> None:
+    """Apply explicit per-value interval classifications to a new in-memory copy.
+
+    Keys are JSON-pointer-shaped paths to values. No historical range is
+    silently called ordinary, confidence or credible. This mechanical helper
+    neither reconstructs omitted results nor provides scientific approval.
+    """
+
+    classifications = dict(range_interval_kinds or {})
+    consumed: set[str] = set()
+    for object_index, contribution in enumerate(document[object_key]):
+        for group_index, group in enumerate(contribution["quantities"]):
+            for value_index, value in enumerate(group["values"]):
+                value.pop("paper_preferred", None)
+                if value.get("limit_kind") != "range":
+                    continue
+                pointer = f"/{object_key}/{object_index}/quantities/{group_index}/values/{value_index}"
+                if pointer not in classifications:
+                    raise ValueError(f"v4 migration requires explicit interval classification: {pointer}")
+                value["interval_kind"] = classifications[pointer]
+                consumed.add(pointer)
+    if consumed != set(classifications):
+        raise ValueError("interval classifications must identify exactly the migrated ranges")
+
+
+def migrate_contribution_document_to_v4(
+    payload: dict, *, range_interval_kinds: dict[str, str] | None = None
+) -> dict:
+    """Pure explicit migration; preserve prose and leave representation unset."""
+
+    header = payload.get("schema")
+    if isinstance(header, dict) and header.get("version") == 4:
+        raise ValueError("v4 migration requires a historical source document")
+    document = validate_literature_hvs_contributions_document(payload).model_dump(
+        mode="json", by_alias=True
+    )
+    classify_v4_migration_ranges(
+        document, object_key="object_contributions", range_interval_kinds=range_interval_kinds
+    )
+    document["schema"]["version"] = 4
+    return LiteratureHvsContributionsRecordV4.model_validate(document).model_dump(
+        mode="json", by_alias=True, exclude_none=True
+    )
