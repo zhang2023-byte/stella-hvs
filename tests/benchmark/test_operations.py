@@ -232,6 +232,8 @@ class RunLifecycleAdapterTest(unittest.TestCase):
             )
             components = frozen["method"]["components"]
             self.assertTrue(components["semantic_implementation_sha256"])
+            self.assertIn("ecsv.py", components["semantic_implementation_sha256"])
+            self.assertIn("ecsv_cells.py", components["semantic_implementation_sha256"])
             self.assertTrue(frozen["runtime_implementation_sha256"])
             self.assertTrue(frozen["run_fingerprint"])
 

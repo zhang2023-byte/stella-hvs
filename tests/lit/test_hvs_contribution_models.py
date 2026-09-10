@@ -136,6 +136,7 @@ def contributions_document(**overrides: Any) -> dict[str, Any]:
 class ContributionRegistryTests(unittest.TestCase):
     def test_contribution_schema_names_resolve_to_current_versions(self) -> None:
         version_four = {
+            "hvs_contribution_extraction.method_config",
             "literature_hvs_contributions",
             "benchmark.hvs_contribution_annotation",
             "benchmark.hvs_contribution_scorecard",
@@ -146,7 +147,8 @@ class ContributionRegistryTests(unittest.TestCase):
                 self.assertEqual(
                     schema_ref(name),
                     {"name": name, "version": 4 if name in version_four else
-                     3 if name == "hvs_contribution_extraction.object_quantities" else 1},
+                     3 if name == "hvs_contribution_extraction.object_quantities" else
+                     2 if name == "hvs_contribution_extraction.roster_final" else 1},
                 )
 
     def test_model_for_dispatches_contribution_models(self) -> None:

@@ -92,6 +92,21 @@ def select(workspace: Path, paper_dir: Path):
 
 
 class EcsvStructureTest(unittest.TestCase):
+    def test_converted_mixed_yaml_preserves_original_headers(self) -> None:
+        text = (
+            '# %ECSV 1.0\n# ---\n# datatype:\n'
+            '# - {name: col_001, datatype: string, description: ID}\n'
+            '# - name: col_002\n#   datatype: string\n'
+            '#   description: distance\n#   meta: !!omap\n'
+            '#   - {unit_text: kpc}\n# schema: astropy-2.0\n'
+            'col_001 col_002\nHVS24 8.2\n'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'converted.ecsv'
+            path.write_text(text)
+            structure = parse_ecsv_structure(path)
+        self.assertEqual(structure.column_headers, {'col_001': 'ID', 'col_002': 'distance'})
+
     def test_parse_good_structure(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "t.ecsv"

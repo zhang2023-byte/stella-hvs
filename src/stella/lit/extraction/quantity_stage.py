@@ -404,6 +404,9 @@ class _QuantityStage:
                 validate_fn=validate,
                 sleep=self.sleep,
                 allowed_roots_fn=quantity_allowed_roots,
+                field_corrections=self.config.field_corrections,
+                splice_roots=("$.quantities", "$.quantity_conflicts", *(
+                    f"$.quantities[{i}].values" for i in range(len(payload.get("quantities", []))))),
                 mode=mode,
                 request_budget=request_budget,
                 max_correction_rounds=request_policy.max_format_correction_rounds,

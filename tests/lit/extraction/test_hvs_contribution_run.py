@@ -79,7 +79,7 @@ class ContributionRunTest(unittest.TestCase):
             )
             self.assertEqual(
                 config_artifact["schema"],
-                {"name": "hvs_contribution_extraction.method_config", "version": 1},
+                {"name": "hvs_contribution_extraction.method_config", "version": 4},
             )
             profile_hash = config_artifact["components"]["rule_profile_sha256"][
                 "hvs_contribution_v1"

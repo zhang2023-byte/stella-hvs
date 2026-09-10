@@ -102,8 +102,14 @@ def run_paper(
             kind="authority",
             blockers=["llm"],
         )
+    output_mode = payload.get("contribution_output", "canonical")
+    stop_after = payload.get("contribution_stop_after", "quantities")
+    if output_mode not in ("canonical", "run_only") or stop_after not in ("roster", "quantities"):
+        return operation_failed("invalid contribution execution mode", kind="validation")
+    if stop_after == "roster" and output_mode != "run_only":
+        return operation_failed("roster-only requires run_only", kind="validation")
     try:
-        previous_sha256 = supersede_guard(root, paper_id, payload)
+        previous_sha256 = supersede_guard(root, paper_id, payload) if output_mode == "canonical" else None
     except PermissionError as error:
         return operation_failed(
             str(error), kind="authority", blockers=["supersede"]
@@ -208,6 +214,7 @@ def run_paper(
             Path(root),
             run_id,
             paper_id,
+            stop_after=stop_after,
             config=config,
             transport=transport,
             sleep=(lambda _: None)
@@ -237,6 +244,17 @@ def run_paper(
                 paper_id=paper_id,
                 next_action="resume the run after the provider recovers",
             )
+    if output_mode == "run_only":
+        artifact_path = result.get("roster_path") if stop_after == "roster" else result.get("canonical_path")
+        if result["status"] in ("complete", "partial") and artifact_path and Path(artifact_path).is_file():
+            return {
+                "status": result["status"], "paper_id": paper_id,
+                "artifacts": [artifact_path],
+                "detail": {"contribution_run_id": run_id, "output_mode": "run_only",
+                           "completed_through": stop_after},
+            }
+        return operation_failed("diagnostic extraction did not complete; inspect saved run artifacts",
+                                kind="validation", paper_id=paper_id, artifacts=[str(run_dir)])
     source = Path(result["canonical_path"])
     if result["status"] in ("complete", "partial") and source.is_file():
         try:
@@ -268,6 +286,26 @@ def validate_paper_result(
     """A completed extraction must publish a valid canonical document."""
 
     if result.get("status") not in ("complete", "partial"):
+        return []
+    if payload.get("contribution_output", "canonical") == "run_only":
+        artifacts = result.get("artifacts") or []
+        if len(artifacts) != 1:
+            return ["run_only extraction must identify one result artifact"]
+        path = Path(artifacts[0]).resolve()
+        expected_root = (Path(root) / "runs" / "literature_pipeline" / str(payload.get("run_id"))).resolve()
+        if not path.is_relative_to(expected_root):
+            return ["run_only artifact escaped the frozen workflow run"]
+        try:
+            document = json.loads(path.read_text(encoding="utf-8"))
+            if payload.get("contribution_stop_after", "quantities") == "roster":
+                from stella.schema_registry import require_schema
+                require_schema(document, "hvs_contribution_extraction.roster_final", require_current=True)
+                if document.get("status") != "roster_complete":
+                    return ["roster-only success requires a complete validated roster"]
+            else:
+                validate_literature_hvs_contributions_document(document, require_current=True)
+        except (OSError, ValueError) as error:
+            return [f"invalid run_only artifact: {error}"]
         return []
     paper_id = result.get("paper_id")
     if paper_id is None:

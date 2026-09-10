@@ -142,6 +142,15 @@ class BenchmarkRunCostTest(unittest.TestCase):
 
 
 class ContributionBenchmarkRunCostTest(unittest.TestCase):
+    def test_batched_attempts_are_counted_without_final_provenance_duplicates(self):
+        legacy = next(self.run_dir.glob("extraction_attempts/*/papers/*/contribution_roster_proposal-slot-*.json"))
+        for name in ("roster_batch_inventory_attempt.json", "roster_batch-001_attempt.json",
+                     "roster_final.json"):
+            legacy.with_name(name).write_text(legacy.read_text(), encoding="utf-8")
+        usage = aggregate_contribution_usage(self.run_dir)
+        self.assertEqual(usage["by_role"]["roster"]["api_calls"], 3)
+        self.assertEqual(usage["by_role"]["quantity"]["api_calls"], 2)
+
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)

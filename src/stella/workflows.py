@@ -194,9 +194,19 @@ class LiteraturePipelineRequest(WorkflowRequest):
     fetch_months: list[str] | None = None
     run_id: str | None = None
     method: dict[str, Any] | None = None
+    contribution_output: Literal["canonical", "run_only"] = "canonical"
+    contribution_stop_after: Literal["roster", "quantities"] = "quantities"
     execution_policy: BenchmarkExecutionPolicy = Field(
         default_factory=BenchmarkExecutionPolicy
     )
+
+    @model_validator(mode="after")
+    def _contribution_diagnostic_scope(self) -> "LiteraturePipelineRequest":
+        if self.contribution_stop_after == "roster" and self.contribution_output != "run_only":
+            raise ValueError("roster-only extraction requires contribution_output=run_only")
+        if self.contribution_output == "run_only" and self.phases != ["contributions"]:
+            raise ValueError("run_only requires exactly the contributions phase")
+        return self
 
     @field_validator("run_id")
     @classmethod

@@ -70,6 +70,8 @@ def freeze_contribution_components(workspace: Path) -> dict[str, dict[str, str]]
     # Representative path lists so every schema branch participates in
     # the component hash: the ECSV evidence branch only exists when an
     # ECSV path is allowed, so freezing with empty lists would hide it.
+    from stella.lit.extraction import roster_decisions as decisions
+    from stella.lit.extraction import batched_roster as batches
     roster_schema = build_contribution_roster_submission_schema(
         ["main.tex"]
     )
@@ -79,12 +81,19 @@ def freeze_contribution_components(workspace: Path) -> dict[str, dict[str, str]]
     implementation_root = Path(__file__).resolve().parent
     semantic_files = (
         "bounded_call.py",
+        "field_patch.py", "source_identity.py", "cleaning.py",
+        "ecsv.py",
+        "ecsv_cells.py",
         "field_validate.py",
         "quantity_validate.py",
         "range_expand.py",
         "roster_validate.py",
         "schema_check.py",
         "roster_stage.py",
+        "roster_decisions.py",
+        "ordered_roster_stage.py",
+        "batched_roster.py",
+        "method_config.py",
         "quantity_stage.py",
         "structured_output.py",
         "transport.py",
@@ -96,6 +105,11 @@ def freeze_contribution_components(workspace: Path) -> dict[str, dict[str, str]]
             ),
         },
         "prompt_template_sha256": {
+            "roster_batch_inventory": _sha256(batches.INVENTORY_INSTRUCTION),
+            "roster_batch_decisions": _sha256(batches.DECISION_INSTRUCTION),
+            "roster_inventory": _sha256(decisions.INVENTORY_INSTRUCTION),
+            "roster_decisions": _sha256(decisions.DECISION_INSTRUCTION),
+            "roster_review": _sha256(decisions.REVIEW_INSTRUCTION),
             "contribution_roster_model": _sha256(
                 json.dumps(
                     {
@@ -122,6 +136,10 @@ def freeze_contribution_components(workspace: Path) -> dict[str, dict[str, str]]
             ),
         },
         "submission_schema_sha256": {
+            "submit_batch_inventory": _sha256(json.dumps(batches.inventory_schema(["main.tex"]), sort_keys=True)),
+            "submit_batch_decisions": _sha256(json.dumps(batches.decisions_schema(["main.tex"]), sort_keys=True)),
+            "submit_roster_inventory": _sha256(json.dumps(decisions.inventory_schema(["main.tex"]), sort_keys=True)),
+            "submit_roster_decisions": _sha256(json.dumps(decisions.decisions_schema(["main.tex"]), sort_keys=True)),
             "submit_contribution_roster": _sha256(
                 json.dumps(roster_schema, ensure_ascii=False, sort_keys=True)
             ),

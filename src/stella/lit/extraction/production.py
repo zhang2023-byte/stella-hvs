@@ -164,6 +164,8 @@ def freeze_method(
             "method": frozen.model_dump(mode="json", by_alias=True),
             "method_fingerprint": frozen.method_fingerprint(),
             "execution_policy": payload.get("execution_policy") or {},
+            "output_mode": payload.get("contribution_output", "canonical"),
+            "stop_after": payload.get("contribution_stop_after", "quantities"),
             "runtime_implementation_sha256": _runtime_hashes(),
             "input_manifest_sha256": canonical_sha256(manifest),
         }
@@ -198,6 +200,8 @@ def load_frozen_execution(
     if canonical_sha256(manifest) != method_document.get("input_manifest_sha256"):
         raise ValueError("frozen production input manifest changed after freeze")
     config = HvsContributionMethodConfig.model_validate(method_document["method"])
+    if method_document.get("output_mode", "canonical") != payload.get("contribution_output", "canonical") or method_document.get("stop_after", "quantities") != payload.get("contribution_stop_after", "quantities"):
+        raise ValueError("contribution output mode or stop position changed after freeze")
     if config.method_fingerprint() != method_document.get("method_fingerprint"):
         raise ValueError("frozen production method fingerprint mismatch")
     if config.components.model_dump() != freeze_contribution_components(Path(root)):

@@ -86,6 +86,7 @@ def _freeze_runtime_components() -> dict[str, str]:
     stella_root = Path(__file__).resolve().parents[1]
     files = (
         "benchmark/run.py",
+        "benchmark/run_cost.py",
         "benchmark/rate_limit.py",
         "lit/extraction/provider_rate_limit.py",
         "lit/extraction/paper_runner.py",

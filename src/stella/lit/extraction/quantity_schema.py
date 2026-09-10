@@ -222,11 +222,11 @@ def _reported_value_schema(tex_paths: list[str], ecsv_paths: list[str]) -> dict:
             "description": "Separately named author-reported errors; mutually exclusive with simple errors. Do not combine components.",
         },
         "coordinate_format": {
-            "enum": list(COORDINATE_FORMATS),
+            "enum": [*COORDINATE_FORMATS, None],
             "_applies_to": list(COORDINATE_QUANTITY_PATHS),
             "description": (
                 "Required only for ra and dec values; deterministic validation "
-                "rejects a coordinate value without its format."
+                "rejects a coordinate value without its format. Omit or use null for other quantities."
             ),
         },
         "condition": {

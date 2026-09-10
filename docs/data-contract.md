@@ -89,6 +89,12 @@ available, exact converted ECSV cells. Gold uses PDF locators. The evidence
 representations differ, but the scientific target is shared and remains
 paper-local.
 
+Compact roster diagnostics persist `roster_batch_plan` and `roster_batch_results`
+as registered transient artifacts inside the isolated run. Their IDs refer to the
+program-numbered inventory, and their coverage claim is limited to that inventory.
+Per-batch attempt artifacts retain submissions and bounded correction records;
+failed or unresolved batches block quantities even when sibling results are valid.
+
 Identifiers are paper-visible unordered sets. External aliases, preferred-name
 selection, and model-completed Gaia prefixes are derived concerns and do not
 enter the canonical contribution. A transient production `range_groups`

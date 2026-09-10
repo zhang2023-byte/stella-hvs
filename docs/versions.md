@@ -68,10 +68,16 @@ This page is generated from `src/stella/schema_registry.py`; do not edit its tab
 | `hvs_extraction.candidate_fields` | 1 | 1 | transient |
 | `hvs_extraction.paper_result` | 1 | 1 | transient |
 | `hvs_extraction.run_summary` | 1 | 1 | transient |
-| `hvs_contribution_extraction.method_config` | 1 | 1 | transient |
+| `hvs_contribution_extraction.method_config` | 4 | 1, 2, 3, 4 | transient |
 | `hvs_contribution_extraction.prepared_input` | 1 | 1 | transient |
+| `hvs_contribution_extraction.roster_inventory` | 1 | 1 | transient |
+| `hvs_contribution_extraction.roster_decisions` | 1 | 1 | transient |
+| `hvs_contribution_extraction.roster_coverage_audit` | 1 | 1 | transient |
+| `hvs_contribution_extraction.roster_decision_attempt` | 1 | 1 | transient |
+| `hvs_contribution_extraction.roster_batch_plan` | 1 | 1 | transient |
+| `hvs_contribution_extraction.roster_batch_results` | 1 | 1 | transient |
 | `hvs_contribution_extraction.roster_proposal` | 1 | 1 | transient |
-| `hvs_contribution_extraction.roster_final` | 1 | 1 | transient |
+| `hvs_contribution_extraction.roster_final` | 2 | 1, 2 | transient |
 | `hvs_contribution_extraction.object_quantities` | 3 | 1, 2, 3 | transient |
 | `hvs_contribution_extraction.paper_result` | 1 | 1 | transient |
 | `hvs_contribution_extraction.run_summary` | 1 | 1 | transient |

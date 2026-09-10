@@ -1127,6 +1127,8 @@ def execute_with_evidence_correction(
     validate_fn: Callable[[dict[str, Any]], list[Any]],
     sleep: Callable[[float], None] = time.sleep,
     allowed_roots_fn: Callable[[list[Any]], set[str]] | None = None,
+    field_corrections: bool = False,
+    splice_roots: tuple[str, ...] = (),
     mode: str = "tool_submission",
     request_budget: ProviderRequestBudget | None = None,
     input_token_budget: int | None = None,
@@ -1143,12 +1145,35 @@ def execute_with_evidence_correction(
     correction_text = build_evidence_correction_message(
         issues, previous_payload, tool_name, mode=mode
     )
+    correction_schema = schema
+    correction_kwargs = transport_kwargs
+    addresses = None
+    if field_corrections:
+        from stella.lit.extraction import field_patch
+        try:
+            correction_schema, addresses, instructions = field_patch.build(
+                previous_payload, schema, allowed_roots, splice_roots=splice_roots)
+        except (ValueError, KeyError, IndexError, TypeError) as error:
+            # Retain the initial call and its usage in the caller's artifact;
+            # an unsupported repair address must not abort the paper worker.
+            return EvidenceCorrectionResult(
+                status=EVIDENCE_VALIDATION_FAILURE, attempts=[],
+                initial_errors=[issue.render() for issue in issues],
+                correction_errors=[f"repair_contract_error: {error}"],
+                repair_history=[{"type": "evidence_correction", "physical_requests_consumed": 0,
+                                 "final_status": EVIDENCE_VALIDATION_FAILURE,
+                                 "final_result": "failed", "usage": [],
+                                 "mode": "program_addressed_fields"}])
+        correction_kwargs = field_patch.transport_kwargs(transport_kwargs, correction_schema)
+        correction_text = instructions + "\nVALIDATION ERRORS\n" + "\n".join(
+            issue.render() for issue in issues)
+        correction_text += "\nREPLACEMENT SCHEMA\n" + json.dumps(correction_schema, ensure_ascii=False)
     second = execute_with_format_correction(
         transport=transport,
-        transport_kwargs=transport_kwargs,
+        transport_kwargs=correction_kwargs,
         messages=[*messages, {"role": "user", "content": correction_text}],
         tool_name=tool_name,
-        schema=schema,
+        schema=correction_schema,
         sleep=sleep,
         mode=mode,
         request_budget=request_budget,
@@ -1205,8 +1230,16 @@ def execute_with_evidence_correction(
             repair_history=repair_history,
         )
     assert second.payload is not None
-    new_issues = validate_fn(second.payload)
-    violations = drift_violations(previous_payload, second.payload, allowed_roots)
+    if addresses is not None:
+        repair_history[0]["mode"] = "program_addressed_fields"
+        repair_history[0]["replacement_schema_sha256"] = hashlib.sha256(
+            json.dumps(correction_schema, sort_keys=True).encode()).hexdigest()
+        second.payload = field_patch.merge(previous_payload, second.payload, addresses)
+    new_issues = list(collect_schema_errors(second.payload, schema))
+    if not new_issues:
+        new_issues = validate_fn(second.payload)
+    violations = ([] if addresses is not None else
+                  drift_violations(previous_payload, second.payload, allowed_roots))
     if violations:
         projected = project_allowed_corrections(
             previous_payload, second.payload, allowed_roots

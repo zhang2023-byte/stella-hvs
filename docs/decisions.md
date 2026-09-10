@@ -401,3 +401,68 @@ blob or absence, source schema, and exact preserved bytes. It creates no
 historical save receipt and does not approve a later changed annotation. Context creation does not commit, publish a selection, score,
 or approve a scientific payload. Intermediate receipts and bytes are retained
 without automatic cleanup.
+
+## Ordered contribution roster diagnostics
+
+The ordered roster method is explicitly selected through the frozen
+`ordered_roster` policy. A manuscript-only inventory precedes structured decisions;
+source coverage and declared scientific facts are checked before projection into
+the existing contribution document. The deterministic layer verifies consistency
+and evidence coordinates, not scientific truth. One targeted review may resolve
+conflicts; unresolved decisions preserve attempts and block downstream quantities.
+Each stage has its own frozen bounded request ledger. Method configuration v2 and
+roster-final v2 retain historical readers; scientific contribution v4 is unchanged.
+
+The literature workflow owns `contribution_output=run_only` and
+`contribution_stop_after=roster` diagnostics. These requests select only the
+contributions phase, freeze their output mode and stopping point, and validate
+artifacts inside their reserved run directory. They never publish canonical
+literature, create a formal score, or imply Full50 authorization. The ordinary
+canonical/quantities path remains the default. Ordered-method acceptance requires
+fresh repeated extraction and source-based adjudication; diagnostic success is
+not evidence of unseen generalization.
+
+## Compact parallel contribution decisions
+
+Method configuration v3 adds `inventory_then_batches` under `ordered_roster`.
+It replaces the seven-fact submission and scientific review with independent
+compact decisions over a fixed inventory. Discovery uses one source identifier
+per object; alias collection happens in its decision batch. Accepted inventory
+IDs are immutable. Discovery identity collisions use the existing bounded repair
+before numbering, and assembled aliases are checked across batches.
+Each request sees the complete source,
+rules and inventory; assigned IDs occur at the end of the shared prompt prefix.
+Batch size, worker count and each batch's correction/transport budgets are frozen.
+Workers share the existing provider-account limiter. Results merge in inventory
+order regardless of completion order; failed batches preserve successful siblings
+but prevent downstream quantities. No semantic review or paper-specific recovery
+is performed. Generic schema, identity, membership and evidence checks remain.
+The previous diagnostic's three procedural rule reinforcements are removed;
+the underlying scientific criteria are unchanged.
+
+The batch plan records a finite physical-request ceiling derived from inventory
+size and the per-stage budgets. An accepted deterministic compressed range remains
+one indivisible decision item and is expanded by the existing finalizer. Completing
+the inventory is not a claim of manuscript completeness. Scientific omissions and
+unstable classifications remain evaluation findings. V1/V2 method configurations
+retain their original serialization and fingerprint semantics.
+
+Method configuration v4 optionally uses `field_corrections` for evidence repairs.
+The program assigns replacement keys to validator-selected fields; the model
+cannot choose write paths. Replacements are merged and the complete submission
+is validated again within the existing shared request budget. Before inventory
+numbering, a flagged item may be replaced by zero or more independently evidenced
+items. Unflagged members remain intact. A uniquely cited original spelling can be
+restored across one-character typographic dash/space variants; ambiguous or
+non-equivalent identities still fail validation. Scientific inclusion and the
+unresolved-roster blocking policy are unchanged. V1-V3 fingerprints omit the new
+configuration field when reading archived payloads.
+
+Literal zero-argument name macros are resolved only from a unique ungrouped
+preamble definition and a cited later invocation in the same manuscript file.
+The original literal spelling and definition location are retained. Parameterized,
+semantic, redefined or ambiguous macros are not inferred. Quantity submission
+optionality follows the existing scientific v4 model: null coordinate format is
+valid outside RA/Dec. Context submissions retain source locators without an
+additional model-supplied excerpt. Addressed list-member repairs may delete an unsupported member; complete
+schema, identity and evidence validation still runs after merging.

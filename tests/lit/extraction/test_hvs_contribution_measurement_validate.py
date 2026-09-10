@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import unittest
 import copy
+import tempfile
+from pathlib import Path
 
 from tests.hvs_contribution_fixtures import (
     MEASUREMENT_SUBMISSION,
@@ -15,7 +17,7 @@ from tests.hvs_contribution_fixtures import (
     probability_value,
     superseded_value,
 )
-from stella.lit.extraction.ecsv import EcsvStructure
+from stella.lit.extraction.ecsv import EcsvStructure, parse_ecsv_structure
 from stella.lit.extraction.field_validate import (
     COORDINATE_FORMAT_INCONSISTENT,
     ECSV_COMPONENT_NOT_FOUND,
@@ -60,6 +62,57 @@ def codes(issues) -> set[str]:
 
 
 class MeasurementValidateTest(unittest.TestCase):
+    def test_nullable_format_preserves_the_locator_only_context_contract(self):
+        from stella.lit.extraction.quantity_schema import build_quantity_submission_schema
+        from stella.lit.extraction.schema_check import collect_schema_errors
+        value = measurement_value(coordinate_format=None)
+        payload = {'quantities': [{'quantity': 'observed_phase_space.distance', 'values': [value]}]}
+        self.assertFalse(collect_schema_errors(payload, build_quantity_submission_schema(['main.tex'], [])))
+        self.assertFalse(validate_quantity_submission(payload, context()))
+        value['context_evidence'][0]['raw_value'] = 'redundant contextual quote'
+        self.assertTrue(collect_schema_errors(payload, build_quantity_submission_schema(['main.tex'], [])))
+        del value['context_evidence'][0]['raw_value']
+        value['direct_evidence'][0]['source']['raw_value'] = 'not printed in this manuscript'
+        self.assertIn('text_raw_value_not_found', codes(validate_quantity_submission(payload, context())))
+
+    def test_converted_identity_column_requires_exact_identity_in_the_same_row(self):
+        def check(identity_header, row, assigned='HVS24'):
+            text = (
+                '# %ECSV 1.0\n# ---\n# datatype:\n'
+                f'# - {{name: col_001, datatype: string, description: {identity_header}}}\n'
+                '# - name: col_002\n#   datatype: string\n#   description: distance\n'
+                '# - {name: col_003, datatype: string, description: note}\n'
+                f'col_001 col_002 col_003\n{row}\n'
+            )
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / 'table.ecsv'
+                path.write_text(text)
+                structure = parse_ecsv_structure(path)
+            ctx = context()
+            ctx.ecsv_texts['table.ecsv'] = text
+            ctx.ecsv_structures['table.ecsv'] = structure
+            value = measurement_value(error=None, direct_evidence=[{
+                'part': 'value', 'source': {'kind': 'ecsv_cell', 'path': 'table.ecsv',
+                'line': structure.data_row_lines[0], 'column': 'col_002', 'component_raw_value': '8.2'},
+            }])
+            return codes(validate_quantity_submission(
+                {'quantities': [{'quantity': 'observed_phase_space.distance', 'values': [value]}]},
+                ctx, assigned_identifiers=(assigned,),
+            ))
+        for header in ['ID', 'Name', 'Notation', 'Gaia DR3 source_id', 'Gaia ID', 'APOGEE ID', 'no.']:
+            with self.subTest(header=header):
+                self.assertEqual(check(header, 'HVS24 8.2 none'), set())
+        self.assertEqual(check('Notation', '"\\\\multirow1* HVS24" 8.2 none'), set())
+        self.assertIn(DIRECT_EVIDENCE_OBJECT_UNBOUND,
+                      check('Notation', '"\\\\multirow1* HVS240" 8.2 none'))
+        self.assertIn(DIRECT_EVIDENCE_OBJECT_UNBOUND,
+                      check('ID', '2M15180013-0209292 8.2 none', assigned='2M15180013+0209292'))
+        for header, row in [('ID', 'HVS240 8.2 none'), ('ID', 'HVS25 8.2 HVS24'),
+                            ('note', 'HVS24 8.2 none'), ('distance', 'HVS24 8.2 none'),
+                            ('ID', '-- 8.2 HVS24'), ('col_001', 'HVS24 8.2 none')]:
+            with self.subTest(header=header, row=row):
+                self.assertIn(DIRECT_EVIDENCE_OBJECT_UNBOUND, check(header, row))
+
     def test_conflict_requires_two_real_printings_and_withholds_the_numeric_item(self) -> None:
         ctx = context("J1234 has distance 8.2 +/- 0.3 kpc.\nTable 2 repeats this measurement as 8.2 +/- 0.4 kpc.\n")
         refs = [{"kind": "text", "path": "main.tex", "start_line": i,

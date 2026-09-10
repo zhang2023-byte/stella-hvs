@@ -134,13 +134,14 @@ operations:
   - literature/<paper_id>/arxiv_source/
   - literature/<paper_id>/catalog_extraction.json
   writes:
+  - runs/literature_pipeline/<run_id>/extraction_attempts/
   - literature/<paper_id>/literature_hvs_contributions.json
   validators:
   - stella.lit.extraction.runner:validate_paper_result
   authorities: [network, llm, supersede]
   per_paper: worker_per_paper
   retry_classification: network_retryable
-  risk: canonical contribution write; replacement needs explicit supersede authority
+  risk: canonical mode publishes with explicit replacement authority; run_only validates isolated artifacts and may stop after the roster; frozen batch policies bound independent parallel decisions without asserting source completeness
   contracts:
   - contracts/hvs-contributions/rules/profiles.yaml
   tests:

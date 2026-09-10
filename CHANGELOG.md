@@ -6,6 +6,33 @@ results. Git preserves the complete implementation history.
 
 ## 0.11.4
 
+- Quantity submissions accept null coordinate format outside RA/Dec, matching
+  the scientific v4 data model. Context submissions retain source locators only.
+  Addressed list repairs can remove an invalid
+  member while preserving its siblings. Literal, unique preamble TeX name macros
+  can bind inventory identities to both their cited use and original definition.
+
+- Method configuration v4 supports opt-in program-addressed evidence repairs.
+  Only flagged fields are submitted again; inventory item expansion happens
+  before numbering and preserves unaffected members. Named inventory items
+  omit the inapplicable range field. All existing request budgets still apply.
+  Historical method fingerprints remain readable. Contribution cost aggregation
+  includes ordered and batched roster calls without duplicating final provenance.
+- Method configuration v3 supports compact independent roster batches with
+  frozen size, concurrency and per-batch request budgets. Batch-local repairs
+  preserve successful siblings and merge in inventory order. No scientific
+  review is added; assigned-inventory completion is distinct from source
+  completeness, and unresolved batches block quantities.
+- An opt-in ordered roster method inventories paper-visible targets before
+  evidence-bearing decisions, checks coverage and contradictory exclusions,
+  and permits one bounded review. Unresolved decisions retain diagnostics and
+  block quantity extraction. Literature requests support isolated `run_only`
+  output and a `roster` stopping point without canonical publication.
+- ECSV quantity evidence now binds neutral converter columns through their
+  original identity headers. Header parsing preserves YAML indentation, and
+  exact identity matching tolerates converter-preserved multirow prefixes
+  without conflating neighbouring IDs or signed designations. ECSV parsing
+  dependencies participate in the frozen method fingerprint.
 - Contribution and Gold v4 preserve original identifier variants and add typed
   intervals, printed statistical levels, named error components, and simple
   representation markers. Production validation and scoring v4.0.0 share the

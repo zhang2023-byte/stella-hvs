@@ -8,6 +8,8 @@ workflows:
   - fetch HVS literature and archive paper assets
   - review paper data assets and extract catalog tables
   - extract HVS contributions and rebuild contribution indexes
+  - diagnose contribution rosters or full extraction in isolated run directories
+  - adjudicate contribution inventories in independent bounded parallel batches
   - build object timelines and the contribution website
   input_model: stella.workflows:LiteraturePipelineRequest
   output_model: stella.workflows:WorkflowRunSummary

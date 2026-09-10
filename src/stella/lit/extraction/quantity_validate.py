@@ -205,7 +205,39 @@ def _locator_source_text(source: dict[str, Any], ctx: FieldValidationContext) ->
 _IDENTITY_COLUMNS = {
     "id", "identifier", "name", "object", "objectid", "objectname",
     "star", "starid", "source", "sourceid", "designation", "gaiaid",
+    "notation", "shortname", "no", "apogeeid", "2massid", "sdssid", "lamostid",
 }
+
+
+def _is_identity_column(column: str, headers: dict[str, str]) -> bool:
+    """Use the original author header for neutral converter column names.
+
+    Header labels, not cell contents, establish the column's role. An exact
+    identifier appearing in a measurement or note never establishes identity.
+    Pipe-separated labels represent stacked headers in converted tables.
+    """
+    header = headers.get(column, column)
+    for label in header.split("|"):
+        # Converter header text may retain a flattened TeX multirow wrapper.
+        label = re.sub(r"\\multirow\s*\{?\d+\}?\s*\{?\*\}?\s*", "", label)
+        normalized = _normalized_identifier(label)
+        if normalized in _IDENTITY_COLUMNS or re.fullmatch(
+            r"gaia(?:e?dr\d+)?(?:source)?id", normalized
+        ):
+            return True
+    return False
+
+
+def _identity_cell_text(value: str) -> str:
+    """Remove a converter-preserved multirow wrapper, retaining the full ID.
+
+    No substring matching, punctuation folding, numeric coercion, or carry
+    from an adjacent row is allowed. Those transformations can merge objects.
+    """
+    return re.sub(
+        r"^\\+multirow\s*(?:\{\d+\}|\d+)\s*(?:\{\*\}|\*)\s*",
+        "", value.strip(),
+    ).strip().casefold()
 
 
 def _has_positive_ecsv_binding(
@@ -230,10 +262,10 @@ def _has_positive_ecsv_binding(
         return False
     identities = [
         cell for column, cell in zip(structure.columns, cells)
-        if _normalized_identifier(column) in _IDENTITY_COLUMNS and cell.strip()
+        if _is_identity_column(column, structure.column_headers) and cell.strip()
     ]
     if any(
-        cell.strip().casefold() == name.strip().casefold()
+        _identity_cell_text(cell) == _identity_cell_text(name)
         for cell in identities for name in assigned
     ):
         return True

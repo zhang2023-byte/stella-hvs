@@ -98,7 +98,8 @@ def _parse_column_headers(header_comment_lines: list[str]) -> dict[str, str]:
     """
 
     body = "\n".join(
-        line[1:].lstrip() if line.startswith("#") else line
+        # ECSV prefixes YAML with '# '; preserve the YAML indentation.
+        line[2:] if line.startswith("# ") else line[1:] if line.startswith("#") else line
         for line in header_comment_lines
     )
     try:

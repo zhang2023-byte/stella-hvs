@@ -116,16 +116,18 @@ def aggregate_contribution_usage(run_dir: Path) -> dict[str, Any]:
     """Aggregate each physical contribution request exactly once by role."""
 
     role_patterns = {
-        "roster": "contribution_roster_proposal-slot-*.json",
-        "quantity": "object_quantities/*.json",
+        "roster": ("contribution_roster_proposal-slot-*.json", "roster_*_attempt.json"),
+        "quantity": ("object_quantities/*.json",),
     }
     role_attempts: dict[str, list[dict[str, Any]]] = {
         role: [] for role in role_patterns
     }
     input_hashes: list[dict[str, str]] = []
     attempts_root = Path(run_dir) / "extraction_attempts"
-    for role, pattern in role_patterns.items():
-        for path in sorted(attempts_root.glob(f"*/papers/*/{pattern}")):
+    for role, patterns in role_patterns.items():
+        paths = {path for pattern in patterns
+                 for path in attempts_root.glob(f"*/papers/*/{pattern}")}
+        for path in sorted(paths):
             payload = _load_object(path, f"{role} attempt artifact")
             attempts = payload.get("attempts") or []
             if not isinstance(attempts, list) or any(

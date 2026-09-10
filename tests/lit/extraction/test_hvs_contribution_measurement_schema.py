@@ -100,7 +100,7 @@ class MeasurementSchemaTest(unittest.TestCase):
         value = schema["properties"]["quantities"]["items"]["properties"]["values"]["items"]
         coordinate_format = value["properties"]["coordinate_format"]
         self.assertEqual(set(coordinate_format["enum"]), {
-            "decimal_degrees", "sexagesimal_hms", "sexagesimal_dms", "sexagesimal_colon",
+            "decimal_degrees", "sexagesimal_hms", "sexagesimal_dms", "sexagesimal_colon", None,
         })
         self.assertEqual(
             set(coordinate_format["_applies_to"]),

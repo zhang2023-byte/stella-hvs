@@ -413,6 +413,13 @@ class _ContributionRosterStage:
             self.workspace, CONTRIBUTION_RULE_PROFILE
         )
 
+        if self.config.ordered_roster is not None:
+            if self.config.ordered_roster.strategy == "inventory_then_batches":
+                from stella.lit.extraction.batched_roster import execute_batched
+                return execute_batched(self)
+            from stella.lit.extraction.ordered_roster_stage import execute_ordered
+            return execute_ordered(self)
+
         proposals = [self.run_extractor_slot(0, None)]
         for proposal in proposals:
             _atomic_write_json(

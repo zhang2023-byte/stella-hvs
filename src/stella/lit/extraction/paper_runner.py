@@ -82,8 +82,12 @@ def run_contribution_paper(
     quantity_transport_factory: Callable[[], Transport] | None = None,
     quantity_concurrency: int = 1,
     run_dir: Path,
+    stop_after: str = "quantities",
 ) -> dict[str, Any]:
     """Run the complete contribution chain for one paper."""
+
+    if stop_after not in ("roster", "quantities"):
+        raise ValueError("unknown contribution stop position")
 
     run_dir = assert_contribution_run_dir(workspace, run_id, run_dir)
     paper_dir = run_dir / "papers" / arxiv_id
@@ -105,6 +109,14 @@ def run_contribution_paper(
         progress=progress,
         run_dir=run_dir,
     )
+    if stop_after == "roster":
+        return {
+            "status": "complete" if roster["status"] == ROSTER_COMPLETE else "failed",
+            "roster_status": roster.get("roster_status"),
+            "paper_dir": str(paper_dir),
+            "roster_path": str(paper_dir / "contribution_roster_final.json"),
+            "completed_through": "roster",
+        }
     if roster["status"] == ROSTER_COMPLETE and prepared["status"] == "prepared":
         run_quantity_stage(
             workspace,
