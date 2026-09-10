@@ -458,6 +458,9 @@ def execute(payload: dict, *, root: Path, paper_id: str | None = None) -> dict:
             if provider == "deepseek_official":
                 route_policy = dict(policy["deepseek_official"])
                 target_by_model = {
+                    "deepseek-v4.1-flash-expires-on-0910": min(
+                        20, int(route_policy["flash_target_concurrency"])
+                    ),
                     "deepseek-v4-flash": int(
                         route_policy["flash_target_concurrency"]
                     ),

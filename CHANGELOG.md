@@ -6,6 +6,10 @@ results. Git preserves the complete implementation history.
 
 ## 0.11.4
 
+- The temporary DeepSeek v4.1 Flash route supports typed tool submission with
+  a hard 20-request account concurrency ceiling. A user-announcement price
+  snapshot records Flash rates effective September 10 at noon, Beijing time.
+
 - Quantity submissions accept null coordinate format outside RA/Dec, matching
   the scientific v4 data model. Context submissions retain source locators only.
   Addressed list repairs can remove an invalid

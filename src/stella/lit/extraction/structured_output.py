@@ -44,6 +44,10 @@ _ROUTE_CAPABILITIES: dict[tuple[str, str], dict[str, dict[str, Any]]] = {
         TOOL_SUBMISSION: {},
         JSON_OBJECT: {},
     },
+    # Temporary Flash route supplied by the user; verified by run preflight.
+    ("deepseek-v4.1-flash-expires-on-0910", "deepseek_official"): {
+        TOOL_SUBMISSION: {},
+    },
     ("deepseek-v4-pro", "deepseek_official"): {
         TOOL_SUBMISSION: {},
         JSON_OBJECT: {},
@@ -73,6 +77,7 @@ _UNFORCED_TOOL_SUBMISSION_ROUTES = frozenset(
         ("glm-5.3-flash", "bigmodel"),
         ("deepseek-v4-flash", "deepseek_official"),
         ("deepseek-v4-pro", "deepseek_official"),
+        ("deepseek-v4.1-flash-expires-on-0910", "deepseek_official"),
     }
 )
 

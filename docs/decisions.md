@@ -466,3 +466,17 @@ optionality follows the existing scientific v4 model: null coordinate format is
 valid outside RA/Dec. Context submissions retain source locators without an
 additional model-supplied excerpt. Addressed list-member repairs may delete an unsupported member; complete
 schema, identity and evidence validation still runs after merging.
+
+## 2026-09-10: Temporary DeepSeek v4.1 Flash benchmark route
+
+The exact `deepseek-v4.1-flash-expires-on-0910` route uses the existing official
+endpoint and unforced typed tools. Both benchmark and literature transports
+cap this model at 20 shared in-flight requests even under historical defaults.
+The bounded execution profile uses 10 paper workers and 2 quantity workers per
+paper; the SQLite account limiter also covers concurrent roster batches.
+Historical execution-policy values remain valid. The new immutable price
+snapshot records the user-supplied notice effective at 2026-09-10 12:00 +08:00:
+per million tokens, off-peak uncached input/cache hit/output cost CNY 1/0.02/4,
+and peak rates are twice those values. Existing weekday peak windows are
+retained explicitly as an assumption. This route is temporary; availability
+and request compatibility must be checked before each new experiment.

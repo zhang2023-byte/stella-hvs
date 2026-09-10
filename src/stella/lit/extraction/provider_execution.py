@@ -100,6 +100,9 @@ def build_execution_transports(
     if provider == "deepseek_official":
         route_policy = dict(policy["deepseek_official"])
         target_by_model = {
+            "deepseek-v4.1-flash-expires-on-0910": min(
+                20, int(route_policy["flash_target_concurrency"])
+            ),
             "deepseek-v4-flash": int(route_policy["flash_target_concurrency"]),
             "deepseek-v4-pro": int(route_policy["pro_target_concurrency"]),
         }

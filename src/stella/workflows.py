@@ -163,13 +163,19 @@ class TokenDanceExecutionPolicy(ContractModel):
 class DeepSeekOfficialExecutionPolicy(ContractModel):
     """Frozen first-party DeepSeek paper and account-concurrency policy."""
 
-    paper_workers: Literal[50] = 50
-    quantity_workers_per_paper: Literal[50] = 50
-    flash_provider_concurrency_limit: Literal[2500] = 2500
-    flash_target_concurrency: Literal[2400] = 2400
+    paper_workers: Literal[10, 50] = 50
+    quantity_workers_per_paper: Literal[2, 50] = 50
+    flash_provider_concurrency_limit: Literal[20, 2500] = 2500
+    flash_target_concurrency: Literal[20, 2400] = 2400
     pro_provider_concurrency_limit: Literal[500] = 500
     pro_target_concurrency: Literal[450] = 450
     lease_seconds: Literal[3600] = 3600
+
+    @model_validator(mode="after")
+    def _flash_limit_pair(self) -> "DeepSeekOfficialExecutionPolicy":
+        if self.flash_target_concurrency > self.flash_provider_concurrency_limit:
+            raise ValueError("Flash target concurrency exceeds provider limit")
+        return self
 
 
 class BenchmarkExecutionPolicy(ContractModel):

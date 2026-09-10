@@ -1,0 +1,76 @@
+{
+  "schema": {
+    "name": "benchmark.model_pricing_snapshot",
+    "version": 1
+  },
+  "snapshot_id": "deepseek-official-2026-09-10-v41-flash-user-notice-v1",
+  "source": {
+    "name": "DeepSeek",
+    "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+    "captured_at": "2026-09-10T12:20:58.364487+08:00",
+    "effective_at": "2026-09-10T12:00:00+08:00",
+    "provenance": "User-supplied DeepSeek announcement, 2026-09-10. Rates per million tokens; v4.1 Flash uses Flash series pricing. Peak windows retained from the existing snapshot; not independently reverified."
+  },
+  "currency": "CNY",
+  "routes": [
+    {
+      "provider": "deepseek_official",
+      "model": "deepseek-v4.1-flash-expires-on-0910",
+      "source_route": {
+        "model_slug": "deepseek-v4.1-flash-expires-on-0910",
+        "provider_slug": "DeepSeek",
+        "price_id": "OpenAI Chat Completions CNY",
+        "routing_basis": "user_supplied_flash_series_price_notice"
+      },
+      "context_limit_tokens": 1000000,
+      "rates_cny_per_million_tokens": {
+        "uncached_input": "2",
+        "cached_input": "0.04",
+        "output": "8"
+      },
+      "cached_input_basis": "listed"
+    }
+  ],
+  "time_tiered_schedules": [
+    {
+      "provider": "deepseek_official",
+      "model": "deepseek-v4.1-flash-expires-on-0910",
+      "source_route": {
+        "model_slug": "deepseek-v4.1-flash-expires-on-0910",
+        "provider_slug": "DeepSeek",
+        "price_id": "OpenAI Chat Completions CNY",
+        "routing_basis": "user_supplied_flash_series_price_notice"
+      },
+      "timezone": "Asia/Shanghai",
+      "peak_windows": [
+        {
+          "start": "09:00",
+          "end": "12:00"
+        },
+        {
+          "start": "14:00",
+          "end": "18:00"
+        }
+      ],
+      "tiers": [
+        {
+          "band": "peak",
+          "rates_cny_per_million_tokens": {
+            "uncached_input": "2",
+            "cached_input": "0.04",
+            "output": "8"
+          }
+        },
+        {
+          "band": "off_peak",
+          "rates_cny_per_million_tokens": {
+            "uncached_input": "1",
+            "cached_input": "0.02",
+            "output": "4"
+          }
+        }
+      ]
+    }
+  ],
+  "content_sha256": "b8aa7fd46debf9e147fc3512bafc6ceb3896a6c325cac9b350b17eb3e12e07e2"
+}
