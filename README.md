@@ -1,11 +1,16 @@
 # Stella
 
-Stella is an autonomous agent for hypervelocity-star (HVS) research. It turns
+> [!IMPORTANT]
+> **Development has ended.** Stella HVS was an early experiment in building a hypervelocity-star catalog from the literature.
+> For the current catalog and its source code, see [hvs-catalog](https://github.com/zhang2023-byte/hvs-catalog).
+> To build a literature catalog for another research domain, see the [build-domain-catalog skill](https://github.com/zhang2023-byte/my-skills/tree/main/skills/build-domain-catalog).
+
+Stella was an autonomous agent for hypervelocity-star (HVS) research. It turned
 information scattered across papers, tables, and external catalogs into a
 traceable, reproducible, and maintainable object-level catalog.
 
-Live example: [Stella HVS Catalog](https://zhang2023-byte.github.io/stella-hvs/).
-The current catalog covers post-Gaia DR3 HVS literature from January 2022
+Historical snapshot: [Stella HVS Catalog](https://zhang2023-byte.github.io/stella-hvs/).
+This snapshot covers post-Gaia DR3 HVS literature from January 2022
 through April 2026.
 
 ## Why Stella exists
